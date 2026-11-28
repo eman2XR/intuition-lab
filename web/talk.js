@@ -232,11 +232,17 @@ async function connect(key,instruction,on){
  return live;
 }
 
-// Narration: a film guide's subtitle lines read aloud live by a Gemini voice, on a device that keeps a Gemini key. The
-// quickest live model is asked for each line a few lines ahead of the film; the audio is kept for replays, and each
-// line starts when the film reaches it. Pausing the film pauses the voice, and a jump starts again from the next line.
-const NARRATOR='You are the narrator of a calm science documentary film. Each message you receive is the next line of the script. Read it aloud exactly as written, word for word, in a warm, clear, unhurried voice. Never add, drop or change a word, never answer or comment, and say nothing else.';
-const AHEAD=4, LATE=2;
+// Narration: a film guide's subtitles read aloud live by a Gemini voice, on a device that keeps a Gemini key. A film
+// whose narration flows (narration.flow) is read a section at a time, as one passage, so it is told like a story rather
+// than as a list of separate statements; the audio is cut back into sentences at its pauses, and each sentence starts
+// when the film reaches its subtitle, or straight after the one before if that one runs long. Other films are read a
+// line at a time. The quickest live model is used, on two connections so the reading keeps ahead of the film; the audio
+// is kept for replays. Pausing the film pauses the voice, and a jump starts again from the next line.
+const NARRATOR='You are the narrator of a science documentary. Each message is a passage of the script. Read it aloud exactly as written, word for word, as one continuous story told to a friend: an even, relaxed, matter-of-fact voice, never surprised, excited or emphatic, with short natural pauses between sentences, each sentence flowing on from the one before. Never add, drop or change a word, never answer or comment, and say nothing else.';
+// For a narration read a line at a time: one line per message, and nothing more.
+const LINE_NARRATOR='You are the narrator of a calm science documentary film. Each message you receive is the next line of the script. Read it aloud exactly as written, word for word, in an even, clear, unhurried voice. Never add, drop or change a word, never continue the story, never answer or comment, and say nothing else.';
+const RATE=24000;
+const wordsOf=t=>(t.match(/[\p{L}\p{N}']+/gu)||[]).length;
 async function narratorModel(key){
  let res;try{res=await fetch(`https://${HOST}/v1beta/models?pageSize=200`,{headers:{'x-goog-api-key':key}});}catch{throw new Error('Gemini could not be reached.');}
  if(!res.ok)throw new Error(`Gemini answered ${res.status}.`);
@@ -244,62 +250,191 @@ async function narratorModel(key){
  live.sort((a,b)=>b.localeCompare(a,undefined,{numeric:true}));
  return live[0]||findModel(key);
 }
-function narrator({id,voice,lines}){
- const key=get(KEYS.gemini), clips=lines.map(()=>({parts:[],asked:false})), sources=new Set();
- let ws=null, ready=false, busy=-1, want=0, tries=0, closed=false, ctx=null, playAt=0, on=-1, played=-1, last=null, paused=true, pausedAt=0;
+function narrator({id,voice,lines,flow}){
+ const key=get(KEYS.gemini), clips=lines.map(()=>({parts:[],asked:false,done:false})), sources=new Set(), log=[];
+ // A passage is a whole section when the narration flows, otherwise one line.
+ const passageEnd=i=>{let j=i+1;if(flow)while(j<lines.length&&lines[j].chapter===lines[i].chapter)j++;return j;};
+ const expect=i=>(lines[i].say||lines[i].text).length/16;
+ const AHEAD=flow?2:4, LATE=flow?6:2, socks=[];
+ let want=0, closed=false, tries=0, model=null, ctx=null, playAt=0, on=-1, played=-1, last=null, paused=true, pausedAt=0;
  const pcmOf=b64=>{const bytes=Uint8Array.from(atob(b64),c=>c.charCodeAt(0));return new Int16Array(bytes.buffer,0,bytes.length>>1);};
  const lineAt=t=>{let i=-1;for(let k=0;k<lines.length&&lines[k].start<=t;k++)i=k;return i;};
  function queue(pcm){
-  const buf=ctx.createBuffer(1,pcm.length,24000), ch=buf.getChannelData(0);for(let i=0;i<pcm.length;i++)ch[i]=pcm[i]/0x8000;
+  const buf=ctx.createBuffer(1,pcm.length,RATE), ch=buf.getChannelData(0);for(let i=0;i<pcm.length;i++)ch[i]=pcm[i]/0x8000;
   const src=ctx.createBufferSource();src.buffer=buf;src.connect(ctx.destination);playAt=Math.max(playAt,ctx.currentTime+.03);src.start(playAt);playAt+=buf.duration;
   sources.add(src);src.onended=()=>sources.delete(src);
  }
- function ask(){
-  if(!ready||busy>=0)return;
-  for(let i=want;i<Math.min(lines.length,want+AHEAD);i++)if(!clips[i].asked){clips[i].asked=true;busy=i;
-   ws.send(JSON.stringify({clientContent:{turns:[{role:'user',parts:[{text:lines[i].text}]}],turnComplete:true}}));return;}
+ const add=(i,pcm)=>{if(!pcm.length)return;clips[i].parts.push(pcm);if(on===i&&ctx)queue(pcm);};
+ // Splits a passage's audio into its sentences as it arrives: a sentence ends at a pause of at least a quarter of a
+ // second once it has run most of its expected length, and the cut falls in the middle of the pause.
+ function take(job,pcm){
+  for(let o=0;o<pcm.length;o+=480){const w=pcm.subarray(o,Math.min(o+480,pcm.length));let pk=0;for(let k=0;k<w.length;k++){const v=w[k]<0?-w[k]:w[k];if(v>pk)pk=v;}
+   job.peak=Math.max(job.peak,pk);
+   if(pk<Math.max(300,.06*job.peak)){job.pend.push(w);job.quiet+=w.length/RATE;continue;}
+   if(job.pend.length){const n=job.pend.reduce((a,b)=>a+b.length,0),q=new Int16Array(n);let at=0;for(const b of job.pend){q.set(b,at);at+=b.length;}job.pend=[];
+    if(job.quiet>=.25&&job.speech>=.6*expect(job.cur)&&job.cur<job.to-1){const h=q.length>>1;add(job.cur,q.subarray(0,h));clips[job.cur].done=true;log.push({line:job.cur,said:+job.speech.toFixed(2)});job.cur++;job.speech=0;add(job.cur,q.subarray(h));}
+    else add(job.cur,q);
+    job.quiet=0;}
+   job.speech+=w.length/RATE;add(job.cur,w);}
+ }
+ function finish(job){for(const b of job.pend)add(job.cur,b);job.pend=[];log.push({line:job.cur,said:+job.speech.toFixed(2)});for(let i=job.from;i<job.to;i++)clips[i].done=true;}
+ // Gives each idle connection the next passage still to be read, from the line the film is at.
+ function pump(){
+  for(const s of socks){if(!s.ready||s.job)continue;
+   let i=want;while(i<lines.length&&clips[i].asked)i++;
+   if(i>=lines.length)return;
+   // No further ahead than AHEAD passages past the one the film is in.
+   let lim=want;for(let k=0;k<AHEAD;k++)lim=passageEnd(lim);if(i>=lim)return;
+   let to=passageEnd(i);for(let k=i;k<to;k++)if(clips[k].asked){to=k;break;}
+   for(let k=i;k<to;k++)clips[k].asked=true;
+   s.job={from:i,to,cur:i,speech:0,quiet:0,pend:[],peak:1,words:wordsOf(lines.slice(i,to).map(l=>l.say||l.text).join(' '))};
+   s.ws.send(JSON.stringify({clientContent:{turns:[{role:'user',parts:[{text:lines.slice(i,to).map(l=>l.say||l.text).join(' ')}]}],turnComplete:true}}));}
  }
  async function connect(){
-  tries++;let model;try{model=get(KEYS.narrator)||await narratorModel(key);put(KEYS.narrator,model);}catch{return;}
+  tries++;try{model=model||get(KEYS.narrator)||await narratorModel(key);put(KEYS.narrator,model);}catch{return;}
   if(closed)return;
-  const s=ws=new WebSocket(`${SOCKET}?key=${encodeURIComponent(key)}`);
-  s.onopen=()=>s.send(JSON.stringify({setup:{model:`models/${model}`,generationConfig:{responseModalities:['AUDIO'],speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:voice||'Algenib'}}}},systemInstruction:{parts:[{text:NARRATOR}]}}}));
-  s.onmessage=async e=>{
+  const s={ws:new WebSocket(`${SOCKET}?key=${encodeURIComponent(key)}`),ready:false,job:null};socks.push(s);
+  s.ws.onopen=()=>s.ws.send(JSON.stringify({setup:{model:`models/${model}`,generationConfig:{responseModalities:['AUDIO'],speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:voice||'Algenib'}}}},systemInstruction:{parts:[{text:flow?NARRATOR:LINE_NARRATOR}]},outputAudioTranscription:{}}}));
+  s.ws.onmessage=async e=>{
    let msg;try{msg=JSON.parse(typeof e.data==='string'?e.data:await e.data.text());}catch{return;}
-   if(msg.setupComplete){ready=true;tries=0;ask();return;}
-   const sc=msg.serverContent;if(!sc||busy<0)return;
-   for(const p of sc.modelTurn?.parts||[])if(p.inlineData?.data){const pcm=pcmOf(p.inlineData.data);clips[busy].parts.push(pcm);if(on===busy&&ctx)queue(pcm);}
-   if(sc.turnComplete){busy=-1;ask();}
+   if(msg.setupComplete){s.ready=true;tries=0;pump();return;}
+   const sc=msg.serverContent;if(!sc||!s.job)return;
+   // Anything said past the words asked for is dropped.
+   if(sc.outputTranscription?.text){s.job.heard=(s.job.heard||'')+sc.outputTranscription.text;if(wordsOf(s.job.heard)>s.job.words+2)s.job.over=true;}
+   if(!s.job.over)for(const p of sc.modelTurn?.parts||[])if(p.inlineData?.data)take(s.job,pcmOf(p.inlineData.data));
+   if(sc.turnComplete){finish(s.job);s.job=null;pump();}
   };
-  // A session that ends (its time limit, the network) is opened again when the film next needs a line.
-  s.onclose=()=>{if(!ready)put(KEYS.narrator,'');if(busy>=0&&on!==busy)clips[busy]={parts:[],asked:false};ready=false;busy=-1;if(ws===s)ws=null;};
+  // A connection that ends (its time limit, the network) is opened again when the film next needs a line.
+  s.ws.onclose=()=>{if(!s.ready){put(KEYS.narrator,'');model=null;}
+   if(s.job){for(let i=s.job.cur;i<s.job.to;i++)if(!clips[i].parts.length&&on!==i)clips[i].asked=false;s.job=null;}
+   const k=socks.indexOf(s);if(k>=0)socks.splice(k,1);};
  }
  function reset(time){
   sources.forEach(x=>{try{x.stop();}catch{}});sources.clear();playAt=0;on=-1;
-  const cur=lineAt(time);played=cur>=0&&time-lines[cur].start>.6?cur:cur-1;
+  const cur=lineAt(time);played=Math.max(-1,cur>=0&&time-lines[cur].start>.6?cur:cur-1);
  }
- connect();
- return {id,
+ for(let k=0;k<(flow?2:1);k++)connect();
+ return {id,log,
   step(time,playing){
    const cur=lineAt(time);want=Math.max(0,cur);
-   if(!ws&&!closed&&playing&&tries<3)connect();
-   ask();
+   if(socks.length<(flow?2:1)&&!closed&&playing&&tries<4)connect();
+   pump();
    if(!playing){if(!paused){paused=true;pausedAt=time;ctx?.suspend?.().catch(()=>{});}return;}
    // The audio context is made on the tap that starts the film, so phones let it play.
    if(!ctx){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;ctx=new AC();}
    if(paused){paused=false;if(last===null||Math.abs(time-pausedAt)>.3)reset(time);ctx.resume?.().catch(()=>{});}
    else if(time<last-.05||time>last+1)reset(time);
    last=time;
-   if(cur>=0&&cur>played){const c=clips[cur];
-    if(time-lines[cur].start>LATE)played=cur;
-    else if(c.parts.length){played=on=cur;if(playAt>ctx.currentTime)playAt+=.15;for(const p of c.parts)queue(p);}}
+   // The next line to speak once the film has reached it; in a flowing passage, it follows on from the one before.
+   const nx=played+1;
+   const lead=flow&&nx>0&&played===nx-1&&lines[nx].chapter===lines[nx-1].chapter?.5:0;
+   if(nx>=0&&nx<lines.length&&lines[nx].start-lead<=time){const c=clips[nx],late=time-lines[nx].start;
+    if(c.parts.length&&(!flow||nx===0||clips[nx-1].done||!clips[nx-1].asked||played<nx-1)){played=on=nx;if(!flow&&playAt>ctx.currentTime)playAt+=.15;
+     log.push({line:nx,film:+time.toFixed(2),at:+(time+Math.max(0,playAt-ctx.currentTime)).toFixed(2)});for(const p of c.parts)queue(p);}
+    else if(late>LATE&&(!c.asked||c.done))played=nx;}
+   if(cur>played+1&&!flow)played=cur-1;
   },
-  stop(){closed=true;try{ws?.close();}catch{}sources.forEach(x=>{try{x.stop();}catch{}});ctx?.close?.().catch(()=>{});}};
+  stop(){closed=true;for(const s of socks)try{s.ws.close();}catch{}sources.forEach(x=>{try{x.stop();}catch{}});ctx?.close?.().catch(()=>{});}};
+}
+// A flowing narration (narration.flow): each section is read as one passage and played straight through, as told, so it
+// sounds like a story rather than a list of statements. The subtitle shown is the phrase the voice is on, which the
+// speech's own transcript places (snapped to the nearest pause); the film keeps its own pace, and if the voice is still
+// telling a section when the film reaches that section's end, the picture holds there (up to 8 s) until it has finished.
+// Two connections read ahead of the film; the audio is kept for replays.
+function flowNarrator({id,voice,lines}){
+ const key=get(KEYS.gemini), sources=new Set(), log=[], socks=[], passages=[];
+ const secEnd=i=>{let j=i+1;while(j<lines.length&&lines[j].chapter===lines[i].chapter)j++;return j;};
+ let want=0, closed=false, tries=0, model=null, ctx=null, playAt=0, cur=null, last=null, paused=true, pausedAt=0, lag=0, voiceLine=null, hold=false, heldFor=0;
+ const pcmOf=b64=>{const bytes=Uint8Array.from(atob(b64),c=>c.charCodeAt(0));return new Int16Array(bytes.buffer,0,bytes.length>>1);};
+ const lineAt=t=>{let i=-1;for(let k=0;k<lines.length&&lines[k].start<=t;k++)i=k;return i;};
+ function queue(pcm){
+  const buf=ctx.createBuffer(1,pcm.length,RATE), ch=buf.getChannelData(0);for(let i=0;i<pcm.length;i++)ch[i]=pcm[i]/0x8000;
+  const src=ctx.createBufferSource();src.buffer=buf;src.connect(ctx.destination);playAt=Math.max(playAt,ctx.currentTime+.03);src.start(playAt);playAt+=buf.duration;
+  sources.add(src);src.onended=()=>sources.delete(src);
+ }
+ // A passage: the lines from one line to the end of its section, with where each phrase starts in the audio.
+ function passageFrom(from){let p=passages.find(q=>q.from===from);if(p)return p;
+  const to=secEnd(from),cum=[];let w=0;for(let k=from;k<to;k++){w+=wordsOf(lines[k].say||lines[k].text);cum.push(w);}
+  p={from,to,cum,parts:[],samples:0,marks:[0],gaps:[],heard:'',quiet:0,peak:1,asked:false,done:false,start:null};passages.push(p);return p;}
+ const covering=i=>passages.find(q=>q.from<=i&&i<q.to&&q.asked);
+ function take(p,pcm){
+  for(let o=0;o<pcm.length;o+=480){const w=pcm.subarray(o,Math.min(o+480,pcm.length));let pk=0;for(let k=0;k<w.length;k++){const v=w[k]<0?-w[k]:w[k];if(v>pk)pk=v;}
+   p.peak=Math.max(p.peak,pk);const at=(p.samples+o)/RATE;
+   if(pk<Math.max(300,.06*p.peak))p.quiet+=w.length/RATE;else{if(p.quiet>=.12)p.gaps.push(at-p.quiet/2);p.quiet=0;}}
+  p.parts.push(pcm);p.samples+=pcm.length;if(cur===p&&ctx)queue(pcm);
+ }
+ // A phrase has begun once the transcript holds more words than the phrases before it; its start is put at the nearest
+ // pause just before that point.
+ function heard(p,text){p.heard+=text;const n=wordsOf(p.heard),now=p.samples/RATE;
+  while(p.marks.length<p.cum.length&&n>p.cum[p.marks.length-1]){let m=Math.max(0,now-.25);const g=p.gaps.filter(x=>x>m-1.2&&x<=m+.2).pop();p.marks.push(g??m);}}
+ function finish(p){p.done=true;const d=p.samples/RATE,all=p.cum[p.cum.length-1]||1;while(p.marks.length<p.cum.length)p.marks.push(d*p.cum[p.marks.length-1]/all);p.marks=p.marks.map((m,k)=>k?Math.max(m,p.marks[k-1]):0);log.push({passage:p.from,seconds:+d.toFixed(1),marks:p.marks.map(m=>+m.toFixed(1))});}
+ // What to read next: the passage the film is in (from where it is), then the next section's.
+ function pump(){
+  for(const s of socks){if(!s.ready||s.job)continue;
+   const c=Math.max(0,want),here=covering(c);let p=null;
+   if(!here)p=passageFrom(c);else{const n=secEnd(c);if(n<lines.length&&!covering(n))p=passageFrom(n);}
+   if(!p||p.asked)return;
+   p.asked=true;s.job=p;
+   s.ws.send(JSON.stringify({clientContent:{turns:[{role:'user',parts:[{text:lines.slice(p.from,p.to).map(l=>l.say||l.text).join(' ')}]}],turnComplete:true}}));}
+ }
+ async function connect(){
+  tries++;try{model=model||get(KEYS.narrator)||await narratorModel(key);put(KEYS.narrator,model);}catch{return;}
+  if(closed)return;
+  const s={ws:new WebSocket(`${SOCKET}?key=${encodeURIComponent(key)}`),ready:false,job:null};socks.push(s);
+  s.ws.onopen=()=>s.ws.send(JSON.stringify({setup:{model:`models/${model}`,generationConfig:{responseModalities:['AUDIO'],speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:voice||'Algenib'}}}},systemInstruction:{parts:[{text:NARRATOR}]},outputAudioTranscription:{}}}));
+  s.ws.onmessage=async e=>{
+   let msg;try{msg=JSON.parse(typeof e.data==='string'?e.data:await e.data.text());}catch{return;}
+   if(msg.setupComplete){s.ready=true;tries=0;pump();return;}
+   const sc=msg.serverContent;if(!sc||!s.job)return;
+   if(sc.outputTranscription?.text)heard(s.job,sc.outputTranscription.text);
+   if(wordsOf(s.job.heard)<=s.job.cum[s.job.cum.length-1]+2)for(const p of sc.modelTurn?.parts||[])if(p.inlineData?.data)take(s.job,pcmOf(p.inlineData.data));
+   if(sc.turnComplete){finish(s.job);s.job=null;pump();}
+  };
+  s.ws.onclose=()=>{if(!s.ready){put(KEYS.narrator,'');model=null;}if(s.job&&!s.job.done&&s.job!==cur){const k=passages.indexOf(s.job);if(k>=0)passages.splice(k,1);}s.job=null;const k=socks.indexOf(s);if(k>=0)socks.splice(k,1);};
+ }
+ function reset(time){sources.forEach(x=>{try{x.stop();}catch{}});sources.clear();playAt=0;cur=null;hold=false;heldFor=0;
+  for(const p of passages)p.start=null;
+  const c=Math.max(0,lineAt(time));want=c;
+  // Readings still under way for places the film has left are dropped, so the new place is read at once.
+  const next=secEnd(c);for(const s of socks)if(s.job&&!(s.job.from<=c&&c<s.job.to)&&s.job.from!==next)try{s.ws.close();}catch{}}
+ connect();connect();
+ return {id,log,
+  line:()=>voiceLine,held:()=>hold,
+  step(time,playing){
+   if(!cur)want=Math.max(0,lineAt(time));
+   if(socks.length<2&&!closed&&playing&&tries<4)connect();
+   pump();
+   if(!playing){if(!paused){paused=true;pausedAt=time;ctx?.suspend?.().catch(()=>{});}hold=false;return;}
+   if(!ctx){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;ctx=new AC();}
+   if(paused){paused=false;if(last===null||Math.abs(time-pausedAt)>.3)reset(time);ctx.resume?.().catch(()=>{});}
+   else if(time<last-.05||time>last+1.5)reset(time);
+   last=time;
+   // Start the next passage once the film reaches its first line and the one before has been told.
+   const done=cur&&cur.done&&ctx.currentTime>=cur.start+cur.samples/RATE;
+   // (After a jump into a section, from the phrase the film is on, once the voice has reached it.)
+   if(!cur||done){const c=lineAt(time);
+    // A passage still being read starts once a few seconds of it are in hand, so the voice never runs dry.
+    const ready=q=>q.done||q.samples/RATE>=1.5;
+    const p=passages.find(q=>q.asked&&q.start===null&&q.parts.length&&ready(q)&&q.from>=want&&lines[q.from].start<=time+.05)
+     ||passages.find(q=>q.asked&&q.start===null&&q.from<c&&c<q.to&&q.marks.length>c-q.from&&q.samples/RATE>q.marks[c-q.from]+.5);
+    if(p){const off=p.from<c&&c<p.to&&lines[p.from].start<=time-1?p.marks[c-p.from]:0;cur=p;
+     p.start=Math.max(ctx.currentTime+.03,playAt)-off;want=p.from;log.push({start:p.from,film:+time.toFixed(2),from:+off.toFixed(2)});
+     let skip=Math.round(off*RATE);for(const x of p.parts){if(skip>=x.length){skip-=x.length;continue;}queue(skip?x.subarray(skip):x);skip=0;}}
+    else if(done){want=cur.to;cur=null;}}
+   // The phrase the voice is on; and, if the voice is still telling a section the film has reached the end of, a hold.
+   voiceLine=null;hold=false;
+   if(cur&&cur.start!==null){const pos=ctx.currentTime-cur.start,dur=cur.samples/RATE;
+    if(pos>=0&&pos<=dur+.05){let k=0;while(k+1<cur.marks.length&&cur.marks[k+1]<=pos)k++;voiceLine=cur.from+k;lag=time-(lines[voiceLine].start+pos-cur.marks[k]);}
+    const telling=!cur.done||pos<dur;
+    if(telling&&time>=lines[cur.from].chapterEnd-.35){heldFor+=1/60;hold=heldFor<8;}else heldFor=0;}
+   if(log.length<4000&&Math.random()<.02)log.push({t:+time.toFixed(2),line:voiceLine,lag:+lag.toFixed(2),hold});
+  },
+  stop(){closed=true;for(const s of socks)try{s.ws.close();}catch{}sources.forEach(x=>{try{x.stop();}catch{}});ctx?.close?.().catch(()=>{});}};
 }
 let N=null;
 function narrate(film,time=0,playing=false){
  if(!film||!get(KEYS.gemini)){N?.stop();N=null;return;}
- if(N?.id!==film.id){N?.stop();N=narrator(film);}
+ if(N?.id!==film.id){N?.stop();N=film.flow?flowNarrator(film):narrator(film);}
  N.step(time,playing);
 }
 
@@ -352,5 +487,5 @@ function openSettings(){
 // A link to #settings opens it, on load or later.
 const settingsHash=()=>{if(location.hash==='#settings'){history.replaceState(null,'',location.pathname+location.search);setTimeout(openSettings,0);}};
 settingsHash();addEventListener('hashchange',settingsHash);
-window.CouncilTalk={open,setContext(fn){contextFn=fn;},flush,waiting,issueLink,hasKey:()=>!!get(KEYS.gemini),settings:openSettings,narrate};
+window.CouncilTalk={open,setContext(fn){contextFn=fn;},flush,waiting,issueLink,hasKey:()=>!!get(KEYS.gemini),settings:openSettings,narrate,narrationLog:()=>N?.log||[],narrationLine:()=>N?.line?.()??null,narrationHold:()=>!!N?.held?.()};
 })();

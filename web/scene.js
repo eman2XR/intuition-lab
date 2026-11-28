@@ -5313,11 +5313,12 @@ function filmFrame(w,h){
  v.muted=!(f.narrated&&SOUND.on);
  if(FILM.capsSrc!==f.captions){FILM.capsSrc=f.captions;FILM.caps=null;fetch(f.captions).then(r=>r.json()).then(j=>{FILM.caps=j;paint();}).catch(()=>{});}
  box.classList.add('has-film');
- const playing=mode==='playing';
- if(playing){if(v.paused)v.play().catch(()=>{});if(Math.abs(v.currentTime-time)>.35)v.currentTime=time;}
+ const playing=mode==='playing', held=playing&&narrationHeld();
+ if(playing&&held){if(!v.paused)v.pause();}
+ else if(playing){if(v.paused)v.play().catch(()=>{});if(Math.abs(v.currentTime-time)>.35)v.currentTime=time;}
  else{if(!v.paused)v.pause();if(started&&Math.abs(v.currentTime-time)>.04)v.currentTime=time;}
  // A film read aloud live: the narrator (talk.js) is handed the lines and the clock, on a device with a Gemini key.
- window.CouncilTalk?.narrate?.(spec.narration?.live&&SOUND.on?{id:f.video,voice:spec.narration.voice,lines:timeline.chapters.flatMap(c=>c.lines)}:null,time,playing&&started);
+ window.CouncilTalk?.narrate?.(spec.narration?.live&&SOUND.on?{id:f.video,voice:spec.narration.voice,flow:!!spec.narration.flow,lines:timeline.chapters.flatMap((c,ci)=>c.lines.map(l=>({...l,chapter:ci,chapterEnd:c.end})))}:null,time,playing&&started);
  // Captions: the frame nearest the clock, placed over the video's picture (letterboxed in the stage).
  const c=FILM.caps;FILM.layer.replaceChildren();if(!c||!started)return;
  const ar=c.size[0]/c.size[1], bw=box.clientWidth, bh=box.clientHeight, pw=Math.min(bw,bh*ar), ph=pw/ar, px=(bw-pw)/2, py=(bh-ph)/2;
@@ -5329,21 +5330,30 @@ function filmFrame(w,h){
    const d=document.createElement('i');d.className='film-pointer-dot';d.style.left=x0+'px';d.style.top=y0+'px';d.style.opacity=it.alpha;FILM.layer.append(d);}
   const s=document.createElement('span');s.className='film-caption';s.textContent=it.text;s.style.left=(px+it.x*pw)+'px';s.style.top=(py+it.y*ph)+'px';s.style.opacity=it.alpha;FILM.layer.append(s);}
 }
+// With a flowing live narration on, the voice can hold a film at a section's end until it has told that section, and the
+// subtitle shown is the phrase the voice is on.
+const flowing=()=>!!(spec?.film&&spec.narration?.live&&spec.narration.flow&&SOUND.on&&window.CouncilTalk?.hasKey());
+const narrationHeld=()=>flowing()&&!!window.CouncilTalk?.narrationHold?.();
 function draw(ctx,w,h,spec,state){if(spec.film){filmFrame(w,h);return;}FILM.video?.closest('.stage')?.classList.remove('has-film');window.CouncilTalk?.narrate?.(null);engineOf(spec).draw(ctx,w,h,spec,{...state,dark:!!themeOf(spec).dark});}
 window.CouncilDraw={draw,accent:spec=>ACCENT[spec.accent]||ACCENT.mint,disclosure:spec=>engineOf(spec).disclosure||'',theme:themeOf,themes:()=>Object.keys(THEMES),darkReady:kind=>DARK_READY.has(kind)};
 window.CouncilLab={draw:drawLab,hit:labHit,view:()=>labXf};
 // Subtitle pacing: comfortable reading speed, a minimum time on screen, and a pause between sentences.
 // A film read aloud live (spec.narration.live) also leaves each line time to be spoken at the voice's pace.
-const READING={cps:14,minimum:2.8,pause:.9,lead:.8,tail:.8,voice:12};
+const READING={cps:14,minimum:2.8,pause:.9,lead:.8,tail:.8,voice:12,
+ // A film whose narration flows (read a section at a time) is timed to that reading: short pauses, natural pace.
+ flow:{cps:15.5,minimum:1.2,pause:.3,lead:.7,tail:.7}};
 // A guide's timeline from its text alone: chapter and sentence start and end times, in seconds.
 function timelineOf(spec){
  // A narrated guide (spec.spoken: each line's spoken length, from lab/narrate.py, or the voice's pace when it is read
  // live) keeps every line up at least as long as it is spoken, so the voice, the subtitles and the picture stay together.
- let t=0, n=0;
+ let t=0, n=0;const F=spec.narration?.live&&spec.narration.flow?READING.flow:null;
  const chapters=spec.beats.map(beat=>{
-  const start=t;t+=READING.lead;
-  const lines=sentences(beat.body).map(text=>{const said=spec.spoken?.[n++]??(spec.narration?.live?text.length/READING.voice:0), shown=Math.max(READING.minimum,text.length/READING.cps,said?said+.3:0),line={text,start:t,end:t+shown};t+=shown+READING.pause;return line;});
-  t+=READING.tail;return {start,end:t,lines};
+  const start=t;t+=F?F.lead:READING.lead;
+  // A flowing narration is written as connected prose, with | marking where a long sentence breaks between subtitles;
+  // the subtitles drop their final full stop, and the narrator is given the words as written (say).
+  const parts=F?beat.body.split('|').flatMap(sentences):sentences(beat.body);
+  const lines=parts.map(text=>{const said=spec.spoken?.[n++]??(spec.narration?.live?text.length/READING.voice:0), shown=F?Math.max(F.minimum,text.length/F.cps):Math.max(READING.minimum,text.length/READING.cps,said?said+.3:0),line=F?{text:text.replace(/\.$/,''),say:text,start:t,end:t+shown}:{text,start:t,end:t+shown};t+=shown+(F?F.pause:READING.pause);return line;});
+  t+=F?F.tail:READING.tail;return {start,end:t,lines};
  });
  // A scene may ask for a longer duration than reading needs; stretch evenly, never compress.
  const stretch=Math.max(1,spec.duration/t);
@@ -5563,6 +5573,7 @@ function captions(){
   {
    // Show the latest sentence that has started; it stays up through the pause that follows.
    const lines=timeline.chapters[stage].lines;line=(lines.filter(l=>l.start<=time).at(-1)||lines[0]).text;
+   const said=flowing()&&mode==='playing'?window.CouncilTalk?.narrationLine?.():null;if(said!=null){const all=timeline.chapters.flatMap(c=>c.lines);if(all[said]&&lines.includes(all[said]))line=all[said].text;}
   }
  }
  $('beat-title').textContent=chapter;
@@ -5662,7 +5673,7 @@ function tick(stamp){
  const dt=last?Math.min((stamp-last)/1000,.1):0;last=stamp;
  // Nothing moves until the viewer presses play or touches a control.
  if(spec&&started&&mode!=='paused'){
-  time+=dt;
+  if(!(mode==='playing'&&narrationHeld()))time+=dt;
   // A film guide follows its video's own clock while it plays, so picture and subtitles never drift apart.
   if(spec.film&&mode==='playing'&&FILM.video&&!FILM.video.paused&&FILM.video.readyState>=2&&!FILM.video.seeking)time=Math.min(timeline.total,FILM.video.currentTime);
   if(mode==='playing'){

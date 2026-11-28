@@ -541,7 +541,7 @@ function talkContext(){
  if(VIEW!=='article'||!s)return {page:'home',title:'Intuition Lab',text:`The reader is on the home page of Intuition Lab, which lists these guides: ${entries.filter(e=>!e.archived).map(e=>e.title||e.question).join('; ')}.`};
  const sec=talkSection(), guide=current.id&&current.provider!=='fixture'?current.id:'example', title=(s.title||'').replace(/\n/g,' ');
  const lines=[`The reader is on the guide "${title}" (id ${guide}).`,s.why?`Its opening line: ${s.why}`:'',
-  'Its chapters, each a picture with narration:',...(s.beats||[]).map((b,i)=>`${i+1}. ${b.title}: ${b.body}`),
+  'Its chapters, each a picture with narration:',...(s.beats||[]).map((b,i)=>`${i+1}. ${b.title}: ${b.body.replace(/\s*\|\s*/g,' ')}`),
   s.takeaway?`Takeaway: ${s.takeaway}`:'',`About the picture: ${CouncilDraw.disclosure(s)}`,
   (s.questions||[]).length?'Questions and answers below the player: '+s.questions.map(q=>`Q: ${q.q} A: ${q.a}`).join(' '):'',
   sec&&sec.started?`On screen now: chapter ${sec.index+1}, "${sec.title}"${sec.line?`, with the subtitle "${sec.line}"`:''}.`:'The reader has not started the guide yet.'];

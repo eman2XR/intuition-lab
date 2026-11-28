@@ -397,8 +397,6 @@ function build(chapters,{aspect=16/9}={}){
     const ys=corners.map(q=>q[1]),top=Math.min(...ys),bottom=Math.max(...ys);
     add(`${fmt(n**3)} cells inside`,[.5,Math.max(.06,top-.06)],{a});add(`${fmt(6*n*n)} surface patches`,[.5,Math.min(.94,bottom+.06)],{a});}
    if(s.id==='collapse')horizon(cam,[0,0,0],.24/5.196,[1,-.75],fade(t,at(2,3)+.2,C[2].end));
-   if(s.id==='book')horizon(cam,[0,0,0],1,[1,-.2],fade(t,at(5,1)-.2,at(5,4)-1.3));
-   if(s.id==='glow')horizon(cam,[0,0,0],1,[1,-.8],fade(t,at(6,4)+.2,C[6].end));
    if(s.id==='two'){add('150 bits',P(cam,[-11,-6.6,0]),{a:fade(t,C[8].start+.6,C[8].end)});add('600 bits',P(cam,[7,-11.8,0]),{a:fade(t,C[8].start+.9,C[8].end)});}
   }
   return out;};
