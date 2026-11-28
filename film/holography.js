@@ -222,9 +222,10 @@ vec3 traceHole(vec3 ro,vec3 rd,vec4 H,vec4 Dk,vec2 S,out vec3 skyDir,out float s
   if(alpha>.995){kind=2;break;}
   prev=pos;
  }
- // Hawking's glow: light from just outside the horizon reaches us along sightlines that end there, so it faintly
- // fills the dark disc.
- float rmin=1./max(umax,1e-5);if(kind==1)col+=vec3(1.,.42,.2)*uHawk*.045*(1.-alpha);
+ // Hawking's glow: light from just outside the horizon reaches us along sightlines that end there, so it fills the
+ // dark disc, a warm orange that fades softly toward the edge (sightlines that only just graze the photon sphere let
+ // less of it through). b is the sightline's impact parameter; the shadow's edge is at 3 sqrt 3.
+ float rmin=1./max(umax,1e-5),b=Dm*ct;if(kind==1)col+=vec3(1.,.6,.28)*uHawk*.1*(1.-.25*smoothstep(.85,1.,b/5.196))*(1.-alpha);
  // The photon ring: light from all around piles up on paths that skim the photon sphere (r = 3), a thin bright line
  // at the shadow's edge; Hawking's glow, lensed the same way, warms it.
  // Light from behind, bent round just outside the horizon: the thin photon ring. (Hawking's glow comes evenly from the
@@ -411,12 +412,12 @@ function build(chapters,{aspect=16/9}={}){
 
  // 7. Hawking's glow, and the count it gives: one bit per patch.
  shots.push(shot('glow',6,HOLES,(t,T)=>{const cam=cams[6],az=(T-C[6].start)*.012;orbit(cam,24,.14,az,[0,0,0],36);
-  return {...cam.uniforms(),...H({uD0:[1-prog(T,C[6].start+.4,at(6,0)+3.2),24,300,prog(T,at(6,4)-.4,at(6,4)+2.2)],uS0:[T*.08,0],uHawk:prog(T,at(6,0)+.8,at(6,0)+3.4)})};}));
+  return {...cam.uniforms(),...H({uD0:[1-prog(T,C[6].start+.4,at(6,0)+3.2),24,300,prog(T,at(6,4)-.4,at(6,4)+2.2)],uS0:[T*.08,0],uHawk:prog(T,at(6,0)+.8,at(6,0)+3.4),uPhoton:2.2})};}));
 
  // 8. Finer and finer patches: unimaginably many. The camera holds its distance, so the hole keeps its size.
  shots.push(shot('patches',7,HOLES,(t,T)=>{const cam=cams[7],az=(T-C[7].start)*.012+.25;orbit(cam,24,.14,az,[0,0,0],36);
   const n=T<at(7,1)-.2?300:T<at(7,2)-.2?1200:4800;
-  return {...cam.uniforms(),...H({uD0:[0,24,n,1],uS0:[T*.08,0],uHawk:.5})};}));
+  return {...cam.uniforms(),...H({uD0:[0,24,n,1],uS0:[T*.08,0],uHawk:.85,uPhoton:2.2})};}));
 
  // 9. Twice as wide: four times the bits.
  shots.push(shot('two',8,HOLES,(t,T)=>{const cam=cams[8],dx=keys(T,[[C[8].start,.6],[C[8].end,-.6]]);
@@ -452,11 +453,12 @@ function build(chapters,{aspect=16/9}={}){
    if(s.id==='two'){add('150 bits',P(cam,[-11,-6.6,0]),{a:fade(t,C[8].start+.6,C[8].end)});add('600 bits',P(cam,[7,-11.8,0]),{a:fade(t,C[8].start+.9,C[8].end)});}
   }
   return out;};
- const poster={id:'poster',shader:HOLES,start:0,end:1e9,render:(t)=>{const cam=new Camera();orbit(cam,19,.14,.35,[0,0,0],36);
-  return {...cam.uniforms(),...H({uD0:[0,24,300,1],uS0:[.6,0],uHawk:1,uPhoton:1.5})};}};
+ // The poster: a black hole lit by its disc, the horizon's bits glowing in the dark at its centre.
+ const poster={id:'poster',shader:HOLES,start:0,end:1e9,render:(t)=>{const cam=new Camera();orbit(cam,30,.11,-.12,[0,-.5,0],36);
+  return {...cam.uniforms(),...H({uD0:[1,24,300,1],uS0:[.6,0],uPhoton:1})};}};
  const dim=(t)=>t>C[3].start-X&&t<C[5].end+X;
  const look=t=>({exposure:dim(t)?-.55:-.2,bloom:.045,halation:t>C[9].start-X&&t<C[9].end+X?.03:.1,grain:.018,vignette:.36,aberration:.12,saturation:1,contrast:1.06});
- return {shots,captions,look,samples:4,duration:C[C.length-1].end,posterProject:{shots:[poster],look:()=>({exposure:-.35,bloom:.045,halation:.1,grain:.018,vignette:.36,aberration:.12,contrast:1.06}),samples:8}};
+ return {shots,captions,look,samples:4,duration:C[C.length-1].end,posterProject:{shots:[poster],look:()=>({exposure:-.5,bloom:.045,halation:.1,grain:.018,vignette:.36,aberration:.12,contrast:1.06}),samples:8}};
 }
 (window.CouncilFilms||(window.CouncilFilms={})).holography={build,textures:[['albedo','assets/earth/albedo.png',{repeatX:true}],['masks','assets/earth/masks.png',{srgb:false,repeatX:true}],['relief','assets/earth/relief.png',{srgb:false,repeatX:true}]]};
 })();
