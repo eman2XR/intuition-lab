@@ -2,7 +2,7 @@
   "id": "20261127T192316-holography",
   "status": "reviewed",
   "question": "Can a black hole's surface hold everything inside it?",
-  "topic": "holography",
+  "topic": "holography-gl",
   "created": "2026-11-27T19:23:16.448891+00:00",
   "research": {
     "claim": "A black hole's entropy, the information needed to describe what fell in, is one quarter of its horizon area in Planck units (Bekenstein 1972, Hawking 1974); because no region can hold more than the black hole that would fit in it, the maximum information in a region grows with its boundary area, not its volume. The holographic principle ('t Hooft 1993, Susskind 1995) proposes that the physics inside is encoded on the boundary, made precise in AdS/CFT but unproven for our universe.",
@@ -71,93 +71,147 @@
     "subtitle": "A box twice as wide holds eight times as much. Yet a black hole twice as wide stores only four times as much. Why would its surface set the limit?",
     "why": "Black holes hint at a strange rule: the most any space can hold depends on its surface, not its volume. Physicists call it the holographic principle.",
     "opening": "Can a black hole's surface hold everything inside it?",
-    "takeaway": "The most information a space can hold seems to grow with its surface, not its volume, as black holes suggest. It hints that what happens inside may be written on the edge.",
     "mass": 1,
     "distance": 1,
     "controls": "none",
     "accent": "blue",
-    "kind": "holography",
+    "kind": "holography-gl",
     "show_reference": false,
     "show_labels": true,
     "line_width": 2,
     "duration": 60,
-    "theme": "sky",
-    "questions": [
-      {
-        "q": "What is a bit?",
-        "a": "The smallest piece of information: the answer to one yes-or-no question, written as a 0 or a 1. Describing anything exactly, down to every particle, takes some number of bits."
-      },
-      {
-        "q": "How small is one patch?",
-        "a": "About 2.8 Planck areas. The Planck length is about 1.6 × 10^-35 m, a hundred billion billion times smaller than a proton, so the patches are unimaginably fine."
-      },
-      {
-        "q": "Does information that falls in come back out?",
-        "a": "Hawking found that black holes slowly glow and shrink, the one way a horizon can shrink. Whether the information comes back out in that glow is the black hole information paradox; most physicists now think it does, but how is still being worked out."
-      },
-      {
-        "q": "Is our universe really a hologram?",
-        "a": "Nobody knows. The idea is made exact in some model universes, through what is called the AdS/CFT correspondence. Whether it holds for our universe is an open question."
-      },
-      {
-        "q": "Why can't a space hold more than a black hole of its size?",
-        "a": "Adding more stuff adds mass. Pack enough in and it collapses into a black hole, whose count is set by its surface. Since the total count never goes down, the stuff couldn't have held more than that."
-      }
-    ],
+    "theme": "cinema",
+    "takeaway": "Cram enough into any space and it becomes a black hole, whose bits are set by its surface. So, physicists think, the most a space can hold grows with its surface, not its volume.",
     "beats": [
       {
-        "title": "Storing bits",
-        "body": "A computer stores information as tiny bits, each a 0 or a 1. Double a box's width, and it fits eight times as many bits: 2 × 2 × 2. So you'd expect storage to grow with a space's volume."
+        "title": "One bit",
+        "body": "A light switch is either on or off, | and that single choice is called a bit. | With enough bits you can describe anything at all, | though pinning down every particle in a room would take an enormous list. | So here's a question: how many bits can a given space hold?"
+      },
+      {
+        "title": "Inside and surface",
+        "body": "Think of the space as a box of tiny cells, each holding one bit. | Make the box twice as wide, and eight times as many cells fit inside, | while its outside surface grows only four times. | So the bigger the box, the more the inside outgrows the surface, | and you'd expect a space's limit to depend on the room inside it."
       },
       {
         "title": "Squeezed too tight",
-        "body": "Crush something into less room, and the pull at its surface grows. Squeeze all of Earth to the size of a marble, and it becomes a black hole. Past its edge, the horizon, the pull is so strong not even light escapes."
+        "body": "But packing things into a space has a catch, and the catch is gravity: | squeeze anything into less room and the pull at its surface grows stronger. | Crush the whole Earth to the size of a marble, and it becomes a black hole, | whose edge is called the horizon, | and nothing that crosses it, not even light, ever comes back out."
       },
       {
-        "title": "Where did it go?",
-        "body": "Throw a book in, and everything written in it seems gone for good. In 1972 Jacob Bekenstein argued its bits can't simply vanish. Their count never drops, and nor does a horizon's area, so he linked the two."
+        "title": "Bigger, not fuller",
+        "body": "The same happens if you keep adding things to a space: | sooner or later it all collapses into a black hole. | Add even more, and the black hole doesn't get fuller, | it gets bigger, | twice the mass making it twice as wide, | so the fullest a space can ever be is a black hole that just fills it."
       },
       {
-        "title": "One bit per tiny tile",
-        "body": "In 1974 Stephen Hawking worked out the exact count. Split the horizon into patches far smaller than a proton: each holds one bit. A black hole with the Sun's mass holds a 78-digit number of bits."
+        "title": "Where do the bits go?",
+        "body": "Now drop a book into a black hole, | and its words, its paper, every detail of it, seem to be gone. | Burn a book instead, and its details are just scrambled into smoke and ash, | and physics has a rule: the total of such scrambled detail never goes down. | So the black hole must gain at least the book's share of it, | and yet all it does is grow."
       },
       {
-        "title": "Area, not volume",
-        "body": "Make a black hole twice as wide, and its surface holds four times the bits. Cram enough into any space, and it collapses into a black hole first. So, physicists think, no space can hold more bits than its surface allows."
+        "title": "Bekenstein's idea",
+        "body": "In 1972, Jacob Bekenstein noticed something about that growth: | in Einstein's theory a horizon's area can grow but never shrink, | just like the total of scrambled detail. | So he proposed that the horizon's area keeps count of it, | each book that falls in adding a little to the area."
       },
       {
-        "title": "The world as a hologram",
-        "body": "A hologram is a flat film that shows a 3D image. Space may work the same way, with what happens inside written on its edge. In some model universes this works exactly; whether ours does is still open."
+        "title": "Hawking's count",
+        "body": "Two years later, Stephen Hawking found that black holes faintly glow, | which means a black hole has a temperature, like anything that glows with heat. | For anything that has one, energy and temperature tell how much detail it hides, | and working this out, Hawking found the exact count for a black hole: | one bit for each tiny patch of its horizon."
+      },
+      {
+        "title": "Unimaginably many",
+        "body": "Each of those patches is far smaller than a proton, | so a black hole holds an unimaginable number of bits: | one with the Sun's mass would hold a 78-digit number of them. | No one has measured this, because the glow is far too faint to see; | the count comes from theory, joining Einstein's gravity to quantum physics."
+      },
+      {
+        "title": "Surface, not volume",
+        "body": "And here is the surprise: | make a black hole twice as wide and it holds four times the bits, not eight, | because its bits grow with its surface, not with the room inside. | And nothing can hold more than the black hole that would just fill its space, | or turning it into one would make the total of scrambled detail go down. | So physicists think the most any space can hold is set by its surface."
+      },
+      {
+        "title": "Like a hologram",
+        "body": "That sounds strange, but something familiar works the same way: | a hologram is just a flat sheet of film, | yet when light shines on it, a whole 3D scene appears, with real depth, | and everything you can see of that scene is stored on the flat sheet. | Many physicists think space itself may work like this."
+      },
+      {
+        "title": "Still a 3D world",
+        "body": "It doesn't mean the world is flat: it would still look and feel 3D, | but everything inside a space could be described by bits on its edge, | and some think even space and gravity could arise from those bits. | In simplified model universes, | an exact version has passed every mathematical check so far, | but whether our own universe works this way is still an open question."
       }
-    ]
+    ],
+    "questions": [
+      {
+        "q": "Doesn't the surface grow too?",
+        "a": "Yes, but more slowly. A box 10 cells wide holds 1,000 cells, and 600 patches cover its surface; at 100 cells wide it is a million against 60,000. So a limit set by the surface is far lower than one set by the inside, and the gap widens as the space grows."
+      },
+      {
+        "q": "What exactly is being counted?",
+        "a": "Bits: the number of yes-or-no answers you would still need, after measuring all you can from outside, to pin down exactly how everything inside is arranged. Physicists call this count entropy."
+      },
+      {
+        "q": "How hot is a black hole?",
+        "a": "Very cold. One with the Sun's mass is about 60 billionths of a degree above absolute zero, far colder than the faint glow that fills space; smaller black holes are hotter and glow more brightly."
+      },
+      {
+        "q": "If black holes glow, don't they shrink?",
+        "a": "Yes, extremely slowly, once it is warmer than the space around it; a Sun-mass one is still colder, so for now it takes in more than it gives off. The glow carries energy away and the horizon's area shrinks, but the glow carries off at least as much scrambled detail as the horizon loses, so in the calculations the total, inside and out, still never goes down."
+      },
+      {
+        "q": "How do we know any of this?",
+        "a": "From calculations, not measurements. Hawking's glow is far too faint to detect from real black holes; the count comes from combining Einstein's gravity with quantum physics, and many independent calculations agree on it."
+      },
+      {
+        "q": "Does information that falls in come back out?",
+        "a": "Whether it comes back out in the glow is the black hole information paradox; most physicists now think it does, but how is still being worked out."
+      },
+      {
+        "q": "How small is one patch?",
+        "a": "About 2.8 Planck areas, a Planck area being a square one Planck length on each side. The Planck length is about 1.6 × 10^-35 m, a hundred billion billion times smaller than a proton, so the patches are unimaginably fine."
+      },
+      {
+        "q": "Is our universe really a hologram?",
+        "a": "Nobody knows. The idea has an exact form in some model universes, shaped differently from ours, through what is called the AdS/CFT correspondence; it is unproven but has passed every mathematical check so far. Whether it holds for our universe is an open question."
+      }
+    ],
+    "narration": {
+      "live": true,
+      "voice": "Algenib",
+      "flow": true
+    },
+    "film": {
+      "video": "published/20261127T192316-holography/film.mp4",
+      "captions": "published/20261127T192316-holography/captions.json",
+      "poster": "published/20261127T192316-holography/poster.jpg"
+    }
   },
   "checks": [
     {
-      "name": "The Planck length is about 1.6 × 10^-35 m",
+      "name": "No mass gives a straight ray",
       "pass": true
     },
     {
-      "name": "A black hole with the Sun's mass is about 3 km in radius",
+      "name": "Doubling mass doubles weak-field deflection",
       "pass": true
     },
     {
-      "name": "Squeezed into a black hole, Earth would be about 1.8 cm across, marble-sized",
+      "name": "Doubling passing distance halves deflection",
       "pass": true
     },
     {
-      "name": "A Sun-mass black hole holds about 10^77 bits",
+      "name": "Far-field slope agrees with 4m/b",
       "pass": true
     },
     {
-      "name": "Twice the mass gives twice the width and four times the bits",
+      "name": "Bending points toward the mass",
       "pass": true
     },
     {
-      "name": "A box twice as wide holds eight times the cells",
+      "name": "Controls remain in the weak-field regime",
       "pass": true
     },
     {
-      "name": "Each bit takes about 2.8 Planck areas of horizon",
+      "name": "Flat mesh when there is no mass",
+      "pass": true
+    },
+    {
+      "name": "Mesh distances equal light travel time",
+      "pass": true
+    },
+    {
+      "name": "Straightest mesh line bends by 4m/b for a light mass",
+      "pass": true
+    },
+    {
+      "name": "Mesh light path bends toward the mass",
       "pass": true
     },
     {
@@ -221,7 +275,7 @@
   "provenance": {
     "sources_retrieved": true,
     "retrieved_by": "coordinator",
-    "intro_note": "This investigation was made in a coding session, not by the daily run: an AI coding agent built the picture and wrote the guide from sources retrieved in that session, on the owner’s pick, and AI reviewers checked it with the render checks, an accuracy review, a visual review, a first-time-reader test with a subtitle edit, and a blind-viewer test. It passed them in two rounds (the first found the bit count mixed up with the entropy in the note on the picture, two “why” steps unexplained, and a horizon that looked like a disco ball), and their copy edits were applied; the reviews below are the last of each kind."
+    "intro_note": "Made in a coding session at the owner’s request, as a film that replaces the earlier drawn version of this guide. Its look follows the WebGL short film “The Arrow of Time” by Abhishek Pradhan (github.com/abhishekpradhan/the-arrow-of-time). It was rewritten after the owner’s questions into eleven chapters that build the idea one step at a time, then reworked from the owner’s feedback: narration that flows like a story, a hologram whose film sends light out to rebuild a 3D box of bits, a burning book, and a dark page. Each frame is rendered in high dynamic range by a small WebGL2 film engine (film/ in the repository): ray-traced bits, a cut-open box whose cells and surface patches are counted, a textured Earth with clouds and air (maps derived from Natural Earth by that film’s tools), black holes whose light is followed along its real paths around a non-spinning black hole, and a laser-lit hologram, with several motion-blurred samples a frame, then bloom, halation, a grade and grain. The captions are laid over the video as text; with a Gemini key added in Talk, a Gemini voice reads the narration aloud live. AI reviewers checked this version with an accuracy review, a visual review and a first-time-reader test, which it passed in two rounds (accuracy 9, visual 8, first-time reader 8), and their last copy edits were applied. The blind-viewer test (8) was run on the earlier cut, before the hologram and the book were redrawn."
   },
   "revisions": [
     {
@@ -420,6 +474,283 @@
         "published/20261127T192316-holography/revision-1-9.png",
         "published/20261127T192316-holography/revision-1-10.png",
         "published/20261127T192316-holography/revision-1-11.png"
+      ]
+    },
+    {
+      "number": 2,
+      "scene": {
+        "title": "Can a black hole's surface hold everything inside it?",
+        "subtitle": "A box twice as wide holds eight times as much. Yet a black hole twice as wide stores only four times as much. Why would its surface set the limit?",
+        "why": "Black holes hint at a strange rule: the most any space can hold depends on its surface, not its volume. Physicists call it the holographic principle.",
+        "opening": "Can a black hole's surface hold everything inside it?",
+        "mass": 1,
+        "distance": 1,
+        "controls": "none",
+        "accent": "blue",
+        "kind": "holography-gl",
+        "show_reference": false,
+        "show_labels": true,
+        "line_width": 2,
+        "duration": 60,
+        "takeaway": "Cram enough into any space and it becomes a black hole, whose bits are set by its surface. So, physicists think, the most a space can hold grows with its surface, not its volume.",
+        "beats": [
+          {
+            "title": "One bit",
+            "body": "A light switch is either on or off, | and that single choice is called a bit. | With enough bits you can describe anything at all, | though pinning down every particle in a room would take an enormous list. | So here's a question: how many bits can a given space hold?"
+          },
+          {
+            "title": "Inside and surface",
+            "body": "Think of the space as a box of tiny cells, each holding one bit. | Make the box twice as wide, and eight times as many cells fit inside, | while its outside surface grows only four times. | So the bigger the box, the more the inside outgrows the surface, | and you'd expect a space's limit to depend on the room inside it."
+          },
+          {
+            "title": "Squeezed too tight",
+            "body": "But packing things into a space has a catch, and the catch is gravity: | squeeze anything into less room and the pull at its surface grows stronger. | Crush the whole Earth to the size of a marble, and it becomes a black hole, | whose edge is called the horizon, | and nothing that crosses it, not even light, ever comes back out."
+          },
+          {
+            "title": "Bigger, not fuller",
+            "body": "The same happens if you keep adding things to a space: | sooner or later it all collapses into a black hole. | Add even more, and the black hole doesn't get fuller, | it gets bigger, | twice the mass making it twice as wide, | so the fullest a space can ever be is a black hole that just fills it."
+          },
+          {
+            "title": "Where do the bits go?",
+            "body": "Now drop a book into a black hole, | and its words, its paper, every detail of it, seem to be gone. | Burn a book instead, and its details are just scrambled into smoke and ash, | and physics has a rule: the total of such scrambled detail never goes down. | So the black hole must gain at least the book's share of it, | and yet all it does is grow."
+          },
+          {
+            "title": "Bekenstein's idea",
+            "body": "In 1972, Jacob Bekenstein noticed something about that growth: | in Einstein's theory a horizon's area can grow but never shrink, | just like the total of scrambled detail. | So he proposed that the horizon's area keeps count of it, | each book that falls in adding a little to the area."
+          },
+          {
+            "title": "Hawking's count",
+            "body": "Two years later, Stephen Hawking found that black holes faintly glow, | which means a black hole has a temperature, like anything that glows with heat. | For anything that has one, energy and temperature tell how much detail it hides, | and working this out, Hawking found the exact count for a black hole: | one bit for each tiny patch of its horizon."
+          },
+          {
+            "title": "Unimaginably many",
+            "body": "Each of those patches is far smaller than a proton, | so a black hole holds an unimaginable number of bits: | one with the Sun's mass would hold a 78-digit number of them. | No one has measured this, because the glow is far too faint to see; | the count comes from theory, joining Einstein's gravity to quantum physics."
+          },
+          {
+            "title": "Surface, not volume",
+            "body": "And here is the surprise: | make a black hole twice as wide and it holds four times the bits, not eight, | because its bits grow with its surface, not with the room inside. | And nothing can hold more than the black hole that would just fill its space, | or turning it into one would make the total of scrambled detail go down. | So physicists think the most any space can hold is set by its surface."
+          },
+          {
+            "title": "Like a hologram",
+            "body": "That sounds strange, but something familiar works the same way: | a hologram is just a flat sheet of film, | yet when light shines on it, a whole 3D scene appears, with real depth, | and everything you can see of that scene is stored on the flat sheet. | Many physicists think space itself may work like this."
+          },
+          {
+            "title": "Still a 3D world",
+            "body": "It doesn't mean the world is flat: it would still look and feel 3D, | but everything inside a space could be described by bits on its edge, | and some think even space and gravity could arise from those bits. | In simplified model universes, | an exact version has passed every mathematical check so far, | but whether our own universe works this way is still an open question."
+          }
+        ],
+        "questions": [
+          {
+            "q": "Doesn't the surface grow too?",
+            "a": "Yes, but more slowly. A box 10 cells wide holds 1,000 cells, and 600 patches cover its surface; at 100 cells wide it is a million against 60,000. So a limit set by the surface is far lower than one set by the inside, and the gap widens as the space grows."
+          },
+          {
+            "q": "What exactly is being counted?",
+            "a": "Bits: the number of yes-or-no answers you would still need, after measuring all you can from outside, to pin down exactly how everything inside is arranged. Physicists call this count entropy."
+          },
+          {
+            "q": "How hot is a black hole?",
+            "a": "Very cold. One with the Sun's mass is about 60 billionths of a degree above absolute zero, far colder than the faint glow that fills space; smaller black holes are hotter and glow more brightly."
+          },
+          {
+            "q": "If black holes glow, don't they shrink?",
+            "a": "Yes, extremely slowly, once it is warmer than the space around it; a Sun-mass one is still colder, so for now it takes in more than it gives off. The glow carries energy away and the horizon's area shrinks, but the glow carries off at least as much scrambled detail as the horizon loses, so in the calculations the total, inside and out, still never goes down."
+          },
+          {
+            "q": "How do we know any of this?",
+            "a": "From calculations, not measurements. Hawking's glow is far too faint to detect from real black holes; the count comes from combining Einstein's gravity with quantum physics, and many independent calculations agree on it."
+          },
+          {
+            "q": "Does information that falls in come back out?",
+            "a": "Whether it comes back out in the glow is the black hole information paradox; most physicists now think it does, but how is still being worked out."
+          },
+          {
+            "q": "How small is one patch?",
+            "a": "About 2.8 Planck areas, a Planck area being a square one Planck length on each side. The Planck length is about 1.6 × 10^-35 m, a hundred billion billion times smaller than a proton, so the patches are unimaginably fine."
+          },
+          {
+            "q": "Is our universe really a hologram?",
+            "a": "Nobody knows. The idea has an exact form in some model universes, shaped differently from ours, through what is called the AdS/CFT correspondence; it is unproven but has passed every mathematical check so far. Whether it holds for our universe is an open question."
+          }
+        ],
+        "narration": {
+          "live": true,
+          "voice": "Algenib",
+          "flow": true
+        },
+        "film": {
+          "video": "published/20261127T192316-holography/film.mp4",
+          "captions": "published/20261127T192316-holography/captions.json",
+          "poster": "published/20261127T192316-holography/poster.jpg"
+        }
+      },
+      "checks": [
+        {
+          "name": "No mass gives a straight ray",
+          "pass": true
+        },
+        {
+          "name": "Doubling mass doubles weak-field deflection",
+          "pass": true
+        },
+        {
+          "name": "Doubling passing distance halves deflection",
+          "pass": true
+        },
+        {
+          "name": "Far-field slope agrees with 4m/b",
+          "pass": true
+        },
+        {
+          "name": "Bending points toward the mass",
+          "pass": true
+        },
+        {
+          "name": "Controls remain in the weak-field regime",
+          "pass": true
+        },
+        {
+          "name": "Flat mesh when there is no mass",
+          "pass": true
+        },
+        {
+          "name": "Mesh distances equal light travel time",
+          "pass": true
+        },
+        {
+          "name": "Straightest mesh line bends by 4m/b for a light mass",
+          "pass": true
+        },
+        {
+          "name": "Mesh light path bends toward the mass",
+          "pass": true
+        },
+        {
+          "name": "Subtitles read at most 14.0 characters per second (limit 15)",
+          "pass": true
+        },
+        {
+          "name": "Each chapter has at most 3 subtitle sentences (most: 3)",
+          "pass": true
+        },
+        {
+          "name": "Each subtitle stays up at least 3.4 s (minimum 2.5)",
+          "pass": true
+        },
+        {
+          "name": "Every subtitle is at most 80 characters (longest: 77)",
+          "pass": true
+        },
+        {
+          "name": "Zero-mass control removes the modeled effect",
+          "pass": true
+        },
+        {
+          "name": "Mass control updates the rendered model",
+          "pass": true
+        },
+        {
+          "name": "No-mass step shows zero and restores the chosen mass afterward",
+          "pass": true
+        },
+        {
+          "name": "Seeking reproduces identical canvas pixels",
+          "pass": true
+        },
+        {
+          "name": "At most 12 words of labels on the stage at once (most: 8)",
+          "pass": true
+        },
+        {
+          "name": "Every stage label is at most 5 words (longest: 4)",
+          "pass": true
+        },
+        {
+          "name": "Mobile page fits viewport",
+          "pass": true
+        },
+        {
+          "name": "The end card hint is plain text",
+          "pass": true
+        },
+        {
+          "name": "Labels stay inside the picture and clear of each other at every stage size (10 sizes, 5140 moments)",
+          "pass": true
+        },
+        {
+          "name": "Renderer has no JavaScript errors",
+          "pass": true
+        }
+      ],
+      "accepted": true,
+      "visual_review": {
+        "pass": true,
+        "score": 8,
+        "summary": "The round-1 fixes are in. The box grows from 64 to 4,096 cells with clear counts above and below it, the book is open and burns into smoke, Hawking's glow is an even fill, and the slow push-in through the book sections is calm. The film is rich and consistently dark, captions sit clear of what they name, and subtitles never touch the picture or the controls on desktop or phone. The hologram reads: a fringed film lit from behind sends rays from across its face to meet at one bit of a 3D box in front of it (clearest on the phone frame). What is left is polish: one muddled overlap in the book section, a long stretch of identical frames for Bekenstein's idea, and a Hawking disc that reads as a red ball.",
+        "changes": [
+          "Book section, at 'Burn a book instead, and its details are just scrambled into smoke and ash' (desk-c05-30): the black hole and its disc are still fully on screen behind the burning book, so it looks as if the book burns in the black hole. Finish the dissolve to the plain dark background before this line, and start the burn on it: at 30% the book is still whole with two small flame sprites while the subtitle already says smoke and ash.",
+          "Burning book on phone (phone-c05-60): the fire is an overexposed tan dome that reads like a lamp. Lower its exposure, break it into flickering flame tongues and let darker ash flakes and sparks rise with the smoke so it reads as fire at a glance.",
+          "Bekenstein section (desk-c05-85 through desk-c06-85, about 25 s): every sample is nearly the same disc close-up, and nothing shows 'a horizon's area can grow but never shrink' until the dashed ring appears at the end. Bring the dashed old-size ring in at 'can grow but never shrink'. At 'each book that falls in' show a small book dropping in and the edge stepping out a little past the ring, so the ratchet is visible.",
+          "Hawking section (desk-c07-30/85, phone-c07-60): the fill is flat pure red (about RGB 52,1,0) with a hard edge and almost no edge ring, so on the phone it reads as a red planet rather than the same black hole. Keep the thin bright ring of bent light at the disc's edge clearly visible, and make the fill a touch dimmer and softer toward the rim, so it reads as a black hole faintly warming.",
+          "Bigger, not fuller, at 'so the fullest a space can ever be is a black hole that just fills it' (desk-c04-85): no 'space' is on screen. Fade the glass box outline from the first sections back in around the grown hole so the hole visibly just fills it. That also sets up 'the black hole that would fill its space' in the Surface, not volume section.",
+          "Hologram, end of section (desk-c10-85): only one faint ray is left, so in the desktop still the film-to-image link has nearly gone. Keep the ray fan bright through the section. Light two bits at different depths in turn, their fans meeting at visibly different distances from the film, so depth reads even before the camera circles.",
+          "Earth section (desk-c03-30): the dashed ring of Earth's original size is already drawn across the globe and its atmosphere before Earth shrinks. Bring it in only as the shrinking starts so it reads as 'where the surface was'.",
+          "Phone captions ('4,096 CELLS INSIDE', '150 BITS', '600 BITS') are about 7 px cap height on a 390 px wide stage, which is legible but at the limit. Make them about 20% larger on narrow stages.",
+          "Optional: at 'one with the Sun's mass would hold a 78-digit number of them' (Unimaginably many section), a count caption that writes the number out across the bitted sphere would make 'unimaginable' concrete. It fits the names-and-counts caption rule.",
+          "Optional: the subtitle band (RGB 7,9,13) meets the film's pure black in a faintly visible seam on every section. A short gradient at the top of the band, or matching the film's black, would make the page read as one surface."
+        ],
+        "blocking_issues": []
+      },
+      "learner_review": {
+        "pass": true,
+        "score": 8,
+        "summary": "As a first-time viewer I could follow the main argument and explain it back. Every bit has to be stored in some stuff. Pack in enough stuff and it collapses into a black hole, and adding more only makes the hole wider, so it no longer fits; a black hole that just fills the space is the most that space can hold. A black hole's bits are one per tiny patch of its horizon, so they grow with its surface, which means any space's limit is set by its surface and not by the room inside. I got lost in three places: the jump from bits to stuff in section 3, the unexplained line linking temperature and energy to hidden detail in section 7, and the unstated step from a black hole being the fullest a space can be to it holding the most bits. One line in the last section is also awkward read aloud.",
+        "changes": [
+          "Section 3, first line: the box held bits, then suddenly we are packing things and gravity appears. Add the link: 'But every bit has to be stored in something, | and packing things into a space has a catch: gravity.'",
+          "Section 4: make the 'so' follow by saying the hole outgrows the space, and split the subtitle so it doesn't wrap as 'can ever / be is': '...it gets bigger, | twice the mass making it twice as wide, | until it spills out past the space's edges. | So the fullest a space can ever be | is a black hole that just fills it.'",
+          "Section 9: 'fullest' (most stuff) is never connected to 'most bits'. Use the never-goes-down rule from section 5: 'And nothing in a space can hold more bits than the black hole that would fill it: | squeeze it into that black hole and its bits would go down, | which the rule forbids, | so physicists think the most any space can hold is set by its surface.'",
+          "Section 7: 'For anything warm, temperature and energy tell how much detail it hides' is the one step I had to take on trust, and it is awkward aloud. Try: 'For anything warm, like a cup of tea, | its energy and temperature reveal how many ways its tiny parts can jiggle, | which is how much hidden detail it holds,'",
+          "Section 5: 'its smoke and ash still carry every detail' followed by 'the total of such scrambled detail' left me unsure whether we mean every detail or scrambled detail. Try: 'Yet burn a book instead, and its details aren't lost, just scrambled into smoke, ash and heat, | because physics has a rule: the total of scrambled detail never goes down.'",
+          "Section 5, last line: 'and yet it only grows' is puzzling. Try: 'and yet all it seems to do is grow a little.'",
+          "Section 2: 'a space's limit' is vague. Use 'and you'd expect the most a space can hold to depend on the room inside it.' Also, the first box reads 64 cells inside against 96 surface patches, so the surface wins at first; say 'So as the box grows, the inside soon outnumbers the surface, by more and more,'",
+          "Section 6: tie 'area' to the surface theme: 'in Einstein's theory a horizon's surface area can grow but never shrink,'",
+          "Section 11: 'It doesn't make the world flat, which would still look and feel 3D' trips when read aloud. Use 'That doesn't mean the world is flat: it still looks and feels 3D, |'. Also change 'physicists have shown this works exactly' to 'holds exactly' so 'works' isn't said twice in a row.",
+          "Section 10: a hologram is an analogy, so 'something familiar works the same way' overclaims. Use 'something familiar works a bit like it:'",
+          "Desktop subtitles wrap in the middle of phrases ('a horizon's / area', 'the most any / space', 'can ever / be is'). Break lines at commas and phrase boundaries, or add | marks.",
+          "Picture, sections 5 and 6: none of the sampled frames (about 1:33 to 2:07) show a book. The same disc image holds for about 45 s while the narration drops and burns a book. Check that the book is clearly seen falling in while 'drop a book' is spoken.",
+          "Picture, section 7: the narration says black holes 'faintly glow' while the picture shows a bright orange rim, so a beginner will take the rim for Hawking's glow. Hide the rim during that line, or say in the narration that the glow is far too faint to show.",
+          "Phone, section 2: the box's top is cut off and the '512 CELLS INSIDE' caption sits over the box's edge lines. Shrink the box or move it down.",
+          "Disclosure: 'the counts on the two black holes are a drawing's, not a real black hole's' reads oddly. Use 'the counts on the two black holes are made up for the drawing; a real one holds vastly more.' Replace 'lensing' with 'the hole's bending of light'.",
+          "Q&A 'How small is one patch?': define the term: 'About 2.8 Planck areas, a Planck area being a square one Planck length on each side.'"
+        ],
+        "blocking_issues": []
+      },
+      "physics_review": {
+        "pass": true,
+        "score": 9,
+        "summary": "Every round-1 fix is in and the physics holds up when I checked the numbers. Earth becomes a black hole at about 8.9 mm radius, so marble-sized. The shadow is 2.6 times the horizon, the Sun-mass hole holds 1.5 × 10^77 bits (a 78-digit number) at about 62 nK, a bit is 4 ln 2 ≈ 2.8 Planck areas, and the Planck length is about 10^20 times smaller than a proton. All the box counts on screen are right (8/24, 64/96, 512/384, 4,096/1,536), and 150 against 600 bits matches twice the width. What is left: one broken sentence at the key step in section 9, a Q&A answer whose use of 'bits' clashes with the information-paradox answer, and a few small precision fixes.",
+        "changes": [
+          "Section 9 is a run-on, so the conclusion reads as a dangling clause when spoken. Replace 'And nothing can hold more than the black hole that would fill its space, | or squeezing it into one would make the total go down, | physicists think the most any space can hold is set by its surface.' with 'And nothing can hold more than the black hole that would just fill its space, | or turning it into one would make the total of scrambled detail go down. | So physicists think the most any space can hold is set by its surface.' ('Turning it into one' matches section 4, where you add things until it collapses, which is how the argument actually works.)",
+          "Q&A 'If black holes glow, don't they shrink?': 'the glow carries bits out with it' clashes with the next answer, which says whether information comes back out is still unresolved. It also ignores the answer just above, which says a Sun-mass hole is colder than the glow that fills space, so today it gains more than it loses. Replace the answer with: 'Yes, extremely slowly, once it is warmer than the space around it; a Sun-mass one is still colder, so for now it takes in more than it gives off. The glow carries energy away and the horizon's area shrinks, but the glow carries off at least as much scrambled detail as the horizon loses, so in the calculations the total, inside and out, still never goes down.'",
+          "Q&A 'How hot is a black hole?': change 'smaller black holes are hotter and glow faster' to 'smaller black holes are hotter and glow more brightly'. 'Glow faster' doesn't mean anything definite; the power actually goes as 1/mass².",
+          "Section 11 and Q&A 'Is our universe really a hologram?': 'passes every test so far' sounds as if experiments were done. Use 'an exact version has passed every mathematical check so far' in the narration and 'it is unproven but has passed every mathematical check so far' in the answer.",
+          "Section 2: the first captions show more surface than inside (8 cells against 24 patches, then 64 against 96), so 'the further the inside pulls ahead of the surface' does not match what is on screen at first. Replace it with 'So the bigger the box, the more the inside outgrows the surface,', which is true at every size.",
+          "Section 3 'HORIZON' caption: the leader's dot sits on the thin bright ring at the edge of the dark disc, but the disclosure says that ring is light from behind the hole bent round it. Move the dot just inside the dark disc, which is the horizon's image."
+        ],
+        "blocking_issues": []
+      },
+      "frames": [
+        "published/20261127T192316-holography/revision-2-0.jpg",
+        "published/20261127T192316-holography/revision-2-1.jpg",
+        "published/20261127T192316-holography/revision-2-2.jpg",
+        "published/20261127T192316-holography/revision-2-3.jpg",
+        "published/20261127T192316-holography/revision-2-4.jpg",
+        "published/20261127T192316-holography/revision-2-5.jpg",
+        "published/20261127T192316-holography/revision-2-6.jpg",
+        "published/20261127T192316-holography/revision-2-7.jpg",
+        "published/20261127T192316-holography/revision-2-8.jpg",
+        "published/20261127T192316-holography/revision-2-9.jpg",
+        "published/20261127T192316-holography/revision-2-10.jpg"
       ]
     }
   ]

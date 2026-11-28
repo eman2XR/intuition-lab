@@ -5451,7 +5451,7 @@ const THEMES={
  mist:{page:'#ebf0f1',top:'#f7f9fa',bottom:'#e0e8ea',accent:'#0e7490',end:'rgba(213,228,231,.92)'},
  night:{page:'#e8edf1',top:'#162030',bottom:'#0b1119',accent:'#d97706',end:'rgba(220,228,236,.92)',dark:true},
  // A dark page as well as a dark stage, like a cinema: for film guides (never offered by the daily rotation).
- cinema:{page:'#07090d',top:'#07090d',bottom:'#07090d',accent:'#f59e0b',end:'rgba(18,22,30,.94)',dark:true,pageDark:true},
+ cinema:{page:'#000000',top:'#000000',bottom:'#000000',accent:'#f59e0b',end:'rgba(18,22,30,.94)',dark:true,pageDark:true},
 };
 const DARK_READY=new Set(['light-clock','night-sky','speed-limit','holography-gl','expansion-film']);
 function themeOf(spec){const t=THEMES[spec?.theme];return t&&(!t.dark||DARK_READY.has(spec.kind))?t:THEMES.paper;}

@@ -436,9 +436,10 @@ function build(chapters,{aspect=16/9}={}){
  // Captions: only what the picture cannot say, a count, set clear of the thing it counts.
  const P=(cam,p)=>cam.project(p,aspect),fmt=n=>n.toLocaleString('en-US');
  const captions=t=>{const out=[],add=(text,p,{dy=0,dx=0,a=1}={})=>{if(p&&a>.01)out.push({text,x:p[0]+dx,y:p[1]+dy,alpha:a,align:'center'});};
-  // "horizon", with a thin line to the edge of the dark disc (where every sightline inside ends on the horizon).
+  // "horizon", with a thin line to just inside the dark disc (every sightline inside it ends on the horizon; the thin
+  // bright ring at its edge is light from behind, bent round).
   const horizon=(cam,c,M,dir,a)=>{const q=P(cam,c);if(!q||a<=.01)return;const d=Math.hypot(...c.map((v,i)=>v-cam.pos[i])),ang=Math.asin(Math.min(1,5.196*M/d)),r=Math.tan(ang)/(2*cam.tan);
-   const l=Math.hypot(...dir),u=[dir[0]/l,dir[1]/l];out.push({text:'horizon',x:q[0]+u[0]*(r+.15)/aspect,y:q[1]+u[1]*(r+.15),ax:q[0]+u[0]*r/aspect,ay:q[1]+u[1]*r,alpha:a,align:'center'});};
+   const l=Math.hypot(...dir),u=[dir[0]/l,dir[1]/l];out.push({text:'horizon',x:q[0]+u[0]*(r+.15)/aspect,y:q[1]+u[1]*(r+.15),ax:q[0]+u[0]*r*.78/aspect,ay:q[1]+u[1]*r*.78,alpha:a,align:'center'});};
   const fade=(t,a,b)=>Math.min(prog(t,a,a+.5),1-prog(t,b-.5,b));
   for(const s of shots){if(t<s.start||t>s.end)continue;s.render(t-s.start,t);const cam=cams[s.c];
    if(s.id==='switch')add('1 bit',P(cam,[0,-.08,0]),{dy:.03,a:fade(t,at(0,0)+.4,at(0,2)-.3)});
