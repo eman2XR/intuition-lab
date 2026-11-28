@@ -14,5 +14,14 @@
     "kind": "expansion-film",
     "review_status": "needs_changes",
     "curriculum": "6.6"
+  },
+  {
+    "id": "20261128T195326-qft",
+    "title": "What is a particle, really?",
+    "created": "2026-11-28T19:53:26.098157+00:00",
+    "kind": "qft",
+    "review_status": "needs_changes",
+    "curriculum": "10.1",
+    "poster": "drafts/20261128T195326-qft/poster.jpg"
   }
 ]

@@ -3757,6 +3757,150 @@ function drawHolography(ctx,w,h,spec,st){
  for(const [s,x,y] of words)tag(s,x,y);
 }
 
+// What a particle is (quantum field theory), in flat line art. A field is drawn as a sheet of fine lines seen in
+// perspective: each line is one row of the field, lifted by the field's value there, drawn from far to near with the
+// stage colour filled beneath it, so nearer rows hide the ones behind. A particle is a lump of ripple on the sheet, every
+// lump of one field the same size; the vacuum's jitter is a faint, restless shimmer (drawn far larger than real).
+const QFT_INK={light:'#2f5d8a',electron:'#a4502c',plain:'#4a3d2c'};
+// The vacuum's shimmer: a few small waves running in different directions (u across, z into the picture).
+function qftJitter(u,z,t,seed=1){let s=0;for(let n=0;n<10;n++){const a=hash(seed*7.3+n*1.37)*TAU,k=13+22*hash(seed*3.1+n*2.17),w=2.2+3.5*hash(n*3.71+seed);
+ s+=Math.sin(k*(u*Math.cos(a)+z*1.7*Math.sin(a))+w*t+hash(n*5.13+seed)*TAU)/(1+n*.15);}return s*.034;}
+// One lump: a smooth hill at (uc, zc); a dip if size is negative.
+function qftLump(u,z,uc,zc,size=1){const du=(u-uc)/.1,dz=(z-zc)/.15;return size*.95*Math.exp(-(du*du+dz*dz));}
+// A sheet's point on screen: rows bunch toward the far edge and narrow with distance; v lifts the point.
+function qftProj(box,u,z,v){const p=.5+.5*z, y=box.y+box.H*Math.pow(z,1.25);return [box.x+box.W/2+u*box.W/2*p, y-v*box.amp*(.55+.45*z)];}
+function qftSheet(ctx,box,field,{ink=QFT_INK.plain,bg,alpha=1}={}){
+ const R=Math.round(clamp(box.H/6.2,20,54)), C=Math.round(clamp(box.W/4.5,60,180)), yb=box.y+box.H+box.amp;
+ for(let j=0;j<R;j++){const z=j/(R-1),pts=[];
+  for(let i=0;i<=C;i++){const u=i/C*2-1,edge=smooth((1-Math.abs(u))/.22);pts.push(qftProj(box,u,z,field(u,z)*edge));}
+  ctx.beginPath();ctx.moveTo(pts[0][0],pts[0][1]);for(const q of pts)ctx.lineTo(q[0],q[1]);ctx.lineTo(pts[C][0],yb);ctx.lineTo(pts[0][0],yb);ctx.closePath();ctx.fillStyle=bg;ctx.fill();
+  ctx.beginPath();pts.forEach((q,i)=>i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]));ctx.globalAlpha=alpha*(.2+.8*z);ctx.strokeStyle=ink;ctx.lineWidth=z>.55?1.3:1;ctx.stroke();ctx.globalAlpha=1;}
+}
+// Faint dotted trails on a sheet from where lumps were made (from) to where they are now.
+function qftTrails(ctx,box,from,to,ink){ctx.save();ctx.setLineDash([2,4]);ctx.strokeStyle=ink;ctx.globalAlpha=.5;ctx.lineWidth=1.2;
+ for(const [u,z] of to){ctx.beginPath();for(let k=0;k<=12;k++){const f=k/12,q=qftProj(box,from[0]+(u-from[0])*f,from[1]+(z-from[1])*f,0);k?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]);}ctx.stroke();}ctx.restore();}
+// Short dotted tails behind lumps, pointing back the way they came (toward where they were made).
+function qftTails(ctx,box,from,to,ink){ctx.save();ctx.setLineDash([2,4]);ctx.strokeStyle=ink;ctx.lineWidth=1.3;
+ for(const [u,z] of to){const du=u-from[0],dz=z-from[1],l=Math.hypot(du,dz)||1,len=Math.min(l,.32);ctx.beginPath();
+  for(let k=0;k<=8;k++){const f=k/8,q=qftProj(box,u-du/l*len*f,z-dz/l*len*f,0);k?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]);}ctx.globalAlpha=.6;ctx.stroke();}ctx.restore();}
+// A faint glow joining two sheets where energy passes from one field to the other.
+function qftBridge(ctx,topBox,botBox,ut,ub,a){const p=qftProj(topBox,ut[0],ut[1],0),q=qftProj(botBox,ub[0],ub[1],0),g=ctx.createLinearGradient(0,p[1],0,q[1]);
+ g.addColorStop(0,`rgba(255,200,130,${.35*a})`);g.addColorStop(1,`rgba(255,200,130,${.6*a})`);ctx.fillStyle=g;ctx.beginPath();ctx.ellipse((p[0]+q[0])/2,(p[1]+q[1])/2,10,(q[1]-p[1])/2+6,0,0,TAU);ctx.fill();}
+// A lump moving along a path: where it is at time t (u, z), or null before it starts.
+const qftAt=(t,t0,u0,z0,du,dz)=>t<t0?null:[u0+du*(t-t0),z0+dz*(t-t0)];
+function drawQFT(ctx,w,h,spec,st){
+ const still=!!st.live&&!st.touched&&st.since!==undefined;
+ if(still||st.live){const c=st.chapters?.at(-1);st={...st,live:false,stage:(st.chapters?.length||8)-1,since:c?c.end-c.start:14};}
+ const small=w<520, labels=st.labels, size=small?11:13;
+ const preview=st.since===undefined, last=(st.chapters?.length||8)-1, stage=preview?0:Math.min(st.stage,last), since=preview?4:Math.max(0,st.since);
+ const ch=st.chapters?.[stage], at=i=>ch?.lines?.[i]?ch.lines[i].start-ch.start:1+4.5*i, t=since;
+ const T=themeOf(spec), bg=ctx.createLinearGradient(0,0,0,h);bg.addColorStop(0,T.top);bg.addColorStop(1,T.bottom);ctx.fillStyle=bg;ctx.fillRect(0,0,w,h);
+ const words=[], tag=(s,x,y,color='rgba(40,32,22,.88)')=>{if(!labels||!s)return;ctx.font=`700 ${size}px ${FONT}`;const half=ctx.measureText(s).width/2+8;pill(ctx,s,clamp(x,half,w-half),clamp(y,size+12,h-size-4),{align:'center',size,weight:700,color});};
+ const tall=h>w*1.1;
+ // Layouts: one sheet, or two stacked (light's field above, the electron field below).
+ const one={x:w*.05,y:h*(tall?.3:.2),W:w*.9,H:h*(tall?.42:.58)};one.amp=one.H*.34;
+ const top={x:w*.12,y:h*(tall?.13:.07),W:w*.76,H:h*(tall?.26:.3)};top.amp=top.H*.42;
+ const bot={x:w*.05,y:h*(tall?.52:.5),W:w*.9,H:h*(tall?.32:.36)};bot.amp=bot.H*.4;
+ const P=(box,u,z,v=0)=>qftProj(box,u,z,v);
+ // The poster: one field, three identical lumps rising from a faintly shimmering sheet.
+ if(preview){const box={x:w*.02,y:h*.2,W:w*.96,H:h*.66};box.amp=box.H*.38;
+  qftSheet(ctx,box,(u,z)=>qftJitter(u,z,1.3,4)*.6+qftLump(u,z,-.45,.45)+qftLump(u,z,.05,.7)+qftLump(u,z,.5,.38),{ink:QFT_INK.electron,bg});return;}
+ const V=Physics.qftDraw, wrap=u=>((u+1.15)%2.3+2.3)%2.3-1.15, top1=one.y-52;
+ // A label just above a lump's peak.
+ const over=(box,u,z,dy=22)=>{const q=P(box,u,z,1);return [q[0],q[1]-dy];};
+ if(stage===0){
+  // A field with a value everywhere: a gently rolling landscape of values.
+  const f=(u,z)=>.42*Math.sin(2.1*u+.7+t*.22)*Math.cos(3.4*z-.5+t*.1)+.22*Math.sin(3.9*u-2.6*z+1.2-t*.17);
+  qftSheet(ctx,one,f,{ink:QFT_INK.plain,bg});
+  if(since>at(1)-.2)words.push(['a value at every point',w/2,top1]);
+ }
+ else if(stage===1){
+  // A ripple runs across a calm field, again and again, at light's speed in the picture.
+  const period=6.5, rip=(u,z)=>{let v=0;for(let k=0;k<3;k++){const tt=t-at(1)+.6-k*period;if(tt<0)continue;const uc=-1.4+tt*V.photon,d=(u-uc)/.22;v+=.55*Math.exp(-d*d)*Math.cos(9*(u-uc)+1.2);}return v;};
+  qftSheet(ctx,one,rip,{ink:QFT_INK.light,bg});
+  if(t>at(1)-.3)words.push(["light's field",w*.18,top1]);
+ }
+ else if(stage===2){
+  // Whole lumps: a train of photons running across without stopping, one, then two, then three, all the same size.
+  // They loop through the sheet's width, evenly spaced, fading in at one edge and out at the other, so all three stay
+  // in view without ever stopping.
+  // Each enters at the left edge at full height and runs on; three have entered by the second line's end.
+  const born=[.2,at(1)+.3,at(1)+1.7], loop=u=>((u+.92)%1.84+1.84)%1.84-.92, n=born.filter(b=>t>=b).length;
+  const L=born.map((b,i)=>t<b?null:[loop(-.92+V.photon*(t-b)),.6]).filter(Boolean).map(([u,z])=>[u,z,smooth((.92-Math.abs(u))/.05)]);
+  qftSheet(ctx,one,(u,z)=>L.reduce((v,[uc,zc,a])=>v+qftLump(u,z,uc,zc,a),0),{ink:QFT_INK.light,bg});
+  words.push(["light's field",w*.18,top1]);
+  const row=P(one,0,.6,1);
+  if(t<at(2)-.2){if(n)words.push([`${n} lump${n>1?'s':''}`,w/2,row[1]-48]);}
+  else words.push(['each lump: 1 photon',w/2,row[1]-48]);
+ }
+ else if(stage===3){
+  // Two fields: light's (above) and the electron field (below), with three identical electrons drifting slowly, all in view.
+  const E=[[-.6,.4,-.6,.4],[.6,.62,.6,-.4],[-.02,.8,.2,-.5]].map(([u0,z0,du,dz])=>[u0+du*V.drift*t,z0+dz*V.drift*t]);
+  qftSheet(ctx,top,(u,z)=>qftJitter(u,z,t,6)*.15,{ink:QFT_INK.light,bg,alpha:.85});
+  qftSheet(ctx,bot,(u,z)=>E.reduce((v,[uc,zc])=>v+qftLump(u,z,uc,zc),0)+qftJitter(u,z,t,7)*.15,{ink:QFT_INK.electron,bg});
+  words.push(["light's field",w*.17,top.y-18],['electron field',w*.17,bot.y-18]);
+  if(t>at(1)-.3&&t<at(2)-.2)words.push(['an electron',...over(bot,E[2][0],E[2][1])]);
+ }
+ else if(stage===4){
+  // No lumps at all, yet the field never lies still: the vacuum's shimmer.
+  const k=smooth((t-.4)/2.2);qftSheet(ctx,one,(u,z)=>qftJitter(u,z,t,2)*k,{ink:QFT_INK.light,bg});
+  if(t>at(1)-.4)words.push(['no particles, still shimmering',w/2,top1]);
+ }
+ else if(stage===5){
+  // Side on: the field's shimmer as one line, with two mirrors close together. Outside, ripples of every length
+  // shimmer, long swells included; between the mirrors only ripples pinned at both mirrors fit, so there is less
+  // shimmer inside than out, and the busier outside pushes the mirrors together.
+  const y0=h*.56, gap=Math.min(w*.16,90), xa=w/2-gap/2, xb=w/2+gap/2, A=Math.min(h*.07,30), show=smooth((t-at(0)-1.2)/1.2), push=smooth((t-at(2)+.4)/1.2);
+  const out=x=>{let s=0;for(let n=0;n<10;n++){const k=TAU/(22+48*hash(n*1.7));s+=Math.sin(k*x+(1.5+2.5*hash(n*2.9))*t*1.6+hash(n*4.1)*TAU)/(1+n*.25);}
+   for(let n=0;n<3;n++){const k=(1.2+1.4*n)/w*TAU;s+=.55*Math.sin(k*x+(.5+.3*n)*t+n*2.1);}return s*.38;};
+  const ins=x=>{const u=(x-xa)/gap;let s=0;for(let n=2;n<=6;n++)s+=Math.sin(n*Math.PI*u)*Math.sin((2.4+.9*n)*t+n*1.7)*.32/Math.sqrt(n);return s;};
+  ctx.lineWidth=1.6;ctx.strokeStyle=QFT_INK.light;ctx.beginPath();
+  for(let x=w*.04;x<=w*.96;x+=2){const inside=x>xa&&x<xb, v=inside?ins(x)*show+out(x)*(1-show):out(x);const y=y0-v*A;x<=w*.04?ctx.moveTo(x,y):ctx.lineTo(x,y);}ctx.stroke();
+  if(t<at(1)-.2)words.push(['the field, seen side on',w*.24,y0+A*2.6+24]);
+  if(show>0){ctx.globalAlpha=show;ctx.fillStyle='#5b4a35';for(const x of [xa,xb])ctx.fillRect(x-3,y0-A*2.6,6,A*5.2);ctx.globalAlpha=1;
+   words.push([push>.5?'outside ripples push in':'mirrors',w/2,y0-A*3.4-28]);if(t>=at(1)-.2)words.push(['fewer ripples fit',w/2,y0+A*2.6+24]);}
+  if(push>0){ctx.strokeStyle=`rgba(164,80,44,${.9*push})`;ctx.lineWidth=2.5;for(const [x,d] of [[xa-14,1],[xb+14,-1]]){const x1=x-d*Math.min(46,w*.07);ctx.beginPath();ctx.moveTo(x1,y0-A*3.4);ctx.lineTo(x,y0-A*3.4);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(x,y0-A*3.4);ctx.lineTo(x-d*8,y0-A*3.4-6);ctx.lineTo(x-d*8,y0-A*3.4+6);ctx.closePath();ctx.fillStyle=`rgba(164,80,44,${.9*push})`;ctx.fill();}}
+ }
+ else if(stage===6){
+  // A crash: two lumps meet with a flash; from its energy new lumps appear there and move out: a new electron and
+  // positron pair and the first two slowly in the electron field, and two photons racing off in light's field. Each
+  // has a short tail pointing back to the crash, which keeps a soft glow.
+  const tc=1.1/V.electronIn, pre=t<tc, a=[[-1.1+V.electronIn*t,.55],[1.1-V.electronIn*t,.55]];
+  const flash=t>tc?Math.exp(-(t-tc)*.7)*smooth((t-tc)/.15):0, out=t>tc+.1?t-tc-.1:-1, gr=out<0?0:smooth(out/.6);
+  const dirB=[[1,.4],[-1,-.4],[.55,-.5],[-.55,.5]].map(([a,b])=>{const l=Math.hypot(a,b*1.4);return [a/l,b/l];}), dirT=[[1,-.25],[-1,.25]];
+  const B=out<0?[]:dirB.map(([a,b])=>[.1*a+V.electronOut*out*a,.55+.1*b+V.electronOut*out*b]), Tp=out<0?[]:dirT.map(([a,b])=>[.1*a+V.photon*out*a,.5+.1*b+V.photon*out*b*.6]);
+  const glow=Math.max(flash,out>0?.3:0);
+  if(out>0&&out<2)qftBridge(ctx,top,bot,[0,.5],[0,.55],flash);
+  qftSheet(ctx,top,(u,z)=>Tp.reduce((v,[uc,zc])=>v+qftLump(u,z,uc,zc,gr),0)+qftJitter(u,z,t,8)*.15,{ink:QFT_INK.light,bg});
+  if(out>0)qftTails(ctx,top,[0,.5],Tp,QFT_INK.light);
+  qftSheet(ctx,bot,(u,z)=>(pre?a.reduce((v,q)=>v+qftLump(u,z,q[0],q[1]),0):0)+B.reduce((v,[uc,zc])=>v+qftLump(u,z,uc,zc,gr),0)+qftJitter(u,z,t,9)*.15,{ink:QFT_INK.electron,bg});
+  if(out>0)qftTails(ctx,bot,[0,.55],B,QFT_INK.electron);
+  if(glow>0){const q=P(bot,0,.55,0),r=Math.min(w,h)*.16,g=ctx.createRadialGradient(q[0],q[1],0,q[0],q[1],r);g.addColorStop(0,`rgba(255,190,110,${.95*glow})`);g.addColorStop(1,'rgba(255,190,110,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(q[0],q[1],r,0,TAU);ctx.fill();}
+  words.push(["light's field",w*.17,top.y-18],['electron field',w*.17,bot.y-18]);
+  if(t>tc-1&&t<tc+1.2&&out<.4){const q=P(bot,0,.55,1);words.push(['a crash',q[0],q[1]-30]);}
+  if(out>.4)words.push(['new particles',w/2,bot.y+bot.H+bot.amp*.3+12]);
+ }
+ else{
+  // An electron and a positron meet and fade, their energy passing to light's field, where two photons appear above
+  // the same spot and race apart. For the last line, a few lumps in both fields: everything around us.
+  const tm=Math.max(1.1/V.electronIn,at(1)+1.8), sp=1.1/tm, e=[-1.1+sp*Math.min(t,tm),.52], pz=[1.1-sp*Math.min(t,tm),.52], k=t<tm?1:Math.max(0,1-(t-tm)/.6), go=t>tm?t-tm:-1;
+  const grow=go<0?0:smooth(go/.6), Ph=go<0?[]:[[.12+V.photon*go,.48],[-.12-V.photon*go,.48]].filter(([u])=>Math.abs(u)<1.2);
+  const last=smooth((t-at(2)+.3)/1.2), rest=[[-.55,.68],[.5,.36]], pass=[[wrap(-.55+V.photon*Math.max(0,t-at(2)+.3)),.7],[wrap(.6+V.photon*Math.max(0,t-at(2)+.3)),.35]];
+  const flash=go<0?0:Math.exp(-go*1.4)*smooth(go/.12);
+  if(go>0&&go<2)qftBridge(ctx,top,bot,[0,.48],[0,.52],flash);
+  qftSheet(ctx,top,(u,z)=>Ph.reduce((v,[uc,zc])=>v+qftLump(u,z,uc,zc,grow),0)+(last>0?pass.reduce((v,[uc,zc])=>v+qftLump(u,z,uc,zc,last),0):0)+qftJitter(u,z,t,3)*.15,{ink:QFT_INK.light,bg});
+  if(go>0&&Ph.length)qftTails(ctx,top,[0,.48],Ph,QFT_INK.light);
+  qftSheet(ctx,bot,(u,z)=>(k>0?qftLump(u,z,e[0],e[1],k)+qftLump(u,z,pz[0],pz[1],k):0)+(last>0?rest.reduce((v,[uc,zc])=>v+qftLump(u,z,uc,zc,last),0):0)+qftJitter(u,z,t,5)*.15,{ink:QFT_INK.electron,bg});
+  if(flash>0){const q=P(bot,0,.52,0),r=Math.min(w,h)*.12,gr2=ctx.createRadialGradient(q[0],q[1],0,q[0],q[1],r);gr2.addColorStop(0,`rgba(255,200,130,${.8*flash})`);gr2.addColorStop(1,'rgba(255,200,130,0)');ctx.fillStyle=gr2;ctx.beginPath();ctx.arc(q[0],q[1],r,0,TAU);ctx.fill();}
+  words.push(["light's field",w*.17,top.y-18],['electron field',w*.17,bot.y-18]);
+  // Above each lump, or on small stages below the sheet's front edge, where there is room.
+  if(t<tm-1&&e[0]>-.85&&Math.abs(P(bot,pz[0],1)[0]-P(bot,e[0],1)[0])>(small?150:200)){const low=small||h<520, yl=bot.y+bot.H+bot.amp*.3+12;words.push(['electron',...(low?[P(bot,e[0],1)[0],yl]:over(bot,e[0],e[1]))],['positron',...(low?[P(bot,pz[0],1)[0],yl]:over(bot,pz[0],pz[1]))]);}
+  if(go>.3&&Ph.length===2&&go<2.6){const q1=P(top,Ph[0][0],Ph[0][1],1),q2=P(top,Ph[1][0],Ph[1][1],1);words.push(['2 photons',(q1[0]+q2[0])/2,Math.min(q1[1],q2[1])-24]);}
+ }
+ for(const [s,x,y,c] of words)tag(s,x,y,c);
+}
+
 const HOLO_BITGL='#2563eb', HOLO_OFFGL='#c9d6ea';
 // The film-look pilot of the holography guide (kind holography-gl, on the Drafts shelf): the same chapters on a dark
 // stage, with the black holes drawn by the WebGL tracer in web/blackhole.js.
@@ -5219,13 +5363,20 @@ const ENGINES={
   measure:null,scale:'',
   disclosure:'The bits, the book’s fall and the horizon’s growth are drawn far larger than they are: each real bit takes about 2.8 Planck areas of horizon, and one book would grow a black hole’s horizon by an unmeasurably small amount, and chapter 5’s counts are a drawing’s, not a real black hole’s. The black holes are non-rotating. A black hole’s entropy is a quarter of its horizon’s area in Planck units (Bekenstein and Hawking); in bits, that is one bit per 2.8 Planck areas.',
   try:'',aria:'A box of 8 small balls standing for bits, then a box twice as wide holding 64. Earth shrinks to the size of a marble and turns into a black hole. A book falls into a black hole and its horizon grows. The horizon is covered in glowing dots, one bit each, getting finer. A black hole twice as wide carries four times as many bits of the same size. A flat holographic film shows a 3D ball floating in front of it.'},
+ 'qft':{draw:drawQFT,demo:false,a:['Energy','the energy given to the field'],b:['Unused','',''],
+  fa:a=>Math.round(clamp(a)*3)+' lumps',fb:b=>'',
+  // The modelled effect for the render checks: how many whole lumps (particles) that energy makes.
+  effect:a=>Physics.qftLumpHeight(clamp(a)*3),
+  measure:null,scale:'',
+  disclosure:'A field fills all of space in three dimensions; it is drawn here as a sheet whose height shows its value. A single photon or electron has no definite height or shape: each lump is drawn as a hill where its energy is (for one quantum, the field’s average value is zero everywhere), and every lump of one field the same size because each is one quantum. A photon’s energy still depends on its colour, blue more than red, and a moving electron carries extra energy. The vacuum does not literally move: its shimmer stands for the spread of values a measurement of the field would find, a spread that grows the smaller the region measured. Photons are drawn far slower than light so they can be seen, but never at rest and always faster than any electron, as real ones are. Chapter 6 shows the field side on, with a few of the ripples that fit between the mirrors; for ideal mirrors 1 micrometre apart the Casimir pressure is about 1.3 thousandths of a pascal, 16 times more at half the gap. The 1997 measurement used a curved lens near a flat plate; flat parallel plates were first measured precisely in 2002. Between real mirrors only the longest ripples are missing; shorter ones shimmer about as much as outside. Unlike light’s field, the electron field has no value an instrument can read, so its sheet is only a way of drawing it. In chapter 7 the new lumps carry the crash’s energy; real collisions also keep the total charge and momentum the same. A positron has the same mass and positive energy as an electron, and when they meet their energy passes to light’s field.',
+  try:'',aria:'A sheet of fine lines rolls gently: a field with a value at every point. A ripple runs across a calm sheet. A train of lumps runs across, one, then two, then three, all the same size; each is a photon. Two sheets, light’s field above and the electron field below, with three identical lumps, electrons, drifting on the lower one. A sheet with no lumps shimmers restlessly: the vacuum. Side on, the field’s shimmer is a jittery line; two mirrors stand close together with only a gentle ripple between them, and arrows push them together. Two lumps crash in the electron field with a flash; new lumps move out from there in both fields, photons fast, each with a short tail pointing back to the crash. An electron and a positron, both lumps, meet and fade, and two photon lumps appear above that spot and race apart in light’s field; then a few lumps rest and pass in both fields.'},
  'holography-gl':{draw:drawHolographyGL,demo:false,a:['Mass','the black hole’s mass'],b:['Unused','',''],
   fa:a=>(clamp(a)*2).toFixed(1)+' Suns',fb:b=>'',
   // The modelled effect for the render checks: the bits a black hole of this mass holds, as a power of ten.
   effect:a=>clamp(a)>0?Math.log10(Physics.holoBits(Physics.holoK.Msun*clamp(a)*2)):0,
   measure:null,scale:'',
-  disclosure:'The pictures are rendered as a film. Chapter 2’s box is cut open at one corner to show the cells inside; its counts are the cells in the whole box and the patches covering its surface, one per face of a cell. The black holes are drawn by tracing light along its real paths around a non-spinning black hole: the dark disc is where sightlines bent round the hole end on its horizon, which makes it look about 2.6 times wider than the horizon itself, and the bits are painted where each ray meets the horizon, left out near the disc’s edge, where its far side would show as thin rings. The glowing disk of gas is added to show how light bends; a black hole made from Earth would have none. Hawking’s glow would faintly fill the dark disc, brightest toward its edge, where lensing piles it up; from a real black hole of a star’s mass it would be far too faint to see. The thin bright ring at the disc’s edge is light from behind the hole, bent round it. The bits, the book’s fall and the horizon’s growth are drawn far larger than they are: each real bit takes about 2.8 Planck areas of horizon, and chapter 9’s counts are a drawing’s, not a real black hole’s. A black hole’s entropy is a quarter of its horizon’s area in Planck units (Bekenstein and Hawking); in bits, that is one bit per 2.8 Planck areas.',
-  try:'',aria:'A single bit switches on and off, then a long ribbon of bits, then an empty glass box. A box of cells grows from 2 to 16 cells wide, cut open at one corner, its surface covered in amber patches: 4,096 cells inside, 1,536 surface patches. Earth shrinks to a marble and becomes a black hole that bends the light behind it. Gas falls into a black hole and it grows to twice its width past a ring of its old size. A book falls in and the horizon grows a little. The gas fades and glowing bits appear on the horizon, finer and finer. Two black holes, one twice as wide, hold 150 and 600 bits. A laser lights a hologram plate and a 3D box of bits appears in front of it. A sphere covered in bits surrounds the box of bits.'},
+  disclosure:'The pictures are rendered as a film. The box of cells is cut open at one corner to show the cells inside; its counts are the cells in the whole box and the patches covering its surface, one per face of a cell. The black holes are drawn by tracing light along its real paths around a non-spinning black hole: the dark disc is where sightlines bent round the hole end on its horizon, which makes it look about 2.6 times wider than the horizon itself, and the bits are painted where each ray meets the horizon, left out near the disc’s edge, where its far side would show as thin rings. The glowing disk of gas is added to show how light bends; a black hole made from Earth would have none. Hawking’s glow is drawn as a faint warmth across the dark disc; the real glow would come evenly from the whole disc, and from a black hole of a star’s mass it would be far too faint, and its light far too long in wavelength, to see. The thin bright ring at the disc’s edge is light from behind the hole, bent round it. The bits, the book’s fall and the horizon’s growth are drawn far larger than they are: each real bit takes about 2.8 Planck areas of horizon, and the counts on the two black holes are made up for the drawing; a real one holds vastly more. The hologram’s light is shown as rays from a few points across the film meeting at one point of the image at a time; in a real hologram light from the whole film builds every point of the image. A black hole’s entropy is a quarter of its horizon’s area in Planck units (Bekenstein and Hawking); in bits, that is one bit per 2.8 Planck areas.',
+  try:'',aria:'A single bit switches on and off, then a long ribbon of bits, then an empty glass box. A box of cells grows from 2 to 16 cells wide, cut open at one corner, its surface covered in amber patches: 4,096 cells inside, 1,536 surface patches. Earth shrinks to a marble and becomes a black hole that bends the light behind it. Gas falls into a black hole and it grows to twice its width past a ring of its old size. A book falls in and the horizon grows a little. The gas fades and glowing bits appear on the horizon, finer and finer. Two black holes, one twice as wide, hold 150 and 600 bits. Close up, a film covered in fine swirling fringes; a laser lights it, rays of light from across the film meet at each bit of a 3D box of bits that appears in front of it, and the view circles round to show its depth. A sphere covered in bits surrounds the box of bits.'},
  'expansion-film':{draw:drawExpansion,demo:false,a:['Growth rate','how fast every gap between galaxies grows'],b:['Unused','',''],
   fa:a=>Math.round(clamp(a)*Physics.hubbleH0)+' km/s per megaparsec',fb:b=>'',
   // The modelled effect for the render checks: how fast a galaxy one megaparsec away recedes.
@@ -5299,6 +5450,8 @@ const THEMES={
  rose:{page:'#f7edec',top:'#fdf7f6',bottom:'#f1e1de',accent:'#be123c',end:'rgba(240,220,216,.92)'},
  mist:{page:'#ebf0f1',top:'#f7f9fa',bottom:'#e0e8ea',accent:'#0e7490',end:'rgba(213,228,231,.92)'},
  night:{page:'#e8edf1',top:'#162030',bottom:'#0b1119',accent:'#d97706',end:'rgba(220,228,236,.92)',dark:true},
+ // A dark page as well as a dark stage, like a cinema: for film guides (never offered by the daily rotation).
+ cinema:{page:'#07090d',top:'#07090d',bottom:'#07090d',accent:'#f59e0b',end:'rgba(18,22,30,.94)',dark:true,pageDark:true},
 };
 const DARK_READY=new Set(['light-clock','night-sky','speed-limit','holography-gl','expansion-film']);
 function themeOf(spec){const t=THEMES[spec?.theme];return t&&(!t.dark||DARK_READY.has(spec.kind))?t:THEMES.paper;}
@@ -5341,7 +5494,7 @@ window.CouncilLab={draw:drawLab,hit:labHit,view:()=>labXf};
 // A film read aloud live (spec.narration.live) also leaves each line time to be spoken at the voice's pace.
 const READING={cps:14,minimum:2.8,pause:.9,lead:.8,tail:.8,voice:12,
  // A film whose narration flows (read a section at a time) is timed to that reading: short pauses, natural pace.
- flow:{cps:15.5,minimum:1.2,pause:.3,lead:.7,tail:.7}};
+ flow:{cps:15,minimum:1.2,pause:.3,lead:.3,tail:.35}};
 // A guide's timeline from its text alone: chapter and sentence start and end times, in seconds.
 function timelineOf(spec){
  // A narrated guide (spec.spoken: each line's spoken length, from lab/narrate.py, or the voice's pace when it is read

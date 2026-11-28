@@ -47,7 +47,7 @@ void main(){
 // The cells are found by stepping the ray voxel by voxel through the grid; one corner block (the one facing the
 // camera) is cut away to show the inside. The surface is drawn as amber patches, one per cell face.
 const CUBE=`
-uniform float uN,uPrevN,uPop,uCell,uBitsT,uCut;uniform vec3 uG0,uKey;
+uniform float uN,uPrevN,uPop,uCell,uBitsT,uCut,uSize;uniform vec3 uG0,uKey;
 vec3 env(vec3 d){float s=smoothstep(.2,1.,d.y);vec3 c=mix(vec3(.004,.005,.008),vec3(.03,.035,.05),s);
  c+=vec3(1.,.95,.9)*1.1*pow(max(dot(d,normalize(vec3(-.5,.8,.4))),0.),80.);return c;}
 bool inCut(ivec3 v,int N){int h=N/2;return uCut>.5&&v.x>=h&&v.y>=h&&v.z>=h;}
@@ -59,7 +59,7 @@ float segDist(vec3 ro,vec3 rd,vec3 a,vec3 b,out float tr){vec3 u=b-a,w0=ro-a;flo
 vec3 boxLines(vec3 ro,vec3 rd,vec3 lo,vec3 hi);
 void main(){
  vec3 ro=uCamPos,rd=camRay();vec3 col=env(rd);int N=int(uN+.5);
- vec3 lo=uG0,hi=uG0+vec3(uN*uCell);
+ vec3 lo=uG0,hi=uG0+vec3(uSize*uCell);
  vec3 inv=1./rd,ta=(lo-ro)*inv,tb=(hi-ro)*inv,t1v=min(ta,tb),t2v=max(ta,tb);
  float t0=max(max(t1v.x,t1v.y),t1v.z),t1=min(min(t2v.x,t2v.y),t2v.z);
  if(t1>max(t0,0.)){
@@ -74,7 +74,7 @@ void main(){
   ivec3 st=ivec3(sign(rd));vec3 tD=abs(uCell*inv);vec3 tM=(lo+(vec3(v)+max(vec3(st),0.))*uCell-ro)*inv;
   vec3 ball=vec3(0);float hitT=1e9;
   for(int i=0;i<64;i++){
-   if(any(lessThan(v,ivec3(0)))||any(greaterThanEqual(v,ivec3(N))))break;
+   if(any(lessThan(v,ivec3(0)))||any(greaterThanEqual(v,ivec3(N)))||any(greaterThanEqual(vec3(v),vec3(ceil(uSize-.001)))))break;
    if(!inCut(v,N)){float pp=popOf(v);if(pp>.01){vec3 c=lo+(vec3(v)+.5)*uCell;float r=uCell*.3*pp;vec2 h=sphereHit(ro,rd,c,r);
     if(h.x>0.){vec3 p=ro+rd*h.x,n=normalize(p-c),l=normalize(uKey);float lit=bitOf(v);
      float depth=float(min(min(v.x,v.y),v.z))/max(uN,1.);float dif=max(dot(n,l),0.),fr=.04+.96*pow(1.-max(dot(n,-rd),0.),5.);
@@ -224,10 +224,12 @@ vec3 traceHole(vec3 ro,vec3 rd,vec4 H,vec4 Dk,vec2 S,out vec3 skyDir,out float s
  }
  // Hawking's glow: light from just outside the horizon reaches us along sightlines that end there, so it faintly
  // fills the dark disc.
- float rmin=1./max(umax,1e-5);if(kind==1)col+=vec3(1.,.42,.2)*uHawk*.02*(1.-alpha);
+ float rmin=1./max(umax,1e-5);if(kind==1)col+=vec3(1.,.42,.2)*uHawk*.045*(1.-alpha);
  // The photon ring: light from all around piles up on paths that skim the photon sphere (r = 3), a thin bright line
  // at the shadow's edge; Hawking's glow, lensed the same way, warms it.
- if(kind==0)col+=(vec3(.75,.8,.95)*uPhoton*exp(-max(rmin-3.,0.)*9.)+vec3(1.,.42,.18)*uHawk*2.2*exp(-max(rmin-3.,0.)*4.5))*.22*(1.-alpha);
+ // Light from behind, bent round just outside the horizon: the thin photon ring. (Hawking's glow comes evenly from the
+ // dark disc itself, above, never from light that escapes past the hole.)
+ if(kind==0)col+=vec3(.75,.8,.95)*uPhoton*exp(-max(rmin-3.,0.)*9.)*.22*(1.-alpha);
  if(kind==0){float uu=max(u,1e-5);vec3 rad=cos(phi)*e1+sin(phi)*s3,tn=-sin(phi)*e1+cos(phi)*s3;skyDir=normalize(-w/(uu*uu)*rad+tn/uu);sky=1.-alpha;}
  else{sky=0.;if(kind==1&&Dk.z>0.)col+=horizonBits(normalize(pos),Dk.z,Dk.w,S.x)*(1.-smoothstep(1.9,2.6,hitPhi))*(1.-alpha);}
  return col;
@@ -249,10 +251,13 @@ void main(){
   // Tides stretch it along the fall and squeeze it across as it nears the horizon; its light reddens and dims.
   float st=1.+6./max(rr*rr*rr*.02,.01)*.0;float stretch=1.+2.2*smoothstep(10.,3.,rr);
   float cr=cos(uBookRot),sr=sin(uBookRot);mat3 R=mat3(cr,sr,0.,-sr,cr,0.,0.,0.,1.);
-  vec3 radial=normalize(bc-uH0.xyz);vec3 hs=vec3(.36,.5*stretch,.13)*uH0.w*2.1/sqrt(stretch);
-  vec3 nrm,lp;float tb=boxHit(ro,rd,bc,hs,R,nrm,lp);
-  if(tb>0.){vec3 lp2=lp/hs;float cover=step(.86,abs(lp2.z))*step(abs(lp2.x),.97)+step(.97,abs(lp2.x))*step(0.,-lp2.x);cover=min(cover,1.);float band=smoothstep(.05,.0,abs(lp2.y-.35))*cover;
-   vec3 base=mix(vec3(.95,.9,.78),vec3(.62,.12,.08),cover);base=mix(base,vec3(.95,.72,.3),band);
+  // An open book: two halves fanned out from the spine, pages cream on the inside and a red cover outside.
+  vec3 radial=normalize(bc-uH0.xyz);vec3 hs=vec3(.36,.5*stretch,.018)*uH0.w*5./sqrt(stretch);
+  vec3 nrm,lp,hh=vec3(hs.x*.5,hs.y,hs.z);float tb=-1.;
+  for(int hf=0;hf<2;hf++){float sg=hf==0?-1.:1.,a=sg*.62;mat3 Ry=mat3(cos(a),0.,-sin(a),0.,1.,0.,sin(a),0.,cos(a));mat3 Rh=R*Ry;
+   vec3 n2,l2;float t2=boxHit(ro,rd,bc+Rh*vec3(sg*hh.x,0.,0.),hh,Rh,n2,l2);if(t2>0.&&(tb<0.||t2<tb)){tb=t2;nrm=n2;lp=l2;}}
+  if(tb>0.){vec3 lp2=lp/hh;float cover=max(step(.6,-lp2.z),step(.93,abs(lp2.y)));float row=floor(lp2.y*8.);float lines=(1.-cover)*step(.55,fract(lp2.y*8.))*step(.25,abs(lp2.x))*step(abs(lp2.x),.85)*step(.3,fract(lp2.x*2.3+row*.41))*.55;float band=smoothstep(.05,.0,abs(lp2.y-.35))*cover;
+   vec3 base=mix(vec3(.95,.9,.78)*(1.-lines),vec3(.62,.12,.08),cover);base=mix(base,vec3(.95,.72,.3),band);
    vec3 light=vec3(1.,.7,.45)*1.6*max(dot(nrm,normalize(vec3(-.3,-.6,.5))),0.)+vec3(.35,.4,.55)*.25*max(dot(nrm,normalize(vec3(.4,.7,.6))),0.)+.03;
    float red=smoothstep(9.,3.2,rr),gone=smoothstep(3.6,2.7,rr);vec3 bcol=base*light*mix(vec3(1),vec3(1.,.25,.08),red)*(1.-gone);
    col=mix(col,bcol,(1.-gone));}}
@@ -262,9 +267,44 @@ void main(){
  o=vec4(col,1.);
 }`;
 
+// ---------------------------------------------------------------- A burning book: its details scrambled into smoke and ash
+const BURN=`
+uniform float uBurn;
+float edgeD(vec2 p,vec2 a,vec2 b){vec2 e=b-a,w=p-a;return (e.x*w.y-e.y*w.x)/length(e);}
+float quad(vec2 p,vec2 a,vec2 b,vec2 c,vec2 d){return min(min(edgeD(p,a,b),edgeD(p,b,c)),min(edgeD(p,c,d),edgeD(p,d,a)));}
+void main(){
+ vec2 p=centered();float px=1./uRes.y,t=uTime;vec3 col=vec3(.004,.003,.003);
+ float gy=-.27;
+ // The ground, lit by the fire.
+ if(p.y<gy-.06)col+=vec3(.5,.18,.05)*.25*exp(-pow(p.x/.45,2.))*exp(-(gy-.06-p.y)*6.)*(.8+.2*sin(t*9.));
+ // The open book, lying on the ground, its pages darkening and curling away as it burns.
+ vec2 A=vec2(0.,gy-.075),B=vec2(0.,gy+.03),C=vec2(-.4,gy+.015),D=vec2(-.37,gy-.1);
+ for(int s=0;s<2;s++){vec2 q=s==0?p:vec2(-p.x,p.y);float d=quad(q,A,B,C,D);
+  if(d>-px){float k=smoothstep(-px,px,d);float burnt=smoothstep(uBurn*.28-.05,uBurn*.28+.05,length(q-vec2(-.2,gy-.03))*1.6-fbm(vec3(q*12.,1.))*.3+.15);
+   float lines=step(.5,fract((q.y-gy)*90.))*step(.03,-q.x)*step(-q.x,.36)*.25;vec3 page=vec3(.9,.82,.66)*(1.-lines)*(.35+.65*smoothstep(.5,-.1,q.y-gy+.1))*vec3(1.,.62,.36)*1.4;
+   vec3 ch=vec3(.02,.012,.01)+vec3(1.,.35,.06)*2.*smoothstep(.0,.02,abs(burnt-.5)-.48)*0.;
+   vec3 rim=vec3(1.,.5,.12)*3.*exp(-pow((burnt-.55)/.06,2.));
+   col=mix(col,mix(ch,page,burnt)+rim*(1.-step(.99,burnt)),k);}}
+ // Flames: tongues of burning gas rising from the pages.
+ vec2 f=p-vec2(0.,gy+.03);float h=f.y;
+ float n1=fbm(vec3(f.x*5.,f.y*3.-t*1.8,2.)),n2=fbm(vec3(f.x*11.,f.y*7.-t*3.1,5.));
+ float width=.28*(1.-smoothstep(0.,.36,h))+.03;
+ float fl=smoothstep(width,width-.12,abs(f.x+(n1-.5)*.12))*smoothstep(-.03,.03,h)*smoothstep(.44,.05,h+(n2-.5)*.18)*uBurn;
+ vec3 fc=mix(vec3(1.,.28,.04),vec3(1.,.82,.45),smoothstep(.25,.0,h+(n1-.5)*.1));
+ col+=fc*fl*1.05*(.6+.7*n2);
+ // Smoke: grey wisps drifting up and away, carrying the scrambled detail.
+ vec2 sp=p-vec2(.08*sin(t*.3),gy+.35);float sm=fbm(vec3(p.x*3.-t*.05,p.y*2.2-t*.35,9.))*fbm(vec3(p.x*6.,p.y*5.-t*.6,3.));
+ float smk=smoothstep(.12,.45,sm)*smoothstep(.05,.3,p.y-gy)*smoothstep(.8,.3,abs(p.x))*uBurn;col=mix(col,vec3(.16,.15,.15)+col*.5,smk*.55);
+ // Ash and embers: glowing specks lifted by the heat.
+ for(int k=0;k<46;k++){float hk=hashi(ivec3(k,3,1)),life=fract(t*(.08+.06*hk)+hashi(ivec3(k,7,2)));
+  vec2 e=vec2((hashi(ivec3(k,5,3))-.5)*.7+.06*sin(t*.7+float(k))+life*.15*(hk-.5),gy+life*.75);float d2=dot(p-e,p-e);
+  col+=mix(vec3(1.,.55,.15),vec3(.5,.45,.42),life)*exp(-d2/(px*px*(2.+3.*hk)))*(1.-life)*1.8*uBurn;}
+ o=vec4(col,1.);
+}`;
+
 // ---------------------------------------------------------------- Shot 9: a hologram plate and the image it makes
 const HOLO=`
-uniform vec3 uPlate,uLaser;uniform float uShow,uImg;
+uniform vec3 uPlate,uLaser;uniform float uShow,uImg,uRays,uFocus,uFringe;
 float hitPlate(vec3 ro,vec3 rd,vec3 c,vec3 n,vec2 hs,vec3 ax,out vec2 q){float d=dot(rd,n);if(abs(d)<1e-4)return -1.;float t=dot(c-ro,n)/d;if(t<0.)return -1.;
  vec3 p=ro+rd*t-c;vec3 ay=cross(n,ax);q=vec2(dot(p,ax),dot(p,ay))/hs;if(abs(q.x)>1.||abs(q.y)>1.)return -1.;return t;}
 vec3 beam(vec3 ro,vec3 rd,vec3 a,vec3 b,float width,out float tb){vec3 u=b-a,w0=ro-a;float bb=dot(rd,u),c=dot(u,u),d=dot(rd,w0),e=dot(u,w0),den=c-bb*bb;
@@ -276,7 +316,7 @@ void main(){
  vec3 n=normalize(vec3(.35,0.,1.)),ax=normalize(cross(vec3(0,1,0),n));vec2 q;float tp=hitPlate(ro,rd,uPlate,n,vec2(1.1,1.4),ax,q);
  // The image: the box of bits from the start, blue and pale, floating well in front of the plate, made of its light.
  vec3 img=vec3(0);vec3 ic=uPlate+n*3.1+vec3(.25,.1,0.);float cell=.62;
- for(int i=0;i<8;i++){vec3 c=ic+(vec3(i%2,(i/2)%2,i/4)-.5)*cell;vec2 h=sphereHit(ro,rd,c,cell*.31);if(h.x>0.){vec3 p=ro+rd*h.x,nn=normalize(p-c);
+ for(int i=0;i<8;i++){vec3 c=ic+(vec3(i%2,(i/2)%2,i/4)-.5)*cell;vec2 h=sphereHit(ro,rd,c,cell*.22);if(h.x>0.){vec3 p=ro+rd*h.x,nn=normalize(p-c);
    float rim=pow(1.-max(dot(nn,-rd),0.),2.5),scan=.8+.2*sin((p.y-uTime*.3)*160.);float lit=step(.5,hashi(ivec3(i,int(uTime*.5),9)));
    img+=mix(vec3(.3,.34,.42)*(rim*.9+.08),vec3(.16,.45,1.6)*(rim*1.1+.35),lit)*scan;}}
  {vec3 lo=ic-cell,hi=ic+cell;for(int e=0;e<12;e++){int ax=e/4,k=e-(e/4)*4;vec3 a,b;float s0=(k%2==0)?0.:1.,s1=(k/2==0)?0.:1.;
@@ -285,9 +325,17 @@ void main(){
   float tb2;vec3 u=b-a,w0=ro-a;float bb=dot(rd,u),cu=dot(u,u),dd0=dot(rd,w0),ee=dot(u,w0),den=cu-bb*bb;float sg=den>1e-6?clamp((ee-bb*dd0)/den,0.,1.):0.;vec3 q2=a+u*sg;tb2=max(dot(q2-ro,rd),0.);
   float dl=length(ro+rd*tb2-q2),wl=max(pixelAngle()*tb2,.002);img+=vec3(.5,.65,.95)*.6*exp(-dl*dl/(wl*wl));}}
  img*=uImg;
+ // How the flat film makes the image: light leaves every part of the film and meets again at each point of the 3D
+ // image. Rays from a grid across the film converge on one bit at a time, which brightens where they meet.
+ if(uRays>0.){vec3 ay=cross(n,ax);int f=int(uFocus)%8;vec3 c=ic+(vec3(f%2,(f/2)%2,f/4)-.5)*cell;float fp=fract(uFocus);float on=smoothstep(0.,.15,fp)*smoothstep(1.,.8,fp);
+  for(int a=0;a<5;a++)for(int b=0;b<4;b++){vec3 pp=uPlate+ax*((float(a)/4.-.5)*1.8)+ay*((float(b)/3.-.5)*2.3);
+   float tr;vec3 u=c-pp,w0=ro-pp;float bb=dot(rd,u),cu=dot(u,u),dd0=dot(rd,w0),ee=dot(u,w0),den=cu-bb*bb;float sg=den>1e-6?clamp((ee-bb*dd0)/den,0.,1.):0.;
+   vec3 q2=pp+u*sg;tr=max(dot(q2-ro,rd),0.);float dl=length(ro+rd*tr-q2),wl=max(pixelAngle()*tr*1.1,.004);
+   img+=vec3(.35,1.,.6)*exp(-dl*dl/(wl*wl))*(.25+.75*sg)*.32*uRays*on;}
+  vec2 hb=sphereHit(ro,rd,c,cell*.36);if(hb.x>0.)img+=vec3(.5,1.,.7)*.5*uRays*on;}
  if(tp>0.){float r1=length(q*vec2(1.1,1.4)-vec2(.3,.2)),r2=length(q*vec2(1.1,1.4)+vec2(.4,.1));float ph=(r1-r2)*260.+(r1+r2)*40.;
   vec3 iri=.5+.5*cos(ph+vec3(0,2.1,4.2));float fringe=pow(.5+.5*cos(ph),3.);
-  float fine=.5+.5*cos(ph*3.1);vec3 glass=vec3(.012,.018,.026)+iri*(.08+.1*fringe*fine)*uShow*(.3+.7*exp(-dot(q,q)*.8))+vec3(.15,.5,.3)*exp(-dot(q-vec2(-.2,.1),q-vec2(-.2,.1))*3.)*.25*uShow;
+  float fine=.5+.5*cos(ph*3.1);vec3 glass=vec3(.012,.018,.026)+iri*(.08+.1*fringe*fine)*max(uShow,uFringe*.95)*(.3+.7*exp(-dot(q,q)*.8))+vec3(.15,.5,.3)*exp(-dot(q-vec2(-.2,.1),q-vec2(-.2,.1))*3.)*.25*uShow;
   float edge=smoothstep(.97,1.,max(abs(q.x),abs(q.y)));glass+=vec3(.5,.6,.7)*edge*.6;
   col=mix(col,glass,.85);}
  // The laser: a thin green beam widening into the plate, glowing in the haze, with dust sparkling in it.
@@ -334,7 +382,7 @@ function build(chapters,{aspect=16/9}={}){
  const cubeState=T=>{let i=0;while(i<sizes.length-1&&T>=sizes[i+1][0])i++;const [t0,N]=sizes[i],prev=i?sizes[i-1][1]:N,pop=i?prog(T,t0,t0+1.8):1;return {N,prev,pop};};
  const cubeSize=T=>{const {N,prev,pop}=cubeState(T);return (prev+(N-prev)*prog(pop,0,1,'inOutCubic'))*CELL;};
  shots.push(shot('cube',1,CUBE,(t,T)=>{const cam=cams[1],{N,prev,pop}=cubeState(T);cubeCam(cam,cubeSize(T),(T-C[1].start)*.012);
-  return {...cam.uniforms(),uN:N,uPrevN:prev,uPop:pop,uCell:CELL,uG0:G0,uBitsT:T,uCut:1,uKey:[-.55,.85,.5]};}));
+  return {...cam.uniforms(),uN:N,uPrevN:prev,uPop:pop,uSize:cubeSize(T)/CELL,uCell:CELL,uG0:G0,uBitsT:T,uCut:1,uKey:[-.55,.85,.5]};}));
 
  // 3. Earth squeezed into a black hole.
  const sq=c=>prog(c,at(2,1)+.5,at(2,2)+3.4,'inOutCubic');
@@ -353,10 +401,13 @@ function build(chapters,{aspect=16/9}={}){
   return {...cam.uniforms(),...H({uH0:[0,0,0,M],uD0:[prog(T,C[3].start,at(3,1)+2.5),24*.55/M,0,0],uRingM:.55,uRingOn:prog(T,at(3,2)-.6,at(3,2)+.6)})};}));
 
  // 5-6. A book falls in; then the horizon grows a little past a ring of its old size.
- shots.push(shot('book',4,HOLES,(t,T)=>{const cam=cams[4];orbit(cam,36,.08,-.12,[0,-.6,0]);
+ const bookRender=(t,T)=>{const cam=cams[4];orbit(cam,keys(T,[[C[4].start,36],[C[5].end,27]]),.08,-.12+(T-C[4].start)*.006,[0,-.6,0]);
   const fall=prog(T,C[4].start+.3,at(4,1)+2.4,'inCubic'),grow=prog(T,at(5,4)+.3,at(5,4)+2.6),M=1+.16*grow;
-  const start=[8.5,6.5,9],end=[.6,.6,1.6],bp=start.map((s,i)=>s+(end[i]-s)*fall);
-  return {...cam.uniforms(),...H({uH0:[0,0,0,M],uD0:[1,24,0,0],uBook:[...bp,fall],uBookOn:fall<1?1:0,uBookRot:T*.9,uRingM:1,uRingOn:prog(T,at(5,4)-1.2,at(5,4)-.2)})};},5));
+  const start=[5.5,4.5,17],end=[.6,.6,1.6],bp=start.map((s,i)=>s+(end[i]-s)*fall);
+  return {...cam.uniforms(),...H({uH0:[0,0,0,M],uD0:[1,24,0,0],uBook:[...bp,fall],uBookOn:fall<1?1:0,uBookRot:.25+T*.3,uRingM:1,uRingOn:prog(T,at(5,4)-1.2,at(5,4)-.2)})};};
+ // The book shot gives way to a burning book while the narration burns one, then returns to the black hole.
+ const b1=shot('book',4,HOLES,bookRender,5),b2={...shot('book',4,HOLES,bookRender,5)},burn={id:'burn',shader:BURN,start:at(4,2)-.6,end:at(4,4)+.4,fadeIn:1,fadeOut:1,c:4,render:(t,T)=>({uBurn:prog(T,at(4,2)-.4,at(4,2)+1.6)})};
+ b1.end=at(4,2)+.4;b1.fadeOut=1;b2.start=at(4,4)-.6;b2.fadeIn=1;shots.push(b1,burn,b2);
 
  // 7. Hawking's glow, and the count it gives: one bit per patch.
  shots.push(shot('glow',6,HOLES,(t,T)=>{const cam=cams[6],az=(T-C[6].start)*.012;orbit(cam,24,.14,az,[0,0,0],36);
@@ -373,9 +424,9 @@ function build(chapters,{aspect=16/9}={}){
   return {...cam.uniforms(),...H({uN:2,uH0:[-11,0,0,1],uH1:[7,0,0,2],uD0:[0,16,150,1],uD1:[0,16,600,1],uS0:[T*.08,0],uS1:[T*.08,0]})};}));
 
  // 10. The hologram.
- shots.push(shot('hologram',9,HOLO,(t,T)=>{const cam=cams[9],az=keys(T,[[C[9].start,-.55],[C[9].end,-.3]]),dist=keys(T,[[C[9].start,8.4],[C[9].end,7.6]]);
-  cam.set({pos:[Math.sin(az)*dist+.8,1,Math.cos(az)*dist],target:[.9,0,.6],fov:40});
-  return {...cam.uniforms(),uPlate:[-.6,0,0],uLaser:[-3.6,1.3,2.2],uShow:prog(T,at(9,2)-.4,at(9,2)+1.2),uImg:prog(T,at(9,2)+.4,at(9,2)+2.4)};}));
+ shots.push(shot('hologram',9,HOLO,(t,T)=>{const cam=cams[9],k=prog(T,at(9,1)+.6,at(9,2)+1.8,'inOutCubic'),az=keys(T,[[C[9].start,-.2],[at(9,2)+1.8,-.75,'inOutCubic'],[C[9].end,-.4]]),dist=keys(T,[[C[9].start,3.4],[at(9,2)+1.8,8.6,'inOutCubic'],[C[9].end,8.2]]);
+  const tg=[-.55+1.45*k,0,.35*k];cam.set({pos:[Math.sin(az)*dist+tg[0],.6+.4*k,Math.cos(az)*dist+tg[2]],target:tg,fov:40});
+  return {...cam.uniforms(),uPlate:[-.6,0,0],uLaser:[-3.6,1.3,2.2],uShow:prog(T,at(9,2)-.5,at(9,2)+.5),uFringe:prog(T,C[9].start,C[9].start+1.2),uImg:prog(T,at(9,2)+.2,at(9,2)+2),uRays:prog(T,at(9,2)+.6,at(9,2)+1.6),uFocus:Math.max(0,(T-at(9,2)-.6)/1.7)};}));
 
  // 11. A boundary of bits around the box of bits: the inside described on the edge.
  shots.push(shot('shell',10,SHELL,(t,T)=>{const cam=cams[10],az=(T-C[10].start)*.04-.4,dist=keys(T,[[C[10].start,4.4],[C[10].end,5.6]]);
@@ -400,8 +451,8 @@ function build(chapters,{aspect=16/9}={}){
    if(s.id==='two'){add('150 bits',P(cam,[-11,-6.6,0]),{a:fade(t,C[8].start+.6,C[8].end)});add('600 bits',P(cam,[7,-11.8,0]),{a:fade(t,C[8].start+.9,C[8].end)});}
   }
   return out;};
- const poster={id:'poster',shader:HOLES,start:0,end:1e9,render:(t)=>{const cam=new Camera(),el=.1,dist=28;cam.set({pos:[0,dist*Math.sin(el),dist*Math.cos(el)],target:[0,-.4,0],fov:38});
-  return {...cam.uniforms(),...H({uD0:[1,24,900,1],uS0:[.4,0]})};}};
+ const poster={id:'poster',shader:HOLES,start:0,end:1e9,render:(t)=>{const cam=new Camera();orbit(cam,19,.14,.35,[0,0,0],36);
+  return {...cam.uniforms(),...H({uD0:[0,24,300,1],uS0:[.6,0],uHawk:1,uPhoton:1.5})};}};
  const dim=(t)=>t>C[3].start-X&&t<C[5].end+X;
  const look=t=>({exposure:dim(t)?-.55:-.2,bloom:.045,halation:t>C[9].start-X&&t<C[9].end+X?.03:.1,grain:.018,vignette:.36,aberration:.12,saturation:1,contrast:1.06});
  return {shots,captions,look,samples:4,duration:C[C.length-1].end,posterProject:{shots:[poster],look:()=>({exposure:-.35,bloom:.045,halation:.1,grain:.018,vignette:.36,aberration:.12,contrast:1.06}),samples:8}};

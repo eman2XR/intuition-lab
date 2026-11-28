@@ -181,6 +181,8 @@ body[data-view=article] .top{background:#fff}
 .viewer{position:relative;background:linear-gradient(180deg,var(--stage-top) 0%,var(--stage-bottom) 100%)}
 /* A dark stage is a band of its own, like a magazine's full-bleed art; the subtitles below stay on the page. */
 body[data-stage=dark] .viewer{background:var(--page)}
+/* A dark page (theme cinema): the site's ink and paper colours turned round. */
+body[data-page=dark]{--bg:#07090d;--paper:#0f131a;--ink:#e8ecf2;--muted:#aab2bd;--faint:#8b94a0;--line:#222934;--track:#2a313c;color:var(--ink)}
 body[data-stage=dark] .stage{background:linear-gradient(180deg,var(--stage-top),var(--stage-bottom))}
 .stage{position:relative;height:clamp(260px,calc(100svh - 360px),580px)}
 #universe{position:absolute;inset:0;width:100%;height:100%;display:block}

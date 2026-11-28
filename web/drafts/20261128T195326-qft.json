@@ -1,0 +1,499 @@
+{
+  "id": "20261128T195326-qft",
+  "status": "draft",
+  "question": "What is a particle, really?",
+  "topic": "qft",
+  "created": "2026-11-28T19:53:26.098157+00:00",
+  "research": {
+    "claim": "In quantum field theory every kind of elementary particle is an excitation of a field that fills all of space: the field's energy comes in whole steps, and one step is one particle, so all particles of a kind are identical. Even with no particles the field keeps a floor of energy and fluctuates (the vacuum), with measured effects such as the Casimir force and the Lamb shift. Fields exchange energy, so particles can be created and destroyed, as in colliders and electron-positron annihilation.",
+    "explanation": "A free field is a collection of oscillators, one for each wave; a quantum oscillator's energy levels are equally spaced, E = (n + 1/2) hbar omega, so the field's energy above its lowest state comes in steps (quanta) of hbar omega: photons for the electromagnetic field, electrons for the electron field. The lowest state, the vacuum, has zero-point energy and fluctuations, since a quantum oscillator cannot have both a definite value and a definite rate of change. Between close conducting plates fewer modes fit than outside, giving an attraction (Casimir 1948; measured by Lamoreaux in 1997 within 5%), about 1.3 mPa at 1 micrometre for ideal plates. Interactions between fields let energy pass between them: an electron and a positron at rest most often annihilate into two 0.511 MeV gamma photons. Lamoreaux's 1997 measurement used a curved lens near a flat plate; flat parallel plates were first measured in 2002.",
+    "assumptions": [
+      "Pictures draw a field as a sheet whose height is its value, standing for a field filling three-dimensional space.",
+      "A lump is drawn where a one-particle ripple's energy is; the field's average value for one quantum is zero, and a single quantum has no definite height.",
+      "The vacuum's fluctuations are drawn far larger than real.",
+      "The positron is drawn as a hill like the electron's, labelled; it is an excitation of the same electron field, with the same mass and positive energy.",
+      "Ideal mirrors for the Casimir pressure.",
+      "The equally spaced ladder with a half-step floor describes boson fields such as light's; each mode of the electron field holds at most one quantum (Pauli exclusion), and its zero-point term has the opposite sign."
+    ],
+    "prediction": "Particles of one kind are exactly identical; the Casimir pressure between ideal mirrors grows as the inverse fourth power of their gap; an electron and positron at rest annihilate into two 0.511 MeV photons.",
+    "falsifier": "Finding two electrons that differ in any intrinsic property, a Casimir force between close mirrors that is absent or far from the prediction, or two-photon annihilation of a pair at rest giving photons other than 0.511 MeV each.",
+    "limitations": [
+      "The full theory of interacting fields (renormalization, virtual particles) is not shown.",
+      "Gravity is not included in the Standard Model's quantum field theory.",
+      "The energy of the vacuum's fluctuations, if it gravitates, would be vastly larger than the observed dark energy: an open problem."
+    ],
+    "misconceptions": [
+      "Particles are tiny solid balls.",
+      "Empty space is perfectly empty and still.",
+      "Virtual particles pop in and out like real ones you could catch.",
+      "A photon is a tiny bullet of light rather than a lump of the electromagnetic field."
+    ],
+    "questions": [],
+    "sources": [
+      {
+        "title": "Quantum field theory (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Quantum_field_theory",
+        "supports": "Between 1928 and 1930 Jordan, Wigner, Heisenberg, Pauli and Fermi found that material particles are excited states of quantum fields, just as photons are of the electromagnetic field; an electron field for electrons; QED results such as the electron's anomalous magnetic moment agreed with experiment to a remarkable degree."
+      },
+      {
+        "title": "Field (physics) (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Field_(physics)",
+        "supports": "A field assigns a value to every point in space, as temperature does."
+      },
+      {
+        "title": "Photon (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Photon",
+        "supports": "The photon is the quantum of the electromagnetic field."
+      },
+      {
+        "title": "Quantum harmonic oscillator (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Quantum_harmonic_oscillator",
+        "supports": "Energy levels are equally spaced; the ground state lies above the potential minimum (zero-point energy), and position and momentum are not fixed, per the uncertainty principle."
+      },
+      {
+        "title": "Zero-point energy (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Zero-point_energy",
+        "supports": "The lowest possible energy of a quantum system; quantum systems constantly fluctuate in their lowest energy state."
+      },
+      {
+        "title": "Quantum vacuum state (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Quantum_vacuum_state",
+        "supports": "The vacuum is the lowest-energy state, with no physical particles, yet not simple empty space: it contains fleeting fluctuations."
+      },
+      {
+        "title": "Casimir effect (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Casimir_effect",
+        "supports": "Predicted by Hendrik Casimir in 1948: conducting plates close together attract because fewer modes fit between them; measured by Steven Lamoreaux in 1997 within 5% of theory."
+      },
+      {
+        "title": "Lamb shift (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Lamb_shift",
+        "supports": "A shift in hydrogen's energy levels measured in 1947 by Lamb and Retherford, observed at about 1057 MHz."
+      },
+      {
+        "title": "Indistinguishable particles (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Indistinguishable_particles",
+        "supports": "Identical particles such as electrons cannot be distinguished from one another, even in principle."
+      },
+      {
+        "title": "Electron–positron annihilation (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Electron%E2%80%93positron_annihilation",
+        "supports": "Most commonly two gamma photons are created, each with the rest energy of the electron (0.511 MeV)."
+      },
+      {
+        "title": "Pair production (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Pair_production",
+        "supports": "Energy can create particle and antiparticle pairs when enough is available."
+      },
+      {
+        "title": "Electron (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Electron",
+        "supports": "The electron's rest mass and energy (0.511 MeV); the positron as its antiparticle."
+      },
+      {
+        "title": "Standard Model (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Standard_Model",
+        "supports": "The theory classifying the known elementary particles and three of the four forces; the Higgs mechanism gives masses to elementary particles."
+      },
+      {
+        "title": "Higgs boson (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Higgs_boson",
+        "supports": "The discovery of the Higgs boson was announced at CERN on 4 July 2012."
+      },
+      {
+        "title": "Precision tests of QED (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Precision_tests_of_QED",
+        "supports": "Measurements of the fine-structure constant by different routes agree to within less than one part in a billion."
+      }
+    ],
+    "sources_retrieved": true
+  },
+  "scene": {
+    "title": "What is a particle, really?",
+    "subtitle": "We picture particles as tiny balls. Physics' best-tested theory says each one is the smallest possible ripple in a field that fills all of space.",
+    "why": "Quantum field theory, the most precisely tested theory in physics, says every particle is a ripple in a field.",
+    "opening": "What is a particle, really?",
+    "takeaway": "A particle is the smallest possible ripple in a field that fills all of space. That's why every electron is identical. And even with no ripples, fields are never quite still.",
+    "mass": 1,
+    "distance": 1,
+    "controls": "none",
+    "accent": "orange",
+    "kind": "qft",
+    "show_reference": false,
+    "show_labels": true,
+    "line_width": 2,
+    "duration": 60,
+    "theme": "sand",
+    "questions": [
+      {
+        "q": "If an electron is a ripple, why does it hit a screen at one spot?",
+        "a": "A lump is caught whole, at one place: no detector ever finds half an electron, so it sees a dot. Between detections it spreads like a wave, which is why electrons sent one at a time through two slits still build up stripes."
+      },
+      {
+        "q": "Do all photons carry the same energy?",
+        "a": "No. A photon's energy depends on its colour: blue light comes in bigger lumps than red, and X-rays in bigger lumps still. For light of one colour, every lump is the same."
+      },
+      {
+        "q": "Is the vacuum's shimmer real, or just maths?",
+        "a": "Its effects show up in measurements: the Lamb shift, a small shift in hydrogen's energy levels first measured in 1947, and the Casimir push between close mirrors. How much the shimmer's energy weighs is still an unsolved puzzle. The Casimir push can also be worked out as a pull between the mirrors' own charges, so the Lamb shift is the cleaner sign."
+      },
+      {
+        "q": "How many fields are there?",
+        "a": "One for each kind of elementary particle in the Standard Model, physics' list of the known ones, with a particle and its twin sharing one: the quarks, the electron and its relatives, force carriers such as the photon, and the Higgs."
+      },
+      {
+        "q": "What about protons and neutrons?",
+        "a": "They aren't single lumps. Each is three quarks held together by gluons, lumps of further fields. Most of their mass is the energy of the quarks and gluons inside, not the quarks' own mass."
+      },
+      {
+        "q": "What is the Higgs field?",
+        "a": "A field that fills space and gives many particles their mass. Its own lump, the Higgs boson, was found at CERN in 2012. Most of your own mass, though, is the energy inside protons and neutrons."
+      },
+      {
+        "q": "What is antimatter?",
+        "a": "Most kinds of particle have a twin with the opposite charge: the positron is the electron's. A few, like the photon, are their own twin. In quantum field theory a particle and its twin are lumps of the same field."
+      },
+      {
+        "q": "How well tested is this?",
+        "a": "Very. Its predictions for the electron match measurements to better than one part in a billion, among the most precise tests in all of science."
+      }
+    ],
+    "beats": [
+      {
+        "title": "A value everywhere",
+        "body": "Every point in a room has a temperature, so temperature is a field. A field is just a value at every point in space. Here, the height of this sheet shows a field's value."
+      },
+      {
+        "title": "Ripples",
+        "body": "Some fields fill all of space, even space with nothing in it. Light is a ripple in one of them, the field that also makes magnets pull. A ripple carries energy along as it travels."
+      },
+      {
+        "title": "Whole lumps",
+        "body": "Quantum physics adds a twist: light of one colour can't carry just any energy. Its energy comes in whole lumps: one, two or three, never two and a half. One lump, the smallest ripple light of that colour can carry, is a photon."
+      },
+      {
+        "title": "Particles are lumps",
+        "body": "Electrons are lumps too, in a field of their own, the electron field. Every electron is one lump of that field, the smallest it can make. A lump has no scratches or labels, so no test finds any difference between two."
+      },
+      {
+        "title": "Never still",
+        "body": "Even with no lumps at all, a field never lies perfectly flat. Quantum rules won't let it be exactly flat and exactly still at once. So even empty space, the vacuum, always shimmers a little."
+      },
+      {
+        "title": "Seen in the lab",
+        "body": "The shimmer has an effect you can measure: put two mirrors very close. Long ripples can't fit in the narrow gap, so the shimmer outside is busier. That pushes the mirrors together: the Casimir effect, measured in 1997."
+      },
+      {
+        "title": "Making particles",
+        "body": "Give a field enough energy, and a new lump can appear: a new particle. Particle colliders do this, turning the energy of a crash into new particles. Mass is stored energy, so a heavier particle takes more energy to make."
+      },
+      {
+        "title": "Fields that touch",
+        "body": "Fields also nudge each other, so energy can pass from one field to another. An electron and a positron, its opposite-charge twin, can become two photons. Everything around you is lumps of a few fields like these, bound together."
+      }
+    ]
+  },
+  "checks": [
+    {
+      "name": "Ripples of a massless field, like light, travel at exactly the speed of light",
+      "pass": true
+    },
+    {
+      "name": "Lumps of a field with mass travel slower than light, nearing it at high energy",
+      "pass": true
+    },
+    {
+      "name": "A field's energy comes in equal steps, one particle each",
+      "pass": true
+    },
+    {
+      "name": "Even with no particles, a field keeps half a step of energy: the vacuum is never still",
+      "pass": true
+    },
+    {
+      "name": "An electron's rest energy is 0.511 MeV",
+      "pass": true
+    },
+    {
+      "name": "An electron and a positron at rest most often turn into two photons of 0.511 MeV each, flying apart",
+      "pass": true
+    },
+    {
+      "name": "Mirrors 1 micrometre apart feel a Casimir pressure of about 1.3 thousandths of a pascal, 16 times more at half the gap",
+      "pass": true
+    },
+    {
+      "name": "In the pictures, light's lumps never stop and always move faster than any electron lump",
+      "pass": true
+    },
+    {
+      "name": "Every lump drawn is one quantum, drawn the same size",
+      "pass": true
+    },
+    {
+      "name": "Subtitles read at most 14.0 characters per second (limit 15)",
+      "pass": true
+    },
+    {
+      "name": "Each chapter has at most 3 subtitle sentences (most: 3)",
+      "pass": true
+    },
+    {
+      "name": "Each subtitle stays up at least 3.1 s (minimum 2.5)",
+      "pass": true
+    },
+    {
+      "name": "Every subtitle is at most 80 characters (longest: 79)",
+      "pass": true
+    },
+    {
+      "name": "Zero-mass control removes the modeled effect",
+      "pass": true
+    },
+    {
+      "name": "Mass control updates the rendered model",
+      "pass": true
+    },
+    {
+      "name": "No-mass step shows zero and restores the chosen mass afterward",
+      "pass": true
+    },
+    {
+      "name": "Seeking reproduces identical canvas pixels",
+      "pass": true
+    },
+    {
+      "name": "At most 12 words of labels on the stage at once (most: 7)",
+      "pass": true
+    },
+    {
+      "name": "Every stage label is at most 5 words (longest: 5)",
+      "pass": true
+    },
+    {
+      "name": "Mobile page fits viewport",
+      "pass": true
+    },
+    {
+      "name": "The end card hint is plain text",
+      "pass": true
+    },
+    {
+      "name": "Labels stay inside the picture and clear of each other at every stage size (10 sizes, 6700 moments)",
+      "pass": true
+    },
+    {
+      "name": "Renderer has no JavaScript errors",
+      "pass": true
+    }
+  ],
+  "provider": "reviewed-agents",
+  "provenance": {
+    "sources_retrieved": true,
+    "retrieved_by": "coordinator",
+    "intro_note": "Made in a coding session for the daily round, the owner's queued pick (quantum field theory, with extra time on its pictures): an AI coding agent built the picture, a field drawn in flat line art as a sheet of fine lines, and wrote the guide from sources retrieved in that session. AI reviewers checked it in three rounds. The accuracy review passed (9) and the first-time-reader test passed (8), but in the last round the visual review (7) found a lump shrinking at the sheet's edge as the narration says 'never two and a half', and the blind-viewer test (7) found that the last chapter's picture did not show two fields touching. Those were changed after the last round and not reviewed again, so this draft awaits the owner's review before publishing."
+  },
+  "revisions": [
+    {
+      "number": 1,
+      "scene": {
+        "title": "What is a particle, really?",
+        "subtitle": "We picture particles as tiny balls. Physics' best-tested theory says each one is the smallest possible ripple in a field that fills all of space.",
+        "why": "Quantum field theory, the most precisely tested theory in physics, says every particle is a ripple in a field.",
+        "opening": "What is a particle, really?",
+        "takeaway": "A particle is the smallest possible ripple in a field that fills all of space. That's why every electron is identical. And even with no ripples, fields are never quite still.",
+        "mass": 1,
+        "distance": 1,
+        "controls": "none",
+        "accent": "orange",
+        "kind": "qft",
+        "show_reference": false,
+        "show_labels": true,
+        "line_width": 2,
+        "duration": 60,
+        "questions": [
+          {
+            "q": "If an electron is a ripple, why does it hit a screen at one spot?",
+            "a": "A lump is caught whole, at one place: no detector ever finds half an electron, so it sees a dot. Between detections it spreads like a wave, which is why electrons sent one at a time through two slits still build up stripes."
+          },
+          {
+            "q": "Do all photons carry the same energy?",
+            "a": "No. A photon's energy depends on its colour: blue light comes in bigger lumps than red, and X-rays in bigger lumps still. For light of one colour, every lump is the same."
+          },
+          {
+            "q": "Is the vacuum's shimmer real, or just maths?",
+            "a": "Its effects show up in measurements: the Lamb shift, a small shift in hydrogen's energy levels first measured in 1947, and the Casimir push between close mirrors. How much the shimmer's energy weighs is still an unsolved puzzle. The Casimir push can also be worked out as a pull between the mirrors' own charges, so the Lamb shift is the cleaner sign."
+          },
+          {
+            "q": "How many fields are there?",
+            "a": "One for each kind of elementary particle in the Standard Model, physics' list of the known ones, with a particle and its twin sharing one: the quarks, the electron and its relatives, force carriers such as the photon, and the Higgs."
+          },
+          {
+            "q": "What about protons and neutrons?",
+            "a": "They aren't single lumps. Each is three quarks held together by gluons, lumps of further fields. Most of their mass is the energy of the quarks and gluons inside, not the quarks' own mass."
+          },
+          {
+            "q": "What is the Higgs field?",
+            "a": "A field that fills space and gives many particles their mass. Its own lump, the Higgs boson, was found at CERN in 2012. Most of your own mass, though, is the energy inside protons and neutrons."
+          },
+          {
+            "q": "What is antimatter?",
+            "a": "Most kinds of particle have a twin with the opposite charge: the positron is the electron's. A few, like the photon, are their own twin. In quantum field theory a particle and its twin are lumps of the same field."
+          },
+          {
+            "q": "How well tested is this?",
+            "a": "Very. Its predictions for the electron match measurements to better than one part in a billion, among the most precise tests in all of science."
+          }
+        ],
+        "beats": [
+          {
+            "title": "A value everywhere",
+            "body": "Every point in a room has a temperature, so temperature is a field. A field is just a value at every point in space. Here, the height of this sheet shows a field's value."
+          },
+          {
+            "title": "Ripples",
+            "body": "Some fields fill all of space, even space with nothing in it. Light is a ripple in one of them, the field that also makes magnets pull. A ripple carries energy along as it travels."
+          },
+          {
+            "title": "Whole lumps",
+            "body": "Quantum physics adds a twist: light of one colour can't carry just any energy. Its energy comes in whole lumps: one, two or three, never two and a half. One lump, the smallest ripple light of that colour can carry, is a photon."
+          },
+          {
+            "title": "Particles are lumps",
+            "body": "Electrons are lumps too, in a field of their own, the electron field. Every electron is one lump of that field, the smallest it can make. A lump has no scratches or labels, so no test finds any difference between two."
+          },
+          {
+            "title": "Never still",
+            "body": "Even with no lumps at all, a field never lies perfectly flat. Quantum rules won't let it be exactly flat and exactly still at once. So even empty space, the vacuum, always shimmers a little."
+          },
+          {
+            "title": "Seen in the lab",
+            "body": "The shimmer has an effect you can measure: put two mirrors very close. Long ripples can't fit in the narrow gap, so the shimmer outside is busier. That pushes the mirrors together: the Casimir effect, measured in 1997."
+          },
+          {
+            "title": "Making particles",
+            "body": "Give a field enough energy, and a new lump can appear: a new particle. Particle colliders do this, turning the energy of a crash into new particles. Mass is stored energy, so a heavier particle takes more energy to make."
+          },
+          {
+            "title": "Fields that touch",
+            "body": "Fields also nudge each other, so energy can pass from one field to another. An electron and a positron, its opposite-charge twin, can become two photons. Everything around you is lumps of a few fields like these, bound together."
+          }
+        ]
+      },
+      "checks": [
+        {
+          "name": "Ripples of a massless field, like light, travel at exactly the speed of light",
+          "pass": true
+        },
+        {
+          "name": "Lumps of a field with mass travel slower than light, nearing it at high energy",
+          "pass": true
+        },
+        {
+          "name": "A field's energy comes in equal steps, one particle each",
+          "pass": true
+        },
+        {
+          "name": "Even with no particles, a field keeps half a step of energy: the vacuum is never still",
+          "pass": true
+        },
+        {
+          "name": "An electron's rest energy is 0.511 MeV",
+          "pass": true
+        },
+        {
+          "name": "An electron and a positron at rest most often turn into two photons of 0.511 MeV each, flying apart",
+          "pass": true
+        },
+        {
+          "name": "Mirrors 1 micrometre apart feel a Casimir pressure of about 1.3 thousandths of a pascal, 16 times more at half the gap",
+          "pass": true
+        },
+        {
+          "name": "In the pictures, light's lumps never stop and always move faster than any electron lump",
+          "pass": true
+        },
+        {
+          "name": "Every lump drawn is one quantum, drawn the same size",
+          "pass": true
+        },
+        {
+          "name": "Subtitles read at most 14.0 characters per second (limit 15)",
+          "pass": true
+        },
+        {
+          "name": "Each chapter has at most 3 subtitle sentences (most: 3)",
+          "pass": true
+        },
+        {
+          "name": "Each subtitle stays up at least 3.1 s (minimum 2.5)",
+          "pass": true
+        },
+        {
+          "name": "Every subtitle is at most 80 characters (longest: 79)",
+          "pass": true
+        },
+        {
+          "name": "Zero-mass control removes the modeled effect",
+          "pass": true
+        },
+        {
+          "name": "Mass control updates the rendered model",
+          "pass": true
+        },
+        {
+          "name": "No-mass step shows zero and restores the chosen mass afterward",
+          "pass": true
+        },
+        {
+          "name": "Seeking reproduces identical canvas pixels",
+          "pass": true
+        },
+        {
+          "name": "At most 12 words of labels on the stage at once (most: 7)",
+          "pass": true
+        },
+        {
+          "name": "Every stage label is at most 5 words (longest: 5)",
+          "pass": true
+        },
+        {
+          "name": "Mobile page fits viewport",
+          "pass": true
+        },
+        {
+          "name": "The end card hint is plain text",
+          "pass": true
+        },
+        {
+          "name": "Labels stay inside the picture and clear of each other at every stage size (10 sizes, 6700 moments)",
+          "pass": true
+        },
+        {
+          "name": "Renderer has no JavaScript errors",
+          "pass": true
+        }
+      ],
+      "accepted": false,
+      "frames": [
+        "drafts/20261128T195326-qft/revision-1-0.png",
+        "drafts/20261128T195326-qft/revision-1-1.png",
+        "drafts/20261128T195326-qft/revision-1-2.png",
+        "drafts/20261128T195326-qft/revision-1-3.png",
+        "drafts/20261128T195326-qft/revision-1-4.png",
+        "drafts/20261128T195326-qft/revision-1-5.png",
+        "drafts/20261128T195326-qft/revision-1-6.png",
+        "drafts/20261128T195326-qft/revision-1-7.png",
+        "drafts/20261128T195326-qft/revision-1-8.png",
+        "drafts/20261128T195326-qft/revision-1-9.png",
+        "drafts/20261128T195326-qft/revision-1-10.png",
+        "drafts/20261128T195326-qft/revision-1-11.png",
+        "drafts/20261128T195326-qft/revision-1-12.png",
+        "drafts/20261128T195326-qft/revision-1-13.png",
+        "drafts/20261128T195326-qft/revision-1-14.png",
+        "drafts/20261128T195326-qft/revision-1-15.png"
+      ]
+    }
+  ],
+  "title": "What is a particle, really?"
+}

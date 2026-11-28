@@ -789,6 +789,43 @@
         'Each bit takes about 2.8 Planck areas of horizon': near(this.holoTile(), 2.77, .01),
       }).map(([name, pass]) => ({ name, pass }));
     },
+    // What a particle is, in quantum field theory. A free field obeys a wave equation in which each ripple of wavenumber
+    // k oscillates at omega = sqrt(k^2 + m^2) (natural units, c = hbar = 1; m is the field's mass), so lumps move at the
+    // group velocity d omega / d k = k / omega: exactly light's speed for a massless field, slower for a massive one.
+    // Each ripple is a quantum oscillator: its energy comes in equal steps of hbar omega (one step is one particle) above
+    // a floor of hbar omega / 2 (the vacuum's jitter). Numbers in SI: an electron's rest energy is m c^2 = 0.511 MeV, an
+    // electron and a positron at rest annihilate into two photons of 0.511 MeV each, and the Casimir pressure between
+    // ideal mirrors a distance d apart is pi^2 hbar c / (240 d^4).
+    qftK: { hbar: 1.054571817e-34, c: 2.99792458e8, me: 9.1093837015e-31, eV: 1.602176634e-19 },
+    qftOmega(k, m) { return Math.sqrt(k * k + m * m); },
+    qftGroup(k, m) { return k / this.qftOmega(k, m); },
+    qftLevel(n, omega) { return (n + .5) * omega; },
+    qftRestMeV(mass) { const K = this.qftK; return mass * K.c ** 2 / K.eV / 1e6; },
+    qftCasimir(d) { const K = this.qftK; return Math.PI ** 2 * K.hbar * K.c / (240 * d ** 4); },
+    // The picture's lumps: each lump is one quantum, drawn the same size (its height is a picture choice: a single
+    // quantum has no definite height, and a photon's energy depends on its colour).
+    // The equally spaced ladder above describes boson fields such as light's; each mode of the electron field holds at
+    // most one quantum (Pauli exclusion), and its zero-point term has the opposite sign.
+    qftLumpHeight(quanta) { return Math.max(0, Math.round(quanta)) * 1; },
+    // How fast the pictures move their lumps, in sheet widths a second: light's lumps never stop and always outrun the
+    // electron field's, as qftGroup says (light at exactly c, anything with mass slower).
+    qftDraw: { photon: .4, electronIn: .17, electronOut: .06, drift: .01 },
+    // Two-photon annihilation of an electron and a positron at rest: energy 2 m c^2 shared equally, momenta opposite.
+    qftAnnihilate(mass) { const E = 2 * this.qftRestMeV(mass); return [{ MeV: E / 2, dir: 1 }, { MeV: E / 2, dir: -1 }]; },
+    qftChecks() {
+      const near = (a, b, e) => Math.abs(a - b) <= e, K = this.qftK;
+      return Object.entries({
+        'Ripples of a massless field, like light, travel at exactly the speed of light': [.5, 2, 9].every(k => near(this.qftGroup(k, 0), 1, 1e-12)),
+        'Lumps of a field with mass travel slower than light, nearing it at high energy': this.qftGroup(1, 1) < .75 && this.qftGroup(100, 1) > .9999 && this.qftGroup(100, 1) < 1,
+        'A field\'s energy comes in equal steps, one particle each': near(this.qftLevel(3, 2) - this.qftLevel(2, 2), 2, 1e-12) && near(this.qftLevel(1, 2) - this.qftLevel(0, 2), 2, 1e-12),
+        'Even with no particles, a field keeps half a step of energy: the vacuum is never still': this.qftLevel(0, 2) === 1 && this.qftLevel(0, 2) > 0,
+        'An electron\'s rest energy is 0.511 MeV': near(this.qftRestMeV(K.me), .511, .0005),
+        'An electron and a positron at rest most often turn into two photons of 0.511 MeV each, flying apart': (() => { const g = this.qftAnnihilate(K.me); return g.length === 2 && g.every(x => near(x.MeV, .511, .0005)) && near(g[0].MeV + g[1].MeV, 2 * this.qftRestMeV(K.me), 1e-9) && g[0].MeV * g[0].dir + g[1].MeV * g[1].dir === 0; })(),
+        'Mirrors 1 micrometre apart feel a Casimir pressure of about 1.3 thousandths of a pascal, 16 times more at half the gap': near(this.qftCasimir(1e-6) * 1e3, 1.30, .01) && near(this.qftCasimir(.5e-6) / this.qftCasimir(1e-6), 16, 1e-9),
+        'In the pictures, light\'s lumps never stop and always move faster than any electron lump': (() => { const D = this.qftDraw; return D.photon > 0 && D.photon > Math.max(D.electronIn, D.electronOut, D.drift) && this.qftGroup(3, 0) > this.qftGroup(3, 1); })(),
+        'Every lump drawn is one quantum, drawn the same size': this.qftLumpHeight(1) === this.qftLumpHeight(1.2) && this.qftLumpHeight(2) === 2 * this.qftLumpHeight(1),
+      }).map(([name, pass]) => ({ name, pass }));
+    },
     // Why a flame points up. Burning heats the gas in the flame to about 1400 °C; at the same pressure a gas's density
     // falls as its temperature rises (ideal gas), so flame gas is about a sixth as dense as room air. Gravity pulls the
     // denser air down harder, and it pushes the hot gas up (Archimedes): the push on a volume is the weight of the air it
@@ -953,7 +990,7 @@
     },
     checkSets() {
       return {'gravity-clocks':this.clockChecks,'spacetime':this.spacetimeChecks,'interference':this.waveChecks,
-        'two-slit-particles':this.waveChecks,'seasons':this.seasonChecks,'standing-waves':this.ropeChecks,'tunneling':this.tunnelChecks,'wave-packet':this.packetChecks,'quantum-well':this.wellChecks,'falling-time':this.fallChecks,'diffraction':this.gapChecks,'twin-trip':this.spacetimeChecks,'spacetime-paths':this.pathChecks,'light-clock':this.lightClockChecks,'river':this.riverChecks,'fall-views':this.viewsChecks,'tides':this.tidesChecks,'lift':this.liftChecks,'moon-tides':this.moonChecks,'attention':this.attentionChecks,'speed-limit':this.limitChecks,'birthdays':this.birthdayChecks,'sky-colour':this.skyChecks,'night-sky':this.nightChecks,'simultaneity':this.simulChecks,'eratosthenes':this.earthChecks,'monty-hall':this.montyChecks,'simpson':this.simpsonChecks,'doppler':this.dopplerChecks,'radio':this.radioChecks,'moon-phases':this.phaseChecks,'expansion':this.expansionChecks,'arrow-of-time':this.arrowChecks,'flame':this.flameChecks,'holography':this.holoChecks,
+        'two-slit-particles':this.waveChecks,'seasons':this.seasonChecks,'standing-waves':this.ropeChecks,'tunneling':this.tunnelChecks,'wave-packet':this.packetChecks,'quantum-well':this.wellChecks,'falling-time':this.fallChecks,'diffraction':this.gapChecks,'twin-trip':this.spacetimeChecks,'spacetime-paths':this.pathChecks,'light-clock':this.lightClockChecks,'river':this.riverChecks,'fall-views':this.viewsChecks,'tides':this.tidesChecks,'lift':this.liftChecks,'moon-tides':this.moonChecks,'attention':this.attentionChecks,'speed-limit':this.limitChecks,'birthdays':this.birthdayChecks,'sky-colour':this.skyChecks,'night-sky':this.nightChecks,'simultaneity':this.simulChecks,'eratosthenes':this.earthChecks,'monty-hall':this.montyChecks,'simpson':this.simpsonChecks,'doppler':this.dopplerChecks,'radio':this.radioChecks,'moon-phases':this.phaseChecks,'expansion':this.expansionChecks,'arrow-of-time':this.arrowChecks,'flame':this.flameChecks,'holography':this.holoChecks,'qft':this.qftChecks,
         /* AGENT-ENGINES: checkSets. kind->checks entries for agent-built engines are spliced in above this line. */};
     },
     checksFor(kind) { return this.checkSets()[kind]?.call(this) || this.checks(); },

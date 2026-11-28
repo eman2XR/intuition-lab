@@ -93,7 +93,7 @@ REVIEWS = ('physics_review','visual_review','learner_review')
 
 
 # Page and stage themes, as in web/scene.js (THEMES). Night is dark, so only pictures drawn for a dark stage get it.
-THEMES = ('sage', 'sky', 'sand', 'lilac', 'rose', 'mist', 'night')
+THEMES = ('sage', 'sky', 'sand', 'lilac', 'rose', 'mist', 'night', 'cinema')
 DARK_READY = {'light-clock', 'night-sky', 'speed-limit', 'holography-gl', 'expansion-film'}
 
 
@@ -102,7 +102,8 @@ def pick_theme(index, kind):
     differ; rotating through the themes so they spread evenly, and offering night only to dark-ready pictures."""
     rank = lambda e: max(e.get('created', ''), (e.get('featured') or '').replace('Z', '+00:00'))
     recent = {e.get('theme') for e in sorted([e for e in index if not e.get('archived')], key=rank, reverse=True)[:3]}
-    choices = [t for t in THEMES if t != 'night' or kind in DARK_READY]
+    # Cinema (a dark page too) is chosen by hand for film guides, never by the rotation.
+    choices = [t for t in THEMES if t != 'cinema' and (t != 'night' or kind in DARK_READY)]
     start = len(index) % len(choices)
     ordered = choices[start:] + choices[:start]
     return next((t for t in ordered if t not in recent), ordered[0])

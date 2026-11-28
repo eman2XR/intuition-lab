@@ -6,7 +6,7 @@
 const HOST='generativelanguage.googleapis.com';
 const SOCKET=`wss://${HOST}/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent`;
 const REPO='eman2XR/intuition-lab';
-const KEYS={gemini:'council-gemini-key',github:'council-github-token',model:'council-gemini-model',narrator:'council-narrator-model',outbox:'council-talks'};
+const KEYS={gemini:'council-gemini-key',github:'council-github-token',model:'council-gemini-model',narrator:'council-narrator-model',voice:'council-narrator-voice',outbox:'council-talks'};
 const MARK='<!-- council-talk -->';
 const RULES=`You are one of the editors of Intuition Lab, a small website of short animated guides that explain physics and other science to curious adults, mostly beginners. You are talking with a reader live, by voice, about the guide they are watching.
 - Answer in plain spoken English, briefly (two or three sentences), unless they ask for more.
@@ -238,7 +238,7 @@ async function connect(key,instruction,on){
 // when the film reaches its subtitle, or straight after the one before if that one runs long. Other films are read a
 // line at a time. The quickest live model is used, on two connections so the reading keeps ahead of the film; the audio
 // is kept for replays. Pausing the film pauses the voice, and a jump starts again from the next line.
-const NARRATOR='You are the narrator of a science documentary. Each message is a passage of the script. Read it aloud exactly as written, word for word, as one continuous story told to a friend: an even, relaxed, matter-of-fact voice, never surprised, excited or emphatic, with short natural pauses between sentences, each sentence flowing on from the one before. Never add, drop or change a word, never answer or comment, and say nothing else.';
+const NARRATOR='You are the narrator of a science documentary, telling it like a story to someone you want to keep listening: warm, engaged and unhurried, with natural, varied intonation and gentle emphasis on the words that matter, a natural pause at each full stop and a shorter one at commas, each sentence flowing on from the one before. Never flat or sing-song, never surprised or excited. Read each passage exactly as written, word for word. Never add, drop or change a word, never answer or comment, and say nothing else.';
 // For a narration read a line at a time: one line per message, and nothing more.
 const LINE_NARRATOR='You are the narrator of a calm science documentary film. Each message you receive is the next line of the script. Read it aloud exactly as written, word for word, in an even, clear, unhurried voice. Never add, drop or change a word, never continue the story, never answer or comment, and say nothing else.';
 const RATE=24000;
@@ -410,12 +410,13 @@ function flowNarrator({id,voice,lines}){
    else if(time<last-.05||time>last+1.5)reset(time);
    last=time;
    // Start the next passage once the film reaches its first line and the one before has been told.
-   const done=cur&&cur.done&&ctx.currentTime>=cur.start+cur.samples/RATE;
+   const done=cur&&cur.done&&ctx.currentTime>=cur.start+cur.samples/RATE+.35;
    // (After a jump into a section, from the phrase the film is on, once the voice has reached it.)
    if(!cur||done){const c=lineAt(time);
     // A passage still being read starts once a few seconds of it are in hand, so the voice never runs dry.
     const ready=q=>q.done||q.samples/RATE>=1.5;
-    const p=passages.find(q=>q.asked&&q.start===null&&q.parts.length&&ready(q)&&q.from>=want&&lines[q.from].start<=time+.05)
+    // The next section's voice may begin a moment early, so the pause between sections is a natural one.
+    const p=passages.find(q=>q.asked&&q.start===null&&q.parts.length&&ready(q)&&q.from>=want&&lines[q.from].start<=time+(cur?.4:.05))
      ||passages.find(q=>q.asked&&q.start===null&&q.from<c&&c<q.to&&q.marks.length>c-q.from&&q.samples/RATE>q.marks[c-q.from]+.5);
     if(p){const off=p.from<c&&c<p.to&&lines[p.from].start<=time-1?p.marks[c-p.from]:0;cur=p;
      p.start=Math.max(ctx.currentTime+.03,playAt)-off;want=p.from;log.push({start:p.from,film:+time.toFixed(2),from:+off.toFixed(2)});
@@ -432,7 +433,10 @@ function flowNarrator({id,voice,lines}){
   stop(){closed=true;for(const s of socks)try{s.ws.close();}catch{}sources.forEach(x=>{try{x.stop();}catch{}});ctx?.close?.().catch(()=>{});}};
 }
 let N=null;
+// The narrator voices offered in Settings (Gemini's prebuilt voices), with Google's one-word descriptions.
+const VOICES=[['Algenib','Gravelly'],['Charon','Informative'],['Sadaltager','Knowledgeable'],['Iapetus','Clear'],['Umbriel','Easy-going'],['Orus','Firm'],['Gacrux','Mature']];
 function narrate(film,time=0,playing=false){
+ if(film&&get(KEYS.voice))film={...film,voice:get(KEYS.voice),id:film.id+'|'+get(KEYS.voice)};
  if(!film||!get(KEYS.gemini)){N?.stop();N=null;return;}
  if(N?.id!==film.id){N?.stop();N=film.flow?flowNarrator(film):narrator(film);}
  N.step(time,playing);
@@ -460,6 +464,7 @@ function openSettings(){
    <form class="voice-keys" data-k="github" autocomplete="off"><label>GitHub token <small>${tail(h)}. With a token that can create issues in ${REPO}, End sends each conversation for you.</small><input name="v" type="password" autocomplete="off" placeholder="${h?'Paste a new token to replace it':'Paste a token'}"></label>
     <div class="settings-row"><button type="submit" class="pill send">Save and test</button>${h?'<button type="button" class="pill" data-clear="github">Remove</button>':''}</div></form>
    <div class="voice-keys"><span>Voice model <small>${m?esc(m):'chosen when you next talk'}</small></span>${g?'<div class="settings-row"><button type="button" class="pill" data-act="model">Find the newest again</button></div>':''}</div>
+   <div class="voice-keys"><span>Narrator voice <small>The Gemini voice that reads films aloud, on this device. ${esc(get(KEYS.voice)||'Algenib')}${get(KEYS.voice)?'':' (the film’s own)'}.</small></span><div class="settings-row">${VOICES.map(([v,d])=>`<button type="button" class="pill${(get(KEYS.voice)||'Algenib')===v?' send':''}" data-voice="${v}" title="${d}">${v}</button>`).join('')}</div></div>
    <div class="voice-keys"><span>Sound in guides <small>${sound?'on':'off'}</small></span><div class="settings-row"><button type="button" class="pill" data-act="sound">${sound?'Turn off':'Turn on'}</button></div></div>
    <div class="voice-keys"><span>Waiting conversations <small>${w?`${w} not sent yet`:'none'}</small></span>${w?`<div class="settings-row">${h?'<button type="button" class="pill" data-act="send">Send now</button>':''}<button type="button" class="pill" data-act="drop">Discard</button></div>`:''}</div>
    ${g||h?`<div class="voice-keys"><span>Set up another device <small>Copies a link that saves these keys when opened once. It contains the keys, so send it only to yourself.</small></span><div class="settings-row"><button type="button" class="pill" data-act="link">Copy setup link</button></div></div>`:''}
@@ -470,6 +475,7 @@ function openSettings(){
   sheet.querySelectorAll('form[data-k]').forEach(f=>f.addEventListener('submit',async e=>{e.preventDefault();const v=f.v.value.trim();if(!v)return;note('Testing…');
    try{if(f.dataset.k==='gemini'){const model=await findModel(v);put(KEYS.gemini,v);put(KEYS.model,model);render();note(`Saved. Voice model: ${model}.`);}
     else{await testGithub(v);put(KEYS.github,v);await flush();render();note('Saved. Conversations will be sent for you.');}}catch(err){note(err.message);}}));
+  sheet.querySelectorAll('[data-voice]').forEach(b=>b.onclick=()=>{put(KEYS.voice,b.dataset.voice==='Algenib'?'':b.dataset.voice);render();note(`Narrator voice: ${b.dataset.voice}. Applies from the next film you open.`);});
   sheet.querySelectorAll('[data-clear]').forEach(b=>b.onclick=()=>{put(KEYS[b.dataset.clear],'');if(b.dataset.clear==='gemini'){put(KEYS.model,'');put(KEYS.narrator,'');}render();note('Removed.');});
   sheet.querySelectorAll('[data-act]').forEach(b=>b.onclick=async()=>{const a=b.dataset.act;
    if(a==='model'){note('Looking…');put(KEYS.narrator,'');try{const model=await findModel(get(KEYS.gemini));put(KEYS.model,model);render();note(`Voice model: ${model}.`);}catch(err){note(err.message);}}
