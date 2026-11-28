@@ -49,8 +49,8 @@
     "requires": "Awake Mac, logged-in user, VPN, and available CLI quota"
   },
   "checked": {
-    "at": "2026-11-27T19:28:24.176744+00:00",
-    "outcome": "Published 9.1 'Can a black hole's surface hold everything inside it?' (holography, sky, soft shaded spheres): bits grow with a horizon's area, not volume; passed all four reviews in two rounds."
+    "at": "2026-11-28T20:38:20.379673+00:00",
+    "outcome": "Kept 10.1 'What is a particle, really?' (quantum fields) as a draft after three review rounds (visual and blind 7); the holography film replaced the drawn black hole guide after its final reviews."
   },
   "delivery": "Static status snapshot. Deployment and refresh can take several minutes.",
   "attempts": [
