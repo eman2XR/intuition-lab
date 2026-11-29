@@ -178,10 +178,13 @@ function askKey(sheet,note,done){
 }
 
 const AC=window.AudioContext||window.webkitAudioContext;
+// The editors answer in the narrator's voice, a little quieter than Gemini's conversational level so they sound like
+// the guides' own voice.
+const TALK_GAIN=.55;
 async function connect(key,instruction,on){
  let model;try{model=get(KEYS.model)||await findModel(key);put(KEYS.model,model);}catch(err){on.failed(err.message);return null;}
  const ctx=on.ctx||new AC();ctx.resume();
- let playAt=0, mic=null, muted=false, captureCtx=null;const playing=new Set();
+ let playAt=0, mic=null, muted=false, captureCtx=null;const playing=new Set(), out=ctx.createGain();out.gain.value=TALK_GAIN;out.connect(ctx.destination);
  const ws=new WebSocket(`${SOCKET}?key=${encodeURIComponent(key)}`);
  const send=m=>{if(ws.readyState===1)ws.send(JSON.stringify(m));};
  const live={model,ready:false,
@@ -192,7 +195,7 @@ async function connect(key,instruction,on){
  function playPcm(b64){
   const bytes=Uint8Array.from(atob(b64),c=>c.charCodeAt(0)), pcm=new Int16Array(bytes.buffer,0,Math.floor(bytes.length/2));
   const buf=ctx.createBuffer(1,pcm.length,24000), ch=buf.getChannelData(0);for(let i=0;i<pcm.length;i++)ch[i]=pcm[i]/0x8000;
-  const src=ctx.createBufferSource();src.buffer=buf;src.connect(ctx.destination);playAt=Math.max(playAt,ctx.currentTime+.05);src.start(playAt);playAt+=buf.duration;
+  const src=ctx.createBufferSource();src.buffer=buf;src.connect(out);playAt=Math.max(playAt,ctx.currentTime+.05);src.start(playAt);playAt+=buf.duration;
   playing.add(src);src.onended=()=>playing.delete(src);
  }
  async function startMic(){
@@ -217,7 +220,7 @@ async function connect(key,instruction,on){
    const how=err?.name==='NotAllowedError'?(ios?(app?'The microphone is blocked for this app. In the iPhone’s Settings, open Apps, then Safari, then Microphone, and choose Ask or Allow; then end and reopen this conversation.':'The microphone is blocked for this site. Tap the page menu (aA, or the icon left of the address), choose Website Settings, set Microphone to Ask or Allow, then end and reopen this conversation.'):'The microphone is blocked for this site. Allow it from the icon by the address bar, then end and reopen this conversation.'):err?.name==='NotReadableError'||err?.name==='NotFoundError'?'The microphone is in use by another app, or not available. Close any call or recording and try again.':`This browser could not start the microphone (${String(err?.name||'error')}: ${String(err?.message||'').slice(0,120)}).`;
    on.note(how+' You can type instead.');on.status('Type your question');}
  }
- ws.onopen=()=>send({setup:{model:`models/${model}`,generationConfig:{responseModalities:['AUDIO']},systemInstruction:{parts:[{text:instruction}]},inputAudioTranscription:{},outputAudioTranscription:{}}});
+ ws.onopen=()=>send({setup:{model:`models/${model}`,generationConfig:{responseModalities:['AUDIO'],speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:get(KEYS.voice)||'Algenib'}}}},systemInstruction:{parts:[{text:instruction}]},inputAudioTranscription:{},outputAudioTranscription:{}}});
  ws.onmessage=async e=>{
   let msg;try{msg=JSON.parse(typeof e.data==='string'?e.data:await e.data.text());}catch{return;}
   if(msg.setupComplete){live.ready=true;startMic();return;}
@@ -464,7 +467,7 @@ function openSettings(){
    <form class="voice-keys" data-k="github" autocomplete="off"><label>GitHub token <small>${tail(h)}. With a token that can create issues in ${REPO}, End sends each conversation for you.</small><input name="v" type="password" autocomplete="off" placeholder="${h?'Paste a new token to replace it':'Paste a token'}"></label>
     <div class="settings-row"><button type="submit" class="pill send">Save and test</button>${h?'<button type="button" class="pill" data-clear="github">Remove</button>':''}</div></form>
    <div class="voice-keys"><span>Voice model <small>${m?esc(m):'chosen when you next talk'}</small></span>${g?'<div class="settings-row"><button type="button" class="pill" data-act="model">Find the newest again</button></div>':''}</div>
-   <div class="voice-keys"><span>Narrator voice <small>The Gemini voice that reads films aloud, on this device. ${esc(get(KEYS.voice)||'Algenib')}${get(KEYS.voice)?'':' (the film’s own)'}.</small></span><div class="settings-row">${VOICES.map(([v,d])=>`<button type="button" class="pill${(get(KEYS.voice)||'Algenib')===v?' send':''}" data-voice="${v}" title="${d}">${v}</button>`).join('')}</div></div>
+   <div class="voice-keys"><span>Narrator voice <small>The Gemini voice that reads guides aloud and answers when you talk to the editors, on this device. ${esc(get(KEYS.voice)||'Algenib')}${get(KEYS.voice)?'':' (the film’s own)'}.</small></span><div class="settings-row">${VOICES.map(([v,d])=>`<button type="button" class="pill${(get(KEYS.voice)||'Algenib')===v?' send':''}" data-voice="${v}" title="${d}">${v}</button>`).join('')}</div></div>
    <div class="voice-keys"><span>Sound in guides <small>${sound?'on':'off'}</small></span><div class="settings-row"><button type="button" class="pill" data-act="sound">${sound?'Turn off':'Turn on'}</button></div></div>
    <div class="voice-keys"><span>Waiting conversations <small>${w?`${w} not sent yet`:'none'}</small></span>${w?`<div class="settings-row">${h?'<button type="button" class="pill" data-act="send">Send now</button>':''}<button type="button" class="pill" data-act="drop">Discard</button></div>`:''}</div>
    ${g||h?`<div class="voice-keys"><span>Set up another device <small>Copies a link that saves these keys when opened once. It contains the keys, so send it only to yourself.</small></span><div class="settings-row"><button type="button" class="pill" data-act="link">Copy setup link</button></div></div>`:''}
@@ -475,7 +478,7 @@ function openSettings(){
   sheet.querySelectorAll('form[data-k]').forEach(f=>f.addEventListener('submit',async e=>{e.preventDefault();const v=f.v.value.trim();if(!v)return;note('Testing…');
    try{if(f.dataset.k==='gemini'){const model=await findModel(v);put(KEYS.gemini,v);put(KEYS.model,model);render();note(`Saved. Voice model: ${model}.`);}
     else{await testGithub(v);put(KEYS.github,v);await flush();render();note('Saved. Conversations will be sent for you.');}}catch(err){note(err.message);}}));
-  sheet.querySelectorAll('[data-voice]').forEach(b=>b.onclick=()=>{put(KEYS.voice,b.dataset.voice==='Algenib'?'':b.dataset.voice);render();note(`Narrator voice: ${b.dataset.voice}. Applies from the next film you open.`);});
+  sheet.querySelectorAll('[data-voice]').forEach(b=>b.onclick=()=>{put(KEYS.voice,b.dataset.voice==='Algenib'?'':b.dataset.voice);render();note(`Narrator voice: ${b.dataset.voice}. Applies from the next guide you open or conversation you start.`);});
   sheet.querySelectorAll('[data-clear]').forEach(b=>b.onclick=()=>{put(KEYS[b.dataset.clear],'');if(b.dataset.clear==='gemini'){put(KEYS.model,'');put(KEYS.narrator,'');}render();note('Removed.');});
   sheet.querySelectorAll('[data-act]').forEach(b=>b.onclick=async()=>{const a=b.dataset.act;
    if(a==='model'){note('Looking…');put(KEYS.narrator,'');try{const model=await findModel(get(KEYS.gemini));put(KEYS.model,model);render();note(`Voice model: ${model}.`);}catch(err){note(err.message);}}
