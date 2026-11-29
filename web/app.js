@@ -13,7 +13,7 @@ const REPO='eman2XR/intuition-lab', OWNER=REPO.split('/')[0];
 const EXAMPLES=['example','capture'];
 const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const params=new URLSearchParams(location.search), requestedGuide=params.get('guide'), requestedDraft=params.get('draft'), requestedAt=parseFloat(params.get('at'));
-const VIEW=requestedGuide||requestedDraft?'article':'home';
+const VIEW=requestedGuide||requestedDraft?'article':params.get('view')==='tree'?'tree':'home';
 let current=null, entries=[], drafts=[], example=null;
 const records=new Map(), loading=new Map(), thumbs=new Set();
 document.body.dataset.view=VIEW;
@@ -30,7 +30,9 @@ function topicOf(data){return TOPICS[data?.scene?.kind]||TOPICS[data?.kind]||TOP
 function day(iso,opts={month:'short',day:'numeric'}){const d=new Date(iso);return isNaN(d)?'':d.toLocaleDateString(undefined,opts);}
 
 const watched=(()=>{try{return new Set(JSON.parse(localStorage.getItem('council-watched')||'[]'));}catch{return new Set();}})();
-function markWatched(id){if(!id||watched.has(id))return;watched.add(id);try{localStorage.setItem('council-watched',JSON.stringify([...watched]));}catch{}renderCards();}
+function markWatched(id){if(!id||watched.has(id))return;watched.add(id);try{localStorage.setItem('council-watched',JSON.stringify([...watched]));}catch{}renderCards();
+ // With the GitHub token saved in Talk, the lab also hears about it, for the learning tree.
+ if(!EXAMPLES.includes(id))window.CouncilTree?.send([id],{[id]:current?.question||current?.title}).catch(()=>{});}
 CouncilScene.on(type=>{
  if(type==='ended'){markWatched(current?.id);keepMoment();}
 });
@@ -432,7 +434,7 @@ function renderNotes(){
    drop.onclick=()=>{saveNotes(localNotes().filter(x=>x.id!==n.id));renderNotes();};item.append(drop);}
   return item;}));
 }
-// The owner's lab issues (notes, picks and proposal decisions) in one request, kept in this tab for five minutes:
+// The owner's lab issues (notes and picks) in one request, kept in this tab for five minutes:
 // GitHub allows 60 requests an hour without an account.
 let issuesRequest=null;
 function ownerIssues(){
@@ -644,38 +646,7 @@ async function loadPath(){
  renderPath();renderCards();
 }
 
-/* Proposals: the daily project review's suggestions, approved or declined through GitHub issues. */
-let proposals=null, verdicts=new Map();
-function proposalCard(p){
- const status=verdicts.get(p.id)||(p.status!=='open'?p.status:null);
- const actions=el('div',{className:'actions'});
- if(status){const badge=el('span',{className:'status',textContent:status==='approved'?'Approved':status==='declined'?'Declined':'Decision sent'});badge.dataset.status=status;actions.append(badge);}
- else actions.append(
-  el('a',{className:'pill approve',target:'_blank',rel:'noopener noreferrer',textContent:'Approve',href:issueURL('council:approve',`Approve: ${p.title}`.slice(0,120),`proposal: ${p.id}\n\n${p.proposal}\n\nNotes for the implementation (optional):\n`)}),
-  el('a',{className:'pill',target:'_blank',rel:'noopener noreferrer',textContent:'Decline',href:issueURL('council:decline',`Decline: ${p.title}`.slice(0,120),`proposal: ${p.id}\n\nWhy not (optional, helps future reviews):\n`)}));
- const evidence=(p.evidence||[]).map(safeURL).filter(Boolean).map(url=>el('a',{href:url,target:'_blank',rel:'noopener noreferrer',textContent:new URL(url).hostname.replace(/^www\./,'')}));
- return el('article',{className:'proposal'},
-  el('header',{},el('h3',{textContent:p.title}),el('span',{className:'meta',textContent:`${p.area} · ${p.effort} effort · ${day(p.created)}`})),
-  el('p',{className:'why'},el('b',{textContent:'Problem. '}),p.problem),
-  el('p',{},el('b',{textContent:'Proposal. '}),p.proposal),
-  el('p',{className:'why'},el('b',{textContent:'Why it helps. '}),p.benefit,' ',el('b',{textContent:'Risk. '}),p.risk),
-  evidence.length?el('div',{className:'evidence'},'Sources: ',...evidence):'',actions);
-}
-function renderProposals(){
- const list=proposals?.proposals||[], open=list.filter(p=>p.status==='open'&&!verdicts.has(p.id));
- put('proposals-count',open.length?String(open.length):'');
- $('proposals-open').hidden=!list.length;
- $('proposals-list').replaceChildren(...(list.length?list.map(proposalCard):[el('p',{className:'empty',textContent:'The first project review runs with the next morning investigation. Its suggestions will appear here.'})]));
-}
-async function loadProposals(){
- try{const r=await fetch('proposals.json',{cache:'no-store'});proposals=r.ok?await r.json():null;}catch{proposals=null;}
- if(proposals?.proposals?.length)for(const [label,status] of [['council:approve','approved'],['council:decline','declined']])
-  for(const issue of await labelled(label)){const id=/proposal:\s*(P-\d{8}-\d+)/.exec(issue.body)?.[1];if(id)verdicts.set(id,status);}
- renderProposals();
-}
-$('proposals-open').onclick=()=>{$('proposals').showModal();};
-$('proposals-close').onclick=()=>$('proposals').close();
-$('proposals').addEventListener('click',e=>{if(e.target===$('proposals'))$('proposals').close();});
+
 
 
 /* Sticky reading bar: appears once the headline scrolls away, with reading progress; out of reach while hidden. */
@@ -755,8 +726,12 @@ async function notifySetup(){
  };
 }
 
-/* Start, once everything above is declared. Guide pages need no curriculum, proposals or GitHub issues. */
-requestAnimationFrame(thumbLoop);addEventListener('resize',()=>paintThumbs(true));
-loadPublished();refreshDashboard();setInterval(refreshDashboard,60000);
-if(VIEW==='home'){startLab();loadPath();loadProposals();setInterval(()=>{renderNext();renderPath();},30000);}
+/* Start, once everything above is declared. Guide pages need no curriculum or GitHub issues; the learning tree draws
+   itself (tree.js). */
+if(VIEW==='tree'){$('tree-open')?.setAttribute('aria-current','page');window.CouncilTree?.show();}
+else{
+ requestAnimationFrame(thumbLoop);addEventListener('resize',()=>paintThumbs(true));
+ loadPublished();refreshDashboard();setInterval(refreshDashboard,60000);
+ if(VIEW==='home'){startLab();loadPath();setInterval(()=>{renderNext();renderPath();},30000);}
+}
 notifySetup().catch(()=>{});

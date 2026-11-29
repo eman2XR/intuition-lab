@@ -33,8 +33,8 @@ def main():
                 page.click('#lab summary'); page.wait_for_timeout(200); shot('home-status'); page.click('#lab summary')
                 page.locator('#home').screenshot(path=str(out / f'{size}-guides.png'))
                 page.goto(ORIGIN + '/web/', wait_until='networkidle'); page.wait_for_timeout(300)
-                if page.locator('#proposals-open').is_visible():
-                    page.click('#proposals-open'); page.wait_for_timeout(300); shot('proposals'); page.keyboard.press('Escape')
+                page.goto(ORIGIN + '/web/?view=tree', wait_until='networkidle'); page.wait_for_timeout(1800)
+                shot('tree', True); overflow('tree')
                 for n, entry in enumerate(entries, 1):
                     page.goto(ORIGIN + '/web/?guide=' + entry['id'], wait_until='networkidle'); page.wait_for_timeout(500)
                     tag = f'guide{n}'

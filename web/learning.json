@@ -1,0 +1,619 @@
+{
+ "title": "Learning tree",
+ "goal": "Toward new models of fundamental reality: quantum gravity, emergent spacetime and the nature of physical laws.",
+ "note": "A first assessment from a conversation in which the owner was interviewed about physics. Leaves change when understanding is shown, in Talk or in feedback, not just when a guide is watched.",
+ "assessed": "2026-11-28",
+ "crown": [
+  "Quantum foundations",
+  "Quantum gravity",
+  "Emergent spacetime",
+  "Theoretical cosmology"
+ ],
+ "branches": [
+  {
+   "id": "math",
+   "title": "Mathematical foundations",
+   "short": "Maths",
+   "place": "roots",
+   "nodes": [
+    {
+     "id": "algebra",
+     "title": "Algebra and functions",
+     "level": "new",
+     "guides": []
+    },
+    {
+     "id": "graphs",
+     "title": "Graphs and rates of change",
+     "level": "new",
+     "guides": []
+    },
+    {
+     "id": "probability",
+     "title": "Probability and statistics",
+     "level": "new",
+     "guides": [
+      "20261118T190258-monty-hall",
+      "20261101T071812-shared-birthdays"
+     ]
+    },
+    {
+     "id": "calculus",
+     "title": "Calculus",
+     "level": "new",
+     "guides": []
+    },
+    {
+     "id": "linear-algebra",
+     "title": "Linear algebra",
+     "level": "new",
+     "guides": []
+    },
+    {
+     "id": "diff-eq",
+     "title": "Differential equations",
+     "level": "new",
+     "guides": []
+    },
+    {
+     "id": "spacetime-geometry",
+     "title": "Geometry of spacetime",
+     "level": "new",
+     "guides": []
+    }
+   ]
+  },
+  {
+   "id": "classical",
+   "title": "Classical mechanics",
+   "short": "Motion",
+   "nodes": [
+    {
+     "id": "inertia",
+     "title": "Inertia",
+     "level": "good",
+     "guides": []
+    },
+    {
+     "id": "force",
+     "title": "Force and acceleration",
+     "level": "partial",
+     "guides": []
+    },
+    {
+     "id": "combining-motion",
+     "title": "Combining motion and forces",
+     "level": "partial",
+     "guides": []
+    },
+    {
+     "id": "momentum",
+     "title": "Momentum and conservation laws",
+     "level": "new",
+     "guides": []
+    },
+    {
+     "id": "energy",
+     "title": "Potential and kinetic energy",
+     "level": "new",
+     "guides": []
+    },
+    {
+     "id": "orbits",
+     "title": "Orbital mechanics",
+     "level": "new",
+     "guides": []
+    }
+   ]
+  },
+  {
+   "id": "matter",
+   "title": "Matter and particle physics",
+   "short": "Matter",
+   "nodes": [
+    {
+     "id": "atoms",
+     "title": "Atomic structure",
+     "level": "gap",
+     "guides": []
+    },
+    {
+     "id": "charge",
+     "title": "Electric charge",
+     "level": "partial",
+     "guides": []
+    },
+    {
+     "id": "nucleons",
+     "title": "Electrons, protons and neutrons",
+     "level": "partial",
+     "guides": []
+    },
+    {
+     "id": "quarks",
+     "title": "Quarks and elementary particles",
+     "level": "new",
+     "guides": []
+    },
+    {
+     "id": "nuclear-forces",
+     "title": "Strong and weak nuclear forces",
+     "level": "new",
+     "guides": []
+    },
+    {
+     "id": "standard-model",
+     "title": "Standard Model",
+     "level": "new",
+     "guides": []
+    },
+    {
+     "id": "qft",
+     "title": "Quantum field theory",
+     "level": "new",
+     "guides": []
+    }
+   ]
+  },
+  {
+   "id": "em",
+   "title": "Electromagnetism",
+   "short": "Light & fields",
+   "nodes": [
+    {
+     "id": "fields",
+     "title": "Physical meaning of fields",
+     "level": "partial",
+     "guides": []
+    },
+    {
+     "id": "em-interactions",
+     "title": "Electric and magnetic interactions",
+     "level": "partial",
+     "guides": []
+    },
+    {
+     "id": "colour",
+     "title": "Wavelength and colour",
+     "level": "good",
+     "guides": [
+      "20261101T071813-sky-colour"
+     ]
+    },
+    {
+     "id": "photon-energy",
+     "title": "Frequency and photon energy",
+     "level": "gap",
+     "guides": []
+    },
+    {
+     "id": "em-waves",
+     "title": "How electromagnetic waves work",
+     "level": "gap",
+     "guides": []
+    },
+    {
+     "id": "field-signals",
+     "title": "Information travelling through fields",
+     "level": "partial",
+     "guides": []
+    },
+    {
+     "id": "em-sources",
+     "title": "Electromagnetic radiation and its sources",
+     "level": "new",
+     "guides": []
+    }
+   ]
+  },
+  {
+   "id": "thermo",
+   "title": "Thermodynamics",
+   "short": "Heat",
+   "nodes": [
+    {
+     "id": "heat",
+     "title": "Temperature and heat, microscopically",
+     "level": "gap",
+     "guides": []
+    },
+    {
+     "id": "entropy",
+     "title": "Statistical foundations of entropy",
+     "level": "gap",
+     "guides": [
+      "20261125T192306-arrow-of-time"
+     ]
+    },
+    {
+     "id": "second-law",
+     "title": "Second law of thermodynamics",
+     "level": "partial",
+     "guides": [
+      "20261125T192306-arrow-of-time"
+     ]
+    },
+    {
+     "id": "complexity",
+     "title": "Entropy and the emergence of complexity",
+     "level": "partial",
+     "guides": []
+    },
+    {
+     "id": "collapse-entropy",
+     "title": "Gravitational collapse and entropy",
+     "level": "partial",
+     "guides": []
+    },
+    {
+     "id": "stat-mech",
+     "title": "Statistical mechanics",
+     "level": "new",
+     "guides": []
+    },
+    {
+     "id": "bh-thermo",
+     "title": "Black hole thermodynamics",
+     "level": "new",
+     "guides": [
+      "20261127T192316-holography"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sr",
+   "title": "Special relativity",
+   "short": "Relativity",
+   "nodes": [
+    {
+     "id": "light-speed",
+     "title": "Constant speed of light",
+     "level": "good",
+     "guides": []
+    },
+    {
+     "id": "time-dilation",
+     "title": "Time dilation",
+     "level": "good",
+     "guides": [
+      "20261115T201917-light-clock"
+     ]
+    },
+    {
+     "id": "twins",
+     "title": "Twin paradox",
+     "level": "good",
+     "guides": [
+      "20261101T170217-twin-paths"
+     ]
+    },
+    {
+     "id": "simultaneity",
+     "title": "Relativity of simultaneity",
+     "level": "partial",
+     "guides": [
+      "20261114T182923-simultaneity"
+     ]
+    },
+    {
+     "id": "length-contraction",
+     "title": "Length contraction",
+     "level": "new",
+     "guides": []
+    },
+    {
+     "id": "intervals",
+     "title": "Spacetime intervals",
+     "level": "new",
+     "guides": [
+      "20261101T170217-twin-paths"
+     ]
+    },
+    {
+     "id": "mass-energy",
+     "title": "Mass-energy equivalence",
+     "level": "new",
+     "guides": []
+    }
+   ]
+  },
+  {
+   "id": "qm",
+   "title": "Quantum mechanics",
+   "short": "Quantum",
+   "nodes": [
+    {
+     "id": "duality",
+     "title": "Wave-particle duality",
+     "level": "partial",
+     "guides": [
+      "20261116T192404-two-slit-particles"
+     ]
+    },
+    {
+     "id": "double-slit",
+     "title": "Double-slit experiment",
+     "level": "partial",
+     "guides": [
+      "20261116T192404-two-slit-particles"
+     ]
+    },
+    {
+     "id": "superposition",
+     "title": "Quantum superposition",
+     "level": "partial",
+     "guides": []
+    },
+    {
+     "id": "measurement",
+     "title": "Wave function collapse and measurement",
+     "level": "partial",
+     "guides": []
+    },
+    {
+     "id": "entanglement",
+     "title": "Quantum entanglement",
+     "level": "good",
+     "guides": []
+    },
+    {
+     "id": "no-signalling",
+     "title": "Why entanglement can’t send signals",
+     "level": "good",
+     "guides": []
+    },
+    {
+     "id": "uncertainty",
+     "title": "Heisenberg uncertainty principle",
+     "level": "partial",
+     "guides": [
+      "20261027T163007-b6176074"
+     ]
+    },
+    {
+     "id": "amplitudes",
+     "title": "Quantum probability amplitudes",
+     "level": "new",
+     "guides": []
+    },
+    {
+     "id": "bell",
+     "title": "Bell’s theorem",
+     "level": "new",
+     "guides": []
+    },
+    {
+     "id": "decoherence",
+     "title": "Decoherence",
+     "level": "new",
+     "guides": []
+    },
+    {
+     "id": "interpretations",
+     "title": "Interpretations of quantum mechanics",
+     "level": "new",
+     "guides": []
+    }
+   ]
+  },
+  {
+   "id": "gr",
+   "title": "General relativity",
+   "short": "Gravity",
+   "nodes": [
+    {
+     "id": "curvature",
+     "title": "Spacetime curvature",
+     "level": "partial",
+     "guides": [
+      "20261101T170216-curvature"
+     ]
+    },
+    {
+     "id": "geodesics",
+     "title": "Geodesics",
+     "level": "partial",
+     "guides": [
+      "20261101T170218-who-is-falling"
+     ]
+    },
+    {
+     "id": "grav-time",
+     "title": "Gravitational time dilation",
+     "level": "good",
+     "guides": [
+      "20261027T041411-61589ffe"
+     ]
+    },
+    {
+     "id": "lensing",
+     "title": "Gravitational lensing",
+     "level": "good",
+     "guides": [
+      "20261027T154449-550db489"
+     ]
+    },
+    {
+     "id": "horizons",
+     "title": "Event horizons",
+     "level": "partial",
+     "guides": [
+      "20261101T170214-river-black-hole",
+      "20261127T192316-holography"
+     ]
+    },
+    {
+     "id": "equivalence",
+     "title": "Equivalence principle",
+     "level": "new",
+     "guides": [
+      "20261101T170219-falling-lift",
+      "20261101T170218-who-is-falling"
+     ]
+    },
+    {
+     "id": "grav-waves",
+     "title": "Gravitational waves",
+     "level": "new",
+     "guides": []
+    },
+    {
+     "id": "matter-curvature",
+     "title": "How matter and energy curve spacetime",
+     "level": "new",
+     "guides": []
+    }
+   ]
+  },
+  {
+   "id": "cosmo",
+   "title": "Cosmology and astrophysics",
+   "short": "Cosmos",
+   "nodes": [
+    {
+     "id": "expansion",
+     "title": "Expansion of the universe",
+     "level": "good",
+     "guides": [
+      "20261124T084818-expansion"
+     ]
+    },
+    {
+     "id": "no-centre",
+     "title": "No centre to the expansion",
+     "level": "good",
+     "guides": [
+      "20261124T084818-expansion"
+     ]
+    },
+    {
+     "id": "lookback",
+     "title": "Light travel time and looking into the past",
+     "level": "good",
+     "guides": [
+      "20261101T172324-12e71822"
+     ]
+    },
+    {
+     "id": "redshift",
+     "title": "Cosmological redshift",
+     "level": "partial",
+     "guides": [
+      "20261124T084818-expansion"
+     ]
+    },
+    {
+     "id": "cmb",
+     "title": "Cosmic microwave background",
+     "level": "partial",
+     "guides": [
+      "20261124T084818-expansion"
+     ]
+    },
+    {
+     "id": "early-entropy",
+     "title": "Early universe entropy",
+     "level": "partial",
+     "guides": []
+    },
+    {
+     "id": "black-holes",
+     "title": "Black holes",
+     "level": "partial",
+     "guides": [
+      "20261101T170214-river-black-hole",
+      "20261127T192316-holography"
+     ]
+    },
+    {
+     "id": "bound-systems",
+     "title": "Why bound systems don’t expand with the universe",
+     "level": "gap",
+     "guides": []
+    },
+    {
+     "id": "stars",
+     "title": "Stellar evolution",
+     "level": "new",
+     "guides": []
+    },
+    {
+     "id": "dark-matter",
+     "title": "Dark matter",
+     "level": "new",
+     "guides": []
+    },
+    {
+     "id": "dark-energy",
+     "title": "Dark energy",
+     "level": "new",
+     "guides": []
+    },
+    {
+     "id": "inflation",
+     "title": "Cosmic inflation",
+     "level": "new",
+     "guides": []
+    },
+    {
+     "id": "cosmo-horizons",
+     "title": "Cosmological horizons",
+     "level": "new",
+     "guides": []
+    },
+    {
+     "id": "structure",
+     "title": "Structure formation",
+     "level": "new",
+     "guides": []
+    },
+    {
+     "id": "fate",
+     "title": "Ultimate fate of the universe",
+     "level": "new",
+     "guides": []
+    }
+   ]
+  }
+ ],
+ "priorities": [
+  "atoms",
+  "nucleons",
+  "quarks",
+  "fields",
+  "field-signals",
+  "em-interactions",
+  "charge",
+  "nuclear-forces",
+  "em-waves",
+  "em-sources",
+  "photon-energy",
+  "energy",
+  "momentum",
+  "heat",
+  "entropy",
+  "stat-mech",
+  "probability",
+  "amplitudes",
+  "superposition",
+  "double-slit",
+  "qft",
+  "standard-model",
+  "mass-energy",
+  "matter-curvature",
+  "intervals",
+  "bound-systems"
+ ],
+ "mix_every": 5,
+ "picks": [],
+ "watched": [],
+ "journal": [],
+ "next": {
+  "kind": "gap",
+  "concept": "atoms",
+  "title": "Atomic structure",
+  "branch": "matter",
+  "reason": "Priority 1 in the owner's learning profile, with no guide yet."
+ }
+}

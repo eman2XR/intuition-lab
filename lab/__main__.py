@@ -13,8 +13,8 @@ from .topics import TOPICS
 
 def main():
     parser=argparse.ArgumentParser(description='Intuition Lab: visual research and review')
-    parser.add_argument('command',choices=['run','check','daily','schedule','export','push','approve-engine','archive','unarchive','feature','checkin','poster','talks'])
-    parser.add_argument('push_args',nargs='*',metavar='push-arg',help="For push: keys | inbox-keys | inbox | add '<code>' | test | announce <guide-id>. For approve-engine: the candidate branch name. For archive/unarchive: a published guide id.")
+    parser.add_argument('command',choices=['run','check','daily','schedule','export','push','approve-engine','archive','unarchive','feature','checkin','poster','talks','tree'])
+    parser.add_argument('push_args',nargs='*',metavar='push-arg',help="For push: keys | inbox-keys | inbox | add '<code>' | test | announce <guide-id>. For approve-engine: the candidate branch name. For archive/unarchive: a published guide id. For tree: next | cover <guide-id> [idea ...] | set <idea> <level> '<evidence>' | sync.")
     parser.add_argument('--run-dir',help='For export: folder of an accepted run, e.g. from a batch snapshot.')
     parser.add_argument('--provider',choices=['codex','claude','openai','fixture'],default=os.environ.get('COUNCIL_PROVIDER','codex'))
     parser.add_argument('--model',help='Optional CLI model override; required for the direct OpenAI API.')
@@ -27,7 +27,7 @@ def main():
     parser.add_argument('--topic',choices=list(TOPICS),default='light-bending')
     parser.add_argument('--question',help='Optional question for a single run; defaults to the topic question.')
     args=parser.parse_args()
-    if args.push_args and args.command not in ('push','approve-engine','archive','unarchive','feature','checkin','poster'):
+    if args.push_args and args.command not in ('push','approve-engine','archive','unarchive','feature','checkin','poster','tree'):
         parser.error('unexpected arguments: '+' '.join(args.push_args))
     if not 1<=args.rounds<=4:
         parser.error('--rounds must be 1–4')
@@ -109,6 +109,27 @@ def main():
         from .talks import collect, summary
         talks=collect()
         print('\n\n'.join(summary(t) for t in talks) if talks else 'No open talk conversations.')
+        return
+    if args.command=='tree':
+        # The owner's learning tree (web/learning.json): what to investigate next, which ideas a guide teaches, the
+        # owner's demonstrated understanding, and guides watched on their devices.
+        from . import learning
+        doc=learning.load(ROOT); a=args.push_args
+        try:
+            if not a or a==['next']:
+                if a: learning.save(doc,ROOT)
+                print(learning.status(doc) if not a else json.dumps(learning.next_pick(doc),ensure_ascii=False))
+            elif a[0]=='cover' and len(a)>=2:
+                learning.save(learning.cover(doc,a[1],a[2:],ROOT),ROOT);print(learning.status(doc))
+            elif a[0]=='set' and len(a)>=4:
+                learning.save(learning.assess(doc,a[1],a[2],' '.join(a[3:])),ROOT);print(learning.status(doc))
+            elif a==['sync']:
+                added=learning.sync(doc,root=ROOT);learning.save(doc,ROOT)
+                print(f"Recorded {len(added)} watched guide{'' if len(added)==1 else 's'}."+(' '+', '.join(w['guide'] for w in added) if added else ''))
+            else:
+                parser.error("tree takes: next | cover <guide-id> [idea ...] | set <idea> <level> '<evidence>' | sync")
+        except ValueError as error:
+            parser.exit(2,f'Learning tree: {error}\n')
         return
     if args.command=='checkin':
         # A daily run done by hand in a session (the session loop) records its one-line outcome on the site's lab panel,

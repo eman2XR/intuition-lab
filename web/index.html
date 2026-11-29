@@ -21,7 +21,7 @@
 <body>
 <header class="top" id="top">
  <a class="brand" href="./"><svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="16" fill="none" stroke="currentColor" stroke-width="2.2"/><path class="wave" d="M5 20c4-9 8-9 11 0s7 9 11 0 6-6 8-3" fill="none" stroke-width="2.6" stroke-linecap="round"/></svg><span class="wordmark">Intuition Lab</span></a>
- <nav class="top-links" aria-label="Main navigation"><button id="proposals-open" class="text-btn" type="button" hidden>Proposals<span id="proposals-count" class="count"></span></button></nav>
+ <nav class="top-links" aria-label="Main navigation"><a id="tree-open" class="text-btn" href="./?view=tree">Learning tree</a></nav>
 </header>
 <div id="readbar" class="readbar" inert><a href="./" aria-label="Intuition Lab"><svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="16" fill="none" stroke="currentColor" stroke-width="2.2"/><path class="wave" d="M5 20c4-9 8-9 11 0s7 9 11 0 6-6 8-3" fill="none" stroke-width="2.6" stroke-linecap="round"/></svg></a><span id="readbar-title" aria-hidden="true"></span><i id="read-progress"></i></div>
 
@@ -132,18 +132,29 @@
   </div>
  </details>
 
+ <section id="tree" class="tree-page" aria-labelledby="tree-title">
+  <header class="tree-head">
+   <h1 id="tree-title">Your learning tree</h1>
+   <p id="tree-goal" class="dek"></p>
+   <p id="tree-stats" class="tree-stats"></p>
+  </header>
+  <figure id="tree-figure" class="tree-figure"><svg id="tree-svg" role="img" aria-label="A tree of ideas: mathematics in the roots, the fields of physics as branches, each idea a leaf that fills in as it is learnt. The same ideas are listed below."></svg><div id="tree-tip" class="tree-tip" role="tooltip" hidden></div></figure>
+  <div class="tree-under">
+   <div id="tree-next" class="tree-next"></div>
+   <div id="tree-legend" class="tree-legend"></div>
+  </div>
+  <div id="tree-branches" class="tree-branches"></div>
+  <p id="tree-sync" class="fine tree-sync"></p>
+ </section>
+
  <section id="more" class="more" aria-labelledby="more-title">
   <div class="section-head"><h2 id="more-title">More investigations</h2><a href="./" class="muted">All investigations</a></div>
   <div id="more-list" class="thumbs"></div>
  </section>
 </main>
 
-<dialog id="proposals" class="sheet" aria-labelledby="proposals-title">
- <div class="sheet-head"><div><h2 id="proposals-title">Proposals</h2><p class="muted">Ideas from the lab's daily project review. Approve the ones you want built. Nothing changes until you do.</p></div><button id="proposals-close" class="round quiet" type="button" aria-label="Close">×</button></div>
- <div id="proposals-list" class="proposals"></div>
-</dialog>
 <footer><span class="wordmark small">Intuition Lab</span><nav class="foot-links"><a href="./">Investigations</a><button id="notify-open" type="button" hidden>Notify me of new guides</button><button id="settings-open" type="button">Settings</button></nav><span>Curiosity first. Evidence always.</span></footer>
 <div id="notify-panel" class="notify-panel" hidden><p id="notify-msg"></p><a id="notify-github" class="pill" target="_blank" rel="noopener noreferrer" hidden>Open GitHub to finish</a><div id="notify-share"><textarea id="notify-code" rows="3" readonly aria-label="Notification code"></textarea><button id="notify-copy" class="pill" type="button">Copy</button></div></div>
-<script src="physics.js?v=dev"></script><script src="blackhole.js?v=dev"></script><script src="scene.js?v=dev"></script><script src="talk.js?v=dev"></script><script src="app.js?v=dev"></script>
+<script src="physics.js?v=dev"></script><script src="blackhole.js?v=dev"></script><script src="scene.js?v=dev"></script><script src="talk.js?v=dev"></script><script src="tree.js?v=dev"></script><script src="app.js?v=dev"></script>
 </body>
 </html>
