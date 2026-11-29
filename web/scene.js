@@ -4031,27 +4031,34 @@ function drawQFT(ctx,w,h,spec,st){
 // density around a tiny nucleus, on a light stage: the pull and the jiggle that set an atom's size, the rule that no two
 // electrons share a cloud shape, the push that rule makes, the colours atoms give off, and what holds up dead stars.
 const ATOM_INK={cloud:'109,40,217',core:'#b4532a',ink:'#3b2f55',dot:'#4c1d95'};
-// A soft electron cloud: a glow fading out from the centre, with a faint rim of density.
+// A soft electron cloud: a glow fading out from the centre.
 function atomCloud(ctx,x,y,r,{col=ATOM_INK.cloud,a=1,squash=1,rot=0}={}){
  if(r<=0||a<=0)return;ctx.save();ctx.translate(x,y);ctx.rotate(rot);ctx.scale(1,squash);
  const g=ctx.createRadialGradient(0,0,0,0,0,r);g.addColorStop(0,`rgba(${col},${.5*a})`);g.addColorStop(.45,`rgba(${col},${.3*a})`);g.addColorStop(.8,`rgba(${col},${.1*a})`);g.addColorStop(1,`rgba(${col},0)`);
  ctx.fillStyle=g;ctx.beginPath();ctx.arc(0,0,r,0,TAU);ctx.fill();ctx.restore();
 }
-// A shell as a soft glowing band round a nucleus: brightest at radius r, fading over wd either side (a region, not a path).
-function atomBand(ctx,x,y,r,wd,a=1,col=ATOM_INK.cloud){
- if(a<=0||r<=0)return;const g=ctx.createRadialGradient(x,y,Math.max(0,r-wd),x,y,r+wd);g.addColorStop(0,`rgba(${col},0)`);g.addColorStop(.5,`rgba(${col},${.3*a})`);g.addColorStop(1,`rgba(${col},0)`);
- ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,r+wd,0,TAU);ctx.fill();
-}
+// The electron's wave inside its cloud, as a wavy loop standing in place: always the same number of wiggles, so a
+// smaller cloud holds a shorter wave and its wiggles crowd together.
+function atomRipples(ctx,x,y,r,a=1,n=9,ph=0){if(r<=0||a<=0)return;ctx.save();ctx.strokeStyle=`rgba(76,29,149,${.5*a})`;ctx.lineWidth=1.6;ctx.beginPath();
+ for(let i=0;i<=180;i++){const q=i/180*TAU, rr=r*.62+r*.07*Math.sin(n*q)*Math.cos(ph);i?ctx.lineTo(x+Math.cos(q)*rr,y+Math.sin(q)*rr):ctx.moveTo(x+Math.cos(q)*rr,y+Math.sin(q)*rr);}ctx.closePath();ctx.stroke();ctx.restore();}
+// A wavy loop round an ellipse: the extra electrons' squeezed wave in the overlap of two pressed atoms.
+function atomLoop(ctx,x,y,rx,ry,n,amp,col,ph=0){ctx.save();ctx.strokeStyle=col;ctx.lineWidth=1.8;ctx.beginPath();
+ for(let i=0;i<=240;i++){const q=i/240*TAU, k=1+amp*Math.sin(n*q)*Math.cos(ph);i?ctx.lineTo(x+Math.cos(q)*rx*k,y+Math.sin(q)*ry*k):ctx.moveTo(x+Math.cos(q)*rx*k,y+Math.sin(q)*ry*k);}ctx.closePath();ctx.stroke();ctx.restore();}
+// A nucleus with its charge shown: a small pale disc with n plus signs.
+function atomNucleus(ctx,x,y,ss,n=2,a=1){if(a<=0)return;ctx.save();ctx.globalAlpha=a;ctx.fillStyle='rgba(250,226,205,1)';ctx.strokeStyle='rgba(180,83,42,1)';ctx.lineWidth=1.4;ctx.beginPath();ctx.arc(x,y,ss*1.25,0,TAU);ctx.fill();ctx.stroke();ctx.restore();
+ for(let i=0;i<n;i++)atomSign(ctx,x+(i-(n-1)/2)*ss*1.1,y,true,ss*.7,'rgba(160,62,24,.95)',a);}
 function atomCore(ctx,x,y,s=3,a=1){ctx.save();ctx.globalAlpha=a;ctx.fillStyle=ATOM_INK.core;ctx.beginPath();ctx.arc(x,y,s,0,TAU);ctx.fill();ctx.restore();}
 function atomDot(ctx,x,y,s=3.8,a=1,col=ATOM_INK.dot){ctx.save();ctx.globalAlpha=a;ctx.fillStyle=col;ctx.beginPath();ctx.arc(x,y,s,0,TAU);ctx.fill();ctx.restore();}
 function atomArrow(ctx,x0,y0,x1,y1,col,lw=2.2){const a=Math.atan2(y1-y0,x1-x0);ctx.save();ctx.strokeStyle=col;ctx.fillStyle=col;ctx.lineWidth=lw;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(x0,y0);ctx.lineTo(x1,y1);ctx.stroke();
  ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x1-Math.cos(a-.45)*9,y1-Math.sin(a-.45)*9);ctx.lineTo(x1-Math.cos(a+.45)*9,y1-Math.sin(a+.45)*9);ctx.closePath();ctx.fill();ctx.restore();}
+// A charge sign drawn as two short strokes: '+' for the nucleus, '-' for electrons.
+function atomSign(ctx,x,y,plus,s,col,a=1){if(a<=0)return;ctx.save();ctx.globalAlpha=a;ctx.strokeStyle=col;ctx.lineWidth=Math.max(1.6,s*.28);ctx.lineCap='round';ctx.beginPath();ctx.moveTo(x-s/2,y);ctx.lineTo(x+s/2,y);if(plus){ctx.moveTo(x,y-s/2);ctx.lineTo(x,y+s/2);}ctx.stroke();ctx.restore();}
 // A right hand seen from the back, fingers up and palm flat on a wall: (x, y) is the palm's centre, s its scale, and the
 // arm runs down to y0 (below the stage). Each part is painted twice, a little wider in a darker tone first, for an edge.
 function atomHand(ctx,x,y,s,y0){
  const fingers=[[-20,44],[-6.5,52],[7,48],[20,38]];
  const parts=grow=>{ctx.lineCap='round';
-  ctx.lineWidth=44*s+grow;ctx.beginPath();ctx.moveTo(x-2*s,y+20*s);ctx.lineTo(x-16*s,y0);ctx.stroke();
+  ctx.lineWidth=48*s+grow;ctx.beginPath();ctx.moveTo(x,y+20*s);ctx.lineTo(x-14*s,y0);ctx.stroke();
   for(const [dx,len] of fingers){ctx.lineWidth=12.5*s+grow;ctx.beginPath();ctx.moveTo(x+dx*s,y-16*s);ctx.lineTo(x+dx*1.12*s,y-(16+len)*s);ctx.stroke();}
   ctx.lineWidth=14*s+grow;ctx.beginPath();ctx.moveTo(x-19*s,y-2*s);ctx.lineTo(x-44*s,y-27*s);ctx.stroke();
   ctx.beginPath();ctx.ellipse(x,y,26*s+grow/2,30*s+grow/2,0,0,TAU);ctx.fill();};
@@ -4062,167 +4069,134 @@ function atomHand(ctx,x,y,s,y0){
 }
 function drawAtoms(ctx,w,h,spec,st){
  const still=!!st.live&&!st.touched&&st.since!==undefined;
- if(still||st.live){const c=st.chapters?.at(-1);st={...st,live:false,stage:(st.chapters?.length||9)-1,since:c?c.end-c.start:14};}
+ if(still||st.live){const c=st.chapters?.at(-1);st={...st,live:false,stage:(st.chapters?.length||5)-1,since:c?c.end-c.start:14};}
  const small=w<520, labels=st.labels, size=small?11:13;
- const preview=st.since===undefined, last=(st.chapters?.length||9)-1, stage=preview?0:Math.min(st.stage,last), since=preview?4:Math.max(0,st.since);
+ const preview=st.since===undefined, last=(st.chapters?.length||5)-1, stage=preview?0:Math.min(st.stage,last), since=preview?4:Math.max(0,st.since);
  const ch=st.chapters?.[stage], at=i=>ch?.lines?.[i]?ch.lines[i].start-ch.start:1+4.5*i, t=since;
  const T=themeOf(spec), bg=ctx.createLinearGradient(0,0,0,h);bg.addColorStop(0,T.top);bg.addColorStop(1,T.bottom);ctx.fillStyle=bg;ctx.fillRect(0,0,w,h);
  const words=[], half=s=>{ctx.font=`700 ${size}px ${FONT}`;return ctx.measureText(s).width/2+8;},
   tag=(s,x,y,color='rgba(40,32,22,.88)')=>{if(!labels||!s)return;const hw=half(s);pill(ctx,s,clamp(x,hw,w-hw),clamp(y,size+12,h-size-4),{align:'center',size,weight:700,color});};
  const cx=w/2, cy=h*.5, R=Math.min(w,h)*.3, P=Physics, ink=ATOM_INK.ink, PULL='rgba(180,83,42,.88)', JIG='rgba(109,40,217,.85)';
- const pic=['wall','guess','balance','shells','push','collapse','colours','stars','open'][stage]||'open';
- // The poster: two atoms pressed together, their clouds squashed against each other with a bright seam where they meet.
+ // An energy meter along the bottom: an outlined track that fills, named on its left.
+ const meter=(lab,v,a=1)=>{if(a<=0)return;const mx0=cx-w*.06, mx1=cx+w*.24, my=h-22;ctx.save();ctx.globalAlpha=a;ctx.fillStyle=PULL;ctx.fillRect(mx0,my-4,(mx1-mx0)*clamp(v),8);ctx.strokeStyle='rgba(59,47,85,.5)';ctx.lineWidth=1.2;ctx.strokeRect(mx0,my-4,mx1-mx0,8);ctx.restore();if(a>.5)words.push([lab,mx0-half(lab)-4,my]);};
+ const pic=['wall','neutral','squeeze','push','room'][stage]||'room';
+ // The poster: two atoms pressed together, a bright seam of squeezed waves where they meet.
  if(preview){const r=Math.min(w,h)*.34;atomCloud(ctx,w*.33,h*.52,r,{a:1.1});atomCloud(ctx,w*.67,h*.52,r,{a:1.1});
   ctx.save();ctx.translate(w*.5,h*.52);ctx.scale(1,h*.36/14);const g=ctx.createRadialGradient(0,0,0,0,0,14);g.addColorStop(0,'rgba(255,240,220,.9)');g.addColorStop(1,'rgba(255,240,220,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(0,0,14,0,TAU);ctx.fill();ctx.restore();
   atomCore(ctx,w*.33,h*.52,3.5);atomCore(ctx,w*.67,h*.52,3.5);return;}
  if(pic==='wall'){
-  // A hand pressed flat on a brick wall (first line); the view zooms into the wall, whose atoms are faint clouds round
-  // tiny nuclei (second); one atom, with a bracket for its width in nuclei (third).
-  const z=smooth((t-at(1)-.3)/.9), one=smooth((t-at(2)+.5)/.9);
+  // A hand pressed flat on a brick wall (first line); the view zooms into the wall, a field of faint clouds round tiny
+  // nuclei, and settles on one atom: a tiny nucleus in a wide, faint cloud of electrons (second and third).
+  const z=smooth((t-at(1)+.3)/.9), one=smooth((t-at(1)-1.4)/.9);
   const ww=w*.56, wx=(w-ww)/2, wy=h*.08, wh=h*.84, s=Math.min(w,h)*.0042;
-  if(z<1){ctx.save();ctx.globalAlpha=1-z;ctx.fillStyle='#ddd2ea';ctx.fillRect(wx,wy,ww,wh);ctx.strokeStyle='rgba(59,47,85,.22)';ctx.lineWidth=1;const bh=wh/10;
+  if(z<1){ctx.save();ctx.globalAlpha=1-smooth(z*1.8);ctx.fillStyle='#ddd2ea';ctx.fillRect(wx,wy,ww,wh);ctx.strokeStyle='rgba(59,47,85,.22)';ctx.lineWidth=1;const bh=wh/10;
    for(let r=0;r<=10;r++){const y=wy+r*bh;ctx.beginPath();ctx.moveTo(wx,y);ctx.lineTo(wx+ww,y);ctx.stroke();if(r<10)for(let x=wx+(r%2?ww/8:0);x<wx+ww;x+=ww/4){ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x,y+bh);ctx.stroke();}}
-   ctx.restore();if(t<at(1)-.3)words.push(['a wall',wx+ww/2,wy+22]);}
-  if(z>0&&one<1){const n=small?5:7, g1=Math.min(w/n,h/3.4), g0=ww/(n+1), g=g0+(g1-g0)*z, lx=wx+ww/2+(cx-wx-ww/2)*z, ly=h*.5;
-   const zc=smooth((z-.4)/.6);ctx.save();ctx.globalAlpha=smooth(z*2.5)*(1-one);ctx.beginPath();ctx.rect(wx*(1-zc),wy*(1-zc),ww+(w-ww)*zc,wh+(h-wh)*zc);ctx.clip();
-   const ca=smooth((z-.35)/.5);for(let i=-1;i<=n;i++)for(let j=-1;j<=4;j++){const x=lx+(i-(n-1)/2)*g, y=ly+(j-1.5)*g;atomCloud(ctx,x,y,g*.6,{a:.8});atomCore(ctx,x,y,1.4,ca);}ctx.restore();
-   if(z>.3&&t<at(2)-.5)words.push(['atoms in the wall',cx,h*.12]);}
-  // The hand stays in front of the wall's atoms as it fades.
-  if(z<1){ctx.save();ctx.globalAlpha=1-smooth(z*1.6);atomHand(ctx,cx-w*.04,h*.56,s,h+40);ctx.restore();}
-  if(one>0){const rc=R*1.1;ctx.save();ctx.globalAlpha=one;atomCloud(ctx,cx,cy,rc,{a:.5});atomCore(ctx,cx,cy,1.6);
-   ctx.strokeStyle='rgba(59,47,85,.5)';ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(cx+6,cy-6);ctx.lineTo(cx+R*.5,cy-R*.55);ctx.stroke();
-   const by=cy+rc+8;ctx.strokeStyle='rgba(59,47,85,.6)';ctx.beginPath();ctx.moveTo(cx-rc,by);ctx.lineTo(cx+rc,by);ctx.moveTo(cx-rc,by-5);ctx.lineTo(cx-rc,by+5);ctx.moveTo(cx+rc,by-5);ctx.lineTo(cx+rc,by+5);ctx.stroke();ctx.restore();
-   words.push(['nucleus',cx+R*.55,cy-R*.62]);if(t>at(2)+.4)words.push(['atom: 60,000 nuclei wide',cx,by+size+8]);}
+   ctx.restore();if(t<at(1)-.3)words.push(['a wall',cx,wy+22]);}
+  if(z>0&&one<1){const n=small?5:7, g1=Math.min(w/n,h/3.4), g0=ww/(n+1), g=g0+(g1-g0)*z, zc=smooth((z-.4)/.6), ca=smooth((z-.35)/.5);
+   ctx.save();ctx.globalAlpha=smooth((z-.25)*2.5)*(1-one);
+   for(let i=-1;i<=n;i++)for(let j=-1;j<=4;j++){const x=cx+(i-(n-1)/2)*g, y=h*.5+(j-1.5)*g;atomCloud(ctx,x,y,g*.6,{a:.8});atomCore(ctx,x,y,1.4,ca);}ctx.restore();
+   if(z>.3&&one<.3)words.push(['atoms in the wall',cx,h*.5-g]);}
+  if(z<.4){ctx.save();ctx.globalAlpha=1-smooth(z*3);atomHand(ctx,cx-w*.04,h*.56,s,h+40);ctx.restore();}
+  if(one>0){const rc=R*1.15;ctx.save();ctx.globalAlpha=one;atomCloud(ctx,cx,cy,rc,{a:.28});atomCore(ctx,cx,cy,1.8);ctx.strokeStyle='rgba(180,83,42,.5)';ctx.lineWidth=1;ctx.beginPath();ctx.arc(cx,cy,4.5,0,TAU);ctx.stroke();ctx.restore();
+   if(one>.5){ctx.save();ctx.strokeStyle='rgba(59,47,85,.5)';ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(cx+5,cy-5);ctx.lineTo(cx+R*.5,cy-R*.55);ctx.stroke();ctx.restore();
+    words.push(['nucleus',cx+R*.55,cy-R*.62]);words.push(['a cloud of electrons',cx,cy+rc*.88]);}}
  }
- else if(pic==='guess'){
-  // The single atom from before (first line); the guess, two hard balls that touch and bounce apart (second); they
-  // soften into clouds, a faint outline of the old guess left behind (third).
-  const show=smooth((t-at(1)+1)/.7), soft=smooth((t-at(2)+.3)/1.4), r=Math.min(R*.55,w*.16), rb=r*.7, bounce=Math.abs(Math.sin(t*1.8))*(1-soft), sep=(2*rb+R*.5*bounce)*(1-soft)+2*r*soft;
-  if(show<1){atomCloud(ctx,cx,cy,R*1.1,{a:.5*(1-show)});atomCore(ctx,cx,cy,1.6,1-show);}
-  for(const s of [-1,1]){const x=cx+s*sep/2;
-   if(soft>0){atomCloud(ctx,x,cy,r*1.05,{a:soft});atomCore(ctx,x,cy,2,soft);}
-   // The hard ball, fading out as the cloud takes its place.
-   if(soft<1){ctx.save();ctx.globalAlpha=show*(1-soft);const g=ctx.createRadialGradient(x-rb*.3,cy-rb*.3,rb*.1,x,cy,rb);g.addColorStop(0,'#cbbcf0');g.addColorStop(1,'#6d4fb3');ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,cy,rb,0,TAU);ctx.fill();
-   ctx.strokeStyle='rgba(59,47,85,.6)';ctx.lineWidth=1.2;ctx.stroke();ctx.restore();}}
-  if(show>.5&&soft<.5)words.push(['the guess: hard balls',cx,cy-r-R*.45]);
-  if(soft>.5)words.push(['not balls: clouds',cx,cy-r-R*.45]);
+ else if(pic==='neutral'){
+  // Two atoms drifting toward each other. Each holds two electrons (minus signs in its cloud, first line) and a nucleus
+  // carrying two plus charges (a small disc with two plus signs, second): overall neutral, so nothing pushes them apart
+  // as they come close (third). The same two-electron atom is the full atom pressed in the push chapter.
+  const Rn=Math.min(R*.62,w*.17), sep0=Rn*3.6, sep1=Rn*1.85, drift=smooth((t-at(0))/Math.max(3,at(2)-at(0)+2.5)), sep=sep0+(sep1-sep0)*drift;
+  const mi=smooth((t-at(0)-.3)/.6), pl=smooth((t-at(1)+.2)/.6), ss=Math.max(8,Math.min(11,Rn*.11));
+  for(const s of [-1,1]){const x=cx+s*sep/2;atomCloud(ctx,x,cy,Rn,{a:.85});
+   for(const sy of [-1,1]){const ey=cy+sy*Rn*.55;atomDot(ctx,x,ey,ss*.55,mi);atomSign(ctx,x,ey,false,ss*.55,'rgba(255,255,255,.95)',mi);}
+   ctx.save();ctx.fillStyle=`rgba(250,226,205,${.4+.6*pl})`;ctx.strokeStyle=`rgba(180,83,42,${.35+.65*pl})`;ctx.lineWidth=1.4;ctx.beginPath();ctx.arc(x,cy,ss*1.25,0,TAU);ctx.fill();ctx.stroke();ctx.restore();
+   if(pl<1)atomCore(ctx,x,cy,3,1-pl);
+   for(const o of [-1,1])atomSign(ctx,x+o*ss*.55,cy,true,ss*.7,'rgba(160,62,24,.95)',pl);
+   if(pl>.5)words.push(['neutral',x,cy+Rn+16]);}
+  const top=cy-Rn-22;
+  if(t>at(2)-.2)words.push(['what stops them?',cx,top]);else if(pl>.5)words.push(['two plus, two minus',cx,top]);else if(mi>.5)words.push(['electrons: negative',cx,top]);
  }
- else if(pic==='balance'){
-  // The cloud breathes: squeezed smaller its jiggle quickens (arrows out grow), let out the pull wins (arrows in); it
-  // settles at the size where the two balance (Physics.atomEnergy's minimum). Colour-matched words key the arrows.
-  const settle=smooth((t-at(2)+.3)/1.6), osc=Math.sin(t*1.4)*(1-settle), rr=R*(.95+.33*osc), r0=R*.95;
-  atomCloud(ctx,cx,cy,rr,{a:1});atomCore(ctx,cx,cy,3);
-  if(t>at(0)+.3){const pull=1-.6*Math.max(0,-osc), jig=.6+Math.max(0,-osc)*1.4;
-   for(let k=0;k<6;k++){const a=k/6*TAU+.3;
-    atomArrow(ctx,cx+Math.cos(a)*rr*.95,cy+Math.sin(a)*rr*.95,cx+Math.cos(a)*rr*(.95-.22*pull),cy+Math.sin(a)*rr*(.95-.22*pull),PULL);
-    if(t>at(1)-.3)atomArrow(ctx,cx+Math.cos(a+.26)*rr*.62,cy+Math.sin(a+.26)*rr*.62,cx+Math.cos(a+.26)*rr*(.62+.22*jig),cy+Math.sin(a+.26)*rr*(.62+.22*jig),JIG);}}
-  const key=(s,a,c)=>{const x=cx+Math.cos(a)*rr*1.08, y=cy+Math.sin(a)*rr*1.08;words.push([s,x+Math.sign(Math.cos(a))*half(s),y,c]);};
-  if(t>at(0)+.3){if(settle<.6)words.push(['pull of the nucleus',cx,cy-R*1.4,'rgba(150,62,24,.95)']);else key('pull',.3,'rgba(150,62,24,.95)');}
-  if(t>at(1)-.3){if(settle<.6)words.push(['jiggle: squeezed, it speeds up',cx,cy+R*1.4,'rgba(86,28,170,.95)']);else key('jiggle',Math.PI+.3+.26,'rgba(86,28,170,.95)');}
-  if(settle>.6){ctx.save();ctx.strokeStyle='rgba(59,47,85,.55)';ctx.setLineDash([4,4]);ctx.beginPath();ctx.arc(cx,cy,r0,0,TAU);ctx.stroke();ctx.restore();
-   const s='balanced here';words.push([s,Math.min(w-half(s),cx+r0*.75+half(s)),cy-r0*.75-10]);}
- }
- else if(pic==='shells'){
-  // Electrons arrive one by one, in pairs, each pair in one cloud shape. The first shell's one shape is a soft ball round
-  // the nucleus; the second shell's four are a ball-like band and three soft lobes. The band fills first, then the
-  // lobes take one electron each before pairing, as real atoms fill, up to neon's 2 and 8 (Physics.atomShells).
-  const t1=at(1), t2=at(2), n=t<.4?0:t<at(0)+1.8?1:t<t1+.3?2:t<t2+.2?3:Math.min(10,4+Math.floor((t-t2-.2)/.4));
-  const sh=P.atomShells(n), c1=sh[0]||0, c2=sh[1]||0, r2=R*.82, gap=small?5:6, lobes=[0,Math.PI/2,Math.PI];
-  const names=['','hydrogen','helium','lithium','beryllium','boron','carbon','nitrogen','oxygen','fluorine','neon'];
-  // In the second shell: which shape (0 the band, 1-3 the lobes) each electron sits in, and whether it is the second there.
-  const seat=k=>k<2?[0,k]:k<5?[k-1,0]:[k-4,1];
-  const used=new Set();for(let k=0;k<c2;k++)used.add(seat(k)[0]);
-  if(n)atomCloud(ctx,cx,cy,R*.42,{a:.45+.55*c1/2});
-  if(c2){atomBand(ctx,cx,cy,r2,R*.15,used.has(0)?1.5:.4);if(used.has(0))atomCloud(ctx,cx+Math.cos(-Math.PI/4)*r2,cy+Math.sin(-Math.PI/4)*r2,R*.15,{a:.8});
-   for(let p=1;p<=3;p++){const a=lobes[p-1];if(used.has(p))atomCloud(ctx,cx+Math.cos(a)*r2,cy+Math.sin(a)*r2,R*.27,{a:1.1,squash:.6,rot:a});}}
-  atomCore(ctx,cx,cy,3.5);
-  for(let k=0;k<c1;k++)atomDot(ctx,cx+(k?1:-1)*R*.2,cy);
-  for(let k=0;k<c2;k++){const [p,m]=seat(k), a=p?lobes[p-1]:-Math.PI/4, x=cx+Math.cos(a)*r2, y=cy+Math.sin(a)*r2, tx=-Math.sin(a), ty=Math.cos(a), o=m?gap:-gap;atomDot(ctx,x+tx*o,y+ty*o);}
-  if(n)words.push([`${names[n]}: ${sh.join(', ')}`,cx,cy+R*1.45]);
-  if(n>=2)words.push(['two at most',cx,cy-R*.42-6]);
-  if(t>t1+.3){const la=-2.3, lx=cx+Math.cos(la)*(r2+R*.55), ly=cy+Math.sin(la)*(r2+R*.55);
-   ctx.save();ctx.strokeStyle='rgba(59,47,85,.5)';ctx.lineWidth=1.1;ctx.beginPath();ctx.moveTo(cx+Math.cos(la)*(r2+R*.08),cy+Math.sin(la)*(r2+R*.08));ctx.lineTo(cx+Math.cos(la)*(r2+R*.4),cy+Math.sin(la)*(r2+R*.4));ctx.stroke();ctx.restore();
-   words.push(['a shell',lx,ly]);}
+ else if(pic==='squeeze'){
+  // First, a cloud squeezed from both sides: its wave's rings crowd and the energy meter rises (first line). Then a
+  // guitar string shortened by a fingertip vibrates faster (second). Last, the atom again:
+  // the nucleus pulls the cloud in, the squeezed wave pushes back, and it settles at one size (third).
+  const toB=smooth((t-at(1)+.3)/.6), toC=smooth((t-at(2)+.3)/.6), aA=1-toB, aB=toB*(1-toC), aC=toC;
+  const sA=smooth((t-at(0)-1.2)/2.4), rr=R*(1-.5*sA), eA=(P.atomJiggle(rr)/P.atomJiggle(R)-1)/3;
+  if(aA>0){ctx.save();ctx.globalAlpha=aA;if(sA>.05){ctx.save();ctx.strokeStyle='rgba(59,47,85,.35)';ctx.setLineDash([4,5]);ctx.lineWidth=1.1;ctx.beginPath();ctx.arc(cx,cy,R*.85,0,TAU);ctx.stroke();ctx.restore();}
+   atomCloud(ctx,cx,cy,rr,{a:1});atomRipples(ctx,cx,cy,rr,.8,9,t*3*R/rr);atomCore(ctx,cx,cy,3);
+   for(const s of [-1,1])atomArrow(ctx,cx+s*(rr*.85+R*.42),cy,cx+s*rr*.85,cy,ink,2.2);ctx.restore();
+   if(aA>.5&&sA>.3)words.push(['squeezed: a shorter wave',cx,cy-R*.85-18]);}
+  const x0=cx-Math.min(w*.32,R*1.6), x1=cx+Math.min(w*.32,R*1.6), sB=smooth((t-at(1)-.5)/2.4), xf=x1-(x1-x0)*.5*sB, L=xf-x0;
+  if(aB>0){ctx.save();ctx.globalAlpha=aB;ctx.fillStyle=ink;ctx.fillRect(x0-4,cy-14,6,28);ctx.fillRect(x1-2,cy-14,6,28);
+   const amp=R*.3*(L/(x1-x0)), om=7*(x1-x0)/L;
+   // The faint envelope of the swing, so a still frame shows the string vibrating.
+   ctx.save();ctx.fillStyle='rgba(59,47,85,.08)';ctx.beginPath();for(let x=x0;x<=xf;x+=2)ctx.lineTo(x,cy-amp*Math.sin(Math.PI*(x-x0)/L));for(let x=xf;x>=x0;x-=2)ctx.lineTo(x,cy+amp*Math.sin(Math.PI*(x-x0)/L));ctx.fill();ctx.restore();
+   ctx.strokeStyle=ink;ctx.lineWidth=2.6;ctx.beginPath();
+   for(let x=x0;x<=xf;x+=2){const y=cy+amp*Math.sin(Math.PI*(x-x0)/L)*Math.cos(om*t);x===x0?ctx.moveTo(x,y):ctx.lineTo(x,y);}ctx.lineTo(xf,cy);ctx.lineTo(x1,cy);ctx.stroke();
+   // A fingertip pressing the string from above: a short finger in skin tone with a nail.
+   const fx0=xf+R*.32, fy0=cy-R*.85, fy1=cy-13, fa=Math.atan2(fy1-fy0,xf-fx0);ctx.lineCap='round';ctx.strokeStyle='rgba(122,72,44,.62)';ctx.lineWidth=28;ctx.beginPath();ctx.moveTo(fx0,fy0);ctx.lineTo(xf,fy1);ctx.stroke();ctx.strokeStyle='#e9bb98';ctx.lineWidth=25;ctx.stroke();
+   const ux=Math.cos(fa), uy=Math.sin(fa), mx=fx0+(xf-fx0)*.45, my=fy0+(fy1-fy0)*.45;ctx.strokeStyle='rgba(122,72,44,.35)';ctx.lineWidth=1.1;ctx.beginPath();ctx.moveTo(mx-uy*7,my+ux*7);ctx.lineTo(mx+uy*7,my-ux*7);ctx.stroke();
+   ctx.fillStyle='rgba(255,236,226,.9)';ctx.strokeStyle='rgba(122,72,44,.4)';ctx.lineWidth=1;ctx.beginPath();ctx.ellipse(xf-ux*7,fy1-uy*7,5.5,7.5,fa-Math.PI/2,0,TAU);ctx.fill();ctx.stroke();ctx.restore();
+   if(aB>.5)words.push(['shorter string, faster jiggle',cx,cy-R*1.05]);}
+  meter('energy cost',eA,aA);
+  if(aC>0){const settle=smooth((t-at(2)-.2)/1.8), osc=Math.sin(t*1.4)*(1-settle), rc=R*(.95+.3*osc);
+   ctx.save();ctx.globalAlpha=aC;atomCloud(ctx,cx,cy,rc,{a:1});atomRipples(ctx,cx,cy,rc,.9,9,t*3);atomCore(ctx,cx,cy,3);
+   const pull=1-.6*Math.max(0,-osc), push=.6+Math.max(0,-osc)*1.4;
+   for(let k=0;k<6;k++){const a=k/6*TAU+.3, c=Math.cos(a), sn=Math.sin(a);
+    atomArrow(ctx,cx+c*rc*(.98+.08*pull),cy+sn*rc*(.98+.08*pull),cx+c*rc*.74,cy+sn*rc*.74,PULL);
+    atomArrow(ctx,cx+c*rc*.2,cy+sn*rc*.2,cx+c*rc*(.36+.14*push),cy+sn*rc*(.36+.14*push),JIG);}
+   ctx.restore();
+   if(aC>.5){const a1=.3+Math.PI, s1='pull of the nucleus', s2='squeezed wave pushes back';
+    words.push([s1,cx+Math.cos(a1)*R*1.3+Math.sign(Math.cos(a1))*half(s1),cy+Math.sin(a1)*R*1.3,'rgba(150,62,24,.95)']);const va=.3+TAU/6, vx=cx+Math.cos(va)*rc*.5, vy=cy+Math.sin(va)*rc*.5, ly=cy+R*1.32;ctx.save();ctx.strokeStyle='rgba(86,28,170,.55)';ctx.lineWidth=1.1;ctx.beginPath();ctx.moveTo(vx+4,vy+6);ctx.lineTo(cx+R*.5,ly-12);ctx.stroke();ctx.restore();
+    words.push([s2,cx+R*.5,ly,'rgba(86,28,170,.95)']);}}
  }
  else if(pic==='push'){
-  // Your hand's atom and the wall's, each a full cloud holding a pair of electrons, with an empty higher cloud round it
-  // (a faint band, as in the shells). Pressed together, nothing happens until the clouds touch; then each must send an
-  // electron up into its higher cloud (a dashed arrow from where it was), a bright seam marks the squeeze, arrows push the
-  // atoms apart, and the meter for the energy of that climb fills (Physics.atomPushCost).
-  const Rp=Math.min(R*.78,w*.14), r=Rp*1.055, rh=r*1.42, touch=P.atomTouch, sq=smooth((t-at(0)-.3)/Math.max(2,at(2)-at(0))), d=2*r+Rp*.55*(touch-sq), o=Math.max(0,(sq-touch)/(1-touch)), cost=P.atomPushCost(sq), ay=cy-h*.04, k=smooth(o*1.8);
-  for(const s of [-1,1]){const x=cx+s*d/2;atomBand(ctx,x,ay,rh,Rp*.1,.2+.8*k);atomCloud(ctx,x,ay,r);atomCore(ctx,x,ay,3);
-   const py=ay-r*.42, x1=x+s*5, qx=x+s*Math.cos(.95)*rh, qy=ay-Math.sin(.95)*rh;
-   atomDot(ctx,x-s*5,py);
-   if(k>0){ctx.save();ctx.globalAlpha=.55*k;ctx.strokeStyle=ATOM_INK.dot;ctx.lineWidth=1.3;ctx.beginPath();ctx.arc(x1,py,3.8,0,TAU);ctx.stroke();ctx.restore();}
-   if(k>.5){ctx.save();ctx.globalAlpha=Math.min(1,(k-.5)*2.5);ctx.setLineDash([3,4]);atomArrow(ctx,x1+(qx-x1)*.12,py+(qy-py)*.12,x1+(qx-x1)*.8,py+(qy-py)*.8,ink,1.4);ctx.restore();}
-   atomDot(ctx,x1+(qx-x1)*k,py+(qy-py)*k);
-   words.push([s<0?'hand':'wall',x,ay+r+12]);}
-  if(sq>touch){ctx.save();ctx.translate(cx,ay);ctx.scale(1,r*.8/14);const g=ctx.createRadialGradient(0,0,0,0,0,14);g.addColorStop(0,`rgba(255,232,200,${.95*Math.min(1,o*2.2)})`);g.addColorStop(1,'rgba(255,232,200,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(0,0,14,0,TAU);ctx.fill();ctx.restore();}
-  if(k>.4)words.push(['forced into a higher cloud',cx,ay-rh-24]);
-  if(t>at(2)-.4)for(const s of [-1,1]){const x0=cx+s*(d/2+rh*.95);atomArrow(ctx,x0,ay,x0+s*Rp*(.22+.3*cost),ay,PULL,2.6);}
-  const lab='energy to climb', mx0=cx-w*.06, mx1=cx+w*.24, my=Math.min(h-20,ay+rh+36);
-  ctx.fillStyle=PULL;ctx.fillRect(mx0,my-4,(mx1-mx0)*cost,8);ctx.strokeStyle='rgba(59,47,85,.5)';ctx.lineWidth=1.2;ctx.strokeRect(mx0,my-4,mx1-mx0,8);
-  words.push([lab,mx0-half(lab)-4,my]);
- }
- else if(pic==='collapse'){
-  // Side by side: matter as it is, two per cloud, each atom roomy (left); and as it would be with no limit, every
-  // electron crowded into the lowest cloud, atoms shrinking until they pile into one small, dense, bright clump (right).
-  const k=smooth((t-at(0)-.4)/Math.max(2.4,at(1)-at(0)+1)), gap=Math.min(w*.13,h/4.4), lx=w*.27, rx=w*.73, ly=cy+h*.03;
-  const atom=(x,y,shrink,bright)=>{atomCloud(ctx,x,y,gap*.56*(1-.78*shrink),{a:.8*bright});atomCloud(ctx,x,y,gap*.24*(1-.35*shrink),{a:.55*bright});atomCore(ctx,x,y,1.5);};
-  for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++){atom(lx+i*gap,ly+j*gap,0,1);const g=gap*(1-.84*k);atom(rx+i*g,ly+j*g,k,1+1.4*k);}
-  if(k>0)atomCloud(ctx,rx,ly,gap*.5,{a:1.1*k,col:'76,29,149'});
-  words.push(['two per cloud: room',lx,ly-gap*1.6]);
-  if(k>.2)words.push(['no limit: collapse',rx,ly-Math.max(gap*(1-.84*k)*1.6,gap*.55)-12]);
- }
- else if(pic==='colours'){
-  // Hydrogen's shells as nested glowing bands; heat or light lifts its electron from the lowest cloud to the third, and
-  // it drops back to the second (a ghost and an arrow mark the drop) and a red photon (656 nm) travels down to its line on a dark strip, which shows hydrogen's bright lines.
-  const Rc=Math.min(R,w*.2), ax=w*.36, ay=h*.4, radii=[Rc*.3,Rc*.62,Rc*.98], lift=smooth((t-at(0)-.4)/.8), drop=smooth((t-at(0)-2.6)/.8);
-  const e=drop>0?radii[2]+(radii[1]-radii[2])*drop:radii[0]+(radii[2]-radii[0])*lift;radii.forEach(r=>atomBand(ctx,ax,ay,r,Rc*.09,.5+.4*Math.max(0,1-Math.abs(e-r)/(Rc*.2))));atomCore(ctx,ax,ay,3);atomCloud(ctx,ax+e,ay,Rc*.15,{a:1.3});atomDot(ctx,ax+e,ay,3.4);
-  if(drop>0){ctx.save();ctx.globalAlpha=.6*drop;ctx.strokeStyle=ATOM_INK.dot;ctx.lineWidth=1.3;ctx.beginPath();ctx.arc(ax+radii[2],ay,3.6,0,TAU);ctx.stroke();ctx.restore();}
-  if(drop>.3){ctx.save();ctx.globalAlpha=Math.min(1,(drop-.3)*2);atomArrow(ctx,ax+radii[2]-2,ay-14,ax+e+4,ay-14,ink,1.6);ctx.restore();}
-  const x0=w*.12, x1=w*.88, sy=h*.84, hh=Math.max(12,h*.045), xl=nm=>x0+(nm-400)/300*(x1-x0), x6=xl(656);
-  const go=t-at(0)-3.4, P0=[ax+radii[1]+12,ay], P1=[x6,sy-6], L=Math.hypot(P1[0]-P0[0],P1[1]-P0[1]), ux=(P1[0]-P0[0])/L, uy=(P1[1]-P0[1])/L, sh=Math.min(L,Math.max(0,go)*110), hit=smooth((go*110-L)/40);
-  if(go>-.2){ctx.save();ctx.globalAlpha=smooth((go+.2)/.5);ctx.fillStyle='#1d1530';ctx.fillRect(x0,sy,x1-x0,hh);
-   for(const nm of [410,434,486,656]){const x=xl(nm), a=nm===656?.25+.75*hit:smooth((t-at(2)+.3)/.8);if(a<=0)continue;ctx.globalAlpha=a;
-    const g=ctx.createLinearGradient(x-9,0,x+9,0);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(.5,spectralCSS(nm));g.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=g;ctx.fillRect(x-9,sy,18,hh);ctx.fillStyle=spectralCSS(nm);ctx.fillRect(x-1.2,sy,2.4,hh);}ctx.restore();}
-  if(sh>0){ctx.save();ctx.strokeStyle='#d0402a';ctx.lineWidth=2.2;ctx.beginPath();
-   for(let s=0;s<=sh;s+=2){const amp=6*Math.min(1,s/20,(L-s)/20+.001), wv=Math.sin(s/7)*amp, x=P0[0]+ux*s-uy*wv, y=P0[1]+uy*s+ux*wv;s?ctx.lineTo(x,y):ctx.moveTo(x,y);}ctx.stroke();ctx.restore();
-   if(sh>110)words.push(['a red photon',P0[0]+ux*110+uy*60,P0[1]+uy*110-ux*60]);}
-  if(t>at(2)-.3)words.push(["hydrogen's colours",x0+(x1-x0)*.25,sy-16]);
- }
- else if(pic==='stars'){
-  // A burnt-out star, large, dim and warm, shrinks under gravity's closing arrows into a white dwarf held up by its
-  // electrons (first line); heavier, a smaller neutron star (second); heavier still, a black hole, smaller again (third).
-  // The name of what is there now sits beside it; faint named outlines keep the earlier sizes.
-  const s0=smooth((t-at(0)-.4)/2.2), s1=smooth((t-at(1)+.4)/1.4), s2=smooth((t-at(2)+.4)/1.4), r=R*(.7-.28*s0-.26*s1-.03*s2);
-  const glow=(a,c0,c1,c2,k)=>{if(a<=0)return;ctx.save();ctx.globalAlpha=a;const g=ctx.createRadialGradient(cx,cy,0,cx,cy,r*k);g.addColorStop(0,c0);g.addColorStop(.45,c1);g.addColorStop(.68,c2);g.addColorStop(1,'rgba(255,255,255,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(cx,cy,r*k,0,TAU);ctx.fill();ctx.restore();};
-  glow((1-s0)*(1-s2),'rgba(255,214,160,.95)','rgba(250,180,120,.7)','rgba(240,150,100,.35)',1.3);
-  glow(s0*(1-s2),'#ffffff',s1<.5?'#eef1ff':'#e4ecff','rgba(170,190,255,.7)',1.5);
-  ctx.save();ctx.strokeStyle='rgba(59,47,85,.4)';ctx.setLineDash([3,5]);ctx.lineWidth=1.1;if(s1>.3){ctx.globalAlpha=Math.min(1,(s1-.3)*2);ctx.beginPath();ctx.arc(cx,cy,R*.42,0,TAU);ctx.stroke();}if(s2>.3){ctx.globalAlpha=Math.min(1,(s2-.3)*2);ctx.beginPath();ctx.arc(cx,cy,R*.16,0,TAU);ctx.stroke();}ctx.restore();
-  if(s1>.6)words.push(['white dwarf',cx,cy-R*.42-14]);if(s2>.6)words.push(['neutron star',cx,cy+R*.16+16]);
-  if(s2>0){ctx.save();ctx.globalAlpha=s2;ctx.fillStyle='#120d1c';ctx.beginPath();ctx.arc(cx,cy,R*.095,0,TAU);ctx.fill();ctx.strokeStyle='rgba(255,190,120,.85)';ctx.lineWidth=2;ctx.beginPath();ctx.arc(cx,cy,R*.11,0,TAU);ctx.stroke();ctx.restore();}
-  const ro=R*(1.22-.2*s1);for(let k=0;k<8;k++){const a=k/8*TAU+Math.PI/8;atomArrow(ctx,cx+Math.cos(a)*ro,cy+Math.sin(a)*ro,cx+Math.cos(a)*(ro-R*.24),cy+Math.sin(a)*(ro-R*.24),'rgba(59,47,85,.55)',1.8);}
-  const name=s2>.5?'a black hole':s1>.5?'a neutron star':s0>.5?'a white dwarf':'a burnt-out star', off=s2>.5?R*.2:s1>.5?R*.26:r*1.25;
-  words.push([name,cx+off+8+half(name),cy]);
-  if(t>at(0)+.4)words.push(['gravity squeezing',cx,cy-R*1.45]);
+  // One full atom, its two electrons either side of its nucleus (two plus signs); a third comes close and is turned
+  // away, no room (first line). The wall's atom slides in and the two are pressed until their clouds
+  // overlap deeply; all four electrons drift into the brightened overlap, room for two (second line). Then two of them,
+  // the extras (in fuchsia), take a wavy loop round the overlap with many wiggles, a shorter wave; the meter fills and
+  // violet arrows push the atoms apart (third) (Physics.atomPushCost).
+  const Rp=Math.min(R*.85,w*.16), r=Rp, ay=cy-h*.03, touch=P.atomTouch, L1=at(2)-at(1), join=smooth((t-at(1)+.6)/.8);
+  const sq=.7*smooth((t-at(1)+.3)/(L1*.5))+.3*smooth((t-at(2)+.2)/2.4);
+  const d=2*r+r*1.55*(touch-sq), xL=cx-d/2, xR=cx+d/2+(1-join)*w*.6, o=Math.max(0,(sq-touch)/(1-touch)), cost=P.atomPushCost(sq);
+  const crowd=smooth(o*1.6), ex=smooth((t-at(2)+.1)/1.2), EX='#a21caf';
+  const nss=Math.max(7,r*.09), atom=(x,a)=>{atomCloud(ctx,x,ay,r,{a:a});atomRipples(ctx,x,ay,r*.95,.7*a*(1-.75*crowd),9,t*3);};
+  atom(xL,1);if(join>0)atom(xR,join);
+  if(o>0){ctx.save();ctx.beginPath();ctx.arc(xL,ay,r*.95,0,TAU);ctx.clip();ctx.beginPath();ctx.arc(xR,ay,r*.95,0,TAU);ctx.clip();const g=ctx.createRadialGradient(cx,ay,0,cx,ay,r*.7);g.addColorStop(0,`rgba(255,240,250,${.6*crowd})`);g.addColorStop(1,'rgba(255,240,250,0)');ctx.fillStyle=g;ctx.fillRect(cx-r,ay-r,2*r,2*r);ctx.restore();}
+  // The extras' squeezed wave: a tall loop round the overlap with many wiggles.
+  const lrx=Math.max(8,Math.min((2*r*.95-d)/2*.9,(d/2-nss*1.25-8)/1.09)), lry=r*.62;
+  if(ex>0){ctx.save();ctx.globalAlpha=ex;atomLoop(ctx,cx,ay,lrx,lry,22,.09,EX,t*4);ctx.restore();}
+  atomNucleus(ctx,xL,ay,nss,2,1);if(join>0)atomNucleus(ctx,xR,ay,nss,2,join);
+  // The electrons: home places either side of each nucleus, crowding into the overlap, then two (the extras) moving
+  // onto their squeezed wave at its top and bottom.
+  const dots=[[xL-r*.32,ay,cx-6,ay-7,null],[xL+r*.32,ay,cx-6,ay+7,[cx,ay-lry]],[xR-r*.32,ay,cx+6,ay-7,null],[xR+r*.32,ay,cx+6,ay+7,[cx,ay+lry]]];
+  dots.forEach(([hx,hy,qx,qy,e],i)=>{if(i>1&&join<=0)return;let x=hx+(qx-hx)*crowd, y=hy+(qy-hy)*crowd;if(e){x+=(e[0]-x)*ex;y+=(e[1]-y)*ex;}
+   const col=e&&ex>.3?EX:ATOM_INK.dot, al=i>1?join:1;atomDot(ctx,x,y,4.4,al,col);atomSign(ctx,x,y,false,4.4,'rgba(255,255,255,.95)',al);});
+  const away=1-join;
+  if(away>0&&t>at(0)+.3){const th=smooth((t-at(0)-.6)/1.8), a0=-.55, rad=th<.5?r*(1.9-.88*smooth(th*2)):r*(1.02+.16*smooth((th-.5)*2)), x3=xL+Math.cos(a0)*rad, y3=ay+Math.sin(a0)*rad;
+   atomDot(ctx,x3,y3,4.4,away,'#8f3bd0');atomSign(ctx,x3,y3,false,4.4,'rgba(255,255,255,.95)',away);
+   if(t<at(1)-.3){words.push(['two at most',xL,ay-r-16]);if(th>.55){const s3='a third: no room';words.push([s3,Math.min(w-half(s3),x3+half(s3)+10),y3]);}}}
+  if(o>0)words.push([t<at(2)-.1?'four in room for two':'two take shorter waves',cx,ay-r-16]);
+  if(join>.6){const lh='hand: two, full', lw='wall: two, full', gapL=Math.max(r*.3,half(lh)-d/2+6);words.push([lh,xL-gapL,ay+r+14]);words.push([lw,xR+gapL,ay+r+14]);}
+  if(t>at(2)-.4){for(const s of [-1,1]){const x0=s<0?xL-r*.8:xR+r*.8;atomArrow(ctx,x0,ay,x0+s*Rp*(.2+.35*cost),ay,JIG,2.6);}}
+  meter('energy cost',cost,smooth((t-at(1)+.2)/.6));
  }
  else{
-  // Spin, up or down: two electrons share one cloud shape, one up and one down; a third, up like the first, comes
-  // close and is turned away. The rule is proven from spin; a simple reason is still missing.
-  atomCloud(ctx,cx-R*.25,cy,R*.9,{a:1});atomCore(ctx,cx-R*.25,cy,3);
-  const third=smooth((t-at(0)-.8)/1.2), bounce=Math.sin(Math.min(1,third)*Math.PI);
-  for(const [x,up] of [[cx-R*.47,true],[cx-R*.03,false]]){atomDot(ctx,x,cy,6);atomArrow(ctx,x,up?cy+16:cy-16,x,up?cy-20:cy+20,ATOM_INK.dot,2.6);}
-  const x3=cx+R*1.25-R*.42*bounce;atomDot(ctx,x3,cy,6,1,'#8f3bd0');atomArrow(ctx,x3,cy+16,x3,cy-20,'#8f3bd0',2.6);
-  if(t>at(0)+.4)words.push(['one up, one down',cx-R*.25,cy-R*1.05]);
-  if(third>.3)words.push(['no room',x3,cy+36]);
-  if(t>at(1)-.2)words.push(['proven, but why?',cx,cy+R*1.35]);
+  // Matter with the rule, roomy (left), beside matter without it, collapsing into one dense clump (right; first two
+  // lines); then a dead star, a white dwarf held up by its electrons against gravity's arrows (third).
+  const k=smooth((t-at(1)+.2)/1.6), star=smooth((t-at(2)+.4)/.8), gap=Math.min(w*.13,h/4.4), lx=w*.27, rx=w*.73, ly=cy+h*.03;
+  if(star<1){ctx.save();ctx.globalAlpha=1-star;
+   for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++){atomCloud(ctx,lx+i*gap,ly+j*gap,gap*.56,{a:.8});atomCore(ctx,lx+i*gap,ly+j*gap,1.5);
+    const g=gap*(1-.84*k);atomCloud(ctx,rx+i*g,ly+j*g,gap*.56*(1-.6*k),{a:.8*(1-.7*k)});atomCore(ctx,rx+i*g,ly+j*g,1.5,1-k);}
+   if(k>0){atomCloud(ctx,rx,ly,gap*.55,{a:1.3*k,col:'76,29,149'});atomCloud(ctx,rx,ly,gap*.3,{a:1.2*k,col:'60,20,120'});}ctx.restore();
+   if(star<.5){words.push(['with the rule',lx,ly-gap*1.6]);words.push([k>.5?'without it: collapse':'without the rule',rx,k<.3?ly-gap*1.6:ly-Math.max(gap*(1-.84*k)*1.6,gap*.62)-12]);}}
+  if(star>0){ctx.save();ctx.globalAlpha=star;const r=R*.36, g=ctx.createRadialGradient(cx,cy,0,cx,cy,r*1.5);g.addColorStop(0,'#ffffff');g.addColorStop(.45,'#eef1ff');g.addColorStop(.68,'rgba(170,190,255,.7)');g.addColorStop(1,'rgba(170,190,255,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(cx,cy,r*1.5,0,TAU);ctx.fill();
+   for(let q=0;q<8;q++){const a=q/8*TAU;atomArrow(ctx,cx+Math.cos(a)*r*1.05,cy+Math.sin(a)*r*1.05,cx+Math.cos(a)*r*1.45,cy+Math.sin(a)*r*1.45,JIG,2);}
+   for(let q=0;q<8;q++){const a=q/8*TAU+Math.PI/8;atomArrow(ctx,cx+Math.cos(a)*R*.98,cy+Math.sin(a)*R*.98,cx+Math.cos(a)*R*.68,cy+Math.sin(a)*R*.68,'rgba(59,47,85,.55)',1.8);}ctx.restore();
+   if(star>.5){words.push(['gravity squeezing',cx,cy-R*1.2]);words.push(['a dead star, held up',cx,cy+R*1.2]);}}
  }
  for(const [s,x,y,c] of words)tag(s,x,y,c);
 }
-// A colour for a wavelength of visible light, for drawn spectra.
-function spectralCSS(nm){let r=0,g=0,b=0;if(nm<440){r=(440-nm)/40;b=1;}else if(nm<490){g=(nm-440)/50;b=1;}else if(nm<510){g=1;b=(510-nm)/20;}else if(nm<580){r=(nm-510)/70;g=1;}else if(nm<645){r=1;g=(645-nm)/65;}else r=1;
- const f=nm<420?.3+.7*(nm-380)/40:nm>700?.3+.7*(780-nm)/80:1;return `rgb(${Math.round(255*r*f)},${Math.round(255*g*f)},${Math.round(255*b*f)})`;}
 
 const HOLO_BITGL='#2563eb', HOLO_OFFGL='#c9d6ea';
 // The film-look pilot of the holography guide (kind holography-gl, on the Drafts shelf): the same chapters on a dark
@@ -5691,8 +5665,8 @@ const ENGINES={
   // The modelled effect for the render checks: the energy it costs to press two atoms that far together.
   effect:a=>Physics.atomPushCost(clamp(a)),
   measure:null,scale:'',
-  disclosure:'An atom’s electrons are drawn as soft clouds whose brightness shows where an electron is likely to be found; a real cloud has no edge, and its shape depends on which cloud shape the electron fills (many are not round). Shells are drawn as glowing bands, regions where the clouds are densest, not paths: electrons do not orbit. The nucleus is drawn as a dot far too large: a hydrogen atom is about 60,000 times as wide as its nucleus, and heavier atoms a few tens of thousands of times. The pull and the jiggle are a simplified picture of the energy balance that sets an atom’s size: squeezing an electron into a smaller space raises its energy of motion, as the uncertainty principle requires, while the pull of the nucleus lowers it; for hydrogen the balance falls at a radius of about 0.05 nanometres, binding the electron by 13.6 electronvolts. Electrons are drawn as dots only where the picture counts them: each cloud shape holds at most two, with opposite spins (Pauli exclusion), so shells fill two, then eight (four cloud shapes), then eight for the lighter elements; in the second shell the first shape fills, then the other three take one electron each before pairing, as real atoms fill. The second shell’s shapes are drawn as a band and three separate lobes so their electrons can be counted; real shapes in a shell overlap, each spread round the nucleus, and the first shell’s one shape is a ball round it. When atoms are pressed together, the push comes from exclusion and electric forces together: once the clouds overlap, some electrons must move into higher-energy clouds, and the electric forces deliver that cost as a push. The energy meter shows the trend, not a computed value: nothing until the clouds touch, then rising steeply. The dark strip shows hydrogen’s four visible emission lines, at 410, 434, 486 and 656 nanometres; each is a drop to the second shell, the red one from the third. The white dwarf and neutron star are drawn as glowing discs, the black hole as a dark one, each standing for a heavier dead star: a white dwarf is about as wide as Earth, hundreds of times wider than a neutron star (about 20 kilometres), and a black hole just past the limit is a little smaller still. A white dwarf is held up by its electrons’ refusal to crowd, a neutron star by its neutrons’ refusal and, even more, by the strong force between them; what fills a neutron star’s core is still not known, and beyond a limit nothing known can stop the collapse.',
-  try:'',aria:'A hand pressed flat on a brick wall; the view zooms into the wall, a field of soft violet clouds, atoms; then one atom, a faint cloud with a tiny nucleus at its centre and a bracket across it. Two hard balls touch and bounce apart, then fade as soft clouds take their place. One atom’s cloud breathes in and out, arrows pulling in and jiggle arrows pushing out, until it settles at one size. Electrons arrive one by one as pairs of dots: two in a soft ball round the nucleus, one either side, the first shell; then eight in the next shell, a glowing band and three soft lobes, one pair in each. Two atoms, your hand’s and the wall’s, are pressed together; a bright seam glows where they meet, one electron in each climbs to an outer band, arrows push them apart and a meter below rises. Side by side, a roomy field of atoms and the same field collapsing into one small, bright clump. A hydrogen atom’s electron is lifted from its first shell to its third, drops back to its second, and a red wave travels to a red line on a dark strip, where hydrogen’s other bright lines then appear. A large, dim, warm burnt-out star shrinks under gravity’s closing arrows into a glowing white dwarf, then to a smaller neutron star and then a smaller black hole, faint named outlines keeping the earlier sizes. Last, two electrons share a cloud, one with spin up and one down, while a third with spin up is turned away.'},
+  disclosure:'An atom’s electrons are drawn as soft clouds whose brightness shows where an electron is likely to be found; a real cloud has no edge, and many are not round. The nucleus is drawn as a dot far too large: a hydrogen atom is about 60,000 times as wide as its nucleus, and heavier atoms a few tens of thousands of times. The atoms beside each other and pressed together are the simplest full atom, helium: two electrons in one cloud and a nucleus of charge two, so the plus and minus signs balance and from outside it is neutral. Bigger atoms have several clouds, some larger than others, each holding at most two electrons; a third electron cannot join a full cloud and must take another, at a higher energy. The dots only count electrons: each electron is spread through its whole cloud. The wavy loop inside a cloud stands for the electron’s wave: it always has the same number of wiggles, so a squeezed cloud holds a shorter wave; this is a picture of the idea, not a computed wave. For the squeezed cloud the energy grows as one over the size squared, as the uncertainty principle requires; a string’s pitch rises as one over its length, and for an electron a faster wave means more energy. The balance of that cost with the nucleus’s pull sets an atom’s size (for hydrogen, a radius of about 0.05 nanometres). Each cloud holds at most two electrons, with opposite spins (Pauli exclusion). When two full atoms overlap, the overlap can hold only two of their four electrons in the lowest wave; the other two must take a wave that changes sign between the atoms, so a shorter wave. The four dots crowding into the overlap, and the fuchsia loop with many wiggles that two of them take, picture that. The push comes from exclusion and electric forces together: exclusion makes overlap cost energy, and the electric forces deliver that cost as a push. The energy meters show the trend, not computed values: between atoms the cost is nearly zero until the clouds begin to overlap, then rises steeply. The white dwarf, a dead star about as wide as Earth, is held up by its electrons resisting being crowded; heavier dead stars are crushed further, into neutron stars or black holes.',
+  try:'',aria:'A hand pressed flat on a brick wall; the view zooms into the wall, a field of faint violet clouds, atoms; then one atom, a tiny nucleus in a wide faint cloud of electrons. Two atoms drift toward each other, two minus signs in each cloud and two plus signs on each nucleus, coming close with nothing pushing them apart. A cloud squeezed from both sides, the wiggles of its wavy loop crowding as an energy meter rises; a guitar string shortened by a fingertip, vibrating faster; then the atom again, arrows pulling in and pushing out until it settles at one size. One atom with two electrons and a nucleus with two plus signs; a third electron comes close and is turned away; the wall’s atom slides in and the two are pressed together until their clouds overlap, all four electrons crowding into the overlap; two of them move onto a fuchsia wavy loop with many wiggles round it, a meter fills and violet arrows push the atoms apart. A roomy field of atoms beside the same field collapsing into one dark smudge; last, a glowing white dwarf, violet arrows pushing out against gravity’s arrows pushing in.'},
  'qft':{draw:drawQFT,demo:false,a:['Energy','the energy given to the field'],b:['Unused','',''],
   fa:a=>Math.round(clamp(a)*3)+' lumps',fb:b=>'',
   // The modelled effect for the render checks: how many whole lumps (particles) that energy makes.

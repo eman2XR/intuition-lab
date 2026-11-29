@@ -1,0 +1,490 @@
+{
+  "id": "20261129T234147-atoms",
+  "status": "draft",
+  "question": "The wall you can't walk through",
+  "title": "The wall you can't walk through",
+  "topic": "atoms",
+  "created": "2026-11-29T23:41:47.457451+00:00",
+  "research": {
+    "claim": "Matter is almost all empty space at the scale of nuclei, yet it is stiff because of two quantum facts: an electron confined to a smaller region must have more energy of motion (its wave is shorter; the uncertainty principle), which balances the nucleus's pull and sets an atom's size (the Bohr radius, 0.0529 nm); and at most two electrons share one cloud (Pauli exclusion), so pressing filled atoms together forces electrons into shorter-wave, higher-energy states. Together with electric forces this makes matter push back and keeps it from collapsing (Dyson and Lenard, 1967); electron degeneracy pressure holds up white dwarfs.",
+    "explanation": "For hydrogen, the energy E(r) = hbar^2/(2 m r^2) - k e^2/r: the first term, the cost of confining the electron's wave to size r, grows four times when r halves (a wave of half the length); its balance with the pull falls at r = 0.0529 nm. Each orbital holds at most two electrons of opposite spin. When filled atoms overlap, the extra electrons' wavefunctions must change sign between the atoms (a node), so their waves are shorter and their energy higher; the energy rises as the atoms approach, which is a repulsive force.",
+    "assumptions": [
+      "The atom's size is drawn from the simple energy balance, not a full solution.",
+      "Clouds are drawn round; real orbitals have many shapes.",
+      "The nucleus is drawn far too large: a hydrogen atom is about 60,000 times its nucleus's width.",
+      "The electron's wave is drawn as a wavy loop with a fixed number of wiggles, so a smaller cloud shows a shorter wave; the pressed atoms' loops gain wiggles to picture the extra electrons' shorter waves. These are pictures of the idea, not computed wavefunctions.",
+      "The push between atoms is drawn as a meter showing the trend (zero until the clouds touch, then rising steeply), not a computed force."
+    ],
+    "prediction": "Halving an electron's cloud quadruples its energy of motion; hydrogen's size is about 0.053 nm; pressing filled atoms together costs energy that rises steeply once their clouds overlap; matter without exclusion would collapse.",
+    "falsifier": "Electrons sharing one state in threes, heavy atoms far smaller than light ones (without exclusion, an atom's size would fall roughly as one over its number of electrons), or squeezing a confined electron lowering its energy.",
+    "limitations": [
+      "The full quantum mechanics of many-electron atoms is not shown.",
+      "Exclusion and electric forces are not separated quantitatively.",
+      "Spectral lines, shells and the many cloud shapes are left for other guides."
+    ],
+    "misconceptions": [
+      "Electrons orbit like planets.",
+      "Atoms are hard balls that bump.",
+      "Solidity comes from electrons repelling alone."
+    ],
+    "questions": [],
+    "sources": [
+      {
+        "title": "Atom (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Atom",
+        "supports": "More than 99.94% of an atom's mass is in the nucleus; electrons are described by orbitals, not orbits."
+      },
+      {
+        "title": "Atomic nucleus (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Atomic_nucleus",
+        "supports": "A hydrogen nucleus is about 1.7 fm across; a hydrogen atom is about 60,000 times as wide as its nucleus."
+      },
+      {
+        "title": "Bohr radius (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Bohr_radius",
+        "supports": "The Bohr radius is 5.29 x 10^-11 m."
+      },
+      {
+        "title": "Uncertainty principle (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Uncertainty_principle",
+        "supports": "Confining a particle to a smaller region increases the spread of its momentum."
+      },
+      {
+        "title": "Pauli exclusion principle (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Pauli_exclusion_principle",
+        "supports": "No two electrons in an atom share all quantum numbers; two in one orbital have opposite spins; stability of large systems requires exclusion (Dyson and Lenard); many properties of solids follow from it."
+      },
+      {
+        "title": "Electron degeneracy pressure (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Electron_degeneracy_pressure",
+        "supports": "Electron degeneracy pressure, a quantum effect, supports white dwarf stars."
+      },
+      {
+        "title": "Neutron star (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Neutron_star",
+        "supports": "Neutron stars are partially supported against collapse by neutron degeneracy pressure."
+      },
+      {
+        "title": "Spin–statistics theorem (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Spin%E2%80%93statistics_theorem",
+        "supports": "Exclusion follows from spin; Feynman said this probably means we lack a complete understanding of the principle involved."
+      }
+    ],
+    "sources_retrieved": true
+  },
+  "scene": {
+    "title": "The wall you can't walk through",
+    "subtitle": "Every atom in a wall is almost all empty space, yet your hand stops dead. What holds it off: electrons resist being squeezed, and at most two can share one cloud.",
+    "why": "A wall is almost entirely empty space. Electrons that resist being squeezed, and a rule about how many can share one cloud, are why it still stops you.",
+    "opening": "The wall you can't walk through",
+    "takeaway": "Electrons resist being squeezed, and at most two fit in one cloud. Press atoms together and the extras must squeeze: that cost is the push you feel.",
+    "mass": 1,
+    "distance": 1,
+    "controls": "none",
+    "accent": "violet",
+    "kind": "atoms",
+    "show_reference": false,
+    "show_labels": true,
+    "line_width": 2,
+    "duration": 60,
+    "theme": "lilac",
+    "questions": [
+      {
+        "q": "If atoms are so empty, why can't light pass through a wall?",
+        "a": "Light is stopped by the electrons' clouds, not by the nuclei: the wall's electrons absorb and scatter visible light. Glass is full of electron clouds too, but they can't absorb visible light, so it passes. Radio waves go through walls, and X-rays through skin."
+      },
+      {
+        "q": "Do electrons really orbit the nucleus like planets?",
+        "a": "No. That picture was dropped a century ago. An electron in an atom is spread out as a cloud, which acts like a wave; the cloud's brightness shows where the electron is likely to be found."
+      },
+      {
+        "q": "So is it the rule or electric repulsion that stops my hand?",
+        "a": "Both together. Between neutral atoms the electric forces nearly cancel until the clouds overlap. The two-per-cloud rule is what makes overlap cost energy, since the extra electrons must take shorter waves, and the electric forces deliver that cost as a push."
+      },
+      {
+        "q": "Why can two electrons share a cloud, but not three?",
+        "a": "Each electron has spin, a built-in property like a tiny magnet that points up or down, and a cloud fits one of each. That electrons obey the rule at all follows from relativity and quantum theory (the spin-statistics theorem), but no one has found a simple reason; Richard Feynman said this probably means we don't fully understand it yet."
+      },
+      {
+        "q": "What happens in stars heavier than a white dwarf?",
+        "a": "If a dead star's core is heavier than about 1.4 Suns, gravity crushes electrons into protons, making neutrons: a neutron star, held up by its neutrons resisting in the same way and by the strong force between them. Heavier still, nothing known can stop the collapse, and it becomes a black hole."
+      },
+      {
+        "q": "What about atoms with more than two electrons?",
+        "a": "Bigger atoms have several clouds, some larger than others, each holding at most two electrons. The electrons in a wall's outermost clouds are the ones that meet your hand's."
+      },
+      {
+        "q": "How big is an atom?",
+        "a": "A hydrogen atom is about a tenth of a nanometre across (a nanometre is a millionth of a millimetre), so about ten million side by side would span a millimetre. Other atoms are up to a few times wider."
+      }
+    ],
+    "beats": [
+      {
+        "title": "Mostly nothing",
+        "body": "Press your hand on a wall, and it stops you dead. Yet each atom is nearly empty: a tiny nucleus in a faint cloud of electrons. If the nucleus were a pea, its cloud would fill a football stadium."
+      },
+      {
+        "title": "The usual answer",
+        "body": "The usual answer: electrons are negative, so they push each other away. But each atom's positive nucleus balances its electrons: overall, it's neutral. Neutral atoms barely push or pull each other, so what stops them overlapping?"
+      },
+      {
+        "title": "Squeeze a wave",
+        "body": "An electron's cloud is a wave, and squeezing the cloud makes the wave shorter. A shorter wave jiggles faster, like a shortened string, and holds more energy. The nucleus pulls in, the squeezed wave pushes back: they balance at one size."
+      },
+      {
+        "title": "The push",
+        "body": "There is a rule: a cloud is full with two electrons; a third finds no room. Where full clouds overlap they share one space: four electrons, room for two. The extra two must take shorter waves; that costs energy, so they push back."
+      },
+      {
+        "title": "Room to exist",
+        "body": "So your hand's atoms resist crowding into the wall's: that's the push you feel. Without the rule, atoms could merge freely, and all matter would collapse. The same rule holds up dead stars, where gravity crushes atoms together."
+      }
+    ]
+  },
+  "checks": [
+    {
+      "name": "The pull and the jiggle balance at the Bohr radius, 0.0529 nanometres",
+      "pass": true
+    },
+    {
+      "name": "Halving a cloud quadruples the energy its squeezed wave carries",
+      "pass": true
+    },
+    {
+      "name": "Squeezing the cloud smaller raises the energy, so the electron does not fall in",
+      "pass": true
+    },
+    {
+      "name": "At that size the electron is bound by 13.6 electronvolts",
+      "pass": true
+    },
+    {
+      "name": "About ten million hydrogen atoms side by side span a millimetre",
+      "pass": true
+    },
+    {
+      "name": "If the nucleus were a pea (5 to 7 mm), its cloud would be 300 to 450 m across, a football stadium",
+      "pass": true
+    },
+    {
+      "name": "A hydrogen atom is about 60,000 times as wide as its nucleus",
+      "pass": true
+    },
+    {
+      "name": "Pressing atoms together costs almost nothing until their clouds overlap, then more and more steeply",
+      "pass": true
+    },
+    {
+      "name": "Subtitles read at most 14.0 characters per second (limit 15)",
+      "pass": true
+    },
+    {
+      "name": "Each chapter has at most 3 subtitle sentences (most: 3)",
+      "pass": true
+    },
+    {
+      "name": "Each subtitle stays up at least 3.5 s (minimum 2.5)",
+      "pass": true
+    },
+    {
+      "name": "Every subtitle is at most 80 characters (longest: 79)",
+      "pass": true
+    },
+    {
+      "name": "Zero-mass control removes the modeled effect",
+      "pass": true
+    },
+    {
+      "name": "Mass control updates the rendered model",
+      "pass": true
+    },
+    {
+      "name": "No-mass step shows zero and restores the chosen mass afterward",
+      "pass": true
+    },
+    {
+      "name": "Seeking reproduces identical canvas pixels",
+      "pass": true
+    },
+    {
+      "name": "At most 12 words of labels on the stage at once (most: 12)",
+      "pass": true
+    },
+    {
+      "name": "Every stage label is at most 5 words (longest: 5)",
+      "pass": true
+    },
+    {
+      "name": "Mobile page fits viewport",
+      "pass": true
+    },
+    {
+      "name": "The end card hint is plain text",
+      "pass": true
+    },
+    {
+      "name": "Labels stay inside the picture and clear of each other at every stage size (10 sizes, 4680 moments)",
+      "pass": true
+    },
+    {
+      "name": "Renderer has no JavaScript errors",
+      "pass": true
+    }
+  ],
+  "provider": "reviewed-agents",
+  "provenance": {
+    "sources_retrieved": true,
+    "retrieved_by": "coordinator",
+    "intro_note": "Made in a coding session at the owner's request, after they found the first, nine-chapter version of this guide confusing in every way: rebuilt as five chapters about just the wall, in plain words, building on the guitar-string guide. An AI coding agent built the picture, soft electron clouds on a lilac stage, and wrote the guide from sources retrieved in that session. AI reviewers checked it in three rounds. The accuracy review passed (8) and the first-time-reader test passed (8), but in the last round the visual review (7) and the blind-viewer test (7) failed on the main-answer picture (the extra electrons' wave drawn across both nuclei) and a key placed by the wrong arrow. Those, their other notes and the reader's copy edits were changed after the last round and not reviewed again, so this draft awaits review before publishing."
+  },
+  "revisions": [
+    {
+      "number": 1,
+      "accepted": false,
+      "frames": [],
+      "checks": [],
+      "physics_review": {
+        "pass": false,
+        "score": 7,
+        "summary": "Core physics right; the string meter claimed energy grows as one over length squared, and the last line said white dwarfs are where gravity squeezes hardest."
+      },
+      "visual_review": {
+        "pass": false,
+        "score": 7,
+        "summary": "Calm and legible; chapter 4's atoms read as faces, the overlap appeared late as straight stripes unlike chapter 3's waves."
+      },
+      "learner_review": {
+        "pass": false,
+        "score": 7,
+        "summary": "Far clearer than the long version; chapter 4 leaned on 'full atoms' and 'the extras' without saying what they are."
+      },
+      "blind_review": {
+        "pass": false,
+        "score": 6,
+        "summary": "One plus against six minus signs made the atoms look negatively charged."
+      }
+    },
+    {
+      "number": 2,
+      "accepted": false,
+      "frames": [],
+      "checks": [],
+      "physics_review": {
+        "pass": true,
+        "score": 8,
+        "summary": "The physics holds up and every number checks out; a few overstatements and the string comparison attached to energy, none blocking."
+      },
+      "visual_review": {
+        "pass": false,
+        "score": 7,
+        "summary": "Calm and attractive; the push chapter did not show four electrons crowding room for two, and the third electron on a dashed ring read as an orbit."
+      },
+      "learner_review": {
+        "pass": false,
+        "score": 7,
+        "summary": "Understood chapters 1, 2, 3 and 5; chapter 4's 'room meant for two' was stated rather than built."
+      },
+      "blind_review": {
+        "pass": true,
+        "score": 8,
+        "summary": "Chapters 1, 2 and 5 came across, 3 mostly, 4 partly; nothing blocking."
+      }
+    },
+    {
+      "number": 3,
+      "accepted": false,
+      "frames": [],
+      "checks": [],
+      "visual_review": {
+        "pass": false,
+        "score": 7,
+        "summary": "Most pictures read at a glance; in the main-answer frame the fuchsia loop crossed both nuclei over the atoms' tangled loops, and the push key sat by an orange arrow."
+      },
+      "learner_review": {
+        "pass": true,
+        "score": 8,
+        "summary": "Could answer all five questions after one viewing; far clearer than the long version; a few steps still taken on trust."
+      },
+      "blind_review": {
+        "pass": false,
+        "score": 7,
+        "summary": "The pictures carry the outline; chapter 4's loop and glow were drawn over both nuclei."
+      }
+    },
+    {
+      "number": 4,
+      "accepted": false,
+      "scene": {
+        "title": "The wall you can't walk through",
+        "subtitle": "Every atom in a wall is almost all empty space, yet your hand stops dead. What holds it off: electrons resist being squeezed, and at most two can share one cloud.",
+        "why": "A wall is almost entirely empty space. Electrons that resist being squeezed, and a rule about how many can share one cloud, are why it still stops you.",
+        "opening": "The wall you can't walk through",
+        "takeaway": "Electrons resist being squeezed, and at most two fit in one cloud. Press atoms together and the extras must squeeze: that cost is the push you feel.",
+        "mass": 1,
+        "distance": 1,
+        "controls": "none",
+        "accent": "violet",
+        "kind": "atoms",
+        "show_reference": false,
+        "show_labels": true,
+        "line_width": 2,
+        "duration": 60,
+        "questions": [
+          {
+            "q": "If atoms are so empty, why can't light pass through a wall?",
+            "a": "Light is stopped by the electrons' clouds, not by the nuclei: the wall's electrons absorb and scatter visible light. Glass is full of electron clouds too, but they can't absorb visible light, so it passes. Radio waves go through walls, and X-rays through skin."
+          },
+          {
+            "q": "Do electrons really orbit the nucleus like planets?",
+            "a": "No. That picture was dropped a century ago. An electron in an atom is spread out as a cloud, which acts like a wave; the cloud's brightness shows where the electron is likely to be found."
+          },
+          {
+            "q": "So is it the rule or electric repulsion that stops my hand?",
+            "a": "Both together. Between neutral atoms the electric forces nearly cancel until the clouds overlap. The two-per-cloud rule is what makes overlap cost energy, since the extra electrons must take shorter waves, and the electric forces deliver that cost as a push."
+          },
+          {
+            "q": "Why can two electrons share a cloud, but not three?",
+            "a": "Each electron has spin, a built-in property like a tiny magnet that points up or down, and a cloud fits one of each. That electrons obey the rule at all follows from relativity and quantum theory (the spin-statistics theorem), but no one has found a simple reason; Richard Feynman said this probably means we don't fully understand it yet."
+          },
+          {
+            "q": "What happens in stars heavier than a white dwarf?",
+            "a": "If a dead star's core is heavier than about 1.4 Suns, gravity crushes electrons into protons, making neutrons: a neutron star, held up by its neutrons resisting in the same way and by the strong force between them. Heavier still, nothing known can stop the collapse, and it becomes a black hole."
+          },
+          {
+            "q": "What about atoms with more than two electrons?",
+            "a": "Bigger atoms have several clouds, some larger than others, each holding at most two electrons. The electrons in a wall's outermost clouds are the ones that meet your hand's."
+          },
+          {
+            "q": "How big is an atom?",
+            "a": "A hydrogen atom is about a tenth of a nanometre across (a nanometre is a millionth of a millimetre), so about ten million side by side would span a millimetre. Other atoms are up to a few times wider."
+          }
+        ],
+        "beats": [
+          {
+            "title": "Mostly nothing",
+            "body": "Press your hand on a wall, and it stops you dead. Yet each atom is nearly empty: a tiny nucleus in a faint cloud of electrons. If the nucleus were a pea, its cloud would fill a football stadium."
+          },
+          {
+            "title": "The usual answer",
+            "body": "The usual answer: electrons are negative, so they push each other away. But each atom's positive nucleus balances its electrons: overall, it's neutral. Neutral atoms barely push or pull each other, so what stops them overlapping?"
+          },
+          {
+            "title": "Squeeze a wave",
+            "body": "An electron's cloud is a wave, and squeezing the cloud makes the wave shorter. A shorter wave jiggles faster, like a shortened string, and holds more energy. The nucleus pulls in, the squeezed wave pushes back: they balance at one size."
+          },
+          {
+            "title": "The push",
+            "body": "There is a rule: a cloud is full with two electrons; a third finds no room. Where full clouds overlap they share one space: four electrons, room for two. The extra two must take shorter waves; that costs energy, so they push back."
+          },
+          {
+            "title": "Room to exist",
+            "body": "So your hand's atoms resist crowding into the wall's: that's the push you feel. Without the rule, atoms could merge freely, and all matter would collapse. The same rule holds up dead stars, where gravity crushes atoms together."
+          }
+        ]
+      },
+      "checks": [
+        {
+          "name": "The pull and the jiggle balance at the Bohr radius, 0.0529 nanometres",
+          "pass": true
+        },
+        {
+          "name": "Halving a cloud quadruples the energy its squeezed wave carries",
+          "pass": true
+        },
+        {
+          "name": "Squeezing the cloud smaller raises the energy, so the electron does not fall in",
+          "pass": true
+        },
+        {
+          "name": "At that size the electron is bound by 13.6 electronvolts",
+          "pass": true
+        },
+        {
+          "name": "About ten million hydrogen atoms side by side span a millimetre",
+          "pass": true
+        },
+        {
+          "name": "If the nucleus were a pea (5 to 7 mm), its cloud would be 300 to 450 m across, a football stadium",
+          "pass": true
+        },
+        {
+          "name": "A hydrogen atom is about 60,000 times as wide as its nucleus",
+          "pass": true
+        },
+        {
+          "name": "Pressing atoms together costs almost nothing until their clouds overlap, then more and more steeply",
+          "pass": true
+        },
+        {
+          "name": "Subtitles read at most 14.0 characters per second (limit 15)",
+          "pass": true
+        },
+        {
+          "name": "Each chapter has at most 3 subtitle sentences (most: 3)",
+          "pass": true
+        },
+        {
+          "name": "Each subtitle stays up at least 3.5 s (minimum 2.5)",
+          "pass": true
+        },
+        {
+          "name": "Every subtitle is at most 80 characters (longest: 79)",
+          "pass": true
+        },
+        {
+          "name": "Zero-mass control removes the modeled effect",
+          "pass": true
+        },
+        {
+          "name": "Mass control updates the rendered model",
+          "pass": true
+        },
+        {
+          "name": "No-mass step shows zero and restores the chosen mass afterward",
+          "pass": true
+        },
+        {
+          "name": "Seeking reproduces identical canvas pixels",
+          "pass": true
+        },
+        {
+          "name": "At most 12 words of labels on the stage at once (most: 12)",
+          "pass": true
+        },
+        {
+          "name": "Every stage label is at most 5 words (longest: 5)",
+          "pass": true
+        },
+        {
+          "name": "Mobile page fits viewport",
+          "pass": true
+        },
+        {
+          "name": "The end card hint is plain text",
+          "pass": true
+        },
+        {
+          "name": "Labels stay inside the picture and clear of each other at every stage size (10 sizes, 4680 moments)",
+          "pass": true
+        },
+        {
+          "name": "Renderer has no JavaScript errors",
+          "pass": true
+        }
+      ],
+      "frames": [
+        "drafts/20261129T234147-atoms/revision-4-0.png",
+        "drafts/20261129T234147-atoms/revision-4-1.png",
+        "drafts/20261129T234147-atoms/revision-4-2.png",
+        "drafts/20261129T234147-atoms/revision-4-3.png",
+        "drafts/20261129T234147-atoms/revision-4-4.png",
+        "drafts/20261129T234147-atoms/revision-4-5.png",
+        "drafts/20261129T234147-atoms/revision-4-6.png",
+        "drafts/20261129T234147-atoms/revision-4-7.png",
+        "drafts/20261129T234147-atoms/revision-4-8.png",
+        "drafts/20261129T234147-atoms/revision-4-9.png"
+      ],
+      "note": "Changed after the last review round, not reviewed again."
+    }
+  ]
+}

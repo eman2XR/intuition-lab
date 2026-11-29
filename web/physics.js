@@ -822,19 +822,18 @@
     // Two-photon annihilation of an electron and a positron at rest: energy 2 m c^2 shared equally, momenta opposite.
     qftAnnihilate(mass) { const E = 2 * this.qftRestMeV(mass); return [{ MeV: E / 2, dir: 1 }, { MeV: E / 2, dir: -1 }]; },
     // Atoms: an electron's cloud is pulled in by the nucleus and pushed out by its own jiggle (squeezing it costs
-    // energy, hbar^2 / (2 m r^2)); the balance sets the atom's size (the Bohr radius) and binding (13.6 eV). Each cloud
-    // shape holds at most two electrons, so shells fill 2, 8, 8; a drop from shell 3 to 2 gives hydrogen's red line.
-    atomK: { hbar: 1.054571817e-34, me: 9.1093837015e-31, e: 1.602176634e-19, k: 8.9875517923e9, R: 1.09677583e7, protonWidth: 1.68e-15 },
-    atomEnergy(r) { const K = this.atomK; return K.hbar ** 2 / (2 * K.me * r * r) - K.k * K.e ** 2 / r; },
+    // energy, hbar^2 / (2 m r^2)); the balance sets the atom's size (the Bohr radius) and binding (13.6 eV). A cloud
+    // holds at most two electrons, so pressing full atoms together costs energy (atomPushCost).
+    atomK: { hbar: 1.054571817e-34, me: 9.1093837015e-31, e: 1.602176634e-19, k: 8.9875517923e9, protonWidth: 1.68e-15 },
+    // The cost of fitting an electron's wave into a cloud of size r: a cloud half the size holds a wave half as long,
+    // which carries four times the energy of motion (the drawn energy meter while a cloud is squeezed).
+    atomJiggle(r) { const K = this.atomK; return K.hbar ** 2 / (2 * K.me * r * r); },
+    atomEnergy(r) { return this.atomJiggle(r) - this.atomK.k * this.atomK.e ** 2 / r; },
     atomRadius() { const K = this.atomK; return K.hbar ** 2 / (K.me * K.k * K.e ** 2); },
     atomBindingEV() { return -this.atomEnergy(this.atomRadius()) / this.atomK.e; },
-    // Shell capacities as atoms fill them up to calcium (20 electrons); beyond that, inner shells take electrons late, so
-    // electrons past the twentieth are not placed (the guide uses at most ten).
-    atomShells(n) { const cap = [2, 8, 8, 2], out = []; let left = Math.max(0, Math.round(n)); for (const c of cap) { if (left <= 0) break; out.push(Math.min(c, left)); left -= c; } return out; },
-    atomLineNM(hi, lo) { return 1e9 / (this.atomK.R * (1 / (lo * lo) - 1 / (hi * hi))); },
     atomSizeRatio() { return 2 * this.atomRadius() / this.atomK.protonWidth; },
     // The push between two atoms pressed together, as a share of the drawn meter: nothing until their clouds touch (at
-    // squeeze atomTouch), then rising steeply, exponentially, as electrons are forced into higher clouds.
+    // squeeze atomTouch), then rising steeply, exponentially, as the extra electrons are forced into shorter waves.
     atomTouch: .35,
     atomPushCost(squeeze) { const s = Math.max(0, Math.min(1, squeeze)), o = Math.max(0, (s - this.atomTouch) / (1 - this.atomTouch)); return (Math.exp(4 * o) - 1) / (Math.exp(4) - 1); },
     atomChecks() {
@@ -842,12 +841,13 @@
       const r = this.atomRadius(), E = r0 => this.atomEnergy(r0);
       return Object.entries({
         'The pull and the jiggle balance at the Bohr radius, 0.0529 nanometres': near(r * 1e9, .0529, .0002) && E(r) < E(r * .8) && E(r) < E(r * 1.25),
+        'Halving a cloud quadruples the energy its squeezed wave carries': near(this.atomJiggle(r / 2) / this.atomJiggle(r), 4, 1e-9) && this.atomJiggle(r * .9) > this.atomJiggle(r),
         'Squeezing the cloud smaller raises the energy, so the electron does not fall in': E(r * .3) > E(r) && E(r * .1) > E(r * .3),
         'At that size the electron is bound by 13.6 electronvolts': near(this.atomBindingEV(), 13.6, .05),
-        'Shells fill two, then eight, then eight: neon has 2 and 8, sodium 2, 8 and 1, calcium 2, 8, 8 and 2': JSON.stringify(this.atomShells(10)) === '[2,8]' && JSON.stringify(this.atomShells(11)) === '[2,8,1]' && JSON.stringify(this.atomShells(2)) === '[2]' && JSON.stringify(this.atomShells(20)) === '[2,8,8,2]',
-        'Hydrogen\'s drop from the third shell to the second gives red light at 656 nm': near(this.atomLineNM(3, 2), 656.5, 1) && near(this.atomLineNM(4, 2), 486.3, 1),
+        'About ten million hydrogen atoms side by side span a millimetre': near(1e-3 / (2 * r) / 1e7, 1, .08),
+        'If the nucleus were a pea (5 to 7 mm), its cloud would be 300 to 450 m across, a football stadium': this.atomSizeRatio() * .005 > 300 && this.atomSizeRatio() * .007 < 450,
         'A hydrogen atom is about 60,000 times as wide as its nucleus': this.atomSizeRatio() > 55000 && this.atomSizeRatio() < 66000,
-        'Pressing atoms together costs nothing until their clouds touch, then more and more steeply': this.atomPushCost(.1) === 0 && this.atomPushCost(this.atomTouch) === 0 && this.atomPushCost(.5) > 0 && this.atomPushCost(1) - this.atomPushCost(.8) > this.atomPushCost(.6) - this.atomPushCost(.4),
+        'Pressing atoms together costs almost nothing until their clouds overlap, then more and more steeply': this.atomPushCost(.1) === 0 && this.atomPushCost(this.atomTouch) === 0 && this.atomPushCost(.5) > 0 && this.atomPushCost(1) - this.atomPushCost(.8) > this.atomPushCost(.6) - this.atomPushCost(.4),
       }).map(([name, pass]) => ({ name, pass }));
     },
     qftChecks() {
