@@ -33,12 +33,13 @@
   {
     "id": "20261124T084818-expansion",
     "question": "How do we know the universe is expanding?",
-    "topic": "expansion",
+    "topic": "expansion-film",
     "created": "2026-11-24T08:48:18.913639+00:00",
     "curriculum": "6.6",
     "title": "How do we know the universe is expanding?",
-    "theme": "rose",
-    "poster": "published/20261124T084818-expansion/poster.jpg"
+    "theme": "cinema",
+    "poster": "published/20261124T084818-expansion/poster.jpg",
+    "updated": "2026-11-29T01:55:12Z"
   },
   {
     "id": "20261123T185957-moon-phases",

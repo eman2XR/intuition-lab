@@ -138,7 +138,7 @@ void main(){
 }`;
 // ---------------------------------------------------------------- A field of galaxies (sections 1, 7-10)
 const FIELD=EXP+`
-uniform vec4 uG[40],uGn[40];uniform int uCount;uniform vec3 uRef;uniform vec4 uMark,uMark2;
+uniform vec4 uG[40],uGn[40];uniform int uCount;uniform vec3 uRef;uniform vec4 uMark,uMark2,uPath[2];
 uniform float uA,uA0,uTrail,uBack,uGal,uHeat,uTemp,uFog,uGrid,uGridS,uWarm;
 uniform vec4 uWave;uniform vec3 uWaveA,uWaveB;
 void main(){
@@ -147,14 +147,19 @@ void main(){
  for(int i=0;i<40;i++){if(i>=uCount)break;vec4 g=uG[i],n=uGn[i];vec3 c=uRef+(g.xyz-uRef)*uA;
   col+=galaxyAt(ro,rd,c,g.w,n.xyz,n.w,px)*uGal;
   // A trail behind each galaxy, from where it was a while ago: longer for the farther, faster ones.
-  if(uTrail>0.){vec3 b0=uRef+(g.xyz-uRef)*uA0;if(length(c-b0)>.05){float tr,sg;float d=segDist2(ro,rd,b0,c,tr,sg);float w=px*tr*1.1+g.w*.05;
+  if(uTrail>0.){vec3 b0=uRef+(g.xyz-uRef)*uA0;if(length(c-b0)>.05){float tr,sg;float d=segDist2(ro,rd,b0,c,tr,sg);float w=px*tr*1.3+g.w*.13*sg;float endOn=1.-smoothstep(.8,.95,abs(dot(normalize(c-b0),rd)));
    vec3 tint=h1f(n.w,12.9898)>.84?vec3(1.,.8,.6):vec3(.75,.82,1.);
-   col+=tint*exp(-d*d/(w*w))*pow(sg,2.2)*(1.-smoothstep(.88,1.,sg)*.7)*uTrail*1.2*min(1.,px*tr*4./w);}}}
+   col+=tint*exp(-d*d/(w*w))*pow(sg,2.2)*(1.-smoothstep(.88,1.,sg)*.7)*uTrail*.85*min(1.,px*tr*4./w)*endOn;}}}
+ // Dashed paths from where two galaxies started to where they are now, with a dot at each start.
+ for(int m=0;m<2;m++){vec4 Q=uPath[m];if(Q.w<=0.)continue;vec3 b0=Q.xyz,c=uRef+(b0-uRef)*uA;float L=length(c-b0);if(L<.05)continue;
+  float tr,sg;float d=segDist2(ro,rd,b0,c,tr,sg);float w=px*tr*1.4;float dash=step(.45,fract(sg*L*1.1));
+  col+=vec3(1.,.82,.55)*exp(-d*d/(w*w))*dash*smoothstep(.0,.04,sg)*smoothstep(1.,.9,sg)*Q.w*.9;
+  vec3 dv=b0-ro;float dist=length(dv);float ang=acos(clamp(dot(rd,dv/dist),-1.,1.));col+=vec3(1.,.82,.55)*exp(-ang*ang/(px*px*5.))*Q.w*1.4;}
  // Rings round the galaxies the picture is about.
  for(int m=0;m<2;m++){vec4 M=m==0?uMark:uMark2;if(M.w<=0.)continue;vec3 dv=M.xyz-ro;float dist=length(dv);float ang=acos(clamp(dot(rd,dv/dist),-1.,1.));
   float rr=max(3.4/dist,px*16.);col+=vec3(1.,.82,.55)*exp(-pow((ang-rr)/(px*1.3),2.))*M.w*.9;}
  if(uGrid>0.&&abs(rd.y)>1e-4){float t=-ro.y/rd.y;if(t>0.){vec2 p=(ro+rd*t).xz/uGridS;vec2 f=abs(fract(p+.5)-.5)*uGridS;float w=px*t*.9;
-  col+=vec3(.12,.2,.45)*(exp(-f.x*f.x/(w*w))+exp(-f.y*f.y/(w*w)))*uGrid*exp(-t*.015)*.55;}}
+  col+=vec3(.12,.2,.45)*(exp(-f.x*f.x/(w*w))+exp(-f.y*f.y/(w*w)))*uGrid*exp(-t*.015)*.75;}}
  // A light wave crossing from a far galaxy to ours, its waves stretched as space grows.
  if(uWave.x>0.){vec3 A=uWaveA,B=uWaveB,dir=normalize(A-B),side=normalize(cross(dir,vec3(0,1,0)));
   float dn=dot(rd,side);if(abs(dn)>1e-4){float t=dot(B-ro,side)/dn;if(t>0.){vec3 p=ro+rd*t-B;float s=dot(p,dir),h=p.y-.6;
@@ -167,8 +172,8 @@ void main(){
  if(uHeat>0.){float tot=0.,j=hashi(ivec3(ivec2(gl_FragCoord.xy),int(uTime*48.)));
   for(int k=0;k<14;k++){vec3 p=ro+rd*(float(k)+j)*3.;tot+=pow(fbm(p*.09+vec3(0.,uTime*.03,0.)),2.)*3.;}
   col+=heatCol(uTemp)*tot*.03*uHeat;float f1=fbm(rd*2.2+vec3(uTime*.03)),f2=fbm(rd*7.+f1*2.);
-  float cen=exp(-dot(centered(),centered())*2.2);
-  col=mix(col,heatCol(uTemp*(.62+.5*cen))*(.03+1.7*pow(f1*f2*2.,2.4))*(.25+.95*cen),uFog);}
+  // Even everywhere: every part of space was this hot, with no middle.
+  col=mix(col,heatCol(uTemp*.85)*(.03+1.7*pow(f1*f2*2.,2.4))*.8,uFog);}
  col+=vec3(.05,.008,.002)*uWarm*(.4+.6*fbm(rd*3.));
  o=vec4(col,1.);
 }`;
@@ -253,7 +258,10 @@ void main(){
   float gx=abs(p.x-xl);col+=vec3(.6,.7,.9)*exp(-gx*gx/(px*px*1.5))*smoothstep(.006,0.,abs(p.y+.3)-.03)*uGhost*.35;}
  // A light wave: its crests drawn to the spacing its colour has.
  if(uWaveOn>0.){float lam=uWaveNm/5200.,y=-.045+.022*sin(TAU*p.x/lam),slope=.022*TAU/lam*cos(TAU*p.x/lam);
-  float d=abs(p.y-y)/sqrt(1.+slope*slope);col+=spectral(uWaveNm)*2.2*exp(-d*d/(px*px*2.2))*smoothstep(.62,.5,abs(p.x))*uWaveOn;}
+  float d=abs(p.y-y)/sqrt(1.+slope*slope);col+=spectral(uWaveNm)*2.2*exp(-d*d/(px*px*2.2))*smoothstep(.62,.5,abs(p.x))*uWaveOn;
+  // A faint copy of the wave as it was sent, above, once it has stretched.
+  float l0=460./5200.,y0=.035+.022*sin(TAU*p.x/l0),s0=.022*TAU/l0*cos(TAU*p.x/l0),d0=abs(p.y-y0)/sqrt(1.+s0*s0);
+  col+=spectral(460.)*1.3*exp(-d0*d0/(px*px*2.))*smoothstep(.62,.5,abs(p.x))*uWaveOn*smoothstep(490.,560.,uWaveNm)*.5;}
  o=vec4(col,1.);
 }`;
 // ---------------------------------------------------------------- Waves from a moving source (section 4)
@@ -315,7 +323,9 @@ void main(){
  vec3 col=stars(normalize(vec3(p*.7,1.)),px*.7,.35)*(1.-uGal);
  vec2 ca=mix(vec2(-.34,.02),vec2(-.24,.1),uFar);
  col+=star(p,ca,uA/(1.+3.*uFar)/(1.+3.*uFar),px)*uOnA*(1.-uGal)+star(p,vec2(.34,.02),uB,px)*uOnB*(1.-uGal);
- col+=vec3(1.,.8,.5)*(trace(p,vec2(-.34,.02),3.2,0.,1.,px)*uOnA+trace(p,vec2(.34,.02),1.3,.4,.6,px)*uOnB)*uTr*(1.-uGal)*.5;
+ if(uFar>0.){vec2 d=p-vec2(-.34,.02);float r=length(d),dash=step(.5,fract(atan(d.y,d.x)*12./TAU));
+  col+=vec3(1.,.86,.62)*exp(-pow((r-.035)/(px*1.2),2.))*dash*.45*uFar*uOnA*(1.-uGal);}
+ col+=vec3(1.,.8,.5)*(trace(p,vec2(-.34,.02),3.2,0.,1.4,px)*uOnA+trace(p,vec2(.34,.02),1.3,.4,.6,px)*uOnB)*uTr*(1.-uGal)*.5;
  if(uGal>0.){vec2 g=(p-uCepP)/uZoom+uCepP*0.;vec2 gp=g+vec2(.33,.17);float ca=cos(.6),sa=sin(.6);vec2 q=mat2(ca,-sa,sa,ca)*gp/.55;q.y/=.4;
   vec3 gal=galaxyFace(q,5.3,0.)*.8+stars(normalize(vec3(g*.7,1.)),px*.7/uZoom,.8)*.5;
   col=mix(col,gal+star(p,uCepP,uCep*1.6,px),uGal);}
@@ -335,68 +345,10 @@ void main(){
  for(int i=1;i<=2;i++){float u=.4*float(i);vec2 a=at(vec2(u,0.)),b=at(vec2(u,u)),c=at(vec2(0.,u));
   float d=min(seg2(p,a,b),seg2(p,b,c));float dash=step(.5,fract((p.x+p.y)*90.));col+=vec3(.7,.8,1.)*exp(-d*d/(px*px*1.2))*dash*uGuide*.45;}
  // The slope: so much faster for each step farther.
- {vec2 a=at(vec2(.2,.2)),b=at(vec2(.325,.2)),c=at(vec2(.325,.325));float d=min(seg2(p,a,b),seg2(p,b,c));col+=vec3(.9,.9,1.)*exp(-d*d/(px*px*1.2))*uSlope*.6;}
+ {vec2 a=at(vec2(.1,.1)),b=at(vec2(.225,.1)),c=at(vec2(.225,.225));float d=min(seg2(p,a,b),seg2(p,b,c));col+=vec3(.9,.9,1.)*exp(-d*d/(px*px*1.2))*uSlope*.6;}
  for(int i=0;i<24;i++){vec4 q=uP[i];if(q.z<=0.)continue;vec2 d=p-at(q.xy);float r2=dot(d,d);
   col+=vec3(.65,.8,1.)*q.z*(exp(-r2/(px*px*5.))*2.2+.000004/(r2+.00001));}
  o=vec4(col*(1.-uDim*.75),1.);
-}`;
-// ---------------------------------------------------------------- Raisin bread rising, cut open (section 7)
-const LOAF=EXP+`
-uniform float uS,uSel,uArrows,uS0,uGhostLoaf;uniform vec4 uR[24];uniform int uNR;uniform vec3 uPick;
-float sdRB(vec3 p,vec3 b,float r){vec3 q=abs(p)-b+r;return length(max(q,0.))+min(max(q.x,max(q.y,q.z)),0.)-r;}
-float smin(float a,float b,float k){float h=clamp(.5+.5*(b-a)/k,0.,1.);return mix(b,a,h)-k*h*(1.-h);}
-const float BASE=-.32;
-float loafSDs(vec3 p,float sc);
-float loafSD(vec3 p){return loafSDs(p,uS);}
-float loafSDs(vec3 p,float sc){vec3 q=(p-vec3(0.,BASE,0.))/sc;
- float body=sdRB(q-vec3(0.,.22,0.),vec3(.85,.22,.42),.16);
- vec3 e=(q-vec3(0.,.38,0.))/vec3(.84,.3,.42);float dome=(length(e)-1.)*.3;
- float d=smin(body,dome,.08);d=max(d,-q.y);return d*sc;}
-float sceneSD(vec3 p){return max(loafSD(p),p.z);}
-vec3 nrmAt(vec3 p){vec2 e=vec2(.0015,0);return normalize(vec3(sceneSD(p+e.xyy)-sceneSD(p-e.xyy),sceneSD(p+e.yxy)-sceneSD(p-e.yxy),sceneSD(p+e.yyx)-sceneSD(p-e.yyx)));}
-vec2 rpos(int i,float s){return vec2(0.,BASE)+uR[i].xy*s;}
-void main(){
- vec3 ro=uCamPos,rd=camRay();float px=pixelAngle();
- // An oven's dark inside, with the glow of its elements.
- vec3 col=vec3(.01,.005,.0025)*(1.+rd.y)+vec3(1.,.3,.05)*.12*exp(-pow((rd.y-.3)*60.,2.))*smoothstep(.7,.2,abs(rd.x));
- float t=0.;bool hit=false;vec2 hb=sphereHit(ro,rd,vec3(0.,0.,-.3),2.2);
- if(hb.y>0.){t=max(hb.x,0.);for(int i=0;i<110;i++){float d=sceneSD(ro+rd*t);if(d<.0008){hit=true;break;}t+=d*.9;if(t>hb.y)break;}}
- // Tray.
- if(!hit&&rd.y<0.){float tt=(BASE-ro.y)/rd.y;vec3 p=ro+rd*tt;col=vec3(.015,.013,.012)+vec3(.25,.1,.03)*.06*exp(-abs(p.x)*1.5)*exp(-abs(p.z+.3));}
- if(hit){vec3 p=ro+rd*t;vec3 key=normalize(vec3(-.5,.75,.6)),back=normalize(vec3(.3,.4,-.9));
-  if(p.z>-.002){
-   // The cut face: soft crumb with air holes, and the raisins.
-   vec2 f=p.xy;vec2 fs=f/uS;float pores=smoothstep(.58,.68,fbm(vec3(fs*85.,1.)))*.8+smoothstep(.62,.7,fbm(vec3(fs*160.,4.)))*.5;float grain=fbm(vec3(fs*220.,3.));
-   vec3 crumb=mix(vec3(.95,.83,.6),vec3(.62,.44,.26),min(pores,1.)*.7)*(.86+.2*grain);
-   float edgeD=-loafSD(vec3(f,-.004));crumb=mix(vec3(.5,.26,.08),crumb,smoothstep(.0,.035*uS,edgeD));
-   vec3 c=crumb*(vec3(1.,.88,.72)*.62*max(dot(vec3(0,0,1),key),0.)+.04);
-   float near=1e9;
-   for(int i=0;i<24;i++){if(i>=uNR)break;vec2 rp=rpos(i,uS),dv=f-rp;float an=atan(dv.y,dv.x);
-    float r=uR[i].z*(1.+.55*(vnoise(vec3(cos(an)*1.5+float(i)*3.,sin(an)*1.5,0.))-.5));r*=mix(1.,1.35,abs(cos(an+float(i))));float d=length(dv)-r;
-    float sh=smoothstep(.003,-.003,d);float wr=ridged(vec3(dv*120.,float(i)));vec3 rc=vec3(.09,.035,.04)*(.35+1.1*wr*wr);
-    rc+=vec3(.6,.45,.4)*pow(max(1.-length(dv-vec2(-.006,.007))/(r*.6),0.),5.)*.35;
-    c=mix(c*(1.-.4*smoothstep(.012,0.,d)),rc,sh);
-    if(float(i)==uSel)near=d;}
-   // The raisin we sit on, and arrows to two others: one gap and two gaps away.
-   c+=vec3(1.,.62,.25)*exp(-pow(near-.012,2.)/(1.2e-5))*uArrows*2.2;
-   vec2 s0=rpos(int(uSel),uS);
-   for(int k=0;k<2;k++){int j=int(k==0?uPick.x:uPick.y);vec2 rp=rpos(j,uS),gh=s0+(uR[j].xy-uR[int(uSel)].xy)*uS0;
-    float dl=seg2(f,s0+normalize(rp-s0)*.045,rp-normalize(rp-s0)*.04);float lw=px*t*1.8;
-    c=mix(c,vec3(1.,.97,.9)*1.4,exp(-dl*dl/(lw*lw))*uArrows*.85);
-    vec2 tip=rp-normalize(rp-s0)*.04,bk=-normalize(rp-s0)*.022,sd=vec2(-bk.y,bk.x)*.6;float dh=min(seg2(f,tip,tip+bk+sd),seg2(f,tip,tip+bk-sd));c=mix(c,vec3(1.,.97,.9)*1.4,exp(-dh*dh/(lw*lw))*uArrows*.85);
-    float dg=seg2(f,gh,rp-normalize(rp-s0)*.045);c+=vec3(1.,.55,.2)*exp(-dg*dg/(lw*lw*4.))*uArrows*2.2*step(.005,length(rp-gh));
-    float ring=abs(length(f-gh)-.012);c+=vec3(1.,.7,.4)*exp(-ring*ring/(lw*lw))*uArrows*.8;}
-   col=c;
-  }else{
-   // The crust: golden brown, glazed, darker underneath.
-   vec3 n=nrmAt(p);float b1=fbm(p*14./uS),b2=fbm(p*40./uS);n=normalize(n+vec3(b1-.5,b2-.5,b1-b2)*.35);
-   float up=smoothstep(-.1,.6,(p.y-BASE)/uS);vec3 alb=mix(vec3(.28,.12,.04),vec3(.72,.42,.16),up)*(.7+.5*b2);
-   float dif=max(dot(n,key),0.),rim=pow(1.-max(dot(n,-rd),0.),3.);vec3 h=normalize(key-rd);float sp=pow(max(dot(n,h),0.),40.)*.5;
-   col=alb*(vec3(1.,.88,.72)*1.2*dif+.05)+vec3(1.,.5,.15)*rim*.1*max(dot(n,back)+.3,0.)+vec3(1.,.9,.8)*sp;}}
- // A dashed outline of the loaf's first size, so its rise shows.
- if(uGhostLoaf>0.&&rd.z<-1e-4){float t0=-ro.z/rd.z;vec3 q=ro+rd*t0;float d1=loafSDs(vec3(q.xy,-.001),1.);float lw=px*t0*1.2;
-  float dash=step(.5,fract(atan(q.y-BASE-.2,q.x)*26.));col+=vec3(.9,.85,.75)*exp(-(d1+.014)*(d1+.014)/(lw*lw))*dash*uGhostLoaf*.35;}
- o=vec4(col,1.);
 }`;
 // ---------------------------------------------------------------- The glow stretched into microwaves (section 10)
 const GLOWS=EXP+`
@@ -422,7 +374,7 @@ void main(){
  // arriving from every side as short streaks whose bright arrow heads point in at Earth.
  if(uShell>0.){vec2 h=sphereHit(ro,rd,vec3(0),1.);vec3 nb=normalize(ro+rd*max(h.y,0.));float vb=fbm(nb*4.+uTime*.02);
   float r=length(p),a=atan(p.y,p.x),cen=exp(-r*r*2.2);
-  vec3 sh=heatCol(uShellT*(.75+.45*cen))*(.2+.9*pow(vb,2.))*(.35+.9*cen);
+  vec3 sh=heatCol(uShellT*(.85+.15*cen))*(.2+.9*pow(vb,2.))*(.32+.3*cen);
   for(int k=0;k<10;k++){float hk=hashi(ivec3(k,3,9)),ak=(float(k)+.35*hk)*TAU/10.;float da=a-ak;da=da-TAU*floor(da/TAU+.5);if(abs(da)>1.2)continue;
    float v=r*sin(da),u=r*cos(da);float ph=u*1.8+uTime*.45+hk,s=fract(ph);float uh=u-s/1.8;
    float tail=exp(-pow(v/(px*1.6),2.))*exp(-s*22.)*step(0.,s);
@@ -460,7 +412,7 @@ function build(chapters,{aspect=16/9}={}){
   for(let a=-2;a<=5&&i<40;a++)for(let b=-3;b<=1&&i<40;b++){const p=a===0&&b===0?[0,0,0]:[a*6+(rnd()-.5)*2.4,(rnd()-.5)*1.2,b*6+(rnd()-.5)*2.4];
    const big=(a===0&&b===0)||(a===3&&b===0);g.set([...p,big?1.6:.6+rnd()*.7],i*4);const nr=big?[0,1,.35]:[rnd()-.5,1.4,rnd()-.5],l=Math.hypot(...nr);n.set([nr[0]/l,nr[1]/l,nr[2]/l,a===0&&b===0?2.31:big?9.13:1+rnd()*40],i*4);pos.push(p);i++;}
   return {g,n,pos,count:i};})();
- const F=(o)=>({uG:field.g,uGn:field.n,uCount:40,uRef:[0,0,0],uMark:[0,0,0,0],uMark2:[0,0,0,0],uA:1,uA0:1,uTrail:0,uBack:1,uGal:1,uHeat:0,uTemp:3,uFog:0,uWarm:0,uGrid:0,uGridS:6,uWave:[0,1,500,0],uWaveA:[0,0,0],uWaveB:[0,0,0],...o});
+ const F=(o)=>({uG:field.g,uGn:field.n,uCount:40,uRef:[0,0,0],uMark:[0,0,0,0],uMark2:[0,0,0,0],uPath:new Float32Array(8),uA:1,uA0:1,uTrail:0,uBack:1,uGal:1,uHeat:0,uTemp:3,uFog:0,uWarm:0,uGrid:0,uGridS:6,uWave:[0,1,500,0],uWaveA:[0,0,0],uWaveB:[0,0,0],...o});
  // The universe's scale over a shot: growing at a steady share per second, as seen across a few seconds of trail.
  const grow=(T,t0,rate=.035)=>1+rate*Math.max(0,T-t0);
 
@@ -476,22 +428,22 @@ function build(chapters,{aspect=16/9}={}){
  // 2. Sunlight through a prism; close in on the card, where dark lines cross the rainbow.
  const cardC=[.081+.943-.105*.333,.25,.0676-.333-.105*.943],toPrism=[-.943,0,.333];
  shots.push(shot('prism',1,PRISM,(t,T)=>{const cam=cams[1],k=prog(T,at(1,1)-.3,at(1,1)+3.6,'inOutCubic');
-  const p0=[.32,.86,1.72],t0=[.42,.16,-.08],p1=[cardC[0]+toPrism[0]*.58,.39,cardC[2]+toPrism[2]*.58],t1=[cardC[0],.25,cardC[2]];
-  const drift=(T-C[1].start)*.004;cam.set({pos:p0.map((v,i)=>v+(p1[i]-v)*k+(i===0?drift:0)),target:t0.map((v,i)=>v+(t1[i]-v)*k),fov:keys(k,[[0,42],[1,38]])});
+  const p0=[-.05,.95,2.05],t0=[.3,.14,-.1],p1=[cardC[0]+toPrism[0]*.58,.39,cardC[2]+toPrism[2]*.58],t1=[cardC[0],.25,cardC[2]];
+  const drift=(T-C[1].start)*.004;cam.set({pos:p0.map((v,i)=>v+(p1[i]-v)*k+(i===0?drift:0)),target:t0.map((v,i)=>v+(t1[i]-v)*k),fov:keys(k,[[0,46],[1,38]])});
   return {...cam.uniforms(),uFan:1-k,uOther:1,uNa:prog(T,at(1,2)+.3,at(1,2)+1.2)*(1-prog(T,at(1,3)+.6,at(1,3)+1.4)),uHyd:prog(T,at(1,3)+.6,at(1,3)+1.6)};}));
 
  // 3. A galaxy's light: hydrogen's lines slid toward red, for one galaxy after another; then a wave stretching.
  const zOf=T=>T<at(2,2)?.065*prog(T,at(2,1)-.2,at(2,1)+2.2,'inOutCubic'):T<at(2,2)+3?.065+(.04-.065)*prog(T,at(2,2)+.3,at(2,2)+1.4):.04+(.09-.04)*prog(T,at(2,2)+3,at(2,2)+4.1);
  shots.push(shot('shift',2,SHIFT,(t,T)=>{const m1=prog(T,at(2,2)+.2,at(2,2)+1.4),m2=prog(T,at(2,2)+2.9,at(2,2)+4.1);
   return {uGS:1-.28*m1-.3*m2,uSeedA:m1<1?7.7:12.4,uSeedB:m1<1?12.4:21.9,uMix:m1<1?m1:m2,uZ:zOf(T),uLab:prog(T,C[2].start+.6,C[2].start+2),uBand:prog(T,C[2].start+1.4,C[2].start+2.8),
-   uLink:prog(T,at(2,1)+1.4,at(2,1)+2.6),uGhost:prog(T,at(2,1),at(2,1)+1),uWaveOn:prog(T,at(2,4)-.2,at(2,4)+.8),uWaveNm:keys(T,[[at(2,4)+.6,460],[at(2,4)+2.8,650,'inOutCubic'],[at(2,5)-.5,650],[at(2,5)+.4,470],[at(2,5)+3.4,650,'inOutCubic']])};}));
+   uLink:prog(T,at(2,1)+1.4,at(2,1)+2.6),uGhost:prog(T,at(2,1),at(2,1)+1),uWaveOn:prog(T,at(2,4)-.2,at(2,4)+.8),uWaveNm:keys(T,[[at(2,4)+.6,460],[at(2,5)+1.2,650,'inOutCubic']])};}));
 
  // 4. Waves from a moving source: a siren passing you; then light, redder behind.
  const dop=(t0,x0,speed,emitEvery=.42)=>{const C0=.3;const pos=[],v=T=>speed(T)*C0;
   return T=>{const out=new Float32Array(160);let x=x0,tt=t0,k=0;const ems=[];
    for(let s=t0;s<=T;s+=1/48){const vv=v(s);if(s>=tt){ems.push([x,0,s,vv/C0]);tt+=emitEvery;}x+=vv/48;}
    const last=ems.slice(-40);last.forEach((e,i)=>out.set(e,i*4));return {uE:out,uNE:last.length,uSrc:[x,0],uC:C0,uTS:T};};};
- const siren=dop(C[3].start-X,-1.05,()=>.24,.62);
+ const siren=dop(C[3].start-X,-.62,()=>.24,.62);
  shots.push(part('siren',3,DOPPLER,C[3].start-X,at(3,4)+.6,(t,T)=>({...siren(T),uLight:0,uMarks:prog(T,at(3,2)-.4,at(3,2)+.4),uYouOn:prog(T,C[3].start,C[3].start+1),uYou:[-.25,-.12]})));
  shots[shots.length-1].fadeIn=X*2;
  const light=dop(at(3,4)-.6-4,-.8,T=>.25+.15*prog(T,at(3,5)+.2,at(3,5)+2.2));
@@ -505,7 +457,7 @@ function build(chapters,{aspect=16/9}={}){
  shots[shots.length-1].fadeIn=X*2;
  const cep=(T,P,ph=0)=>{const x=((T/P+ph)%1+1)%1;return x<.18?.35+.65*prog(x,0,.18):.35+.65*(1-prog(x,.18,1));};
  shots.push(part('pulse',4,PULSE,at(4,3)-.6,at(5,1)+.6,(t,T)=>{const g=prog(T,at(5,0)-.3,at(5,0)+1.8,'inOutCubic');
-  return {uFar:prog(T,at(4,5)-.2,at(4,5)+2,'inOutCubic'),uTr:prog(T,at(4,3)+1,at(4,3)+2),uA:2.2*cep(T,3.2),uB:.8*cep(T,1.3,.4),uOnA:prog(T,at(4,3)-.4,at(4,3)+.6),uOnB:prog(T,at(4,3)+.4,at(4,3)+1.4),uGal:g,uZoom:keys(T,[[at(5,0)-.3,1.6],[at(5,1)+.6,1.15]]),uCep:cep(T,3.2),uCepP:[.16,-.04]};}));
+  return {uFar:prog(T,at(4,5)-.2,at(4,5)+2,'inOutCubic'),uTr:prog(T,at(4,3)+1,at(4,3)+2),uA:2.6*cep(T,3.2),uB:.8*cep(T,1.3,.4),uOnA:prog(T,at(4,3)-.4,at(4,3)+.6),uOnB:prog(T,at(4,3)+.4,at(4,3)+1.4)*(1-prog(T,at(4,5)-.2,at(4,5)+1.4)),uGal:g,uZoom:keys(T,[[at(5,0)-.3,1.6],[at(5,1)+.6,1.15]]),uCep:cep(T,3.2),uCepP:[.16,-.04]};}));
  shots[shots.length-1].fadeOut=X*2;
 
  // 6. Hubble's plot: speed against distance, close to a straight line.
@@ -514,22 +466,25 @@ function build(chapters,{aspect=16/9}={}){
   return {uP:a,uAxes:prog(T,at(5,1)-.4,at(5,1)+.6),uLine:prog(T,at(5,2)-.2,at(5,2)+2.2,'inOutCubic'),uGuide:prog(T,at(5,3)-.2,at(5,3)+.9)*(1-prog(T,at(5,4)-.8,at(5,4))),uSlope:prog(T,at(5,4)+.2,at(5,4)+1.2),uDim:Math.max(.35*prog(T,at(5,4),at(5,4)+.8),.6*prog(T,at(5,5)+.6,at(5,5)+2.4))};}));
  shots[shots.length-1].fadeOut=X*2;
 
- // 7. Raisin bread rising: every gap grows by the same share, seen from any raisin.
- const R=new Float32Array(96),rp=[[-.45,.27],[-.1,.28],[.25,.29]];
- (()=>{const list=[...rp];for(let i=0;list.length<20&&i<400;i++){const p=[(rnd()*2-1)*.74,.07+rnd()*.5];if(list.every(q=>Math.hypot(q[0]-p[0],q[1]-p[1])>.15))list.push(p);}
-  list.forEach((p,i)=>R.set([p[0],p[1],.022+rnd()*.008,0],i*4));R.count=list.length;})();
- const S=T=>1+.9*prog(T,at(6,0)+.8,at(6,5),'inOutSine');
- shots.push(part('loaf',6,LOAF,C[6].start-X,at(6,5)+.6,(t,T)=>{const cam=cams[6],az=(T-C[6].start)*.006,zoom=Math.pow(S(T),.55);
-  cam.set({pos:[(1.05+az*2)*zoom,.66*zoom,(1.95-az)*zoom],target:[-.04,-.05*zoom,-.22],fov:36});
-  const second=T>=at(6,4);const sw=second?at(6,4):at(6,2);
-  return {...cam.uniforms(),uGhostLoaf:prog(T,at(6,1)-.2,at(6,1)+.8)*(1-prog(T,at(6,5)-1,at(6,5))),uS:S(T),uS0:S(sw),uR:R,uNR:R.count,uSel:second?2:0,uPick:second?[1,0,0]:[1,2,0],uArrows:prog(T,at(6,2)-.3,at(6,2)+.5)*(second?prog(T,at(6,4),at(6,4)+.6)*(1-prog(T,at(6,5)-1.2,at(6,5)-.3)):1-prog(T,at(6,4)-.5,at(6,4)))};}));
- shots[shots.length-1].fadeIn=X*2;
- // ...and back to the galaxies: the same pattern from ours, then from another.
- const other=field.pos[7];
- shots.push(part('nocentre',6,FIELD,at(6,5)-.6,C[6].end+X,(t,T)=>{const k=prog(T,at(6,5)+.6,at(6,5)+2.4,'inOutCubic'),ref=other.map(v=>v*k);
-  const a=grow(T,at(6,5)-1,.045),a0=grow(T-2.5,at(6,5)-1,.045),seen=other.map((v,i)=>ref[i]+(v-ref[i])*a),look=seen.map(v=>v*k);
-  const cam2=new Camera();orbit(cam2,27,.3,.9+(T-at(6,5))*.02,look,50);return {...cam2.uniforms(),...F({uRef:ref,uA:a,uA0:a0,uTrail:prog(T,at(6,5),at(6,5)+1),uMark:[...(k<.5?[0,0,0]:seen),prog(T,at(6,5)-.2,at(6,5)+.6)*Math.abs(1-2*prog(T,at(6,5)+.9,at(6,5)+2.1))]})};}));
- shots[shots.length-1].fadeOut=X*2;
+ // 7. Every gap doubling in the same time. From ours, each galaxy's trail runs from where it started, so a galaxy one
+ // step away moves one step and one two steps away moves two; then the same again, seen from another galaxy.
+ const other=field.pos[7],sw=at(6,3),az7=1.3,el7=.42;
+ const pair=(()=>{const v=[Math.sin(az7)*Math.cos(el7),Math.sin(el7),Math.cos(az7)*Math.cos(el7)],r=[Math.cos(az7),0,-Math.sin(az7)],
+   up=[v[1]*r[2]-v[2]*r[1],v[2]*r[0]-v[0]*r[2],v[0]*r[1]-v[1]*r[0]],dir=th=>r.map((x,i)=>x*Math.cos(th)+up[i]*Math.sin(th)),
+   near=dir(.3).map(x=>x*6.5),far=dir(-.45).map(x=>x*13);
+  [[3,near],[4,far]].forEach(([i,p])=>{field.g.set([...p,1.3],i*4);field.pos[i]=p;});
+  field.pos.forEach((q,j)=>{if([0,3,4,7].includes(j))return;for(const p of [near,far]){if(Math.hypot(q[0]-p[0],q[1]-p[1],q[2]-p[2])<4.5){const l=Math.hypot(...q),s=(l+6)/l;for(let k=0;k<3;k++)q[k]*=s;field.g.set(q,j*4);}}});
+  return [near,far];})();
+ const dbl=(T,t0,t1)=>keys(T,[[t0,1],[t1,2,'inOutSine']]);
+ const view7=(cam,T,look,a)=>orbit(cam,30*Math.sqrt(a),el7,az7+(T-C[6].start)*.01,look,50);
+ const fromOurs=part('nocentre',6,FIELD,C[6].start-X,sw+.6,(t,T)=>{const a=dbl(T,at(6,0)+.6,at(6,2)+.4),cam=cams[6];view7(cam,T,[0,0,0],a);
+  const a0=dbl(T-2.2,at(6,0)+.6,at(6,2)+.4),on=prog(T,at(6,0)+.4,at(6,0)+1.2);
+  return {...cam.uniforms(),...F({uA:a,uA0:a0,uTrail:on*.5,uPath:new Float32Array([...pair[0],on,...pair[1],on]),uMark:[0,0,0,prog(T,C[6].start+.2,C[6].start+1)]})};});
+ fromOurs.fadeIn=X*2;
+ const camB=new Camera();
+ const fromOther=part('nocentre2',6,FIELD,sw-.6,C[6].end+X,(t,T)=>{const a=dbl(T,sw+.8,at(6,5)),cam=camB;view7(cam,T,other,a);
+  const a0=dbl(T-2.2,sw+.8,at(6,5)),on=prog(T,sw+.6,sw+1.4);return {...cam.uniforms(),...F({uRef:other,uA:a,uA0:a0,uTrail:on*.5,uPath:new Float32Array([0,0,0,on,0,0,0,0]),uMark:[...other,prog(T,sw-.2,sw+.6)],uMark2:[...other.map(v=>v*(1-a)),.25*prog(T,sw,sw+.8)]})};});
+ fromOther.fadeOut=X*2;shots.push(fromOurs,fromOther);
 
  // 8. Space itself growing: a grid that stretches, and a light wave stretched with it.
  const far=plane.pos.reduce((b,p)=>Math.hypot(p[0]-18,p[2])<Math.hypot(b[0]-18,b[2])?p:b,[0,0,0]);
@@ -538,12 +493,14 @@ function build(chapters,{aspect=16/9}={}){
   const a=aSpace(T),aE=aSpace(at(7,2)-.3),k=prog(T,at(7,2)-.3,at(7,4),'linear'),L=far[0]*a;
   return {...cam.uniforms(),...F({uG:plane.g,uGn:plane.n,uCount:plane.count,uA:a,uGrid:prog(T,at(7,1)-.6,at(7,1)+.6),uGridS:6*a,
    uWave:[prog(T,at(7,2)-.3,at(7,2)+.5),2.2*a/aE,Math.min(445*a/aE,760),Math.max(L*(1-k),3.4)],uWaveA:[far[0]*a,0,far[2]*a],uWaveB:[0,0,0],
-   uMark:[0,0,0,prog(T,at(7,2)-1,at(7,2))],uMark2:[far[0]*a,far[1]*a,far[2]*a,prog(T,at(7,2)-1,at(7,2))*(1-prog(T,at(7,4)+.4,at(7,4)+1.2))]})};}));
+   uMark:[0,0,0,prog(T,at(7,2)-1,at(7,2))],uMark2:[far[0]*a,far[1]*a,far[2]*a,prog(T,at(7,2)-1,at(7,2))]})};}));
 
  // 9. Running it backwards: the galaxies crowd together, and space fills with hot, glowing gas.
  const aBack=T=>keys(T,[[C[8].start+.4,1],[at(8,2),.3,'inOutSine'],[at(8,3)+.8,.035,'inOutCubic']]);
- shots.push(part('back',8,FIELD,C[8].start-X,at(8,5)+.6,(t,T)=>{const cam=cams[8];orbit(cam,46,.3,.6-(T-C[8].start)*.03,[0,0,0],46);const a=aBack(T),hot=prog(a,.22,.04);
-  const a0=aBack(T-2.2);return {...cam.uniforms(),...F({uA:a,uA0:a0,uTrail:prog(T,C[8].start+1,C[8].start+2.5)*prog(a,.06,.3),uWarm:prog(a,.9,.25)*(1-prog(T,at(8,3)-.4,at(8,4))),uGal:prog(a,.06,.25),uBack:1-hot*.6,uHeat:hot,uTemp:keys(T,[[at(8,2),1.2],[at(8,4),3.1],[at(8,5),3.1]]),uFog:prog(T,at(8,3)-.6,at(8,3)+.4)})};}));
+ shots.push(part('back',8,FIELD,C[8].start-X,at(8,5)+.6,(t,T)=>{const cam=cams[8],a=aBack(T),hot=prog(a,.22,.04);
+  // The camera closes in with the crowding, so the galaxies pack the whole view rather than shrinking to a clump.
+  orbit(cam,46*Math.max(a,.22),.3,.6-(T-C[8].start)*.03,[0,0,0],46);
+  const a0=aBack(T-1.2);return {...cam.uniforms(),...F({uA:a,uA0:a0,uTrail:.55*prog(T,C[8].start+1,C[8].start+2.5)*prog(a,.06,.3),uWarm:prog(a,.9,.25)*(1-prog(T,at(8,3)-.4,at(8,4))),uGal:prog(a,.06,.25),uBack:1-hot*.6,uHeat:hot,uTemp:keys(T,[[at(8,2),1.2],[at(8,4),3.1],[at(8,5),3.1]]),uFog:prog(T,at(8,3)-.6,at(8,3)+.4)})};}));
  // ...then the glow from every direction: a shell of it round a tiny Earth, cooling.
  shots.push(part('shell',8,GLOWS,at(8,5)-.6,C[8].end+X,(t,T)=>{const cam=new Camera(),z=keys(T,[[at(8,5)-.6,.45],[C[8].end+X,.62]]);cam.set({pos:[0,.04,z],target:[0,0,0],fov:50});
   return {...cam.uniforms(),uShell:1,uShellT:keys(T,[[at(8,5),3.1],[C[8].end+X,1.6]]),uStretch:0,uWaveOn:0,uSphere:0,uSpin:0,uGlowBg:0};}));
@@ -569,7 +526,7 @@ function build(chapters,{aspect=16/9}={}){
   for(const s of shots){if(t<s.start||t>s.end)continue;const u=s.render(t-s.start,t),cam=new Camera();
    if(u&&u.uCamPos){cam.pos=u.uCamPos;cam.f=u.uCamFwd;cam.r=u.uCamRight;cam.u=u.uCamUp;cam.tan=u.uTanHalf;}
    if(s.id==='field')point('our galaxy',rim(cam,[0,0,0],[1,-1.2]),[.06,-.07],fade(at(0,1)+1,at(0,3)));
-   if(s.id==='space')point('our galaxy',rim(cam,[0,0,0],[1,-1.2]),[.05,-.06],fade(at(7,2)-.6,C[7].end));
+   if(s.id==='space')point('our galaxy',rim(cam,[0,0,0],[-1,-1.2]),[-.05,-.06],fade(at(7,2)-.6,C[7].end));
    if(s.id==='prism'){const tan=th=>Math.tan(-(1.5046+4200/(th*th)-1.5185)*28),X0=[.081+.943,.25,.0676-.333],T0=[.333,0,.943];
     const onCard=l=>{const u=tan(l);return P(cam,[X0[0]+T0[0]*u,.203,X0[2]+T0[2]*u]);};
     point('sodium',onCard(589.3),[0,.1],fade(at(1,2)+.6,at(1,3)+1.2));
@@ -578,20 +535,25 @@ function build(chapters,{aspect=16/9}={}){
    if(s.id==='siren')point('you',[.5+(-.25)/aspect,.5+.12],[0,.07],fade(C[3].start+.6,at(3,4)+.6));
    if(s.id==='light')point('you',[.5+(-.78)/aspect,.5+.12],[0,.07],fade(at(3,4),C[3].end));
    if(s.id==='lamp'){add('1 square',P(cam,[1,.62,0]),{a:fade(at(4,1)+.6,at(4,3))});add('4 squares',P(cam,[2,.62,0]),{a:fade(at(4,1)+1,at(4,3))});}
+   if(s.id==='pulse')add('4× farther, 16× fainter',[.5-.24/aspect,.5-.1],{dy:-.065,a:fade(at(4,5)+1.4,C[4].end)});
    if(s.id==='pulse')point('pulsing star',[.5+.16/aspect,.5+.04],[.15,-.3],fade(at(5,0)+1.6,at(5,1)+.4));
    if(s.id==='plot'){const at2=(x,y)=>[.5+(-.55+x*1.12)/aspect,.5-(-.33+y*.66)];const a=fade(at(5,1),C[5].end);
     add('distance',at2(.5,-.12),{a});add('speed',at2(-.08,.5),{a,dx:-.02});
     const g=fade(at(5,3),at(5,4));add('1',at2(.4,-.035),{a:g});add('2',at2(.8,-.035),{a:g});
-    const sl=fade(at(5,4)+.6,C[5].end);add('210 km/s faster',at2(.47,.27),{a:sl});add('10 million light years',at2(.3,.13),{a:sl});}
-   if(s.id==='loaf'){const sp=u.uS,sel=u.uSel,base=[0,-.32];const rpos=i=>[base[0]+R[i*4]*sp,base[1]+R[i*4+1]*sp,0];
-    const a=u.uArrows;if(a>.02){const picks=[u.uPick[0],u.uPick[1]];picks.forEach((j,k)=>{const n=Math.abs(j-sel),m=rpos(j),q=P(cam,[m[0],m[1]+(n===1?.08:-.08),0]);add(n===1?'1 gap':'2 gaps',q,{a});});}}
+    const sl=fade(at(5,4)+.6,C[5].end);add('210 km/s faster',at2(.375,.165),{a:sl});add('10 million light years',at2(.27,.05),{a:sl});}
+   if(s.id==='nocentre'){point('our galaxy',rim(cam,[0,0,0],[1,-1.2]),[.06,-.07],fade(C[6].start+.8,sw));
+    const beside=p=>{const A=P(cam,p),B=P(cam,p.map(v=>v*u.uA));if(!A||!B)return null;let dx=(B[0]-A[0])*aspect,dy=B[1]-A[1];const l=Math.hypot(dx,dy)||1;
+     let nx=-dy/l,ny=dx/l;if(ny>0){nx=-nx;ny=-ny;}return [(A[0]+B[0])/2+nx*.045/aspect,(A[1]+B[1])/2+ny*.045];};
+    if(u.uA>1.15){add('1 step',beside(pair[0]),{a:fade(at(6,1),sw)});add('2 steps',beside(pair[1]),{a:fade(at(6,1)+.4,sw)});}}
+   if(s.id==='nocentre2'){point('another galaxy',rim(cam,other,[1,-1.2]),[.06,-.07],fade(sw+.4,C[6].end));
+    point('our galaxy',rim(cam,u.uMark2.slice(0,3),[1,1.2]),[.06,.07],fade(sw+1,C[6].end)*.8);}
    if(s.id==='shell')point('us',[.5,.5],[.035,-.075],fade(at(8,5)+1.4,C[8].end));
    if(s.id==='antenna')point('radio antenna',P(cam,[1.25+.95-.8*1.7,-.15+.72+.48*1.7+.45,6.4+.55-.36*1.7]),[-.1,-.12],fade(C[9].start+.4,at(9,1)));
    if(s.id==='glows')add('mapped in microwaves',[.5,.935],{a:fade(at(9,3)+1.4,at(9,4)+.4)});
   }
   return out;};
  const poster={id:'poster',shader:FIELD,start:0,end:1e9,render:()=>{const cam=new Camera();orbit(cam,34,.3,.55,[0,0,0],44);return {...cam.uniforms(),...F({uA:1.3,uA0:1.12,uTrail:1})};}};
- const flat=t=>shots.some(s=>['shift','plot','siren','light','prism','loaf','lamp'].includes(s.id)&&t>s.start&&t<s.end);
+ const flat=t=>shots.some(s=>['shift','plot','siren','light','prism','lamp'].includes(s.id)&&t>s.start&&t<s.end);
  const look=t=>({exposure:-.25,bloom:flat(t)?.03:.05,halation:flat(t)?.015:.06,grain:.016,vignette:.34,aberration:.12,saturation:1,contrast:1.05});
  return {shots,captions,look,samples:4,duration:C[C.length-1].end,posterProject:{shots:[poster],look:()=>({exposure:-.2,bloom:.05,halation:.08,grain:.016,vignette:.34,aberration:.12,contrast:1.05}),samples:8}};
 }
