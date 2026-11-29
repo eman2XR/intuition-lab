@@ -821,6 +821,35 @@
     qftDraw: { photon: .4, electronIn: .17, electronOut: .06, drift: .01 },
     // Two-photon annihilation of an electron and a positron at rest: energy 2 m c^2 shared equally, momenta opposite.
     qftAnnihilate(mass) { const E = 2 * this.qftRestMeV(mass); return [{ MeV: E / 2, dir: 1 }, { MeV: E / 2, dir: -1 }]; },
+    // Atoms: an electron's cloud is pulled in by the nucleus and pushed out by its own jiggle (squeezing it costs
+    // energy, hbar^2 / (2 m r^2)); the balance sets the atom's size (the Bohr radius) and binding (13.6 eV). Each cloud
+    // shape holds at most two electrons, so shells fill 2, 8, 8; a drop from shell 3 to 2 gives hydrogen's red line.
+    atomK: { hbar: 1.054571817e-34, me: 9.1093837015e-31, e: 1.602176634e-19, k: 8.9875517923e9, R: 1.09677583e7, protonWidth: 1.68e-15 },
+    atomEnergy(r) { const K = this.atomK; return K.hbar ** 2 / (2 * K.me * r * r) - K.k * K.e ** 2 / r; },
+    atomRadius() { const K = this.atomK; return K.hbar ** 2 / (K.me * K.k * K.e ** 2); },
+    atomBindingEV() { return -this.atomEnergy(this.atomRadius()) / this.atomK.e; },
+    // Shell capacities as atoms fill them up to calcium (20 electrons); beyond that, inner shells take electrons late, so
+    // electrons past the twentieth are not placed (the guide uses at most ten).
+    atomShells(n) { const cap = [2, 8, 8, 2], out = []; let left = Math.max(0, Math.round(n)); for (const c of cap) { if (left <= 0) break; out.push(Math.min(c, left)); left -= c; } return out; },
+    atomLineNM(hi, lo) { return 1e9 / (this.atomK.R * (1 / (lo * lo) - 1 / (hi * hi))); },
+    atomSizeRatio() { return 2 * this.atomRadius() / this.atomK.protonWidth; },
+    // The push between two atoms pressed together, as a share of the drawn meter: nothing until their clouds touch (at
+    // squeeze atomTouch), then rising steeply, exponentially, as electrons are forced into higher clouds.
+    atomTouch: .35,
+    atomPushCost(squeeze) { const s = Math.max(0, Math.min(1, squeeze)), o = Math.max(0, (s - this.atomTouch) / (1 - this.atomTouch)); return (Math.exp(4 * o) - 1) / (Math.exp(4) - 1); },
+    atomChecks() {
+      const near = (a, b, e) => Math.abs(a - b) <= e;
+      const r = this.atomRadius(), E = r0 => this.atomEnergy(r0);
+      return Object.entries({
+        'The pull and the jiggle balance at the Bohr radius, 0.0529 nanometres': near(r * 1e9, .0529, .0002) && E(r) < E(r * .8) && E(r) < E(r * 1.25),
+        'Squeezing the cloud smaller raises the energy, so the electron does not fall in': E(r * .3) > E(r) && E(r * .1) > E(r * .3),
+        'At that size the electron is bound by 13.6 electronvolts': near(this.atomBindingEV(), 13.6, .05),
+        'Shells fill two, then eight, then eight: neon has 2 and 8, sodium 2, 8 and 1, calcium 2, 8, 8 and 2': JSON.stringify(this.atomShells(10)) === '[2,8]' && JSON.stringify(this.atomShells(11)) === '[2,8,1]' && JSON.stringify(this.atomShells(2)) === '[2]' && JSON.stringify(this.atomShells(20)) === '[2,8,8,2]',
+        'Hydrogen\'s drop from the third shell to the second gives red light at 656 nm': near(this.atomLineNM(3, 2), 656.5, 1) && near(this.atomLineNM(4, 2), 486.3, 1),
+        'A hydrogen atom is about 60,000 times as wide as its nucleus': this.atomSizeRatio() > 55000 && this.atomSizeRatio() < 66000,
+        'Pressing atoms together costs nothing until their clouds touch, then more and more steeply': this.atomPushCost(.1) === 0 && this.atomPushCost(this.atomTouch) === 0 && this.atomPushCost(.5) > 0 && this.atomPushCost(1) - this.atomPushCost(.8) > this.atomPushCost(.6) - this.atomPushCost(.4),
+      }).map(([name, pass]) => ({ name, pass }));
+    },
     qftChecks() {
       const near = (a, b, e) => Math.abs(a - b) <= e, K = this.qftK;
       return Object.entries({
@@ -1002,7 +1031,7 @@
     },
     checkSets() {
       return {'gravity-clocks':this.clockChecks,'spacetime':this.spacetimeChecks,'interference':this.waveChecks,
-        'two-slit-particles':this.waveChecks,'seasons':this.seasonChecks,'standing-waves':this.ropeChecks,'tunneling':this.tunnelChecks,'wave-packet':this.packetChecks,'quantum-well':this.wellChecks,'falling-time':this.fallChecks,'diffraction':this.gapChecks,'twin-trip':this.spacetimeChecks,'spacetime-paths':this.pathChecks,'light-clock':this.lightClockChecks,'river':this.riverChecks,'fall-views':this.viewsChecks,'tides':this.tidesChecks,'lift':this.liftChecks,'moon-tides':this.moonChecks,'attention':this.attentionChecks,'speed-limit':this.limitChecks,'birthdays':this.birthdayChecks,'sky-colour':this.skyChecks,'night-sky':this.nightChecks,'simultaneity':this.simulChecks,'eratosthenes':this.earthChecks,'monty-hall':this.montyChecks,'simpson':this.simpsonChecks,'doppler':this.dopplerChecks,'radio':this.radioChecks,'moon-phases':this.phaseChecks,'expansion':this.expansionChecks,'arrow-of-time':this.arrowChecks,'flame':this.flameChecks,'holography':this.holoChecks,'qft':this.qftChecks,
+        'two-slit-particles':this.waveChecks,'seasons':this.seasonChecks,'standing-waves':this.ropeChecks,'tunneling':this.tunnelChecks,'wave-packet':this.packetChecks,'quantum-well':this.wellChecks,'falling-time':this.fallChecks,'diffraction':this.gapChecks,'twin-trip':this.spacetimeChecks,'spacetime-paths':this.pathChecks,'light-clock':this.lightClockChecks,'river':this.riverChecks,'fall-views':this.viewsChecks,'tides':this.tidesChecks,'lift':this.liftChecks,'moon-tides':this.moonChecks,'attention':this.attentionChecks,'speed-limit':this.limitChecks,'birthdays':this.birthdayChecks,'sky-colour':this.skyChecks,'night-sky':this.nightChecks,'simultaneity':this.simulChecks,'eratosthenes':this.earthChecks,'monty-hall':this.montyChecks,'simpson':this.simpsonChecks,'doppler':this.dopplerChecks,'radio':this.radioChecks,'moon-phases':this.phaseChecks,'expansion':this.expansionChecks,'arrow-of-time':this.arrowChecks,'flame':this.flameChecks,'holography':this.holoChecks,'qft':this.qftChecks,'atoms':this.atomChecks,
         /* AGENT-ENGINES: checkSets. kind->checks entries for agent-built engines are spliced in above this line. */};
     },
     checksFor(kind) { return this.checkSets()[kind]?.call(this) || this.checks(); },

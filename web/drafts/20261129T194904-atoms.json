@@ -1,0 +1,540 @@
+{
+  "id": "20261129T194904-atoms",
+  "status": "draft",
+  "question": "The wall you can't walk through",
+  "title": "The wall you can't walk through",
+  "topic": "atoms",
+  "created": "2026-11-29T19:49:04.826516+00:00",
+  "research": {
+    "claim": "Matter is almost all empty space at the scale of nuclei, yet it is stiff because of two quantum facts: an electron confined to a smaller region must have more energy of motion (the uncertainty principle), which balances the nucleus's pull and sets an atom's size (the Bohr radius, 0.0529 nm, binding 13.6 eV); and no two electrons share one quantum state (Pauli exclusion), so electrons fill shells and overlapping atoms cost energy. Together with electric repulsion this makes matter push back and keeps it from collapsing (Dyson and Lenard, 1967). The same shells give atoms their spectral lines; electron and neutron degeneracy hold up white dwarfs and neutron stars.",
+    "explanation": "For hydrogen, the energy E(r) = hbar^2/(2 m r^2) - k e^2/r has its minimum at r = hbar^2/(m k e^2) = 0.0529 nm with E = -13.6 eV. Each orbital holds at most two electrons of opposite spin, so shells fill 2, 8, 8. Compressing atoms forces electrons into higher-energy states. Hydrogen's 3-to-2 transition gives 656 nm.",
+    "assumptions": [
+      "The atom's size is drawn from the simple energy balance, not a full solution.",
+      "Clouds are drawn round; real orbitals have many shapes; shells are drawn as glowing bands, not paths.",
+      "The nucleus is drawn far too large: a hydrogen atom is about 60,000 times its nucleus's width.",
+      "The push between atoms is drawn as a meter showing the trend (zero until the clouds touch, then rising steeply), not a computed force."
+    ],
+    "prediction": "Hydrogen's size is about 0.053 nm and binding 13.6 eV; shells fill 2, 8, 8; hydrogen's red line is at 656 nm; matter without exclusion would collapse.",
+    "falsifier": "Electrons sharing a quantum state, atoms that shrink as electrons are added, or hydrogen lines at other wavelengths.",
+    "limitations": [
+      "The full quantum mechanics of many-electron atoms is not shown.",
+      "Exclusion and electric repulsion are not separated quantitatively.",
+      "Neutron stars are held up by neutron exclusion and, even more, by the strong force; the narration says only that neutrons resist.",
+      "Shell capacities are modelled up to calcium (20 electrons)."
+    ],
+    "misconceptions": [
+      "Electrons orbit like planets.",
+      "Atoms are hard balls that bump.",
+      "Solidity comes from atoms touching."
+    ],
+    "questions": [],
+    "sources": [
+      {
+        "title": "Atom (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Atom",
+        "supports": "More than 99.94% of an atom's mass is in the nucleus; electrons are described by orbitals, not orbits."
+      },
+      {
+        "title": "Atomic nucleus (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Atomic_nucleus",
+        "supports": "A hydrogen nucleus is about 1.7 fm across; a hydrogen atom is about 60,000 times as wide as its nucleus."
+      },
+      {
+        "title": "Bohr radius (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Bohr_radius",
+        "supports": "The Bohr radius is 5.29 x 10^-11 m."
+      },
+      {
+        "title": "Uncertainty principle (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Uncertainty_principle",
+        "supports": "Confining a particle to a smaller region increases the spread of its momentum."
+      },
+      {
+        "title": "Pauli exclusion principle (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Pauli_exclusion_principle",
+        "supports": "No two electrons in an atom share all quantum numbers; two in one orbital have opposite spins; stability of large systems requires exclusion (Dyson and Lenard); many properties of solids follow from it."
+      },
+      {
+        "title": "Electron shell (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Electron_shell",
+        "supports": "Shells and their capacities."
+      },
+      {
+        "title": "Balmer series (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Balmer_series",
+        "supports": "Hydrogen's visible lines at 410, 434, 486 and 656 nm; the 3-to-2 transition gives 656 nm (red)."
+      },
+      {
+        "title": "Electron degeneracy pressure (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Electron_degeneracy_pressure",
+        "supports": "Electron degeneracy pressure, a quantum effect, supports white dwarf stars."
+      },
+      {
+        "title": "Neutron star (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Neutron_star",
+        "supports": "Neutron stars are partially supported against collapse by neutron degeneracy pressure."
+      },
+      {
+        "title": "Spin–statistics theorem (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Spin%E2%80%93statistics_theorem",
+        "supports": "Exclusion follows from spin; Feynman said this probably means we lack a complete understanding of the principle involved."
+      }
+    ],
+    "sources_retrieved": true
+  },
+  "scene": {
+    "title": "The wall you can't walk through",
+    "subtitle": "Every atom in a wall is almost all empty space, yet your hand stops dead. The reason lies in rules electrons obey, and they're why anything takes up room at all.",
+    "why": "A wall is almost entirely empty space. Electric forces and two quantum rules, not hard little balls, are why it still stops you.",
+    "opening": "The wall you can't walk through",
+    "takeaway": "Electrons resist being squeezed, and at most two share a cloud shape. With electric forces, those rules give atoms their size and make matter take up room.",
+    "mass": 1,
+    "distance": 1,
+    "controls": "none",
+    "accent": "violet",
+    "kind": "atoms",
+    "show_reference": false,
+    "show_labels": true,
+    "line_width": 2,
+    "duration": 60,
+    "theme": "lilac",
+    "questions": [
+      {
+        "q": "If atoms are so empty, why can't light pass through a wall?",
+        "a": "Light is stopped by the electron clouds, not by the nuclei: the wall's electrons absorb and scatter visible light. Glass is full of electron clouds too, but they can't absorb visible light, so it passes. Light of other wavelengths can cross walls: radio waves go through them, and X-rays through skin."
+      },
+      {
+        "q": "How big is an atom?",
+        "a": "A hydrogen atom is about a tenth of a nanometre across (a nanometre is a millionth of a millimetre), so about ten million of them side by side would span a millimetre. Other atoms are up to a few times wider."
+      },
+      {
+        "q": "Do electrons really orbit the nucleus?",
+        "a": "No. The picture of tiny planets was dropped a century ago. An electron in an atom is spread out as a cloud, and the cloud's shape shows where it is likely to be found. The glowing bands in the pictures mark shells, where clouds are densest, not paths."
+      },
+      {
+        "q": "What does spin mean for an electron?",
+        "a": "It is a built-in property, a little like being a tiny magnet with a direction, though nothing is actually spinning. For an electron it comes in two settings, up and down. That is why each cloud shape can hold two electrons, not one."
+      },
+      {
+        "q": "What is a neutron?",
+        "a": "A particle in the nucleus with about the same mass as a proton but no electric charge. Most nuclei hold protons and neutrons together; in a neutron star, gravity crushes electrons into protons, turning them into neutrons."
+      },
+      {
+        "q": "Is it the two-per-cloud rule or electric repulsion that stops my hand?",
+        "a": "Both together. Between neutral atoms the electric forces nearly cancel until the clouds overlap. The rule is what makes overlap cost energy, since some electrons must move to higher clouds, and the electric forces deliver that cost as a push. Without the rule, the same electric forces would let matter collapse."
+      },
+      {
+        "q": "What would matter be like without the two-per-cloud rule?",
+        "a": "All electrons would crowd into the lowest cloud, and heavier atoms would be smaller. Freeman Dyson and Andrew Lenard proved in 1967 that with the rule, ordinary matter is stable; Dyson also showed that without it, matter would collapse."
+      },
+      {
+        "q": "Why does hydrogen give exactly those colours?",
+        "a": "Each shell has a fixed energy, so a drop between two shells always releases the same energy, one photon of one colour. Hydrogen's four visible lines are drops to the second shell: the red one from the third, the blue-green one from the fourth, and two violet ones from the fifth and sixth."
+      }
+    ],
+    "beats": [
+      {
+        "title": "Mostly nothing",
+        "body": "Press your hand on a wall, and it stops you dead. Yet its atoms are nearly empty: a faint electron haze round a tiny nucleus. That nucleus, the atom's heavy centre, is like a pea in a football stadium."
+      },
+      {
+        "title": "The obvious guess",
+        "body": "So what stops your hand, if there's so little there? You might guess atoms bump like hard balls, but an electron is a soft cloud. Why don't two clouds just slip through each other?"
+      },
+      {
+        "title": "Pull against jiggle",
+        "body": "Protons in the nucleus are positive, electrons negative: why don't they fall in? Squeeze an electron's cloud and it jiggles faster: the uncertainty principle. Closer in, the jiggle grows faster than the pull, so they settle at one size."
+      },
+      {
+        "title": "Two to a cloud",
+        "body": "An electron's cloud is a wave, so like a guitar string it fits only set shapes. Each shape holds two at most; extras fill bigger, higher-energy shapes. These come in layers called shells: the second has four shapes, so holds eight."
+      },
+      {
+        "title": "The push",
+        "body": "Press two atoms with full clouds together, and they must share the same shapes. Only two electrons fit a cloud shape, so the extras must climb to higher ones. The closer you press, the more the climb costs: electric forces push back."
+      },
+      {
+        "title": "Room to exist",
+        "body": "Without the two-per-cloud rule, every electron would sink into the lowest cloud. More protons would pull them tighter, and pressed atoms would force no climb. Matter would collapse: that rule is why things take up room at all."
+      },
+      {
+        "title": "The same clouds, in colour",
+        "body": "Heat or light lifts an electron higher; dropping back, it gives out a photon. Each cloud's energy is fixed, so each drop gives a photon of one set colour. Each element's clouds differ, so its colours do too: hydrogen's red is 3 to 2."
+      },
+      {
+        "title": "When gravity wins",
+        "body": "A burnt-out star shrinks until its electrons refuse to crowd: a white dwarf. Heavier stars crush electrons and protons into neutrons: a neutron star. Neutrons resist too, but past a limit, nothing known stops it: a black hole."
+      },
+      {
+        "title": "Proven, not pictured",
+        "body": "Each electron is a tiny magnet with spin, up or down: a shape fits one of each. Quantum field theory ties the rule to spin, but no one has a simple reason why. Richard Feynman said this probably means we don't fully understand it yet."
+      }
+    ]
+  },
+  "checks": [
+    {
+      "name": "The pull and the jiggle balance at the Bohr radius, 0.0529 nanometres",
+      "pass": true
+    },
+    {
+      "name": "Squeezing the cloud smaller raises the energy, so the electron does not fall in",
+      "pass": true
+    },
+    {
+      "name": "At that size the electron is bound by 13.6 electronvolts",
+      "pass": true
+    },
+    {
+      "name": "Shells fill two, then eight, then eight: neon has 2 and 8, sodium 2, 8 and 1, calcium 2, 8, 8 and 2",
+      "pass": true
+    },
+    {
+      "name": "Hydrogen's drop from the third shell to the second gives red light at 656 nm",
+      "pass": true
+    },
+    {
+      "name": "A hydrogen atom is about 60,000 times as wide as its nucleus",
+      "pass": true
+    },
+    {
+      "name": "Pressing atoms together costs nothing until their clouds touch, then more and more steeply",
+      "pass": true
+    },
+    {
+      "name": "Subtitles read at most 14.0 characters per second (limit 15)",
+      "pass": true
+    },
+    {
+      "name": "Each chapter has at most 3 subtitle sentences (most: 3)",
+      "pass": true
+    },
+    {
+      "name": "Each subtitle stays up at least 3.5 s (minimum 2.5)",
+      "pass": true
+    },
+    {
+      "name": "Every subtitle is at most 80 characters (longest: 80)",
+      "pass": true
+    },
+    {
+      "name": "Zero-mass control removes the modeled effect",
+      "pass": true
+    },
+    {
+      "name": "Mass control updates the rendered model",
+      "pass": true
+    },
+    {
+      "name": "No-mass step shows zero and restores the chosen mass afterward",
+      "pass": true
+    },
+    {
+      "name": "Seeking reproduces identical canvas pixels",
+      "pass": true
+    },
+    {
+      "name": "At most 12 words of labels on the stage at once (most: 10)",
+      "pass": true
+    },
+    {
+      "name": "Every stage label is at most 5 words (longest: 5)",
+      "pass": true
+    },
+    {
+      "name": "Mobile page fits viewport",
+      "pass": true
+    },
+    {
+      "name": "The end card hint is plain text",
+      "pass": true
+    },
+    {
+      "name": "Labels stay inside the picture and clear of each other at every stage size (10 sizes, 7900 moments)",
+      "pass": true
+    },
+    {
+      "name": "Renderer has no JavaScript errors",
+      "pass": true
+    }
+  ],
+  "provider": "reviewed-agents",
+  "provenance": {
+    "sources_retrieved": true,
+    "retrieved_by": "coordinator",
+    "intro_note": "Made in a coding session for the daily round, aimed at the first gap in the owner's learning tree (atomic structure): an AI coding agent built the picture, soft electron clouds on a lilac stage, and wrote the guide from sources retrieved in that session. AI reviewers checked it in three rounds. The accuracy review passed (8), and in the last round the first-time-reader test (8) and the blind-viewer test (8) passed, but the visual review (7) found two pictures contradicting their subtitles: hard-ball outlines left under 'not balls: clouds', and the empty higher clouds overlapping before the atoms touch. Those, its other notes and the reader's copy edits were changed after the last round and not reviewed again, so this draft awaits review before publishing."
+  },
+  "revisions": [
+    {
+      "number": 1,
+      "accepted": false,
+      "frames": [],
+      "checks": [],
+      "physics_review": {
+        "pass": false,
+        "score": 7,
+        "summary": "Core physics and numbers sound; the takeaway's 'no two share a cloud shape' contradicted chapters 4 and 9, chapter 7's title credited exclusion with spectral colours, the red line and dark-line strip were misstated, and chapter 9 misdescribed what spin-statistics explains."
+      },
+      "visual_review": {
+        "pass": false,
+        "score": 6,
+        "summary": "Calm and attractive, but several pictures showed the opposite of their subtitles: unpaired electrons on a shell, a collapse that looked emptier, a black hole larger than the neutron star; the hand read as a paw."
+      },
+      "learner_review": {
+        "pass": false,
+        "score": 6,
+        "summary": "A strong opening and arc, but 'empty' clashed with the clouds, the rule was named inconsistently, eight electrons appeared where each shape holds two, and the ending blurred proven and open."
+      },
+      "blind_review": {
+        "pass": false,
+        "score": 6,
+        "summary": "Chapter 6's still showed only normal matter; the rule and the collapse were not visible."
+      }
+    },
+    {
+      "number": 2,
+      "accepted": false,
+      "frames": [],
+      "checks": [],
+      "physics_review": {
+        "pass": true,
+        "score": 8,
+        "summary": "The physics is sound and every number checks out; remaining points were imprecisions: 'full clouds' in a white dwarf, the shell picture resembling a Bohr diagram, the dead-star sizes."
+      },
+      "visual_review": {
+        "pass": false,
+        "score": 7,
+        "summary": "Calm and readable; the photon's label covered its wave, the opening zoom looked broken mid-move, and the shells looked like planetary orbits."
+      },
+      "learner_review": {
+        "pass": false,
+        "score": 7,
+        "summary": "Could retell the core; protons and neutrons were never introduced, and chapter 6's collapse did not follow from chapter 3's jiggle."
+      },
+      "blind_review": {
+        "pass": false,
+        "score": 7,
+        "summary": "Most stills carried their ideas; chapter 5 read as plain repulsion, without an electron forced into a higher cloud."
+      }
+    },
+    {
+      "number": 3,
+      "accepted": false,
+      "frames": [],
+      "checks": [],
+      "visual_review": {
+        "pass": false,
+        "score": 7,
+        "summary": "The look works and labels never collide, but chapter 2 kept hard-ball outlines under 'not balls: clouds', and chapter 5's empty higher clouds overlapped before the atoms touched."
+      },
+      "learner_review": {
+        "pass": true,
+        "score": 8,
+        "summary": "Could follow the story and answer all six questions; a few steps stated without a reason, fixable by one-line rewrites."
+      },
+      "blind_review": {
+        "pass": true,
+        "score": 8,
+        "summary": "The stills carry the main chain; chapters 1, 2, 4 and 8 partly, the rest fully; nothing blocking."
+      }
+    },
+    {
+      "number": 4,
+      "accepted": false,
+      "scene": {
+        "title": "The wall you can't walk through",
+        "subtitle": "Every atom in a wall is almost all empty space, yet your hand stops dead. The reason lies in rules electrons obey, and they're why anything takes up room at all.",
+        "why": "A wall is almost entirely empty space. Electric forces and two quantum rules, not hard little balls, are why it still stops you.",
+        "opening": "The wall you can't walk through",
+        "takeaway": "Electrons resist being squeezed, and at most two share a cloud shape. With electric forces, those rules give atoms their size and make matter take up room.",
+        "mass": 1,
+        "distance": 1,
+        "controls": "none",
+        "accent": "violet",
+        "kind": "atoms",
+        "show_reference": false,
+        "show_labels": true,
+        "line_width": 2,
+        "duration": 60,
+        "questions": [
+          {
+            "q": "If atoms are so empty, why can't light pass through a wall?",
+            "a": "Light is stopped by the electron clouds, not by the nuclei: the wall's electrons absorb and scatter visible light. Glass is full of electron clouds too, but they can't absorb visible light, so it passes. Light of other wavelengths can cross walls: radio waves go through them, and X-rays through skin."
+          },
+          {
+            "q": "How big is an atom?",
+            "a": "A hydrogen atom is about a tenth of a nanometre across (a nanometre is a millionth of a millimetre), so about ten million of them side by side would span a millimetre. Other atoms are up to a few times wider."
+          },
+          {
+            "q": "Do electrons really orbit the nucleus?",
+            "a": "No. The picture of tiny planets was dropped a century ago. An electron in an atom is spread out as a cloud, and the cloud's shape shows where it is likely to be found. The glowing bands in the pictures mark shells, where clouds are densest, not paths."
+          },
+          {
+            "q": "What does spin mean for an electron?",
+            "a": "It is a built-in property, a little like being a tiny magnet with a direction, though nothing is actually spinning. For an electron it comes in two settings, up and down. That is why each cloud shape can hold two electrons, not one."
+          },
+          {
+            "q": "What is a neutron?",
+            "a": "A particle in the nucleus with about the same mass as a proton but no electric charge. Most nuclei hold protons and neutrons together; in a neutron star, gravity crushes electrons into protons, turning them into neutrons."
+          },
+          {
+            "q": "Is it the two-per-cloud rule or electric repulsion that stops my hand?",
+            "a": "Both together. Between neutral atoms the electric forces nearly cancel until the clouds overlap. The rule is what makes overlap cost energy, since some electrons must move to higher clouds, and the electric forces deliver that cost as a push. Without the rule, the same electric forces would let matter collapse."
+          },
+          {
+            "q": "What would matter be like without the two-per-cloud rule?",
+            "a": "All electrons would crowd into the lowest cloud, and heavier atoms would be smaller. Freeman Dyson and Andrew Lenard proved in 1967 that with the rule, ordinary matter is stable; Dyson also showed that without it, matter would collapse."
+          },
+          {
+            "q": "Why does hydrogen give exactly those colours?",
+            "a": "Each shell has a fixed energy, so a drop between two shells always releases the same energy, one photon of one colour. Hydrogen's four visible lines are drops to the second shell: the red one from the third, the blue-green one from the fourth, and two violet ones from the fifth and sixth."
+          }
+        ],
+        "beats": [
+          {
+            "title": "Mostly nothing",
+            "body": "Press your hand on a wall, and it stops you dead. Yet its atoms are nearly empty: a faint electron haze round a tiny nucleus. That nucleus, the atom's heavy centre, is like a pea in a football stadium."
+          },
+          {
+            "title": "The obvious guess",
+            "body": "So what stops your hand, if there's so little there? You might guess atoms bump like hard balls, but an electron is a soft cloud. Why don't two clouds just slip through each other?"
+          },
+          {
+            "title": "Pull against jiggle",
+            "body": "Protons in the nucleus are positive, electrons negative: why don't they fall in? Squeeze an electron's cloud and it jiggles faster: the uncertainty principle. Closer in, the jiggle grows faster than the pull, so they settle at one size."
+          },
+          {
+            "title": "Two to a cloud",
+            "body": "An electron's cloud is a wave, so like a guitar string it fits only set shapes. Each shape holds two at most; extras fill bigger, higher-energy shapes. These come in layers called shells: the second has four shapes, so holds eight."
+          },
+          {
+            "title": "The push",
+            "body": "Press two atoms with full clouds together, and they must share the same shapes. Only two electrons fit a cloud shape, so the extras must climb to higher ones. The closer you press, the more the climb costs: electric forces push back."
+          },
+          {
+            "title": "Room to exist",
+            "body": "Without the two-per-cloud rule, every electron would sink into the lowest cloud. More protons would pull them tighter, and pressed atoms would force no climb. Matter would collapse: that rule is why things take up room at all."
+          },
+          {
+            "title": "The same clouds, in colour",
+            "body": "Heat or light lifts an electron higher; dropping back, it gives out a photon. Each cloud's energy is fixed, so each drop gives a photon of one set colour. Each element's clouds differ, so its colours do too: hydrogen's red is 3 to 2."
+          },
+          {
+            "title": "When gravity wins",
+            "body": "A burnt-out star shrinks until its electrons refuse to crowd: a white dwarf. Heavier stars crush electrons and protons into neutrons: a neutron star. Neutrons resist too, but past a limit, nothing known stops it: a black hole."
+          },
+          {
+            "title": "Proven, not pictured",
+            "body": "Each electron is a tiny magnet with spin, up or down: a shape fits one of each. Quantum field theory ties the rule to spin, but no one has a simple reason why. Richard Feynman said this probably means we don't fully understand it yet."
+          }
+        ]
+      },
+      "checks": [
+        {
+          "name": "The pull and the jiggle balance at the Bohr radius, 0.0529 nanometres",
+          "pass": true
+        },
+        {
+          "name": "Squeezing the cloud smaller raises the energy, so the electron does not fall in",
+          "pass": true
+        },
+        {
+          "name": "At that size the electron is bound by 13.6 electronvolts",
+          "pass": true
+        },
+        {
+          "name": "Shells fill two, then eight, then eight: neon has 2 and 8, sodium 2, 8 and 1, calcium 2, 8, 8 and 2",
+          "pass": true
+        },
+        {
+          "name": "Hydrogen's drop from the third shell to the second gives red light at 656 nm",
+          "pass": true
+        },
+        {
+          "name": "A hydrogen atom is about 60,000 times as wide as its nucleus",
+          "pass": true
+        },
+        {
+          "name": "Pressing atoms together costs nothing until their clouds touch, then more and more steeply",
+          "pass": true
+        },
+        {
+          "name": "Subtitles read at most 14.0 characters per second (limit 15)",
+          "pass": true
+        },
+        {
+          "name": "Each chapter has at most 3 subtitle sentences (most: 3)",
+          "pass": true
+        },
+        {
+          "name": "Each subtitle stays up at least 3.5 s (minimum 2.5)",
+          "pass": true
+        },
+        {
+          "name": "Every subtitle is at most 80 characters (longest: 80)",
+          "pass": true
+        },
+        {
+          "name": "Zero-mass control removes the modeled effect",
+          "pass": true
+        },
+        {
+          "name": "Mass control updates the rendered model",
+          "pass": true
+        },
+        {
+          "name": "No-mass step shows zero and restores the chosen mass afterward",
+          "pass": true
+        },
+        {
+          "name": "Seeking reproduces identical canvas pixels",
+          "pass": true
+        },
+        {
+          "name": "At most 12 words of labels on the stage at once (most: 10)",
+          "pass": true
+        },
+        {
+          "name": "Every stage label is at most 5 words (longest: 5)",
+          "pass": true
+        },
+        {
+          "name": "Mobile page fits viewport",
+          "pass": true
+        },
+        {
+          "name": "The end card hint is plain text",
+          "pass": true
+        },
+        {
+          "name": "Labels stay inside the picture and clear of each other at every stage size (10 sizes, 7900 moments)",
+          "pass": true
+        },
+        {
+          "name": "Renderer has no JavaScript errors",
+          "pass": true
+        }
+      ],
+      "frames": [
+        "drafts/20261129T194904-atoms/revision-4-0.png",
+        "drafts/20261129T194904-atoms/revision-4-1.png",
+        "drafts/20261129T194904-atoms/revision-4-2.png",
+        "drafts/20261129T194904-atoms/revision-4-3.png",
+        "drafts/20261129T194904-atoms/revision-4-4.png",
+        "drafts/20261129T194904-atoms/revision-4-5.png",
+        "drafts/20261129T194904-atoms/revision-4-6.png",
+        "drafts/20261129T194904-atoms/revision-4-7.png",
+        "drafts/20261129T194904-atoms/revision-4-8.png",
+        "drafts/20261129T194904-atoms/revision-4-9.png",
+        "drafts/20261129T194904-atoms/revision-4-10.png",
+        "drafts/20261129T194904-atoms/revision-4-11.png",
+        "drafts/20261129T194904-atoms/revision-4-12.png",
+        "drafts/20261129T194904-atoms/revision-4-13.png",
+        "drafts/20261129T194904-atoms/revision-4-14.png",
+        "drafts/20261129T194904-atoms/revision-4-15.png",
+        "drafts/20261129T194904-atoms/revision-4-16.png",
+        "drafts/20261129T194904-atoms/revision-4-17.png"
+      ],
+      "note": "Changed after the last review round, not reviewed again."
+    }
+  ]
+}
