@@ -49,8 +49,8 @@
     "requires": "Awake Mac, logged-in user, VPN, and available CLI quota"
   },
   "checked": {
-    "at": "2026-11-29T06:26:06.938780+00:00",
-    "outcome": "Published 10.1 'What is a particle, really?' (quantum fields), rethought around the owner's learning tree; passed accuracy 9, visual 8, first-time reader 9 and blind 8 in three rounds."
+    "at": "2026-11-29T19:54:19.929404+00:00",
+    "outcome": "Daily round: 'The wall you can't walk through' (atoms, the tree's first gap) kept as a draft after three review rounds; visual 7 in the last round, others passed"
   },
   "delivery": "Static status snapshot. Deployment and refresh can take several minutes.",
   "attempts": [
