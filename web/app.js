@@ -533,7 +533,7 @@ function renderQueue(){
  const list=$('queue-list');if(!list)return;
  const branchOf=id=>learning?.branches?.find(b=>b.nodes.some(n=>n.id===id));
  const items=[...waitingAsks.map(q=>({text:q,tag:'Your question'})),
-  ...(learning?.queue||[]).map(p=>p.kind==='ask'?{text:p.question,tag:'Your question'}:p.concept?{text:p.title,tag:`Tree · ${branchOf(p.concept)?.short||'idea'}`,tree:true}
+  ...(learning?.queue||[]).map(p=>p.kind==='ask'?{text:p.question,tag:'Your question'}:p.concept?{text:p.question||p.title,tag:`Tree · ${branchOf(p.concept)?.short||'idea'}`,tree:true}
    :p.kind==='beyond'?{text:p.question||p.title,tag:THEME_TAG[p.theme]||p.title}:{text:'Something unrelated, to mix things up',tag:'Beyond the tree'})];
  const seenText=new Set(), shown=items.filter(i=>{const k=norm(i.text);if(seenText.has(k)||(labActive&&k===norm(labQuestion)))return false;seenText.add(k);return true;}).slice(0,5);
  queueFirst=shown[0]?.text||'';

@@ -66,7 +66,10 @@ def next_pick(doc):
     nodes = concepts(doc)
 
     def pick(b, n, why):
-        return {'kind': n['level'], 'concept': n['id'], 'title': n['title'], 'branch': b['id'], 'reason': why}
+        out = {'kind': n['level'], 'concept': n['id'], 'title': n['title'], 'branch': b['id'], 'reason': why}
+        # The puzzle to open on and where the idea leads, when the tree has them (a guide is never a textbook lesson).
+        out.update({k: n[k] for k in ('question', 'bigger') if n.get(k)})
+        return out
 
     unfilled = lambda n: n['level'] != 'good' and not n.get('guides')
     for rank, cid in enumerate(doc.get('priorities', []), 1):
@@ -223,7 +226,7 @@ def status(doc):
     seen = sum(any(g in watched for g in n.get('guides', [])) for n in nodes)
     nxt = next_pick(doc)
     if nxt.get('concept'):
-        target = f"{nxt['title']} ({nxt['kind']}, {nxt['branch']}): {nxt['reason']}"
+        target = f"{nxt['title']} ({nxt['kind']}, {nxt['branch']}): {nxt['reason']}" + (f"\nOpen on: {nxt['question']}\nBigger picture: {nxt['bigger']}" if nxt.get('question') else '')
     elif nxt['kind'] == 'ask':
         target = f"the owner's question: {nxt['question']}"
     elif nxt['kind'] == 'beyond':

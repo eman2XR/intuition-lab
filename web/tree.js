@@ -258,6 +258,7 @@ function leafCard(n,b){
  const links=guideLinks(n), next=doc.next?.concept===n.id;
  return [html('p',{className:'tip-branch',textContent:b.title}),html('p',{className:'tip-title',textContent:n.title}),
   html('p',{className:'tip-status',textContent:statusOf(n,seen)+(next?' · next up':'')}),
+  ...(n.question&&!n.guides.length?[html('p',{className:'tip-hook',textContent:n.question})]:[]),
   ...(links.length?[html('p',{className:'tip-guides'},'Taught in ',...links.flatMap((a,i)=>i?[', ',a]:[a]))]:[html('p',{className:'tip-guides muted',textContent:next?'The next investigation aims here.':'No guide yet.'})])];
 }
 function hook(g,n,b){
@@ -321,8 +322,8 @@ function text(){
  const nx=doc.next, target=nx?.concept&&all.find(n=>n.id===nx.concept), branch=target&&doc.branches.find(b=>b.nodes.includes(target));
  const every=doc.mix_every||3, word=n=>['one','two','three','four','five','six'][n-1]||String(n), mix=`${word(every-1).replace(/^./,c=>c.toUpperCase())} guides in every ${word(every)} grow the tree, and one goes beyond it.`;
  $('tree-next').replaceChildren(html('p',{className:'label small',textContent:'Next investigation'}),
-  html('p',{className:'next-what',textContent:nx?.kind==='beyond'?(nx.question||nx.title):nx?.kind==='unrelated'?'Something unrelated, to mix things up':target?`${target.title}`:'Chosen at the next daily round'}),
-  html('p',{className:'fine',textContent:nx?.kind==='beyond'?`Beyond the tree: ${nx.title.toLowerCase()}. ${mix}`:nx?.kind==='unrelated'?'The last few guides all grew the tree.':target?`${SAY[target.level]} in ${branch.title.toLowerCase()}. ${mix}`:''}));
+  html('p',{className:'next-what',textContent:nx?.kind==='beyond'||nx?.kind==='ask'?(nx.question||nx.title):nx?.kind==='unrelated'?'Something unrelated, to mix things up':target?(target.question||target.title):'Chosen at the next daily round'}),
+  html('p',{className:'fine',textContent:nx?.kind==='ask'?`Your question, first in line. ${mix}`:nx?.kind==='beyond'?`Beyond the tree: ${nx.title.toLowerCase()}. ${mix}`:nx?.kind==='unrelated'?'The last few guides all grew the tree.':target?`${target.title}: ${SAY[target.level].toLowerCase()} in ${branch.title.toLowerCase()}. ${target.bigger?target.bigger+' ':''}${mix}`:''}));
  beyond();
  $('tree-legend').replaceChildren(...[[0,'new','Not yet explored'],[0,'gap','A gap to fill'],[.5,'partial','Partly understood, or watched'],[1,'good','Understood']]
   .map(([f,l,t])=>html('span',{className:'key'},mini(f,l),t)),

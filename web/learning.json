@@ -35,7 +35,9 @@
      "guides": [
       "20261118T190258-monty-hall",
       "20261101T071812-shared-birthdays"
-     ]
+     ],
+     "question": "Why do casinos always win, when every single bet is a gamble?",
+     "bigger": "Probability is how physics speaks about the very small: in quantum mechanics, chance isn’t ignorance but the rules themselves."
     },
     {
      "id": "calculus",
@@ -90,13 +92,17 @@
      "id": "momentum",
      "title": "Momentum and conservation laws",
      "level": "new",
-     "guides": []
+     "guides": [],
+     "question": "How does a rocket push itself forward in empty space, with nothing to push against?",
+     "bigger": "Momentum is conserved because the laws are the same everywhere in space; that idea of symmetry runs through all of modern physics."
     },
     {
      "id": "energy",
      "title": "Potential and kinetic energy",
      "level": "new",
-     "guides": []
+     "guides": [],
+     "question": "When a rolling ball comes to a stop, where does its energy go?",
+     "bigger": "Energy is conserved because the laws of physics don’t change with time: one of the deepest links between symmetry and nature."
     },
     {
      "id": "orbits",
@@ -115,43 +121,57 @@
      "id": "atoms",
      "title": "Atomic structure",
      "level": "gap",
-     "guides": []
+     "guides": [],
+     "question": "If atoms are almost entirely empty space, why can’t you walk through a wall?",
+     "bigger": "The answer, quantum rules that keep electrons from crowding together, is why matter has a size and a shape at all: the first step toward asking what matter really is."
     },
     {
      "id": "charge",
      "title": "Electric charge",
      "level": "partial",
-     "guides": []
+     "guides": [],
+     "question": "Why does every electron in the universe carry exactly the same charge?",
+     "bigger": "Charge is never created or destroyed and comes in fixed amounts; why it is quantised is one of the clues unified theories try to explain."
     },
     {
      "id": "nucleons",
      "title": "Electrons, protons and neutrons",
      "level": "partial",
-     "guides": []
+     "guides": [],
+     "question": "Every proton in a nucleus repels every other one, so why doesn’t the nucleus fly apart?",
+     "bigger": "It takes a new force, far stronger than the electric one, and the discovery that protons aren’t fundamental at all."
     },
     {
      "id": "quarks",
      "title": "Quarks and elementary particles",
      "level": "new",
-     "guides": []
+     "guides": [],
+     "question": "If a proton is made of three quarks, why has no one ever seen a single quark on its own?",
+     "bigger": "The pull between quarks grows as they move apart, so they can never be freed: a hint that particles are better thought of as features of fields."
     },
     {
      "id": "nuclear-forces",
      "title": "Strong and weak nuclear forces",
      "level": "new",
-     "guides": []
+     "guides": [],
+     "question": "Why does the Sun shine for ten billion years instead of burning out in a flash?",
+     "bigger": "Because the weak force is weak, it slows fusion to a trickle: the strengths of the forces decide what kind of universe can exist."
     },
     {
      "id": "standard-model",
      "title": "Standard Model",
      "level": "new",
-     "guides": []
+     "guides": [],
+     "question": "Why does nature make three copies of every matter particle, and does anyone know why?",
+     "bigger": "The Standard Model matches almost every experiment ever done, yet leaves gravity, dark matter and these patterns unexplained."
     },
     {
      "id": "qft",
      "title": "Quantum field theory",
      "level": "new",
-     "guides": []
+     "guides": [],
+     "question": "What is a particle, really?",
+     "bigger": "Particles are ripples in fields that fill all of space: the language of the Standard Model, and where any theory of quantum gravity has to start."
     }
    ]
   },
@@ -164,13 +184,17 @@
      "id": "fields",
      "title": "Physical meaning of fields",
      "level": "partial",
-     "guides": []
+     "guides": [],
+     "question": "How does the Sun pull on the Earth across empty space, and is a field real or just bookkeeping?",
+     "bigger": "Fields carry energy and momentum, so they are physical things; modern physics describes everything, matter included, as fields."
     },
     {
      "id": "em-interactions",
      "title": "Electric and magnetic interactions",
      "level": "partial",
-     "guides": []
+     "guides": [],
+     "question": "Why does a magnet pull on a paperclip, and how can magnetism be electricity seen while moving?",
+     "bigger": "Electricity and magnetism are one force seen from different points of view: the first great unification, the pattern physics has followed ever since."
     },
     {
      "id": "colour",
@@ -184,25 +208,33 @@
      "id": "photon-energy",
      "title": "Frequency and photon energy",
      "level": "gap",
-     "guides": []
+     "guides": [],
+     "question": "Why can ultraviolet light burn your skin when the brightest red lamp can’t?",
+     "bigger": "Light comes in lumps whose energy is set by its frequency: Einstein’s photon, the first crack in classical physics."
     },
     {
      "id": "em-waves",
      "title": "How electromagnetic waves work",
      "level": "gap",
-     "guides": []
+     "guides": [],
+     "question": "How can light cross empty space when there is nothing there to wave?",
+     "bigger": "Light is a ripple of electric and magnetic fields that keeps itself going; asking what it waves in led straight to relativity."
     },
     {
      "id": "field-signals",
      "title": "Information travelling through fields",
      "level": "partial",
-     "guides": []
+     "guides": [],
+     "question": "Wiggle a magnet here: how long before a compass across the room notices?",
+     "bigger": "Changes in a field spread at the speed of light, which is why electromagnetism and relativity fit together so closely."
     },
     {
      "id": "em-sources",
      "title": "Electromagnetic radiation and its sources",
      "level": "new",
-     "guides": []
+     "guides": [],
+     "question": "Why does a hot stove glow red but the Sun shine white?",
+     "bigger": "Classical physics couldn’t explain the colours of glowing things; fixing that gave birth to quantum theory."
     }
    ]
   },
@@ -215,7 +247,9 @@
      "id": "heat",
      "title": "Temperature and heat, microscopically",
      "level": "gap",
-     "guides": []
+     "guides": [],
+     "question": "What is temperature, really, if you could zoom in on a cup of tea?",
+     "bigger": "Temperature is atoms jiggling; the same thinking gives black holes a temperature and ties heat to information."
     },
     {
      "id": "entropy",
@@ -249,7 +283,9 @@
      "id": "stat-mech",
      "title": "Statistical mechanics",
      "level": "new",
-     "guides": []
+     "guides": [],
+     "question": "How can a trillion trillion molecules, each moving at random, obey laws as exact as water boiling at 100 °C?",
+     "bigger": "Statistical mechanics turns chaos into precise laws, a template for the idea that space and time themselves may emerge from something deeper."
     },
     {
      "id": "bh-thermo",
@@ -314,7 +350,9 @@
      "id": "mass-energy",
      "title": "Mass-energy equivalence",
      "level": "new",
-     "guides": []
+     "guides": [],
+     "question": "Where does a nuclear reactor’s energy come from, when every proton and neutron is still there afterwards?",
+     "bigger": "Mass is a form of energy; most of your own mass is the energy of quarks and gluons moving inside your protons."
     }
    ]
   },
@@ -343,7 +381,9 @@
      "id": "superposition",
      "title": "Quantum superposition",
      "level": "partial",
-     "guides": []
+     "guides": [],
+     "question": "Can a particle really be in two places at once, and what would that even mean?",
+     "bigger": "Superposition is what quantum computers use, and what the argument about measurement is all about."
     },
     {
      "id": "measurement",
@@ -375,7 +415,9 @@
      "id": "amplitudes",
      "title": "Quantum probability amplitudes",
      "level": "new",
-     "guides": []
+     "guides": [],
+     "question": "How can giving something two ways to happen make it less likely to happen?",
+     "bigger": "Quantum chances add like waves, not like counts: the heart of quantum mechanics and of the fields underneath every particle."
     },
     {
      "id": "bell",
@@ -462,7 +504,9 @@
      "id": "matter-curvature",
      "title": "How matter and energy curve spacetime",
      "level": "new",
-     "guides": []
+     "guides": [],
+     "question": "How does matter tell space how to curve, and how does curved space tell matter how to move?",
+     "bigger": "Einstein’s equation, and the exact place where gravity and quantum physics refuse to fit together."
     }
    ]
   },
@@ -530,7 +574,9 @@
      "id": "bound-systems",
      "title": "Why bound systems don’t expand with the universe",
      "level": "gap",
-     "guides": []
+     "guides": [],
+     "question": "If the universe is expanding, why isn’t the Earth drifting away from the Sun?",
+     "bigger": "Expansion only wins where nothing holds things together, which clears up what ‘space expanding’ really means."
     },
     {
      "id": "stars",
@@ -755,7 +801,9 @@
   "concept": "atoms",
   "title": "Atomic structure",
   "branch": "matter",
-  "reason": "Priority 1 in the owner's learning profile, with no guide yet."
+  "reason": "Priority 1 in the owner's learning profile, with no guide yet.",
+  "question": "If atoms are almost entirely empty space, why can’t you walk through a wall?",
+  "bigger": "The answer, quantum rules that keep electrons from crowding together, is why matter has a size and a shape at all: the first step toward asking what matter really is."
  },
  "beyond": [
   {
@@ -819,14 +867,18 @@
    "concept": "atoms",
    "title": "Atomic structure",
    "branch": "matter",
-   "reason": "Priority 1 in the owner's learning profile, with no guide yet."
+   "reason": "Priority 1 in the owner's learning profile, with no guide yet.",
+   "question": "If atoms are almost entirely empty space, why can’t you walk through a wall?",
+   "bigger": "The answer, quantum rules that keep electrons from crowding together, is why matter has a size and a shape at all: the first step toward asking what matter really is."
   },
   {
    "kind": "partial",
    "concept": "nucleons",
    "title": "Electrons, protons and neutrons",
    "branch": "matter",
-   "reason": "Priority 2 in the owner's learning profile, with no guide yet."
+   "reason": "Priority 2 in the owner's learning profile, with no guide yet.",
+   "question": "Every proton in a nucleus repels every other one, so why doesn’t the nucleus fly apart?",
+   "bigger": "It takes a new force, far stronger than the electric one, and the discovery that protons aren’t fundamental at all."
   },
   {
    "kind": "beyond",
@@ -840,14 +892,19 @@
    "concept": "quarks",
    "title": "Quarks and elementary particles",
    "branch": "matter",
-   "reason": "Priority 3 in the owner's learning profile, with no guide yet."
+   "reason": "Priority 3 in the owner's learning profile, with no guide yet.",
+   "question": "If a proton is made of three quarks, why has no one ever seen a single quark on its own?",
+   "bigger": "The pull between quarks grows as they move apart, so they can never be freed: a hint that particles are better thought of as features of fields."
   },
   {
    "kind": "partial",
    "concept": "fields",
    "title": "Physical meaning of fields",
    "branch": "em",
-   "reason": "Priority 4 in the owner's learning profile, with no guide yet."
+   "reason": "Priority 4 in the owner's learning profile, with no guide yet.",
+   "question": "How does the Sun pull on the Earth across empty space, and is a field real or just bookkeeping?",
+   "bigger": "Fields carry energy and momentum, so they are physical things; modern physics describes everything, matter included, as fields."
   }
- ]
+ ],
+ "style": "Tree guides are not textbook lessons: each opens on a real puzzle or surprise, lets the viewer guess before the reveal where it fits, and ends on where the idea leads in the bigger picture: how it connects to other branches and to the long-term questions about matter, space, time and the universe, saying plainly what is established and what is still open."
 }

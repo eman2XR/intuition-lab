@@ -363,6 +363,7 @@ body[data-view=tree] .top{border-bottom:none}
 .tip-title{font:600 15px/1.3 var(--serif);margin:2px 0}
 .tip-status{color:var(--muted);font-size:12px}
 .tip-guides{font-size:12px;margin-top:6px}
+.tip-hook{font:italic 13px/1.4 var(--serif);color:var(--ink);margin-top:6px}
 .tip-guides a,.branch-card .guides a{color:var(--orange-ink);text-decoration:underline;text-underline-offset:2px}
 .tree-under{display:grid;grid-template-columns:1fr 1.2fr;gap:28px;max-width:940px;margin:20px auto 0;align-items:start}
 .tree-next .next-what{font:600 21px/1.3 var(--serif);margin:4px 0 2px}
