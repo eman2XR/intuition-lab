@@ -36,8 +36,8 @@
       "20261118T190258-monty-hall",
       "20261101T071812-shared-birthdays"
      ],
-     "question": "Why do casinos always win, when every single bet is a gamble?",
-     "bigger": "Probability is how physics speaks about the very small: in quantum mechanics, chance isn’t ignorance but the rules themselves."
+     "bigger": "Probability is how physics speaks about the very small: in quantum mechanics, chance isn’t ignorance but the rules themselves.",
+     "hook": "Every bet is a gamble, yet the casino always wins"
     },
     {
      "id": "calculus",
@@ -93,16 +93,16 @@
      "title": "Momentum and conservation laws",
      "level": "new",
      "guides": [],
-     "question": "How does a rocket push itself forward in empty space, with nothing to push against?",
-     "bigger": "Momentum is conserved because the laws are the same everywhere in space; that idea of symmetry runs through all of modern physics."
+     "bigger": "Momentum is conserved because the laws are the same everywhere in space; that idea of symmetry runs through all of modern physics.",
+     "hook": "A rocket in empty space has nothing to push against, and goes anyway"
     },
     {
      "id": "energy",
      "title": "Potential and kinetic energy",
      "level": "new",
      "guides": [],
-     "question": "When a rolling ball comes to a stop, where does its energy go?",
-     "bigger": "Energy is conserved because the laws of physics don’t change with time: one of the deepest links between symmetry and nature."
+     "bigger": "Energy is conserved because the laws of physics don’t change with time: one of the deepest links between symmetry and nature.",
+     "hook": "Follow the energy of a ball after it rolls to a stop"
     },
     {
      "id": "orbits",
@@ -122,56 +122,56 @@
      "title": "Atomic structure",
      "level": "gap",
      "guides": [],
-     "question": "If atoms are almost entirely empty space, why can’t you walk through a wall?",
-     "bigger": "The answer, quantum rules that keep electrons from crowding together, is why matter has a size and a shape at all: the first step toward asking what matter really is."
+     "bigger": "The answer, quantum rules that keep electrons from crowding together, is why matter has a size and a shape at all: the first step toward asking what matter really is.",
+     "hook": "The wall you can’t walk through, though it’s almost all empty space"
     },
     {
      "id": "charge",
      "title": "Electric charge",
      "level": "partial",
      "guides": [],
-     "question": "Why does every electron in the universe carry exactly the same charge?",
-     "bigger": "Charge is never created or destroyed and comes in fixed amounts; why it is quantised is one of the clues unified theories try to explain."
+     "bigger": "Charge is never created or destroyed and comes in fixed amounts; why it is quantised is one of the clues unified theories try to explain.",
+     "hook": "Charge comes in fixed amounts, and nobody is sure why"
     },
     {
      "id": "nucleons",
      "title": "Electrons, protons and neutrons",
      "level": "partial",
      "guides": [],
-     "question": "Every proton in a nucleus repels every other one, so why doesn’t the nucleus fly apart?",
-     "bigger": "It takes a new force, far stronger than the electric one, and the discovery that protons aren’t fundamental at all."
+     "bigger": "It takes a new force, far stronger than the electric one, and the discovery that protons aren’t fundamental at all.",
+     "hook": "What holds a nucleus together, when every proton in it pushes the others away?"
     },
     {
      "id": "quarks",
      "title": "Quarks and elementary particles",
      "level": "new",
      "guides": [],
-     "question": "If a proton is made of three quarks, why has no one ever seen a single quark on its own?",
-     "bigger": "The pull between quarks grows as they move apart, so they can never be freed: a hint that particles are better thought of as features of fields."
+     "bigger": "The pull between quarks grows as they move apart, so they can never be freed: a hint that particles are better thought of as features of fields.",
+     "hook": "The particles no one has ever seen on their own"
     },
     {
      "id": "nuclear-forces",
      "title": "Strong and weak nuclear forces",
      "level": "new",
      "guides": [],
-     "question": "Why does the Sun shine for ten billion years instead of burning out in a flash?",
-     "bigger": "Because the weak force is weak, it slows fusion to a trickle: the strengths of the forces decide what kind of universe can exist."
+     "bigger": "Because the weak force is weak, it slows fusion to a trickle: the strengths of the forces decide what kind of universe can exist.",
+     "hook": "The Sun shines for ten billion years because one of nature’s forces is weak"
     },
     {
      "id": "standard-model",
      "title": "Standard Model",
      "level": "new",
      "guides": [],
-     "question": "Why does nature make three copies of every matter particle, and does anyone know why?",
-     "bigger": "The Standard Model matches almost every experiment ever done, yet leaves gravity, dark matter and these patterns unexplained."
+     "bigger": "The Standard Model matches almost every experiment ever done, yet leaves gravity, dark matter and these patterns unexplained.",
+     "hook": "Nature makes three copies of every matter particle, and no one knows why"
     },
     {
      "id": "qft",
      "title": "Quantum field theory",
      "level": "new",
      "guides": [],
-     "question": "What is a particle, really?",
-     "bigger": "Particles are ripples in fields that fill all of space: the language of the Standard Model, and where any theory of quantum gravity has to start."
+     "bigger": "Particles are ripples in fields that fill all of space: the language of the Standard Model, and where any theory of quantum gravity has to start.",
+     "hook": "What is a particle, really?"
     }
    ]
   },
@@ -185,16 +185,16 @@
      "title": "Physical meaning of fields",
      "level": "partial",
      "guides": [],
-     "question": "How does the Sun pull on the Earth across empty space, and is a field real or just bookkeeping?",
-     "bigger": "Fields carry energy and momentum, so they are physical things; modern physics describes everything, matter included, as fields."
+     "bigger": "Fields carry energy and momentum, so they are physical things; modern physics describes everything, matter included, as fields.",
+     "hook": "Is a field real, or just a way of keeping score?"
     },
     {
      "id": "em-interactions",
      "title": "Electric and magnetic interactions",
      "level": "partial",
      "guides": [],
-     "question": "Why does a magnet pull on a paperclip, and how can magnetism be electricity seen while moving?",
-     "bigger": "Electricity and magnetism are one force seen from different points of view: the first great unification, the pattern physics has followed ever since."
+     "bigger": "Electricity and magnetism are one force seen from different points of view: the first great unification, the pattern physics has followed ever since.",
+     "hook": "Magnetism is electricity, seen on the move"
     },
     {
      "id": "colour",
@@ -209,32 +209,32 @@
      "title": "Frequency and photon energy",
      "level": "gap",
      "guides": [],
-     "question": "Why can ultraviolet light burn your skin when the brightest red lamp can’t?",
-     "bigger": "Light comes in lumps whose energy is set by its frequency: Einstein’s photon, the first crack in classical physics."
+     "bigger": "Light comes in lumps whose energy is set by its frequency: Einstein’s photon, the first crack in classical physics.",
+     "hook": "A dim ultraviolet lamp can burn your skin; the brightest red lamp can’t"
     },
     {
      "id": "em-waves",
      "title": "How electromagnetic waves work",
      "level": "gap",
      "guides": [],
-     "question": "How can light cross empty space when there is nothing there to wave?",
-     "bigger": "Light is a ripple of electric and magnetic fields that keeps itself going; asking what it waves in led straight to relativity."
+     "bigger": "Light is a ripple of electric and magnetic fields that keeps itself going; asking what it waves in led straight to relativity.",
+     "hook": "Light crosses empty space with nothing there to wave"
     },
     {
      "id": "field-signals",
      "title": "Information travelling through fields",
      "level": "partial",
      "guides": [],
-     "question": "Wiggle a magnet here: how long before a compass across the room notices?",
-     "bigger": "Changes in a field spread at the speed of light, which is why electromagnetism and relativity fit together so closely."
+     "bigger": "Changes in a field spread at the speed of light, which is why electromagnetism and relativity fit together so closely.",
+     "hook": "Wiggle a magnet, and time how long a compass across the room takes to notice"
     },
     {
      "id": "em-sources",
      "title": "Electromagnetic radiation and its sources",
      "level": "new",
      "guides": [],
-     "question": "Why does a hot stove glow red but the Sun shine white?",
-     "bigger": "Classical physics couldn’t explain the colours of glowing things; fixing that gave birth to quantum theory."
+     "bigger": "Classical physics couldn’t explain the colours of glowing things; fixing that gave birth to quantum theory.",
+     "hook": "A stove glows red, the Sun glows white, and classical physics got both wrong"
     }
    ]
   },
@@ -248,8 +248,8 @@
      "title": "Temperature and heat, microscopically",
      "level": "gap",
      "guides": [],
-     "question": "What is temperature, really, if you could zoom in on a cup of tea?",
-     "bigger": "Temperature is atoms jiggling; the same thinking gives black holes a temperature and ties heat to information."
+     "bigger": "Temperature is atoms jiggling; the same thinking gives black holes a temperature and ties heat to information.",
+     "hook": "Zoom into a cup of tea until temperature stops making sense"
     },
     {
      "id": "entropy",
@@ -284,8 +284,8 @@
      "title": "Statistical mechanics",
      "level": "new",
      "guides": [],
-     "question": "How can a trillion trillion molecules, each moving at random, obey laws as exact as water boiling at 100 °C?",
-     "bigger": "Statistical mechanics turns chaos into precise laws, a template for the idea that space and time themselves may emerge from something deeper."
+     "bigger": "Statistical mechanics turns chaos into precise laws, a template for the idea that space and time themselves may emerge from something deeper.",
+     "hook": "A trillion trillion molecules move at random, and water still boils at the same temperature every time"
     },
     {
      "id": "bh-thermo",
@@ -351,8 +351,8 @@
      "title": "Mass-energy equivalence",
      "level": "new",
      "guides": [],
-     "question": "Where does a nuclear reactor’s energy come from, when every proton and neutron is still there afterwards?",
-     "bigger": "Mass is a form of energy; most of your own mass is the energy of quarks and gluons moving inside your protons."
+     "bigger": "Mass is a form of energy; most of your own mass is the energy of quarks and gluons moving inside your protons.",
+     "hook": "Most of your mass is energy, not stuff"
     }
    ]
   },
@@ -382,8 +382,8 @@
      "title": "Quantum superposition",
      "level": "partial",
      "guides": [],
-     "question": "Can a particle really be in two places at once, and what would that even mean?",
-     "bigger": "Superposition is what quantum computers use, and what the argument about measurement is all about."
+     "bigger": "Superposition is what quantum computers use, and what the argument about measurement is all about.",
+     "hook": "Can a particle be in two places at once?"
     },
     {
      "id": "measurement",
@@ -416,8 +416,8 @@
      "title": "Quantum probability amplitudes",
      "level": "new",
      "guides": [],
-     "question": "How can giving something two ways to happen make it less likely to happen?",
-     "bigger": "Quantum chances add like waves, not like counts: the heart of quantum mechanics and of the fields underneath every particle."
+     "bigger": "Quantum chances add like waves, not like counts: the heart of quantum mechanics and of the fields underneath every particle.",
+     "hook": "What if giving something a second way to happen made it less likely?"
     },
     {
      "id": "bell",
@@ -505,8 +505,8 @@
      "title": "How matter and energy curve spacetime",
      "level": "new",
      "guides": [],
-     "question": "How does matter tell space how to curve, and how does curved space tell matter how to move?",
-     "bigger": "Einstein’s equation, and the exact place where gravity and quantum physics refuse to fit together."
+     "bigger": "Einstein’s equation, and the exact place where gravity and quantum physics refuse to fit together.",
+     "hook": "Matter tells space how to curve; space tells matter how to move"
     }
    ]
   },
@@ -575,8 +575,8 @@
      "title": "Why bound systems don’t expand with the universe",
      "level": "gap",
      "guides": [],
-     "question": "If the universe is expanding, why isn’t the Earth drifting away from the Sun?",
-     "bigger": "Expansion only wins where nothing holds things together, which clears up what ‘space expanding’ really means."
+     "bigger": "Expansion only wins where nothing holds things together, which clears up what ‘space expanding’ really means.",
+     "hook": "The universe is expanding, but the Earth isn’t drifting away from the Sun"
     },
     {
      "id": "stars",
@@ -802,7 +802,7 @@
   "title": "Atomic structure",
   "branch": "matter",
   "reason": "Priority 1 in the owner's learning profile, with no guide yet.",
-  "question": "If atoms are almost entirely empty space, why can’t you walk through a wall?",
+  "hook": "The wall you can’t walk through, though it’s almost all empty space",
   "bigger": "The answer, quantum rules that keep electrons from crowding together, is why matter has a size and a shape at all: the first step toward asking what matter really is."
  },
  "beyond": [
@@ -810,44 +810,36 @@
    "id": "mind",
    "title": "The nature of consciousness",
    "short": "Mind",
-   "questions": [
-    "Why does anything feel like something at all?",
-    "How does your brain decide what you notice?",
-    "What switches off when anaesthesia takes consciousness away?",
-    "Why can’t you tickle yourself?",
-    "Why do we dream?",
+   "guides": [],
+   "hooks": [
+    "The hard problem of consciousness",
+    "How your brain decides what you notice",
+    "What anaesthesia switches off",
+    "You can’t tickle yourself",
+    "What dreams might be for",
     "Can consciousness be measured?"
-   ],
-   "guides": []
+   ]
   },
   {
    "id": "ai",
    "title": "Artificial intelligence",
    "short": "AI",
-   "questions": [
-    "How does a neural network learn from its mistakes?",
-    "Why do AI chatbots sometimes make things up?",
-    "How does an image generator turn noise into a picture?",
-    "How can the meaning of a word be a direction in space?",
-    "Why do bigger AI models keep getting better?",
-    "Could an AI be conscious, and how would we know?"
-   ],
    "guides": [
     "20261029T175059-82fa6e44"
+   ],
+   "hooks": [
+    "How a neural network learns from its mistakes",
+    "When chatbots make things up",
+    "From noise to picture: how image generators work",
+    "Meaning as a direction in space",
+    "Bigger models keep getting better. For how long?",
+    "Could an AI be conscious?"
    ]
   },
   {
-   "id": "why",
-   "title": "Fun why questions",
-   "short": "Why?",
-   "questions": [
-    "Why is ice slippery?",
-    "How does a falling cat always land on its feet?",
-    "Why doesn’t a spinning top fall over?",
-    "Why does a curveball curve?",
-    "Why is the sea salty?",
-    "Why do onions make you cry?"
-   ],
+   "id": "curious",
+   "title": "Curiosities",
+   "short": "Curious",
    "guides": [
     "20261127T013120-flame",
     "20261122T084338-doppler",
@@ -858,6 +850,14 @@
     "20261027T160200-e017fbe8",
     "20261027T163256-3e5bd32e",
     "20261027T162558-9d749f98"
+   ],
+   "hooks": [
+    "Ice is slippery, and people have argued about the reason since the 1850s",
+    "A falling cat turns over with nothing to push against",
+    "A spinning top that refuses to fall over",
+    "How a curveball curves",
+    "The sea is salty, but the rivers that fill it aren’t",
+    "Onions make you cry as a defence"
    ]
   }
  ],
@@ -868,7 +868,7 @@
    "title": "Atomic structure",
    "branch": "matter",
    "reason": "Priority 1 in the owner's learning profile, with no guide yet.",
-   "question": "If atoms are almost entirely empty space, why can’t you walk through a wall?",
+   "hook": "The wall you can’t walk through, though it’s almost all empty space",
    "bigger": "The answer, quantum rules that keep electrons from crowding together, is why matter has a size and a shape at all: the first step toward asking what matter really is."
   },
   {
@@ -877,14 +877,14 @@
    "title": "Electrons, protons and neutrons",
    "branch": "matter",
    "reason": "Priority 2 in the owner's learning profile, with no guide yet.",
-   "question": "Every proton in a nucleus repels every other one, so why doesn’t the nucleus fly apart?",
+   "hook": "What holds a nucleus together, when every proton in it pushes the others away?",
    "bigger": "It takes a new force, far stronger than the electric one, and the discovery that protons aren’t fundamental at all."
   },
   {
    "kind": "beyond",
    "theme": "mind",
    "title": "The nature of consciousness",
-   "question": "Why does anything feel like something at all?",
+   "hook": "The hard problem of consciousness",
    "reason": "The last 2 guides all grew the tree; this one goes beyond it, into the nature of consciousness."
   },
   {
@@ -893,7 +893,7 @@
    "title": "Quarks and elementary particles",
    "branch": "matter",
    "reason": "Priority 3 in the owner's learning profile, with no guide yet.",
-   "question": "If a proton is made of three quarks, why has no one ever seen a single quark on its own?",
+   "hook": "The particles no one has ever seen on their own",
    "bigger": "The pull between quarks grows as they move apart, so they can never be freed: a hint that particles are better thought of as features of fields."
   },
   {
@@ -902,9 +902,9 @@
    "title": "Physical meaning of fields",
    "branch": "em",
    "reason": "Priority 4 in the owner's learning profile, with no guide yet.",
-   "question": "How does the Sun pull on the Earth across empty space, and is a field real or just bookkeeping?",
+   "hook": "Is a field real, or just a way of keeping score?",
    "bigger": "Fields carry energy and momentum, so they are physical things; modern physics describes everything, matter included, as fields."
   }
  ],
- "style": "Tree guides are not textbook lessons: each opens on a real puzzle or surprise, lets the viewer guess before the reveal where it fits, and ends on where the idea leads in the bigger picture: how it connects to other branches and to the long-term questions about matter, space, time and the universe, saying plainly what is established and what is still open."
+ "style": "Tree guides are not textbook lessons: each opens on a real puzzle or surprise, lets the viewer guess before the reveal where it fits, and ends on where the idea leads in the bigger picture: how it connects to other branches and to the long-term questions about matter, space, time and the universe, saying plainly what is established and what is still open. Titles and openings vary: a surprising claim, a what-if, a challenge, a scene or a plain name as often as a question, and rarely a question that starts with Why."
 }

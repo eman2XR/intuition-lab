@@ -258,7 +258,7 @@ function leafCard(n,b){
  const links=guideLinks(n), next=doc.next?.concept===n.id;
  return [html('p',{className:'tip-branch',textContent:b.title}),html('p',{className:'tip-title',textContent:n.title}),
   html('p',{className:'tip-status',textContent:statusOf(n,seen)+(next?' · next up':'')}),
-  ...(n.question&&!n.guides.length?[html('p',{className:'tip-hook',textContent:n.question})]:[]),
+  ...(n.hook&&!n.guides.length?[html('p',{className:'tip-hook',textContent:n.hook})]:[]),
   ...(links.length?[html('p',{className:'tip-guides'},'Taught in ',...links.flatMap((a,i)=>i?[', ',a]:[a]))]:[html('p',{className:'tip-guides muted',textContent:next?'The next investigation aims here.':'No guide yet.'})])];
 }
 function hook(g,n,b){
@@ -275,7 +275,7 @@ function hookBud(g,name){
  g.addEventListener('focus',show);g.addEventListener('blur',hideTip);g.addEventListener('click',e=>{e.stopPropagation();show();});
 }
 
-/* Beyond the tree: the owner's other interests (consciousness, AI, fun why questions), each a small plant whose leaves
+/* Beyond the tree: the owner's other interests (consciousness, AI, curiosities), each a small plant whose leaves
    are its guides, filled once watched, with a bud for the question waiting next. */
 function plant(theme,next){
  const s=node('svg',{viewBox:'0 0 140 100',width:140,height:100,'aria-hidden':'true',class:'plant'});
@@ -289,7 +289,7 @@ function plant(theme,next){
   node('path',{d:LEAF,class:'leaf-bg'},lg);node('rect',{x:0,y:-.4,width:f,height:.8,class:'leaf-fill','clip-path':`url(#${id}-clip)`},lg);
   node('path',{d:LEAF,class:'leaf-line','vector-effect':'non-scaling-stroke'},lg);
   node('title',{},lg).textContent=titles[g];});
- if((theme.questions||[]).length){if(next)node('circle',{class:'next-halo',cx:stem[3][0],cy:stem[3][1]-6,r:11},s);
+ if((theme.hooks||[]).length){if(next)node('circle',{class:'next-halo',cx:stem[3][0],cy:stem[3][1]-6,r:11},s);
   node('path',{class:'bud-shape',transform:`translate(${stem[3][0]} ${stem[3][1]}) scale(11)`,d:'M0 0C-.38-.28-.34-.78 0-1C.34-.78.38-.28 0 0Z','vector-effect':'non-scaling-stroke'},s);}
  return s;
 }
@@ -297,7 +297,7 @@ function beyond(){
  const box=$('tree-beyond'), themes=doc.beyond||[];if(!box)return;box.hidden=!themes.length;if(!themes.length)return;
  box.replaceChildren(html('div',{className:'section-head'},html('h2',{textContent:'Beyond the tree'}),html('span',{className:'muted',textContent:'Other things worth wondering about'})),
   html('div',{className:'beyond-row'},...themes.map(t=>{
-   const next=doc.next?.kind==='beyond'&&doc.next.theme===t.id, guides=(t.guides||[]).filter(g=>titles[g]), q=(t.questions||[])[0];
+   const next=doc.next?.kind==='beyond'&&doc.next.theme===t.id, guides=(t.guides||[]).filter(g=>titles[g]), q=(t.hooks||[])[0];
    const links=guides.map(g=>html('a',{href:`?guide=${encodeURIComponent(g)}`,textContent:titles[g]}));
    return html('section',{className:'beyond-card'+(next?' is-next':'')},plant(t,next),
     html('h3',{textContent:t.title}),
@@ -322,7 +322,7 @@ function text(){
  const nx=doc.next, target=nx?.concept&&all.find(n=>n.id===nx.concept), branch=target&&doc.branches.find(b=>b.nodes.includes(target));
  const every=doc.mix_every||3, word=n=>['one','two','three','four','five','six'][n-1]||String(n), mix=`${word(every-1).replace(/^./,c=>c.toUpperCase())} guides in every ${word(every)} grow the tree, and one goes beyond it.`;
  $('tree-next').replaceChildren(html('p',{className:'label small',textContent:'Next investigation'}),
-  html('p',{className:'next-what',textContent:nx?.kind==='beyond'||nx?.kind==='ask'?(nx.question||nx.title):nx?.kind==='unrelated'?'Something unrelated, to mix things up':target?(target.question||target.title):'Chosen at the next daily round'}),
+  html('p',{className:'next-what',textContent:nx?.kind==='ask'?nx.question:nx?.kind==='beyond'?(nx.hook||nx.title):nx?.kind==='unrelated'?'Something unrelated, to mix things up':target?(target.hook||target.title):'Chosen at the next daily round'}),
   html('p',{className:'fine',textContent:nx?.kind==='ask'?`Your question, first in line. ${mix}`:nx?.kind==='beyond'?`Beyond the tree: ${nx.title.toLowerCase()}. ${mix}`:nx?.kind==='unrelated'?'The last few guides all grew the tree.':target?`${target.title}: ${SAY[target.level].toLowerCase()} in ${branch.title.toLowerCase()}. ${target.bigger?target.bigger+' ':''}${mix}`:''}));
  beyond();
  $('tree-legend').replaceChildren(...[[0,'new','Not yet explored'],[0,'gap','A gap to fill'],[.5,'partial','Partly understood, or watched'],[1,'good','Understood']]

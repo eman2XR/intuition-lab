@@ -521,7 +521,7 @@ function startLab(){
 /* Up next: questions the owner has sent that wait for a round, then the lab's own queue from the learning tree
    (learning.json: the owner's asks, ideas the tree still needs, and every third guide one beyond the tree). */
 let learning=null, queueFirst='';
-const THEME_TAG={mind:'Mind',ai:'AI',why:'Why?'};
+const THEME_TAG={mind:'Mind',ai:'AI',curious:'Curious'};
 async function loadQueue(){
  try{learning=await (await fetch('learning.json',{cache:'no-store'})).json();}catch{learning=null;}
  renderQueue();
@@ -533,8 +533,8 @@ function renderQueue(){
  const list=$('queue-list');if(!list)return;
  const branchOf=id=>learning?.branches?.find(b=>b.nodes.some(n=>n.id===id));
  const items=[...waitingAsks.map(q=>({text:q,tag:'Your question'})),
-  ...(learning?.queue||[]).map(p=>p.kind==='ask'?{text:p.question,tag:'Your question'}:p.concept?{text:p.question||p.title,tag:`Tree · ${branchOf(p.concept)?.short||'idea'}`,tree:true}
-   :p.kind==='beyond'?{text:p.question||p.title,tag:THEME_TAG[p.theme]||p.title}:{text:'Something unrelated, to mix things up',tag:'Beyond the tree'})];
+  ...(learning?.queue||[]).map(p=>p.kind==='ask'?{text:p.question,tag:'Your question'}:p.concept?{text:p.hook||p.title,tag:`Tree · ${branchOf(p.concept)?.short||'idea'}`,tree:true}
+   :p.kind==='beyond'?{text:p.hook||p.title,tag:THEME_TAG[p.theme]||p.title}:{text:'Something unrelated, to mix things up',tag:'Beyond the tree'})];
  const seenText=new Set(), shown=items.filter(i=>{const k=norm(i.text);if(seenText.has(k)||(labActive&&k===norm(labQuestion)))return false;seenText.add(k);return true;}).slice(0,5);
  queueFirst=shown[0]?.text||'';
  list.replaceChildren(...(shown.length?shown.map((i,n)=>el('li',{className:n?'':'first'},el('span',{className:'q',textContent:i.text}),el('span',{className:'tag'+(i.tree?' tree':''),textContent:i.tag})))
