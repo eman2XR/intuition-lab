@@ -3815,10 +3815,10 @@ function drawQFT(ctx,w,h,spec,st){
  const V=Physics.qftDraw, wrap=u=>((u+1.15)%2.3+2.3)%2.3-1.15, top1=one.y-52;
  // A label just above a lump's peak.
  const over=(box,u,z,dy=22)=>{const q=P(box,u,z,1);return [q[0],q[1]-dy];};
- // Eleven chapters, each with its picture: light's ripple; what a field is; light's energy in whole lumps; lumps of
- // three colours; electrons; one electron spread out and caught whole; the vacuum; the mirrors; making particles;
- // fields that touch; and gravity's field, the one still missing.
- const pic=['ripple','field','lumps','colours','electrons','caught','vacuum','mirrors','making','touch','gravity'][stage]||'gravity';
+ // Twelve chapters, each with its picture: light's ripple; why a field is real; light's energy in whole steps; steps of
+ // three colours; electrons; one electron spread out and caught whole; the vacuum; the mirrors; the electron's
+ // magnetism, predicted and measured; making particles; many fields; and gravity's field, the one that won't fit.
+ const pic=['ripple','field','lumps','colours','electrons','caught','vacuum','mirrors','precision','making','many','gravity'][stage]||'gravity';
  const loop=u=>((u+.92)%1.84+1.84)%1.84-.92;
  if(pic==='ripple'){
   // Light: a ripple running across a calm field, again and again, at light's speed in the picture.
@@ -3827,27 +3827,51 @@ function drawQFT(ctx,w,h,spec,st){
   if(t>at(2)-.3)words.push(["light's field",w*.18,top1]);
  }
  else if(pic==='field'){
-  // A field: a value, drawn as height, at every point. It rolls gently, then calms; a nudge at one point spreads out
-  // as a ring at light's speed in the picture.
-  const t0=at(2)+.3, calm=smooth((t-t0+1.4)/1.2);
-  const roll=(u,z)=>(.42*Math.sin(2.1*u+.7+t*.22)*Math.cos(3.4*z-.5+t*.1)+.22*Math.sin(3.9*u-2.6*z+1.2-t*.17))*(1-.6*calm);
-  const ring=(u,z)=>{let v=0;for(let k=0;k<2;k++){const tt=t-t0-k*4.5;if(tt<0)continue;const R=V.photon*tt, r=Math.hypot(u,(z-.55)*1.6), d=(r-R)/.12;v+=.6*Math.exp(-d*d)*Math.exp(-R*.5);}return v;};
-  const nudge=(u,z)=>qftLump(u,z,0,.55,.7*smooth((t-t0+.6)/.4)*(1-smooth((t-t0)/.4)));
-  const mixInk=(a,b,f)=>'#'+[0,2,4].map(i=>Math.round(parseInt(a.substr(1+i,2),16)*(1-f)+parseInt(b.substr(1+i,2),16)*f).toString(16).padStart(2,'0')).join('');
-  qftSheet(ctx,one,(u,z)=>roll(u,z)+(t>t0-.7?ring(u,z)+nudge(u,z):0),{ink:mixInk(QFT_INK.plain,QFT_INK.light,smooth((t-t0+1)/1.2)),bg});
-  words.push([t>t0-.7?"light's field":'a field',w*.16,top1]);
-  if(since>at(0)+.4&&t<t0-.8)words.push(['a value at every point',w/2,top1]);
-  if(t>t0+1)words.push(['spreading at light speed',w/2,P(one,0,1,0)[1]+30]);
+  // A charge wiggles at one place; the change spreads out as a ring at light's speed in the picture, and a compass
+  // farther off twitches only when the ring reaches it (first line). While it travels, its energy is in the field
+  // (second line). Then the whole sheet rolls gently: a value at every point (third line).
+  const src=[-.62,.55], cmp=[.55,.55], t0=.9, arrive=t0+(cmp[0]-src[0])/V.photon;
+  const roll=(u,z)=>(.42*Math.sin(2.1*u+.7+t*.22)*Math.cos(3.4*z-.5+t*.1)+.22*Math.sin(3.9*u-2.6*z+1.2-t*.17))*.8*smooth((t-at(2)+.6)/1.4);
+  const t1=at(1)+.1, ringAt=(t0r,amp)=>(u,z)=>{const tt=t-t0r;if(tt<0)return 0;const R=V.photon*tt, r=Math.hypot(u-src[0],(z-src[1])*1.6), d=(r-R)/.12;return amp*Math.exp(-d*d)*Math.exp(-R*.35)*(1-smooth((R-1.2)/.4));};
+  const ring1=ringAt(t0,.6), ring2=ringAt(t1,.5), ring=(u,z)=>ring1(u,z)+ring2(u,z);
+  const bob=(tw)=>.55*Math.sin(TAU*(t-tw+.5))*smooth((t-tw+.7)/.3)*(1-smooth((t-tw-.2)/.3)), wig=bob(t0)+bob(t1), arrive2=t1+(cmp[0]-src[0])/V.photon, twitch=Math.exp(-Math.pow((t-arrive)/.4,2))+Math.exp(-Math.pow((t-arrive2)/.4,2));
+  qftSheet(ctx,one,(u,z)=>roll(u,z)+ring(u,z)+qftLump(u,z,src[0],src[1],wig),{ink:QFT_INK.light,bg});
+  // The charge (a dot) and the compass (a needle that swings as the ring passes).
+  const qs=P(one,src[0],src[1],wig),qc=P(one,cmp[0],cmp[1],0),fade=1-.35*smooth((t-at(2)+.4)/.8);
+  if(fade>0){ctx.save();ctx.globalAlpha=fade;ctx.fillStyle='#a4502c';ctx.beginPath();ctx.arc(qs[0],qs[1],5.5,0,TAU);ctx.fill();
+   ctx.strokeStyle='rgba(46,58,70,.55)';ctx.lineWidth=1.2;ctx.beginPath();ctx.ellipse(qc[0],qc[1],16,10,0,0,TAU);ctx.stroke();
+   const ang=-Math.PI/2+.9*twitch*Math.sin(TAU*(t-(t<arrive2-1?arrive:arrive2))*1.5);ctx.strokeStyle='#2e3a46';ctx.lineWidth=2.4;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(qc[0]-Math.cos(ang)*12,qc[1]-Math.sin(ang)*12);ctx.lineTo(qc[0]+Math.cos(ang)*12,qc[1]+Math.sin(ang)*12);ctx.stroke();
+   ctx.fillStyle='#b23b2a';ctx.beginPath();ctx.arc(qc[0]+Math.cos(ang)*12,qc[1]+Math.sin(ang)*12,3,0,TAU);ctx.fill();ctx.restore();}
+  words.push(["light's field",w*.16,top1]);
+  words.push(['a charge',qs[0],qc[1]+34],['a compass',qc[0],qc[1]+34]);
+  if(t>at(2)-.3)words.push(['a value at every point',w/2,P(one,0,1,0)[1]+30]);
+  else if(t>t1+1.2&&t<arrive2){const R=V.photon*(t-t1),q=P(one,src[0]+R,src[1],0);words.push(['energy in the field',q[0],P(one,0,1,0)[1]+30]);}
  }
  else if(pic==='lumps'){
   // Whole lumps: a train of photons running across without stopping, one, then two, then three, all the same size.
   // They loop through the sheet's width, fading in at one edge and out at the other, so all three stay in view.
-  const born=[.2,at(1)+.3,at(1)+1.7], n=born.filter(b=>t>=b).length;
+  // One wave of the field swings like a mass on a spring (first line); its energy can only climb a ladder of equal
+  // steps, the swing growing with each (second line); then whole steps run across as photons (third line).
+  const T92=ch?(ch.end-ch.start)*.92:14, born=[.5,0,-.5].map(u=>Math.max(at(2)-.2,T92-(u+.92)/V.photon)).sort((a,b)=>a-b), n=born.filter(b=>t>=b).length, sw=1-smooth((t-at(2)+.6)/.6);
+  const level=t<at(1)+.3?1:1+Math.min(2,Math.floor((t-at(1)-.3)/1.5)), amp=.3*Math.sqrt(level), v0=sw*amp*Math.sin(TAU*t/1.2);
   const L=born.map((b,i)=>t<b?null:[loop(-.92+V.photon*(t-b)),.6]).filter(Boolean).map(([u,z])=>[u,z,smooth((.92-Math.abs(u))/.05)]);
-  qftSheet(ctx,one,(u,z)=>L.reduce((v,[uc,zc,a])=>v+qftLump(u,z,uc,zc,a),0),{ink:QFT_INK.light,bg});
+  const swing=(u,z)=>sw>0?v0*Math.cos(u*3.9)*Math.exp(-((z-.6)*(z-.6))/.05):0;
+  qftSheet(ctx,one,(u,z)=>L.reduce((v,[uc,zc,a])=>v+qftLump(u,z,uc,zc,a),0)+swing(u,z),{ink:QFT_INK.light,bg});
+  {const ladder=t>at(1)-.2;ctx.save();ctx.globalAlpha=sw>0?sw:0;
+   // The bead on its track, and, from the second line, a ladder of equal energy steps with the current one lit.
+   const top0=P(one,0,.6,.3*Math.sqrt(3)),bot0=P(one,0,.6,-.3*Math.sqrt(3)),bead=P(one,0,.6,v0);
+   ctx.strokeStyle='rgba(47,93,138,.35)';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(top0[0],top0[1]);ctx.lineTo(bot0[0],bot0[1]);ctx.stroke();
+   ctx.fillStyle=QFT_INK.light;ctx.beginPath();ctx.arc(bead[0],bead[1],6,0,TAU);ctx.fill();ctx.globalAlpha=sw>0?Math.max(sw,.7):.7;
+   const lx=top0[0]+(small?44:64),ly0=bot0[1],step=(bot0[1]-top0[1])/4;
+   if(ladder){ctx.strokeStyle='rgba(74,61,44,.4)';ctx.lineWidth=1.4;ctx.beginPath();ctx.moveTo(lx,ly0);ctx.lineTo(lx,top0[1]);ctx.moveTo(lx+22,ly0);ctx.lineTo(lx+22,top0[1]);ctx.stroke();
+    for(let k=1;k<=3;k++){const y=ly0-step*k;ctx.strokeStyle=(sw>0?k===level:k<=n)?'#2e6b46':'rgba(74,61,44,.35)';ctx.lineWidth=(sw>0?k===level:k<=n)?3:1.6;ctx.beginPath();ctx.moveTo(lx,y);ctx.lineTo(lx+22,y);ctx.stroke();}}
+   ctx.restore();
+   if(sw>.5&&t<at(1)-.2)words.push(['one wave, swinging',bead[0]+(small?80:96),P(one,0,.6,0)[1]-10]);
+   else if(ladder)words.push([sw>.5?'equal steps of energy':'equal steps',lx+11,top0[1]-24]);}
   words.push(["light's field",w*.18,top1]);
   const row=P(one,0,.6,1);
-  if(t<at(2)-.2){if(n&&L.length){const nl=L[L.length-1],q=P(one,nl[0],nl[1],1);const ly=row[1]-48;words.push([`${n} lump${n>1?'s':''}`,clamp(q[0],Math.abs(Math.max(ly,size+12)-Math.max(top1,size+12))<30?w*.42:w*.2,w*.8),ly]);}}
+  if(sw>.5){}
+  else if(t<at(2)+2.6){if(n&&L.length){const nl=L[L.length-1],q=P(one,nl[0],nl[1],1);const ly=row[1]-48;words.push([`${n} lump${n>1?'s':''}`,clamp(q[0],Math.abs(Math.max(ly,size+12)-Math.max(top1,size+12))<30?w*.42:w*.2,w*.8),ly]);}}
   else words.push(['each lump: 1 photon',w/2,row[1]-48]);
  }
  else if(pic==='colours'){
@@ -3864,7 +3888,7 @@ function drawQFT(ctx,w,h,spec,st){
  }
  else if(pic==='electrons'){
   // Two fields: light's (above) and the electron field (below), with three identical electrons drifting slowly, all in view.
-  const E=[[-.58,.6,-.4,.3],[.02,.6,.2,-.3],[.6,.6,.4,.2]].map(([u0,z0,du,dz])=>[u0+du*V.drift*t,z0+dz*V.drift*t]);
+  const E=[[-.58,.6,-.4,0],[.02,.6,.2,0],[.6,.6,.4,0]].map(([u0,z0,du,dz])=>[u0+du*V.drift*t,z0+dz*V.drift*t]);
   qftSheet(ctx,top,(u,z)=>qftJitter(u,z,t,6)*.15,{ink:QFT_INK.light,bg,alpha:.85});
   qftSheet(ctx,bot,(u,z)=>E.reduce((v,[uc,zc])=>v+qftLump(u,z,uc,zc),0)+qftJitter(u,z,t,7)*.15,{ink:QFT_INK.electron,bg});
   words.push(["light's field",w*.17,top.y-18],['electron field',w*.17,bot.y-18]);
@@ -3874,9 +3898,9 @@ function drawQFT(ctx,w,h,spec,st){
  else if(pic==='caught'){
   // One electron's lump spreads out across its field, through both slits of a wall; beyond it the two spreading
   // ripples overlap in stripes. Then a screen takes the whole lump at one spot: a single dot.
-  const xs=-.08, slits=[.36,.68], xd=.8, src=[-.74,.52], t0=.9, hit=Math.max(t0+2.5,at(2)+.5,(ch?(ch.end-ch.start)*.92:12)-.9);
+  const xs=-.08, slits=[.36,.68], xd=.8, src=[-.74,.52], t0=.9, hit=Math.max(t0+2.5,at(2)-.3);
   const r0=slits.map(zs=>Math.hypot(xs-src[0],(zs-src[1])*1.5)), far=Math.max(...slits.map((zs,i)=>r0[i]+Math.hypot(xd-xs,0)));
-  const R=Math.max(0,Math.min(t,hit)-t0)*far/(hit-t0), gone=smooth((t-hit)/1.8), lump=1-smooth((t-t0)/.7);
+  const R=Math.max(0,Math.min(t,hit)-t0)*far/(hit-t0), gone=Math.min(1,Math.max(0,(t-hit)/7))*.9, lump=1-smooth((t-t0)/.7);
   const wave=(r,Rr)=>{const d=(r-Rr)/.11;return Math.exp(-d*d)*Math.cos((r-Rr)*28);};
   const field=(u,z)=>{let v=qftLump(u,z,src[0],src[1],lump);if(R<=0||gone>=1)return v;const amp=.42*(1-gone);
    if(u<xs){const r=Math.hypot(u-src[0],(z-src[1])*1.5),open=Math.max(...slits.map(zs=>smooth((.06-Math.abs(z-zs))/.03)));v+=amp*wave(r,R)/Math.sqrt(1+r*2.5)*Math.max(smooth((xs-u)/.05),open);}
@@ -3886,7 +3910,7 @@ function drawQFT(ctx,w,h,spec,st){
   // The wall with two slits, and the screen.
   ctx.save();ctx.lineCap='round';ctx.strokeStyle='rgba(60,46,32,.85)';ctx.lineWidth=4.5;
   for(const [z0,z1] of [[0,slits[0]-.06],[slits[0]+.06,slits[1]-.06],[slits[1]+.06,1]]){ctx.beginPath();for(let k=0;k<=20;k++){const q=P(one,xs,z0+(z1-z0)*k/20,0);k?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]);}ctx.stroke();}
-  ctx.strokeStyle='rgba(60,46,32,.5)';ctx.lineWidth=6;ctx.beginPath();for(let k=0;k<=36;k++){const q=P(one,xd,k/36,0);k?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]);}ctx.stroke();ctx.restore();
+  ctx.strokeStyle='rgba(60,46,32,.5)';ctx.lineWidth=6;const sa=P(one,xd,0,0),sb=P(one,xd,1,0);ctx.beginPath();ctx.moveTo(sa[0],sa[1]);ctx.lineTo(sb[0],sb[1]);ctx.stroke();ctx.restore();
   // Where it could have landed: faint bright and dark bands along the screen, from the two slits' ripples; and the
   // one dot where the screen took the whole lump.
   if(R>far*.97){const vis=smooth((R-far*.97)/(far*.06))*.35*(1-.7*smooth((t-hit)/.4));ctx.save();ctx.lineCap='butt';ctx.lineWidth=6;
@@ -3898,6 +3922,7 @@ function drawQFT(ctx,w,h,spec,st){
   words.push(['electron field',w*.16,top1]);
   if(t<t0+.6){const q=P(one,src[0],src[1],1);words.push(['one electron',q[0],q[1]-26]);}
   if(t<at(1)-.2){const q=P(one,xs,0,0);words.push(['wall with two slits',q[0],q[1]-18]);}
+  else if(caught<.3){const q=P(one,xd,0,0);words.push(['screen',q[0],q[1]-18]);}
   else if(t<hit-.2&&R>=Math.min(...r0))words.push(['through both slits at once',w/2,P(one,0,1,0)[1]+30]);
   else if(caught>.3){const q=P(one,xd,.52,0);words.push(['caught whole, at one spot',q[0]-(small?90:130),q[1]+30]);}
  }
@@ -3913,56 +3938,91 @@ function drawQFT(ctx,w,h,spec,st){
   const y0=h*.56, gap=Math.min(w*.16,90), xa=w/2-gap/2, xb=w/2+gap/2, A=Math.min(h*.07,30), show=smooth((t-at(0)-1.2)/1.2), push=smooth((t-at(2)+.4)/1.2);
   const out=x=>{let s=0;for(let n=0;n<10;n++){const k=TAU/(22+48*hash(n*1.7));s+=Math.sin(k*x+(1.5+2.5*hash(n*2.9))*t*1.6+hash(n*4.1)*TAU)/(1+n*.25);}
    for(let n=0;n<3;n++){const k=(1.2+1.4*n)/w*TAU;s+=.55*Math.sin(k*x+(.5+.3*n)*t+n*2.1);}return s*.38;};
-  const ins=x=>{const u=(x-xa)/gap;let s=0;for(let n=1;n<=7;n++)s+=Math.sin(n*Math.PI*u)*Math.sin((2.4+.9*n)*t+n*1.7)*.6/Math.sqrt(n);return s;};
+  const ins=x=>{const u=(x-xa)/gap;let s=0;for(let n=1;n<=7;n++)s+=Math.sin(n*Math.PI*u)*Math.sin((2.4+.9*n)*t+n*1.7)*.95/Math.sqrt(n);return s;};
   ctx.lineWidth=1.6;ctx.strokeStyle=QFT_INK.light;ctx.beginPath();
-  for(let x=w*.04;x<=w*.96;x+=2){const inside=x>xa&&x<xb, v=inside?ins(x)*show+out(x)*(1-show):out(x);const y=y0-v*A;x<=w*.04?ctx.moveTo(x,y):ctx.lineTo(x,y);}ctx.stroke();
+  for(let x=w*.04;x<=w*.96;x+=2){const inside=x>xa&&x<xb, pin=1-show*Math.exp(-Math.pow(Math.min(Math.abs(x-xa),Math.abs(x-xb))/10,2)), v=(inside?ins(x)*show+out(x)*(1-show):out(x))*(inside?1:pin);const y=y0-v*A;x<=w*.04?ctx.moveTo(x,y):ctx.lineTo(x,y);}ctx.stroke();
   if(t<at(1)-.2)words.push(['the field, seen side on',w*.24,y0+A*2.6+24]);
   if(show>0){ctx.globalAlpha=show;ctx.fillStyle='#5b4a35';for(const x of [xa,xb])ctx.fillRect(x-3,y0-A*2.6,6,A*5.2);ctx.globalAlpha=1;
-   words.push([push>.5?'outside ripples push in':'mirrors',w/2,y0-A*3.4-28]);if(t>=at(1)-.2)words.push(['fewer ripples fit',w/2,y0+A*2.6+24]);}
+   words.push([push>.5?'outside jiggles push in':'mirrors',w/2,y0-A*3.4-28]);if(t>=at(1)-.2)words.push(['fewer jiggles fit',w/2,y0+A*2.6+24]);}
   if(push>0){ctx.strokeStyle=`rgba(164,80,44,${.9*push})`;ctx.lineWidth=2.5;for(const [x,d] of [[xa-14,1],[xb+14,-1]]){const x1=x-d*Math.min(46,w*.07);ctx.beginPath();ctx.moveTo(x1,y0-A*3.4);ctx.lineTo(x,y0-A*3.4);ctx.stroke();
     ctx.beginPath();ctx.moveTo(x,y0-A*3.4);ctx.lineTo(x-d*8,y0-A*3.4-6);ctx.lineTo(x-d*8,y0-A*3.4+6);ctx.closePath();ctx.fillStyle=`rgba(164,80,44,${.9*push})`;ctx.fill();}}
+ }
+ else if(pic==='precision'){
+  // The electron's magnetism: the predicted value appears during the first line, the measured one digit by digit under
+  // it during the second, and each matching pair is joined as it appears (Physics.qftElectronG; every digit agrees).
+  const G=Physics.qftElectronG, digits=G.agreed.replace(/^(\d\.)(\d{3})(\d{3})(\d{3})(\d+)$/,'$1$2 $3 $4 $5').split(''), fs=Math.min(w/15,h/7,64);
+  const reveal=(t0)=>Math.min(digits.length,Math.max(0,Math.floor((t-t0)*4))), n1=reveal(.5), n2=reveal(at(1)-.2);
+  ctx.save();ctx.font=`600 ${fs}px ${FONT}`;ctx.textBaseline='middle';const cw=ctx.measureText('0').width*1.02, wid=d=>d==='.'?cw*.45:d===' '?cw*.4:cw, xs=[];let acc=0;for(const d of digits){xs.push(acc);acc+=wid(d);}
+  const x0=w/2-(acc+cw*1.2)/2, rows=[h*.4,h*.62];
+  rows.forEach((y,r)=>{const n=r?n2:n1;digits.forEach((d,i)=>{if(d===' ')return;ctx.fillStyle=i<n?(r&&i<n1?'#2e6b46':'#4a3d2c'):'rgba(74,61,44,.13)';ctx.fillText(i<n?d:'·',x0+xs[i],y);});
+   if(n>=digits.length){ctx.fillStyle='rgba(74,61,44,.5)';ctx.fillText('…',x0+acc,y);}});
+  for(let i=0;i<Math.min(n1,n2);i++){if(digits[i]===' '||digits[i]==='.')continue;const x=x0+xs[i]+cw/2;ctx.strokeStyle='rgba(46,107,70,.32)';ctx.lineWidth=Math.max(2,cw*.12);ctx.beginPath();ctx.moveTo(x,rows[0]+fs*.42);ctx.lineTo(x,rows[1]-fs*.42);ctx.stroke();}
+  ctx.restore();
+  words.push(["predicted: electron's magnetism",w/2,rows[0]-fs*.95]);
+  if(t>at(1)-.4)words.push(['measured',w/2,rows[1]+fs*.95]);
+  if(n2>=digits.length)words.push([`${G.agreed.replace(/[^0-9]/g,'').length} digits agree`,w/2,Math.min(h-30,rows[1]+fs*1.9)]);
  }
  else if(pic==='making'){
   // A crash: two lumps meet with a flash; from its energy new lumps appear there and move out: a new electron and
   // positron pair and the first two slowly in the electron field, and two photons racing off in light's field. Each
   // has a short tail pointing back to the crash, which keeps a soft glow.
-  const tc=1.1/V.electronIn, pre=t<tc, a=[[-1.1+V.electronIn*t,.55],[1.1-V.electronIn*t,.55]];
+  const tc=Math.max(1.1/V.electronIn,(ch?(ch.end-ch.start)*.92:12)-1.8), sp=1.1/tc, pre=t<tc, a=[[-1.1+sp*t,.55],[1.1-sp*t,.55]];
   const flash=t>tc?Math.exp(-(t-tc)*.7)*smooth((t-tc)/.15):0, out=t>tc+.1?t-tc-.1:-1, gr=out<0?0:smooth(out/.6);
   const dirB=[[1,.4],[-1,-.4],[.55,-.5],[-.55,.5]].map(([a,b])=>{const l=Math.hypot(a,b*1.4);return [a/l,b/l];}), dirT=[[1,-.25],[-1,.25]];
   const B=out<0?[]:dirB.map(([a,b])=>[.1*a+V.electronOut*out*a,.55+.1*b+V.electronOut*out*b]), o2=Math.min(out,2.5), raw=out<0?[]:dirT.map(([a,b])=>[.1*a+V.photon*out*a,.5+.1*b+V.photon*o2*b*.6]), Tp=raw.map(([u,z])=>[wrap(u),z]);
   const glow=Math.max(flash,out>0?.3:0);
-  qftSheet(ctx,top,(u,z)=>Tp.reduce((v,[uc,zc])=>v+qftLump(u,z,uc,zc,gr),0)+qftJitter(u,z,t,8)*.15,{ink:QFT_INK.light,bg});
+  // The stir: while the first line plays, the left electron bobs and each bob sends a ring across light's field above it.
+  const stir=t<at(1)-.2, bobs=[at(0)+.4,at(0)+2.2], stirRing=(u,z)=>stir?bobs.reduce((v,tb)=>{const tt=t-tb;if(tt<0)return v;const R=V.photon*tt,r=Math.hypot(u-a[0][0],(z-.5)*1.6),d=(r-R)/.12;return v+.45*Math.exp(-d*d)*Math.exp(-R*.6);},0):0;
+  const bobH=stir?.35*bobs.reduce((v,tb)=>v+Math.max(0,Math.sin(Math.PI*Math.min(1,Math.max(0,(t-tb)/.6)))),0):0;
+  if(stir&&t>at(0)+.3){const q1=P(top,a[0][0],.5,0),q2=P(bot,a[0][0],.55,0);ctx.save();ctx.strokeStyle='rgba(230,140,60,.8)';ctx.lineWidth=2.5;ctx.setLineDash([3,4]);ctx.beginPath();ctx.moveTo(q1[0],q1[1]);ctx.lineTo(q2[0],q2[1]);ctx.stroke();ctx.restore();}
+  qftSheet(ctx,top,(u,z)=>Tp.reduce((v,[uc,zc])=>v+qftLump(u,z,uc,zc,gr),0)+stirRing(u,z)+qftJitter(u,z,t,8)*.15,{ink:QFT_INK.light,bg});
   if(out>0)qftTrails(ctx,top,[0,.5],raw.filter(([u])=>Math.abs(u)<1.05),QFT_INK.light);
-  if(out>0&&out<2)qftBridge(ctx,top,bot,[0,.5],[0,.55],flash);
-  qftSheet(ctx,bot,(u,z)=>(pre?a.reduce((v,q)=>v+qftLump(u,z,q[0],q[1]),0):0)+B.reduce((v,[uc,zc])=>v+qftLump(u,z,uc,zc,gr),0)+qftJitter(u,z,t,9)*.15,{ink:QFT_INK.electron,bg});
+  if(out>0)qftBridge(ctx,top,bot,[0,.5],[0,.55],Math.max(.45,flash));
+  qftSheet(ctx,bot,(u,z)=>(pre?a.reduce((v,q,i)=>v+qftLump(u,z,q[0],q[1],1+(i?0:bobH)),0):0)+B.reduce((v,[uc,zc])=>v+qftLump(u,z,uc,zc,gr),0)+qftJitter(u,z,t,9)*.15,{ink:QFT_INK.electron,bg});
   if(out>0)qftTails(ctx,bot,[0,.55],B,QFT_INK.electron);
   if(glow>0){const q=P(bot,0,.55,0),r=Math.min(w,h)*.16,g=ctx.createRadialGradient(q[0],q[1],0,q[0],q[1],r);g.addColorStop(0,`rgba(255,190,110,${.95*glow})`);g.addColorStop(1,'rgba(255,190,110,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(q[0],q[1],r,0,TAU);ctx.fill();}
   words.push(["light's field",w*.17,top.y-18],['electron field',w*.17,bot.y-18]);
   if(t>tc-1&&t<tc+1.2&&out<.4){const q=P(bot,0,.55,1);words.push(['a crash',q[0],q[1]-30]);}
-  if(out>.4)words.push(['new particles',w/2,bot.y+bot.H+bot.amp*.3+12]);
+  if(out>.4&&B.length){const q1=P(bot,B[2][0],B[2][1],1),q2=P(bot,B[3][0],B[3][1],1);words.push(['new particles',(q1[0]+q2[0])/2,Math.min(q1[1],q2[1])-26]);}
+  if(stir&&t>at(0)+.6){const q=P(bot,a[0][0],.55,0);words.push(['a charge stirs light',Math.max(q[0],small?w*.64:w*.46),(top.y+top.H+top.amp*.3+bot.y)/2]);}
   if(t>at(2)-.2&&out>.4){const q=P(bot,0,.55,0);words.push(['E = mc²',q[0]+(small?70:110),q[1]-10]);}
  }
  else{
-  // Fields that touch (and, in the last chapter, its final state with gravity's field arriving above, dashed: the one
-  // field no one yet knows how to make quantum). An electron and a positron meet and fade, their energy passing to light's field, where two photons appear above
-  // the same spot and race apart. For the last line, a few lumps in both fields: everything around us.
-  const end=pic==='gravity', gh=end?smooth((t-at(1)+.6)/1.6):0, mixB=(a,b)=>{const o={};for(const k of ['x','y','W','H'])o[k]=a[k]+(b[k]-a[k])*gh;o.amp=o.H*(a.amp/a.H);return o;};
-  const TB=mixB(top,tall?{x:w*.12,y:h*.26,W:w*.76,H:h*.2}:{x:w*.12,y:h*.29,W:w*.76,H:h*.22}), BB=mixB(bot,tall?{x:w*.05,y:h*.56,W:w*.9,H:h*.26}:{x:w*.05,y:h*.6,W:w*.9,H:h*.26}), GB=tall?{x:w*.2,y:h*.07,W:w*.6,H:h*.12}:{x:w*.2,y:h*.06,W:w*.6,H:h*.14};GB.amp=GB.H*.3;
-  if(gh>0){ctx.save();ctx.setLineDash([6,5]);qftSheet(ctx,GB,(u,z)=>-.5*Math.exp(-(u*u/.12+(z-.55)*(z-.55)/.1)),{ink:'#5f554a',bg,alpha:.9*gh});ctx.restore();if(gh>.4)words.push(['gravity: no full quantum theory',w/2,GB.y-12]);}
-  const tm=Math.max(1.1/V.electronIn,(ch?(ch.end-ch.start)*.92:12)-1.3), sp=1.1/tm, e=[-1.1+sp*Math.min(t,tm),.52], pz=[1.1-sp*Math.min(t,tm),.52], k=end?0:t<tm?1:Math.max(0,1-(t-tm)/1.6), go=end?-1:t>tm?t-tm:-1;
-  const grow=go<0?0:1-k, raw=go<0?[]:[[.12+V.photon*go,.48],[-.12-V.photon*go,.48]], first=raw.length&&Math.abs(raw[0][0])<1.05, Ph=raw.map(([u,z])=>[wrap(u),z]);
-  const last=end?smooth((t-.2)/1.2):0, rest=[[-.55,.68],[.5,.36]], pass=[[wrap(-.55+V.photon*Math.max(0,end?t+6:t-at(2)+.3)),.7],[wrap(.6+V.photon*Math.max(0,end?t+6:t-at(2)+.3)),.35]];
-  const flash=go<0?0:Math.max(.28,Math.exp(-go*1.4))*smooth(go/.12);
-  qftSheet(ctx,TB,(u,z)=>Ph.reduce((v,[uc,zc])=>v+qftLump(u,z,uc,zc,grow),0)+(last>0?pass.reduce((v,[uc,zc])=>v+qftLump(u,z,uc,zc,last*smooth((.9-Math.abs(uc))/.12)),0):0)+qftJitter(u,z,t,3)*.15,{ink:QFT_INK.light,bg});
-  if(go>0&&first)qftTrails(ctx,TB,[0,.48],raw,QFT_INK.light);
-  if(go>0&&go<2.5)qftBridge(ctx,TB,BB,[0,.48],[0,.52],Math.max(.65,flash));
-  qftSheet(ctx,BB,(u,z)=>(k>0?qftLump(u,z,e[0],e[1],k)+qftLump(u,z,pz[0],pz[1],k):0)+(last>0?rest.reduce((v,[uc,zc])=>v+qftLump(u,z,uc,zc,last),0):0)+qftJitter(u,z,t,5)*.15,{ink:QFT_INK.electron,bg,tints:k>0?[{u:pz[0],z:pz[1],ink:'#1f7a7a',a:k}]:[]});
-  if(go>0)qftTrails(ctx,BB,[0,.52],[[-1.02,.52],[1.02,.52]],QFT_INK.electron);
-  if(flash>0){const q=P(BB,0,.52,0),r=Math.min(w,h)*.12,gr2=ctx.createRadialGradient(q[0],q[1],0,q[0],q[1],r);gr2.addColorStop(0,`rgba(255,200,130,${.8*flash})`);gr2.addColorStop(1,'rgba(255,200,130,0)');ctx.fillStyle=gr2;ctx.beginPath();ctx.arc(q[0],q[1],r,0,TAU);ctx.fill();}
-  words.push(["light's field",w*.17,TB.y-18],['electron field',w*.17,BB.y-18]);
-  // Above each lump, or on small stages below the sheet's front edge, where there is room.
-  if(!end&&t<tm-1&&e[0]>-.85&&Math.abs(P(BB,pz[0],1)[0]-P(BB,e[0],1)[0])>(small?150:200)){const low=small||h<520, yl=BB.y+BB.H+BB.amp*.3+12;words.push(['electron',...(low?[P(BB,e[0],1)[0],yl]:over(BB,e[0],e[1]))],['positron',...(low?[P(BB,pz[0],1)[0],yl]:over(BB,pz[0],pz[1]))]);}
-  if(go>.3&&first){const q1=P(TB,Ph[0][0],Ph[0][1],1),q2=P(TB,Ph[1][0],Ph[1][1],1);words.push(['2 photons',(q1[0]+q2[0])/2,Math.min(q1[1],q2[1])-24]);}
+  // The last two chapters. Resting and passing lumps on light's field and the electron field stand for everything else.
+  const rest=[[-.55,.68],[.5,.36]], pass=[[wrap(-.55+V.photon*(t+6)),.7],[wrap(.6+V.photon*(t+6)),.35]], edge=u=>smooth((.9-Math.abs(u))/.12);
+  const lumpsTop=(u,z)=>pass.reduce((v,[uc,zc])=>v+qftLump(u,z,uc,zc,edge(uc)),0)+qftJitter(u,z,t,3)*.15;
+  const lumpsBot=(u,z)=>rest.reduce((v,[uc,zc])=>v+qftLump(u,z,uc,zc),0)+qftJitter(u,z,t,5)*.15;
+  if(pic==='many'){
+   // Two of many fields, with faint others behind them. Then the weak field slides down into light's field and the two
+   // become one, as they do at high energy (electroweak).
+   const TB=tall?{x:w*.12,y:h*.27,W:w*.76,H:h*.2}:{x:w*.12,y:h*.3,W:w*.76,H:h*.22}, BB=tall?{x:w*.05,y:h*.56,W:w*.9,H:h*.26}:{x:w*.05,y:h*.6,W:w*.9,H:h*.26};TB.amp=TB.H*.42;BB.amp=BB.H*.4;
+   const k=smooth((t-at(1)+.2)/1.8), W0=tall?{x:w*.14,y:h*.05,W:w*.72,H:h*.15}:{x:w*.16,y:h*.04,W:w*.68,H:h*.16}, W0Box={...W0,amp:W0.H*.42}, WB={};for(const key of ['x','y','W','H'])WB[key]=W0[key]+(TB[key]-W0[key])*k;WB.amp=WB.H*.42;
+   const ghost=(b,dx,dy)=>({x:b.x+w*dx,y:b.y-h*dy,W:b.W*.94,H:b.H*.9,amp:b.amp*.9}), g=smooth((t-.3)/1.2);
+   if(k>.2){ctx.save();ctx.setLineDash([4,5]);ctx.globalAlpha=.6*smooth((k-.2)/.4);ctx.strokeStyle='#7a5c9e';ctx.lineWidth=1.4;
+    const c=[P(W0Box,-1,0,0),P(W0Box,1,0,0),P(W0Box,1,1,0),P(W0Box,-1,1,0)];ctx.beginPath();c.forEach((q,i)=>i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]));ctx.closePath();ctx.stroke();ctx.setLineDash([]);
+    const ax=w*.78,a0=P(W0Box,0,1,0)[1]+8,a1=TB.y-4;ctx.beginPath();ctx.moveTo(ax,a0);ctx.lineTo(ax,a1);ctx.stroke();ctx.beginPath();ctx.moveTo(ax-6,a1-8);ctx.lineTo(ax,a1);ctx.lineTo(ax+6,a1-8);ctx.stroke();ctx.restore();}
+   if(k<1)qftSheet(ctx,WB,(u,z)=>qftJitter(u,z,t,23)*.2,{ink:'#7a5c9e',bg,alpha:1-k*.85});
+   qftSheet(ctx,TB,lumpsTop,{ink:k>.95?'#55588f':QFT_INK.light,bg});
+   qftSheet(ctx,BB,lumpsBot,{ink:QFT_INK.electron,bg});
+   words.push([k>.95?'light and weak, joined':"light's field",w*.17,TB.y-18],['electron field',w*.17,BB.y-18]);
+   words.push(['weak field',w*.17,(k<.5?WB.y:W0.y)-14]);
+   if(g>.5)words.push(['many more fields',w/2,BB.y+BB.H+BB.amp*.3+12]);
+  }
+  else{
+   // Gravity: the other fields ripple across space; beneath them space and time itself, drawn dashed, bends into a well
+   // under a mass. There is no full quantum theory of it yet.
+   const k=smooth((t-.3)/1.6);
+   const TB=tall?{x:w*.14,y:h*.07,W:w*.72,H:h*.17}:{x:w*.14,y:h*.05,W:w*.72,H:h*.18}, BB={x:w*.08,y:h*.3,W:w*.84,H:h*.2}, GB=tall?{x:w*.04,y:h*.6,W:w*.92,H:h*.25}:{x:w*.04,y:h*.6,W:w*.92,H:h*.26};
+   TB.amp=TB.H*.42;BB.amp=BB.H*.4;GB.amp=GB.H*.5;
+   const well=(u,z)=>-1.1*k*Math.exp(-(u*u/.05+(z-.55)*(z-.55)/.05));
+   const sag=(u,z)=>-.35*k*Math.exp(-(u*u/.06+(z-.55)*(z-.55)/.08));
+   qftSheet(ctx,TB,(u,z)=>lumpsTop(u,z)+sag(u,z),{ink:QFT_INK.light,bg});
+   qftSheet(ctx,BB,(u,z)=>lumpsBot(u,z)+sag(u,z),{ink:QFT_INK.electron,bg});
+   if(k>0){ctx.save();ctx.setLineDash([6,5]);qftSheet(ctx,GB,well,{ink:'#5f554a',bg,alpha:.9*k});ctx.restore();
+    const q=P(GB,0,.55,well(0,.55));ctx.fillStyle=`rgba(74,61,44,${k})`;ctx.beginPath();ctx.arc(q[0],q[1]-7,7,0,TAU);ctx.fill();}
+   words.push(["light's field",w*.17,TB.y-16],['electron field',w*.17,BB.y-16]);
+   if(k>.4)words.push(['spacetime itself, bending',w/2,GB.y-14]);
+  }
  }
  for(const [s,x,y,c] of words)tag(s,x,y,c);
 }
@@ -5434,8 +5494,8 @@ const ENGINES={
   // The modelled effect for the render checks: how many whole lumps (particles) that energy makes.
   effect:a=>Physics.qftLumpHeight(clamp(a)*3),
   measure:null,scale:'',
-  disclosure:'A field fills all of space in three dimensions; it is drawn here as a sheet whose height shows its value. A single photon or electron has no definite height or shape: each lump is drawn as a hill where its energy is (for one quantum, the field’s average value is zero everywhere), and every lump of one field and one colour the same size because each is one quantum. Chapter 4 follows its three lumps as they travel side by side, so the field’s faint shimmer slides back past them. There the lumps of red (700 nanometres), blue (450) and ultraviolet (300) light are drawn taller in proportion to their energy, about 1.8, 2.8 and 4.1 electronvolts, and their waves spaced in proportion to their wavelength, far longer than real waves next to a lump’s width. In real light a brighter beam has more lumps, not bigger ones: a lump’s energy is set by its colour alone. Ultraviolet is invisible and is drawn violet. Photons are drawn far slower than light so they can be seen, but never at rest and always faster than any electron, as real ones are. Chapter 6 draws the electron’s ripple, whose size at each place sets how likely it is to be found there, spreading through two slits, and one detection at the middle bright stripe; where each single electron lands is chance, and how a detector comes to take it whole at one spot is still debated. The vacuum does not literally move: its shimmer stands for the spread of values a measurement of the field would find, a spread that grows the smaller the region measured. Chapter 8 shows the field side on, with a few of the ripples that fit between the mirrors; for ideal mirrors 1 micrometre apart the Casimir pressure is about 1.3 thousandths of a pascal, 16 times more at half the gap. The 1997 measurement used a curved lens near a flat plate; flat parallel plates were measured, to about 15%, in 2002. The same pull can also be worked out from forces between the charges in the two mirrors; both pictures give the same answer. Between real mirrors only the longest ripples are missing; shorter ones shimmer about as much as outside. Unlike light’s field, the electron field has no value an instrument can read, so its sheet is only a way of drawing it. In chapter 9 the new lumps carry the crash’s energy; real collisions also keep the total charge and momentum the same, so in a crash like this a new electron comes with a positron. A positron has the same mass as an electron and the opposite charge; it is drawn as a lump of the same field, tinted only to tell it apart. In the last chapter gravity’s field is drawn dashed, its still dip standing for space and time bent around a mass, not a lump: at low energies gravity can be treated as a quantum field, but no complete quantum theory of gravity is known.',
-  try:'',aria:'A ripple runs across a calm sheet of fine lines: light, a ripple in a field. The sheet rolls gently, a value at every point; then it calms, and a nudge at one point spreads out as a ring. A train of identical lumps runs across, one, then two, then three; each is a photon. Lumps of red, blue and ultraviolet light run across, each a short train of waves: the shorter its waves, the taller the lump. Two sheets, light’s field above and the electron field below, with three identical lumps, electrons, drifting on the lower one. One electron’s lump spreads out as a ripple, through both slits in a wall, into stripes, and a screen takes it at a single glowing dot. A sheet with no lumps shimmers restlessly: the vacuum. Side on, the field’s shimmer is a jittery line; two mirrors stand close together with the short ripples still between them but no long swells, and arrows push them together. Two lumps crash in the electron field with a flash; new lumps move out from there in both fields, photons fast. An electron and a positron meet and fade, and two photon lumps appear above that spot and race apart. Last, lumps rest and pass on both sheets, and a third sheet, dashed and faint, rises above the two: gravity, with no full quantum theory yet.'},
+  disclosure:'A field fills all of space in three dimensions; it is drawn here as a sheet whose height shows its value. A single photon or electron has no definite height or shape: each lump is drawn as a hill where its energy is (for one quantum, the field’s average value is zero everywhere), and every lump of one field and one colour the same size because each is one quantum. Chapter 3 shows one wave of the field swinging like a mass on a spring: the field’s points are linked to their neighbours, and each wave of one wavelength behaves like a quantum oscillator, whose energy comes in equal steps set by how fast it swings. Chapter 4 follows its three lumps as they travel side by side, so the field’s faint shimmer slides back past them. There the lumps of red (700 nanometres), blue (450) and ultraviolet (300) light are drawn taller in proportion to their energy, about 1.8, 2.8 and 4.1 electronvolts, and their waves spaced in proportion to their wavelength. In real light a brighter beam has more lumps, not bigger ones: a lump’s energy is set by its colour alone. Ultraviolet is invisible and is drawn violet. Photons are drawn far slower than light so they can be seen, but never at rest and always faster than any electron, as real ones are. Chapter 6 draws the electron’s ripple, whose size at each place sets how likely it is to be found there, spreading through two slits, and one detection at the middle bright stripe; where each single electron lands is chance, and how a detector comes to take it whole at one spot is still debated. The vacuum does not literally move: its shimmer stands for the spread of values a measurement of the field would find, a spread that grows the smaller the region measured. Chapter 8 shows the field side on, with a few of the ripples that fit between the mirrors; ‘fewer push from inside’ and ‘outside, all lengths push’ picture the pressure that comes from the field’s energy; a mirror holds the field still at its face only for ideal mirrors, while real metals let very short ripples through; for ideal mirrors 1 micrometre apart the Casimir pressure is about 1.3 thousandths of a pascal, 16 times more at half the gap. The 1997 measurement used a curved lens near a flat plate; flat parallel plates were measured, to about 15%, in 2002. The same pull can also be worked out from forces between the charges in the two mirrors; both pictures give the same answer. Between real mirrors only the longest ripples are missing; shorter ones shimmer about as much as outside. Chapter 9 shows the electron’s magnetism (g/2), predicted as 1.001159652181643 and measured in 2023 as 1.00115965218059, to the twelve digits where they agree; the prediction uses the strength of electric charge measured in other experiments, and the two differ by about one part in a trillion, about 1.4 times the prediction’s uncertainty. The extra comes from the electron’s constant interplay with light’s field, the disturbance it makes and then feels; it is often credited to the vacuum’s shimmer, a simplification. The leading 1 is what Dirac’s simpler theory gives; quantum field theory’s own part, 0.00115965218…, agrees to about one part in a billion. Unlike light’s field, the electron field has no value an instrument can read, so its sheet is only a way of drawing it. In chapter 10 the new lumps carry the crash’s energy; real collisions also keep the total charge and momentum the same, so in a crash like this a new electron comes with a positron. A positron has the same mass as an electron and the opposite charge; in chapter 10 the new positron is drawn exactly like the electrons, as a lump of the same field. The electron field differs from light’s in one way: each of its waves can hold at most two electrons, one of each spin (Pauli exclusion), which is why atoms build up in shells. Chapter 11 draws the weak field joining light’s field to show that at high energies they act as one force; in the theory they become parts of one electroweak description, which still has two separate strengths. In the last chapter space and time are drawn as a dashed sheet beneath the fields, its well only a picture of curved space (the fields live in that same bent space and time, and near Earth most of gravity’s pull comes from time running slower lower down): at low energies gravity can be treated as a quantum field, but no complete quantum theory of gravity is known. Every quantum field’s sums give infinities; for the other forces they can be absorbed into a few measured numbers, such as the electron’s charge and mass. Gravity’s strength grows with energy, so it would need an endless list of such numbers, and the theory stops predicting near the Planck energy, about ten billion billion billion electronvolts.',
+  try:'',aria:'A ripple runs across a calm sheet of fine lines: light, a ripple in a field. A charge wiggles at one place on the sheet; a ring spreads out and a compass farther off swings only when the ring arrives; then the sheet rolls gently, a value at every point. One wave across the sheet swings up and down, beside a ladder of equal energy steps; then a train of identical lumps runs across, one, then two, then three; each is a photon. Lumps of red, blue and ultraviolet light sit side by side, each a short train of waves: the shorter its waves, the taller the lump. Two sheets, light’s field above and the electron field below, with three identical lumps, electrons, side by side on the lower one. One electron’s lump spreads out as a ripple, through both slits in a wall, and a screen takes it at a single glowing dot. A sheet with no lumps shimmers restlessly: the vacuum. Side on, the field’s shimmer is a jittery line held still at each mirror; two mirrors stand close together with short ripples still between them but no long swells, and arrows push them together. Two long numbers, predicted and measured, appear digit by digit, every digit matching: 1.00115965218. A soft glow links the two sheets; two lumps crash in the electron field with a flash and new lumps move out in both fields. The weak field slides down into light’s field and they become one force at high energy. Last, beneath the two fields, a dashed sheet, space and time, bends into a deep well under a small ball, and the fields dip with it.'},
  'holography-gl':{draw:drawHolographyGL,demo:false,a:['Mass','the black hole’s mass'],b:['Unused','',''],
   fa:a=>(clamp(a)*2).toFixed(1)+' Suns',fb:b=>'',
   // The modelled effect for the render checks: the bits a black hole of this mass holds, as a power of ten.

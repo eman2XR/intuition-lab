@@ -5,17 +5,18 @@
   "topic": "qft",
   "created": "2026-11-29T06:20:25.384013+00:00",
   "research": {
-    "claim": "Light is a ripple in the electromagnetic field, a physical thing with a value at every point that carries energy and whose changes travel at the speed of light. Quantum field theory adds that a field's energy comes in whole steps, one particle each, with a photon's energy set by its frequency (E = h f); every kind of elementary particle, electrons included, is such a step in its own field, so all of a kind are identical. A one-particle ripple spreads like a wave yet is detected whole at one place. Even with no particles the field fluctuates (the vacuum), with measured effects such as the Casimir force; fields exchange energy, so particles are created and destroyed (E = m c squared). Gravity is not yet part of this framework.",
+    "claim": "Light is a ripple in the electromagnetic field, a real thing whose changes carry energy at the speed of light. Each wave of a field behaves like a quantum oscillator, whose energy comes in equal steps set by its frequency (E = h f): those steps are particles, so every particle of a kind is identical and is caught whole at one place. Even the lowest state jiggles (the vacuum), with measured effects such as the Casimir force; the theory predicts the electron's magnetism to more than ten digits. Linked fields exchange energy, so particles are made and destroyed (E = m c squared). Electromagnetism and the weak force unify at high energy; gravity, the bending of spacetime, is not perturbatively renormalizable as a quantum field, and candidate fixes (strings, loop quantum gravity) are untested.",
     "explanation": "A free field is a collection of oscillators, one for each wave; a quantum oscillator's energy levels are equally spaced, E = (n + 1/2) hbar omega, so the field's energy above its lowest state comes in steps (quanta) of hbar omega: photons for the electromagnetic field, electrons for the electron field. The lowest state, the vacuum, has zero-point energy and fluctuations, since a quantum oscillator cannot have both a definite value and a definite rate of change. Between close conducting plates fewer modes fit than outside, giving an attraction (Casimir 1948; measured by Lamoreaux in 1997 within 5%), about 1.3 mPa at 1 micrometre for ideal plates. Interactions between fields let energy pass between them: an electron and a positron at rest most often annihilate into two 0.511 MeV gamma photons. Lamoreaux's 1997 measurement used a curved lens near a flat plate; flat parallel plates were first measured in 2002.",
     "assumptions": [
       "Pictures draw a field as a sheet whose height is its value, standing for a field filling three-dimensional space.",
       "A lump is drawn where a one-particle ripple's energy is; the field's average value for one quantum is zero, and a single quantum has no definite height.",
       "The vacuum's fluctuations are drawn far larger than real.",
-      "The positron is drawn as a hill like the electron's, labelled; it is an excitation of the same electron field, with the same mass and positive energy.",
       "Ideal mirrors for the Casimir pressure.",
       "The equally spaced ladder with a half-step floor describes boson fields such as light's; each mode of the electron field holds at most one quantum (Pauli exclusion), and its zero-point term has the opposite sign.",
       "Chapter 4 draws photons of red (700 nm), blue (450 nm) and ultraviolet (300 nm) light taller in proportion to their energy (about 1.8, 2.8 and 4.1 eV), with wave spacing in proportion to wavelength.",
-      "Chapter 6 draws how strongly the electron could be found at each place as a ripple through two slits, and one detection at the central bright stripe."
+      "Chapter 6 draws how strongly the electron could be found at each place as a ripple through two slits, and one detection at the central bright stripe.",
+      "Chapter 9 shows the electron's magnetism (g/2) predicted and measured, to the twelve digits where they agree: 1.00115965218.",
+      "The positron is drawn exactly like an electron, as a lump of the same field."
     ],
     "prediction": "Particles of one kind are exactly identical; the Casimir pressure between ideal mirrors grows as the inverse fourth power of their gap; an electron and positron at rest annihilate into two 0.511 MeV photons.",
     "falsifier": "Finding two electrons that differ in any intrinsic property, a Casimir force between close mirrors that is absent or far from the prediction, or two-photon annihilation of a pair at rest giving photons other than 0.511 MeV each.",
@@ -106,7 +107,7 @@
       {
         "title": "Precision tests of QED (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Precision_tests_of_QED",
-        "supports": "Measurements of the fine-structure constant by different routes agree to within less than one part in a billion."
+        "supports": "QED's predictions match measurements with extraordinary precision; the two best determinations of the fine-structure constant (caesium 2018, rubidium 2020) differ by about 1.2 parts per billion, an open tension."
       },
       {
         "title": "Electromagnetic radiation (Wikipedia)",
@@ -152,16 +153,41 @@
         "title": "Cosmological constant problem (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Cosmological_constant_problem",
         "supports": "Estimates of the vacuum's energy exceed the observed value by a vast factor, 'the largest discrepancy between theory and experiment in all of science'."
+      },
+      {
+        "title": "Anomalous magnetic dipole moment (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Anomalous_magnetic_dipole_moment",
+        "supports": "The electron's anomaly predicted as 0.001159652181643(764) and measured as 0.00115965218059(13); the QED prediction agrees with measurement to more than 10 significant figures, one of the most accurately verified predictions in physics."
+      },
+      {
+        "title": "Electroweak interaction (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Electroweak_interaction",
+        "supports": "The unified description of electromagnetism and the weak interaction; above the unification energy, of the order of 246 GeV, they merge into a single force."
+      },
+      {
+        "title": "Graviton (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Graviton",
+        "supports": "There is no complete quantum field theory of gravitons: quantized general relativity is not perturbatively renormalizable, so infinite results cannot be removed; gravitational waves have been detected."
+      },
+      {
+        "title": "String theory (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/String_theory",
+        "supports": "Point-like particles replaced by one-dimensional strings; one vibrational state corresponds to the graviton."
+      },
+      {
+        "title": "Loop quantum gravity (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Loop_quantum_gravity",
+        "supports": "Space at the smallest scales has a discrete structure."
       }
     ],
     "sources_retrieved": true
   },
   "scene": {
     "title": "What is a particle, really?",
-    "subtitle": "You know light as a wave. Follow that wave into the field it ripples in, and particles turn out to be lumps in fields that fill all of space.",
-    "why": "Quantum field theory, the most precisely tested theory in physics, says every particle is a lump in a field. It starts with light.",
+    "subtitle": "Light is a wave of a field, and quantum rules let fields hold energy only in whole steps. Follow why, and you see what a particle is, and why gravity won't join in.",
+    "why": "Physics' most precisely tested theory says every particle is a step of energy in a field. Here is why, starting with light.",
     "opening": "What is a particle, really?",
-    "takeaway": "A particle is one whole lump of a field. Every electron is a lump of the same field, so all are identical. Gravity is the one force no one can yet fully describe this way.",
+    "takeaway": "Fields hold energy only in whole steps, and those steps are particles: that's why electrons are identical and land as dots. Gravity, the bending of space and time, has no full quantum theory yet.",
     "mass": 1,
     "distance": 1,
     "controls": "none",
@@ -174,20 +200,20 @@
     "theme": "sand",
     "questions": [
       {
-        "q": "If an electron is a ripple, what decides where it lands?",
-        "a": "Chance: it is more likely to be caught where its ripple is strongest, which is how stripes build up from many single dots. Why it is caught at one spot at all is the measurement problem, still argued over."
+        "q": "What exactly has been measured so precisely?",
+        "a": "The electron's magnetism: how strong a tiny magnet it is, measured with a single electron held in a trap. It is 1.00115965218 times the value Dirac's simpler 1928 theory gives; quantum field theory predicts the extra 0.00115965218 too, matching every digit shown. The prediction uses the strength of electric charge measured in other experiments."
       },
       {
-        "q": "What is a field made of?",
-        "a": "As far as anyone knows, nothing else: in today's physics fields are the basic ingredients, not a material spread through space. Light's field needs no medium to ripple in."
+        "q": "If an electron is a ripple, what decides where it lands?",
+        "a": "Chance: it is more likely to be caught where its ripple is strongest, which is how stripes build up from many single dots. Why it is caught at one spot at all is the measurement problem, still argued over."
       },
       {
         "q": "Is the vacuum's shimmer real, or just maths?",
         "a": "Its effects are measured: the push between close mirrors, and the Lamb shift, a small shift in hydrogen's energy levels first measured in 1947. How much the shimmer's energy weighs is unsolved: simple estimates come out vastly larger than the dark energy measured in the expanding universe."
       },
       {
-        "q": "How many fields are there?",
-        "a": "One for each kind of elementary particle in the Standard Model, physics' list of the known ones: the quarks, the electron and its relatives, force carriers such as the photon, and the Higgs, whose field gives many particles their mass."
+        "q": "Are they really different fields, or one?",
+        "a": "The Standard Model treats them as separate fields that interact. Two forces are known to act as one: at energies of a few hundred billion electronvolts, the electromagnetic force and the weak force, behind some radioactivity, join in one description, the electroweak force. Joining the rest, and gravity, is unproven."
       },
       {
         "q": "What about protons and neutrons?",
@@ -198,58 +224,62 @@
         "a": "Most kinds of particle have an antimatter twin with the opposite charge: the positron is the electron's. A few, like the photon, are their own twin. In quantum field theory both twins are lumps of the same field."
       },
       {
-        "q": "Why doesn't gravity fit?",
-        "a": "At everyday energies gravity can be treated as a quantum field. But gravity is the shape of space and time itself, and at the tiniest scales and highest energies the maths gives nonsense. Approaches such as string theory and loop quantum gravity are being explored; none is confirmed."
+        "q": "What would a quantum of gravity be?",
+        "a": "A graviton: a step of gravity's field, if it has one. None has been detected, and one may never be, since gravity is so weak. Gravitational waves have been detected, but they are huge ripples, not single gravitons."
       },
       {
-        "q": "How well tested is this?",
-        "a": "Very. Its predictions for the electron match measurements to better than one part in a billion, among the most precise tests in all of science."
+        "q": "How would strings or grains of space fix gravity?",
+        "a": "String theory makes particles tiny vibrating strings rather than points, which spreads out the collisions that make the answers infinite; one kind of vibration behaves like a graviton. Loop quantum gravity makes space itself come in smallest pieces. Neither has been tested by experiment."
       }
     ],
     "beats": [
       {
         "title": "A wave of what?",
-        "body": "You know light as a wave, its colour set by the length of its waves. But light crosses empty space, where there is no material to do the waving. The answer is a field: light is a ripple in the electromagnetic field."
+        "body": "You know light as a wave, its colour set by the length of its waves. But light crosses empty space, where there is no material to do the waving. What waves is the electromagnetic field, which fills all of space."
       },
       {
-        "title": "Something real",
-        "body": "Picture a field as a sheet, its height showing the field's value at each point. It's real: it carries energy, and the same field lets a magnet tug a paper clip. Nudge light's field in one place, and the change spreads out at light's speed."
+        "title": "Why a field must be real",
+        "body": "Wiggle a charge here, and a distant compass feels it only a moment later. While the change travels, its energy has to be somewhere: in the field. So a field is a real thing, with a value at every point and energy of its own."
       },
       {
-        "title": "Whole lumps",
-        "body": "Here quantum physics adds a twist: light's energy comes in whole lumps. For light of one colour: one lump, or two, or three, never two and a half. Each of those lumps is a photon."
+        "title": "Why light comes in steps",
+        "body": "Where light passes, each wave in the field swings, like a mass on a spring. Nature lets such a swing hold energy only in equal steps: a basic quantum rule. So light of one colour carries energy in whole steps, and each step is a photon."
       },
       {
-        "title": "Bigger lumps",
-        "body": "Bluer light, with shorter waves, comes in bigger lumps of energy. Your skin takes light one lump at a time, and only a big lump can harm its DNA. So ultraviolet gives you sunburn, and even bright red light never does."
+        "title": "Why blue steps are bigger",
+        "body": "Shorter waves mean faster swings, so blue light's steps are bigger than red's. Skin absorbs light one photon at a time, however bright the light is. So only ultraviolet photons are big enough to harm DNA directly: that's sunburn."
       },
       {
-        "title": "One field, every electron",
-        "body": "Electrons are lumps too, in a field of their own: the electron field. Every electron anywhere is one lump of that same field. The field sets each lump's mass and charge, so every electron is the same."
+        "title": "Why every electron is the same",
+        "body": "Electrons are steps too, in a field of their own: the electron field. The field sets each step's mass and charge, like one mould for every copy. So every electron is the same: each is one step of the one electron field."
       },
       {
-        "title": "Spread out, caught whole",
-        "body": "Until something catches it, an electron's lump spreads out like a ripple. Its ripple can pass through both slits in a wall at once. But a screen takes the whole lump at a single spot: one dot, never half."
+        "title": "Why it lands in one spot",
+        "body": "Until it's caught, an electron's step spreads like a ripple, through both slits. A step can't be split, so the screen takes it whole: one dot, never half. Where it lands is chance, likeliest where the ripple is strongest."
       },
       {
-        "title": "Never still",
-        "body": "Even with no lumps at all, a field never lies perfectly flat. Quantum rules won't let it be exactly flat and exactly still at once. So empty space, the vacuum, always shimmers a little."
+        "title": "Why empty space shimmers",
+        "body": "A swing can never be perfectly still: its place and speed would both be exact. Quantum rules forbid that, so even the field's lowest state jiggles a little. Every field does this, so even empty space is never quite still."
       },
       {
-        "title": "Measured",
-        "body": "That shimmer is real: you can measure its effects. Between two mirrors held very close, the longest ripples can't fit. So the busier shimmer outside pushes the mirrors together."
+        "title": "You can measure it",
+        "body": "A mirror holds the field still at its face, like a guitar string's fixed end. Two close mirrors leave no room for long jiggles, so fewer push from inside. Outside, all lengths push, pressing them together: first measured well in 1997."
       },
       {
-        "title": "Energy into matter",
-        "body": "Give a field enough energy, and a new lump can appear: a new particle. Particle colliders do just this, turning the energy of a crash into particles. Mass is a form of energy, so the crash must pay for the new particles' mass."
+        "title": "How precise is it?",
+        "body": "An electron is a tiny magnet; stirring light's field makes it a bit stronger. The theory predicts how much; a single trapped electron was measured. They agree to more than ten digits, among the best matches ever made."
       },
       {
-        "title": "Fields that touch",
-        "body": "Fields also hand energy to each other. Watch an electron meet its opposite-charge twin, the positron. The two lumps vanish, and their energy becomes two photons."
+        "title": "Why energy can become matter",
+        "body": "Fields are linked: a wiggling charge stirs light's field, as we saw. Making a step with mass costs energy: E equals m c squared. So a crash with enough energy can pay that cost, and new particles appear."
       },
       {
-        "title": "The missing piece",
-        "body": "The Standard Model lists such fields; their lumps make all you see and touch. Only gravity doesn't fully fit yet: it is the bending of space and time. Giving space and time quantum rules is one of physics' great open questions."
+        "title": "One field or many?",
+        "body": "The Standard Model lists every basic particle, each a step of a field. The weak force, behind some radioactivity, joins light's field at high energies. Many suspect they're all faces of something simpler, but no one knows yet."
+      },
+      {
+        "title": "Why gravity won't fit",
+        "body": "Other fields ripple across space; gravity is space and time themselves bending. Its pull grows with energy, so at tiny scales the answers come out infinite. Strings and grains of space are two attempts to fix this; neither is confirmed."
       }
     ]
   },
@@ -295,6 +325,10 @@
       "pass": true
     },
     {
+      "name": "The electron's magnetism, predicted and measured, agrees in every digit shown (12 significant digits); they differ by about one part in a trillion",
+      "pass": true
+    },
+    {
       "name": "Drawn photon lumps grow in proportion to energy and their waves shorten with wavelength",
       "pass": true
     },
@@ -307,7 +341,7 @@
       "pass": true
     },
     {
-      "name": "Each subtitle stays up at least 2.8 s (minimum 2.5)",
+      "name": "Each subtitle stays up at least 4.2 s (minimum 2.5)",
       "pass": true
     },
     {
@@ -331,7 +365,7 @@
       "pass": true
     },
     {
-      "name": "At most 12 words of labels on the stage at once (most: 9)",
+      "name": "At most 12 words of labels on the stage at once (most: 11)",
       "pass": true
     },
     {
@@ -347,7 +381,7 @@
       "pass": true
     },
     {
-      "name": "Labels stay inside the picture and clear of each other at every stage size (10 sizes, 8890 moments)",
+      "name": "Labels stay inside the picture and clear of each other at every stage size (10 sizes, 10330 moments)",
       "pass": true
     },
     {
@@ -359,7 +393,7 @@
   "provenance": {
     "sources_retrieved": true,
     "retrieved_by": "coordinator",
-    "intro_note": "Made in a coding session at the owner’s request: the quantum field theory draft rethought around the owner’s learning tree. It starts from what the owner knows (light as a wave whose colour is set by its wavelength) and fills the gaps the tree marks: what a field physically is, how a photon’s energy follows its colour, why every electron is the same, a single electron through two slits, and mass as energy; it ends on where this leads, the Standard Model and gravity as the open question. An AI coding agent built the picture, a field drawn in flat line art as a sheet of fine lines, and wrote the guide from sources retrieved in that session. AI reviewers checked it in three rounds: the first-time-reader test passed (9) in round 2, and the accuracy review (9), the visual review (8) and the blind-viewer test (8) passed in round 3. Two small drawing refinements from the last visual review (the photons growing as the pair fades, and the link between the two fields drawn in front) were made after it."
+    "intro_note": "Made in a coding session at the owner’s request, first as a guide rethought around the owner’s learning tree, then rewritten the next morning when the owner said it told them what without why and missed the big questions. Every chapter now gives a reason: a field must be real because a change takes time to travel and its energy must be somewhere; each wave of a field swings like a spring and can hold energy only in equal steps; faster swings take bigger steps; one field sets every electron’s mass and charge; a step can’t be split, so it lands as one dot; a swing can never be perfectly still. It ends on the questions the owner raised in Talk: how precisely the theory is tested (the electron’s magnetism, predicted and measured to twelve digits), whether the fields are one, and why gravity won’t fit. An AI coding agent built the picture, a field drawn in flat line art as a sheet of fine lines, and wrote the guide from sources retrieved in that session. AI reviewers checked the rewrite in three rounds: the accuracy review (8) and the first-time-reader test (9) passed in round 2, and the visual review (8) in round 3. The blind-viewer test passed (8) in round 1 but scored 7 in rounds 2 and 3, after the pictures changed, mainly over the chapter on joined fields, whose labels were renamed after it, with a few small drawing refinements from the last visual review."
   },
   "revisions": [
     {
@@ -800,6 +834,477 @@
           "Chapter 4: in chapter 2, height means the field's value, so a beginner may read the taller ultraviolet lump as brighter light. Have a subtitle say that here a taller lump means more energy in that one lump."
         ],
         "blocking_issues": []
+      }
+    },
+    {
+      "number": 4,
+      "checks": [],
+      "accepted": false,
+      "frames": [
+        "published/20261129T062025-qft/revision-4-0.png",
+        "published/20261129T062025-qft/revision-4-1.png"
+      ],
+      "physics_review": {
+        "pass": false,
+        "score": 6,
+        "summary": "Most claims check out: the finite-speed argument for real fields, E = hf with the 1.8/2.8/4.1 eV numbers, identity of electrons, zero-point motion, the Casimir figures (1.3 mPa at 1 micrometre, 16x at half the gap, Lamoreaux 1997, Bressi 2002), the g/2 values and their 12 matching digits, and every physics.js number are correct, and the disclosure is careful. Three narration lines still say false things in places the owner's gaps make sensitive. Chapter 3 (and the disclosure) puts the equal energy steps on each point of the field when they belong to each wave. Chapter 10 says a step's energy is its mass, which the massless photons just shown contradict. Chapter 11 says the Standard Model gives every known particle its own field, which the proton Q&A contradicts. Chapter 12's reason for gravity leans on self-attraction, and a few smaller wording and disclosure errors remain.",
+        "changes": [
+          "Ch3 line 1: replace 'At every point, the field swings back and forth, like a mass on a spring.' with 'Each wave in the field swings back and forth, like a mass on a spring.' (70 chars). The points are coupled to their neighbours, and for light a single point has no spring of its own. The independent oscillators with equal steps are the waves of one wavelength (the research 'explanation' and the physics.js comment already say 'one for each wave'). This is also what makes ch4's 'the faster the field swings, the bigger each step' consistent, since the swing rate belongs to a wave, not a point.",
+          "Ch3 picture: swing one broad wave across the sheet instead of one point, and relabel 'one point, swinging' as 'one wave, swinging'. Also fix the label bug seen in frame-5: 'each lump: 1 photon' shows during the swing, before any lump exists, which suggests the swinging point is a photon. In drawQFT 'lumps', change the final 'else words.push([\"each lump: 1 photon\",...])' to 'else if(sw<=.5)'.",
+          "Disclosure: replace 'Chapter 3 shows one point of the field swinging like a mass on a spring: each point of a field behaves like a quantum oscillator, whose energy comes in equal steps.' with 'Chapter 3 shows one wave of the field swinging like a mass on a spring: the field's points are linked to their neighbours, and each wave of one wavelength behaves like a quantum oscillator, whose energy comes in equal steps set by how fast it swings.' Make the same fix in the research 'claim' ('Each point of a field' to 'Each wave of a field').",
+          "Ch10 line 2: replace 'A step's energy is its mass: E equals m c squared.' with 'Making a step with mass costs energy: E equals m c squared.' (59 chars). As written it is false for photons (steps with energy and no mass) and for moving particles, and it plants a misconception in the owner's known gap on mass-energy. The next line ('a big enough crash can pay for new steps') then follows directly.",
+          "Ch11 line 1: replace 'The Standard Model lists every known particle, each a step of its own field.' with 'The Standard Model lists every basic particle, each a step of a field.' (70 chars). Protons, neutrons and atoms are known particles but are bound states, not steps of their own fields (the protons Q&A says so). A particle and its antiparticle also share one field (the antimatter Q&A), so 'its own' is loose.",
+          "Ch11 line 2: replace 'At high energies, the electromagnetic and weak fields already merge into one.' with 'At high energies, the electromagnetic and weak forces already act as one.' (72 chars). Electroweak theory is one unified description, but it keeps two separate coupling strengths, and the photon and Z are mixtures of two underlying fields, so 'merge into one field' overstates it.",
+          "Ch12 line 2: replace 'It pulls on all energy, even its own, so at high energy the sums blow up.' with 'It pulls on energy, so the more energy, the stronger it gets: the sums blow up.' (79 chars). Gravity's self-attraction is not the reason: gluons pull on each other too, and their theory works. The reason is that gravity's strength grows with the energy involved, without limit.",
+          "Disclosure, add after the gravity sentence: 'Every quantum field's sums give infinities; for the other forces they can be absorbed into a few measured numbers, such as the electron's charge and mass. Gravity's strength grows with energy, so it would need an endless list of such numbers, and the theory stops predicting near the Planck energy, about ten billion billion billion electronvolts.' Without this the narration implies the other theories have no infinities.",
+          "Q&A 'What exactly has been measured so precisely?': 'in natural units' is wrong (in physics it means units where hbar = c = 1), and 'how strongly it turns in a magnetic field' is ambiguous. Replace with: 'The electron's magnetism: how strong a tiny magnet it is, measured with a single electron held in a trap. Measured, it is 1.00115965218 times the value Dirac's simpler 1928 theory gives; quantum field theory predicts the extra 0.00115965218 too, matching every digit shown. The prediction uses the strength of electric charge measured in other experiments.'",
+          "Disclosure ch9: change 'about one and a half times the prediction's uncertainty' to 'about 1.4 times the prediction's uncertainty' (1.05e-12 / 0.764e-12 = 1.38). Add: 'The leading 1 is what Dirac's simpler theory gives; quantum field theory's own part, 0.00115965218..., agrees to about one part in a billion.' This keeps 'more than ten digits' honest about what is actually being tested.",
+          "Disclosure: 'A positron ... is drawn as a lump of the same field, tinted only to tell it apart' describes something no current chapter shows. In ch10 'making' the new positron has no tint, and the 'many'/'gravity' branch never draws the electron-positron pair (end=true makes k=0). Replace with 'In chapter 10 the new positron is drawn exactly like the electrons, as a lump of the same field.' Also update the stale research assumption ('drawn ... labelled').",
+          "Ch4 line 3: replace 'So only ultraviolet lumps are big enough to damage DNA: that's sunburn.' with 'So only ultraviolet lumps are big enough to harm DNA directly: that's sunburn.' (78 chars). Visible light can still cause some indirect, oxidative DNA damage.",
+          "Ch8 line 3: replace 'So the mirrors are pressed together: a force first measured in 1997.' with 'So the mirrors are pressed together: a force first measured precisely in 1997.' (78 chars). Sparnaay's 1958 parallel-plate attempt saw a force consistent with the prediction, but with roughly 100% uncertainty.",
+          "Disclosure, add for ch5: 'The electron field differs in one way: each of its waves can hold at most one electron (Pauli exclusion), which is why atoms build up in shells.' As written, the narration implies the equal-step ladder of ch3 applies to electrons unchanged.",
+          "Disclosure ch4: delete or soften 'far longer than real waves next to a lump's width'. A real photon's length depends on its source: sunlight's wave trains are only about a wavelength long, while an atom's emission can be a metre long.",
+          "Research sources, 'Precision tests of QED': 'agree to within less than one part in a billion' is out of date. The two best measurements of the strength of electric charge (caesium 2018, rubidium 2020) differ by about 1.2 parts per billion, an unresolved tension of about 5 standard deviations.",
+          "Optional: in ch12 the gravity sheet sits on top like a third field, while the line says gravity is space and time bending. Letting its dip bend the two sheets below would match the words. Takeaway: 'won't yet follow' is vague; 'Gravity, the bending of space and time, has no full quantum theory yet.' says it plainly. physics.js: the g/2 check could also confirm that the 13th digit differs, so 'the twelve digits where they agree' is exact."
+        ],
+        "blocking_issues": [
+          "Ch3 narration and the disclosure put quantum oscillators with equal energy steps at each point of the field. The independent oscillators are the field's waves (one per wavelength); points are coupled, and for light a point has no spring of its own. Fix: 'Each wave in the field swings back and forth, like a mass on a spring.' plus the disclosure replacement listed in changes.",
+          "Ch10 'A step's energy is its mass: E equals m c squared.' is false for photons (massless steps carrying energy) and for moving particles, and it contradicts chapters 3-4. Fix: 'Making a step with mass costs energy: E equals m c squared.'",
+          "Ch11 'The Standard Model lists every known particle, each a step of its own field.' is false for composite particles such as protons and neutrons, and contradicts the guide's own Q&A. Fix: 'The Standard Model lists every basic particle, each a step of a field.'"
+        ]
+      },
+      "visual_review": {
+        "pass": false,
+        "score": 6,
+        "summary": "Most of the guide still looks calm and attractive: the ripple, the red/blue/ultraviolet lumps, the electron sheets, the shimmer and the mirrors read at a glance, and the labels are legible and never collide on desktop or phone. Two of the three new pictures are not ready. In chapter 3 a label for photon lumps shows before any lump exists, and chapter 11 is chapter 10's two sheets with one label, so it shows neither 'many' fields nor two fields joining. Chapter 2 also plays its animation in the wrong order against its subtitles. The chapter 9 digit match is clear and correct (12 ticks, '12 digits agree'), but both rows fill in while the subtitle still talks only about the prediction.",
+        "changes": [
+          "Chapter 3 (swing): make the swinging point read as one point on a spring. Put a small bead on it with a short faint vertical track showing how far it swings, and put 'one point, swinging' just beside the bead at a fixed height. At present the label floats about 100 px above a soft, wide dimple in the back rows.",
+          "Chapter 3: bridge the swing and the lumps during the line 'Quantum rules let such a swing hold energy only in equal steps'. Let the bead's swing jump between two or three equal heights, marked by tiny dashes, before the travelling lumps take over. Right now the picture cuts from the dimple to lumps with nothing showing 'equal steps'.",
+          "Chapter 9: stage the reveal. Show the predicted row during line 1, then fill the measured row digit by digit under it during line 2 ('agree to more than ten digits'), with each tick appearing as a digit matches. Today both rows are complete within about 5 s, before measurement has been mentioned.",
+          "Chapter 9: say what the number is, for example 'predicted electron magnetism' / 'measured electron magnetism', or a small electron-with-arrow glyph. Consider grouping the digits (1.001 159 652 18) so the long string scans; the tabular '1's currently leave uneven gaps.",
+          "Chapter 10: line 1 ('Fields are linked, so energy can pass from one field to another') shows two lumps approaching and no link at all. Run the glow bridge between the two sheets, or bring the crash forward, so energy is seen passing between fields while that line plays. In the crash frame, label one of the new lumps directly ('new pair') rather than putting 'new particles' under the sheet.",
+          "Chapter 6: label the screen ('screen') during line 2, which names it. Draw it straight or as an upright panel: as drawn, the unlabelled thick grey arc looks like a bent rod.",
+          "Chapter 12: the gravity layer is a small, nearly flat dashed sheet stacked above the others. That draws gravity as one more field, while the subtitle says the reverse: other fields ripple across space, and gravity is space bending. Show bending, for example a dashed grid under or around the stack with a clear well under a small mass, with the field sheets dipping along with it. Move 'gravity: no full quantum theory' so its pill does not touch the back row of the dashed sheet (y around 25 vs 33).",
+          "Chapter 5: the three electron lumps sit at different depths, so the middle one reads as taller (frame 10). Keep them on one depth row so 'every electron is the same' is visibly true."
+        ],
+        "blocking_issues": [
+          "Chapter 3: during the swing phase the 'each lump: 1 photon' label shows stacked above 'one point, swinging' while no lump is on the sheet (frame 5). It names something that is not there, on the new picture. The cause is the else branch at scene.js line 3854, which fires whenever sw>0.5; it should not run during the swing.",
+          "Chapter 2: picture and narration are out of order. During 'Wiggle a charge here, and a distant compass feels it only a moment later' the sheet just rolls under 'a value at every point' (frame 3). The nudge and ring that show the delay fire only at line 3 (t0=at(2)+.3), when the subtitle has moved on to 'a value at every point'. No charge or compass is drawn. Fire the nudge at line 1 at a marked source ('a charge'), let the ring reach a marked distant point ('compass') that twitches during line 2, and show 'a value at every point' at line 3.",
+          "Chapter 11 ('One field or many?'): the new 'many fields' picture is the same light and electron sheets as chapter 10, with only 'two of many fields' added; frames 21 and 22 are effectively identical. Nothing shows many fields, the electromagnetic and weak fields merging at high energy, or the open question. Add several faint ghost sheets fading into the background behind the two (two or three short names at most), and during line 2 merge two sheets into one, for example 'light's field' and a 'weak field' sliding together. This chapter answers one of the owner's direct questions and currently gives no visual answer."
+        ]
+      },
+      "learner_review": {
+        "pass": false,
+        "score": 7,
+        "summary": "A big step forward. Nearly every chapter now gives a reason, so the chain from a swinging field to photons, sunburn, identical electrons, single dots and the shimmer follows, and the big questions get honest answers with the guesses flagged as guesses. Three steps still break for a beginner: chapter 12 rests on 'the sums blow up' without ever saying what sums, chapter 10's 'A step's energy is its mass' would give photons mass, and chapter 11's 'weak fields' is never explained. Smaller gaps: why long jiggles can't fit between the mirrors, why the electron's magnet number isn't exactly 1, and a chapter 2 picture that shows no charge or compass. In my own words: a field must be real because a change takes time to reach the compass, and its energy has to be somewhere on the way. Light comes in lumps because each point of its field swings like a spring, and quantum rules let a swing hold energy only in equal steps. Ultraviolet lumps are bigger because shorter waves swing faster and faster swings take bigger steps, and skin takes light one lump at a time. Electrons are identical because the one electron field fixes each step's mass and charge. An electron lands as one dot because a step can't be split, so the screen takes it whole. Empty space is never still because a swing can't have an exact place and speed at once. We know the theory is right because it predicts the electron's magnetism, and a measurement matches it to more than ten digits. The fields are separate in the Standard Model; two of them merge at high energy, and full unity is only a hope. Gravity won't fit because it is space and time bending and it pulls on all energy, so the calculations go wrong, but the guide never tells me what 'the sums' are or why they blow up.",
+        "changes": [
+          "Chapter 2 picture: line 1 talks about a wiggling charge and a distant compass, but the stage shows a rolling sheet labelled 'a value at every point', and the spreading ring only appears with line 3 (frames 3-4). Draw a small charge dot at the ring's centre that wiggles as line 1 starts, plus a compass needle near the edge that turns when the ring reaches it, and start the ring with line 1.",
+          "Chapter 3 line 1: 'At every point, the field swings back and forth' sounds as if it swings all the time, even in the dark, after chapter 1 showed a calm sheet. Suggest 'Where light passes, each point of the field swings, like a mass on a spring.' (76)",
+          "Chapter 3 line 2 is the one step stated only as a rule. Say so plainly so it doesn't read as a skipped why, e.g. 'Nature lets such a swing hold energy only in equal steps: the core quantum rule.' (80)",
+          "Chapter 3 picture: 'each lump: 1 photon' appears with 'one point, swinging' before any lump exists (frame 5). A beginner may take the swinging dip for a photon. In drawQFT 'lumps', the else branch fires while sw>.5; show that label only once the first lump is on stage. Optionally draw a tiny ladder of equal steps beside the swinging point.",
+          "Chapter 4 line 1: 'blue light's beat red's' is ambiguous read aloud, since right after talk of swinging, 'beat' sounds like a rhythm. It also skips the link from wavelength, which I know, to swing speed. Suggest 'Shorter waves mean faster swings, so blue light's steps are bigger than red's.' (78)",
+          "Chapter 5 line 2 (optional): 'belong to that field, not to the step' is abstract. Suggest 'The field sets each step's mass and charge, like one mould for every copy.' (74)",
+          "Chapter 6: say that where it lands is chance, which is the other half of my question. Suggest line 2 'A step can't be split, so the screen takes it whole: one dot, never half.' (73) and line 3 'Where it lands is chance, likeliest where the ripple is strongest.' (66). Also label the curved bar 'screen' (frames 11-12).",
+          "Chapter 8 doesn't say why long jiggles can't fit, which was the heart of my Casimir question. Suggest 'A mirror holds the field still at its face, like a guitar string's fixed end.' (77) / 'Two close mirrors leave no room for long jiggles, so fewer push from inside.' (76) / 'Outside, every length pushes, so the mirrors are pressed together: seen in 1997.' (80). Also use one word: the subtitles say 'jiggles' but the labels say 'ripples' ('fewer ripples fit', 'outside ripples push in').",
+          "Chapter 9: say why the number is 1.00115... and not 1, and tie it to the shimmer so chapters 7-9 tell one story. Suggest 'An electron is a tiny magnet, and the shimmer makes it slightly stronger.' (73) / 'The theory predicts how much; a single trapped electron was measured.' (69) / 'The two agree to more than ten digits, among the best matches ever made.' (72). Have the accuracy reviewer confirm the shimmer wording.",
+          "Q&A 'What exactly has been measured so precisely?': 'in natural units' is jargon. Say '1.00115965218 times the simplest prediction, which is exactly 1'.",
+          "Chapter 10, fixing a blocking issue: suggest 'Fields are linked: a wiggling charge stirs light's field, as we saw.' (68) / 'Mass is stored energy, E equals m c squared, so each electron has a price.' (74) / 'A crash with enough energy can pay that price: new particles appear.' (68)",
+          "Chapter 11: 'every known particle' includes protons, which the Q&A says are not single steps. Use 'The Standard Model lists every basic particle, each a step of its own field.' (76). Line 2, fixing a blocking issue: 'At high energy, light's field joins the weak field, behind some radioactivity.' (78)",
+          "Chapter 12 line 2, fixing a blocking issue: 'Its pull grows with energy, so at tiny scales the answers come out infinite.' (76). Put the finer point in the disclosure or the Q&A: other fields' infinities can be tamed, gravity's can't.",
+          "Chapter 12 picture: the dip in the dashed gravity sheet is barely visible and has nothing in it (frames 23-24). Gravity drawn as one more stacked sheet also sits oddly with 'gravity is space and time themselves bending'. Put a small ball in a clearly visible dip. Curvature is what I find intuitive, so seeing it would anchor the chapter.",
+          "Takeaway: 'won't yet follow' reads oddly. End with 'Gravity, the bending of space and time, doesn't fit yet.'"
+        ],
+        "blocking_issues": [
+          "Chapter 12, line 2: the answer to 'why won't gravity fit' depends on 'the sums blow up', but no sums are ever introduced and 'blow up' is never explained, so the key step of my main question doesn't follow (see the suggested rewrite).",
+          "Chapter 10, line 2: 'A step's energy is its mass' says photons, which chapter 3 called steps, have mass. It also doesn't explain mass-energy, which is one of my gaps. Say an electron's mass is stored energy instead.",
+          "Chapter 11, line 2: 'the electromagnetic and weak fields already merge' uses 'weak' without defining it, so the answer to 'are the fields different or one' tells me only that something merges with light's field."
+        ]
+      },
+      "blind_review": {
+        "pass": true,
+        "score": 8,
+        "summary": "From the stills alone, most chapters came across as intended. That covers the ripple in light's field (1), the ring spreading outward (2), identical photon lumps (3), shorter waves carrying more energy (4), identical electron lumps (5), the double slit landing at one spot (6), the shimmering vacuum (7), the Casimir mirrors (8), the 12-digit match (9) and gravity as the unfinished, dashed field (12); 2, 3, 6 and 12 came through slightly weaker than the rest. Chapter 10 conveyed its idea only partly: the still shows lumps spreading out from a faint glow, but not what met to make them, and the photons on the upper sheet look unconnected to that event. Chapter 11 also came through only partly, because it looks almost the same as chapters 5 and 10 and only the caption says 'many'.",
+        "changes": [
+          "Ch10: show where the new particles come from. Draw the two incoming lumps' paths meeting at the flash, make the flash brighter, and give the upper sheet's photons dotted trails back to the same point, so every new lump visibly comes from one collision.",
+          "Ch11: show 'many' in the picture itself. Add two or three faint sheets fading behind or below the two labelled ones, so the still is no longer a near-copy of chapters 5 and 10.",
+          "Ch12: deepen the gravity sheet's dip (for example under a lump) so it reads as space bending. Right now the dashed sheet clearly says 'unfinished' but the dip is barely visible.",
+          "Ch9: add a short label naming the quantity (for example 'electron's magnet strength'). A beginner can see that the two numbers match but not what was predicted.",
+          "Ch6: make the wall read as a wall with two gaps (thicker or shaded bars), and strengthen the ripples just past the slits so the spread through both slits shows in the still, not only the dot on the screen.",
+          "Ch8 (minor): consider labelling the two bars 'mirrors' so beginners know what the arrows push.",
+          "Ch2/Ch3 (minor): 'carrying energy' and 'a whole step of energy' depend on the animation. The stills give only the ring and the identical lumps, which is enough, but a faint cue (such as a tiny spring or step mark) would help the still stand alone."
+        ],
+        "blocking_issues": []
+      }
+    },
+    {
+      "number": 5,
+      "checks": [],
+      "accepted": false,
+      "frames": [
+        "published/20261129T062025-qft/revision-5-0.png",
+        "published/20261129T062025-qft/revision-5-1.png"
+      ],
+      "physics_review": {
+        "pass": true,
+        "score": 8,
+        "summary": "All three blocking issues from round 1 are fixed. Chapter 3 and the disclosure now put the equal steps on each wave, chapter 10 states E = mc² as the cost of making a step with mass, and chapter 11 says 'every basic particle'. The other round-1 changes (gravity's reason, the Q&A wording, the precision caveats, the positron, sunburn, 1997, Pauli exclusion, the research sources, the photon-label bug) are in, and the physics.js numbers and checks are still correct. Nothing remaining is blocking. The main item left is the chapter 9 'shimmer' line, a common but contested shorthand; the rest are a stale accessibility description and disclosure quote, and the chapter 11 picture showing two fields fully merging.",
+        "changes": [
+          "Ch9 line 1: replace 'An electron is a tiny magnet, and the field's shimmer makes it a bit stronger.' with 'An electron is a tiny magnet; stirring light's field makes it a bit stronger.' (77 chars). 'The field's' is ambiguous here (light's field or the electron field?). Crediting the extra 0.00116 to the vacuum jiggle of ch7 is a popular shorthand but physically contested. The effect comes from the electron's constant interplay with light's field: the disturbance it makes and feels again (the radiative correction). Analyses that split it into vacuum fluctuations and radiation reaction (Dupont-Roc, Fabre and Cohen-Tannoudji, 1978) find the fluctuations alone tend to lower the magnet, not raise it. The new wording also ties back to ch2 and ch10 ('a wiggling charge stirs light's field'). Optionally add to the disclosure: 'The extra 0.00116 comes from the electron's constant interplay with light's field, the disturbance it makes and then feels; it is often credited to the vacuum's shimmer, a simplification.'",
+          "Ch3 line 2: 'the core quantum rule' overstates. Equal steps are a consequence of quantum rules for anything that swings like a spring, not the rule itself. Replace with 'Nature lets such a swing hold energy only in equal steps: a basic quantum rule.' (79 chars).",
+          "Ch11 picture: the weak field slides into light's field and becomes one sheet labelled 'electroweak: one force'. Nothing shows this happens only at high energy, and the merged sheet persists into the third line. Relabel it 'high energy: one force' (4 words). Add to the disclosure: 'Chapter 11 draws the weak field joining light's field to show that at high energies they act as one force; in the theory they become parts of one electroweak description, which still has two separate strengths, and light's field is a mixture of two underlying fields.' Also, 'weak force' labels a sheet that sits beside 'light's field' and 'electron field'; 'weak field' would match.",
+          "Ch10 picture: the 'new pair' label sits over a single lump, and the four outgoing electron-field lumps are identical, so which two are 'new' cannot be told (the disclosure says the positron is drawn exactly like the electrons). Put 'new particles' back under the sheet, or place 'new pair' between the two lumps that fly apart along one line.",
+          "Disclosure ch8: it still quotes 'each jiggle pushes a little', which the narration no longer says. Change to: 'fewer push from inside' and 'outside, all lengths push' picture the pressure that comes from the field's energy; a mirror holds the field still at its face only for ideal mirrors, while real metals let very short ripples through.",
+          "Disclosure, Pauli sentence: 'each of its waves can hold at most one electron' will puzzle anyone who knows atomic orbitals hold two. Use 'each of its waves can hold at most two electrons, one of each spin (Pauli exclusion), which is why atoms build up in shells.'",
+          "The aria still describes several old pictures, so it now misdescribes them. Ch2: replace 'then it calms and turns blue, and a nudge at one point spreads out as a ring' with a description of a charge wiggling, a ring spreading, and a distant compass twitching when the ring arrives. Ch3: replace 'One point of the sheet swings up and down' with 'One wave across the sheet swings up and down, beside a ladder of equal energy steps'. Ch11: replace 'A few lumps rest and pass in both fields, two of many' with the weak field joining light's field as one electroweak force. Ch12: replace 'a third sheet, dashed and faint with a shallow dip, rises above the two' with 'beneath the two fields, a dashed sheet, space and time, bends into a deep well under a small ball'.",
+          "Optional, ch12: the picture is the stretched-sheet analogy, with flat fields floating above a bent space-time layer. Disclosure could add: 'The well is only a picture of curved space; the fields live in that same bent space and time, and near Earth most of gravity's pull comes from time running slower lower down.' The narration line 'Its pull grows with energy, so at tiny scales the answers come out infinite.' is acceptable, since the disclosure's paragraph on infinities explains that the other forces' infinities can be tamed."
+        ],
+        "blocking_issues": []
+      },
+      "visual_review": {
+        "pass": false,
+        "score": 7,
+        "summary": "Most round-1 issues are fixed in the frames. Chapter 2 now shows the charge, the ring and the compass on line 1 and saves 'a value at every point' for line 3. The stray photon label is gone from chapter 3, the electrons share one depth, the screen is straight, the labels say 'jiggles', and the chapter 9 digits are staged well and read clearly at a glance. Chapter 12's dashed well under a ball now plainly shows space and time bending, and chapter 11 shows the weak force merging into 'electroweak: one force'. I am failing it on one new collision: no capture shows chapter 3's ladder, and by the drawing code its label lands on top of it; the 'many more' ghost sheets also look like a printing error.",
+        "changes": [
+          "Chapter 3, line 2: put 'equal steps of energy' completely clear of the ladder. Left-align it about 10 px past the rungs' right end (lx+32), or put it above the top rung, then capture a frame during line 2 to confirm (none of the 24 frames shows the ladder). Also consider setting the ladder slightly apart as its own small gauge. As drawn, the lit bottom rung sits below the line the bead swings above, so a beginner may read the rungs as swing heights.",
+          "Chapter 11: the faint 'other fields' show as stray duplicate lines sticking out beside the main sheets: left of light's field at x≈100-150 and right of the electron field at x≈1100-1160 in frames 21-22. They look like a double print, not more fields. Stack them behind and above the two sheets, smaller and paler, with a visible gap so each reads as its own sheet (a receding deck). Keep 'and many more' beside them for as long as they show; at present it disappears at line 2 while the ghosts stay unlabelled.",
+          "Chapter 10, line 1 ('a wiggling charge stirs light's field, as we saw'): the picture shows two lumps heading for a crash and a very faint pale column (frame 19) that reads as a smudge. Make one electron lump bob and send a ripple across light's field directly above it, echoing chapter 2, and make the link clearly visible. Hold 'a crash' until line 1 has ended.",
+          "Chapter 10: 'new pair' sits over a single lump (frames 20 and canvas-10). Tint the positron as before and put 'new pair' between the two new lumps, or label each one.",
+          "Chapter 2: the wiggle, ring and compass twitch are all over by about 4 s, so line 2 ('While the change travels, its energy has to be somewhere') plays over a still sheet. Fire a second, slower wiggle as line 2 starts, and optionally mark the ring halfway across with 'energy in the field'. At rest the compass is a vertical stick with a red tip and reads as a pin; draw a small dial ellipse around the needle.",
+          "Chapter 9: in the measured row's grey placeholders, the decimal point sits lower than the other dots (frame 17, about x 357 / y 380 against y 365) and looks like a stray dot. Draw it as the same mid-dot, or leave it out until it is revealed.",
+          "Chapter 6: line 2 says 'the screen takes it whole: one dot', but the dot appears only during line 3 (hit ≥ at(2)+.5). Move the catch to the end of line 2.",
+          "Chapter 12 (optional): let the two field sheets dip slightly over the well, so the fields are seen riding on space and time as it bends."
+        ],
+        "blocking_issues": [
+          "Chapter 3, line 2: the 'equal steps of energy' label very likely sits on the new energy ladder. In drawQFT the rungs run from track+46 px to track+68 px, at heights a quarter, half and three-quarters up the track. The label is centred at track+120 px and 10 px above the swing's zero line. With the 13 px pill (19.5 px tall, text about 140 px wide), its left edge falls at about track+46, the start of the rungs, and it covers the top half of the middle rung (y≈293.5 against pill bottom ≈293.75). The text sits inside the ladder between rungs 2 and 3. Small stages have the same overlap (rungs +34 to +56, label centred at +95). The layout check only tests labels against each other, so it cannot catch this. Move the label clear and capture line 2 to confirm."
+        ]
+      },
+      "learner_review": {
+        "pass": true,
+        "score": 9,
+        "summary": "All three blocking issues are fixed. Chapter 12 now says, in plain words, that the answers come out infinite. Chapter 10 says making a step with mass costs energy, E equals m c squared, so photons no longer seem to have mass. Chapter 11 says what the weak force is (it is behind some radioactivity), and the picture shows its field merging into light's. The other suggestions also landed and read well: the charge and compass, the ladder of equal steps, the guitar-string mirrors, the shimmer that makes the electron a slightly stronger magnet, chance in chapter 6, and the deep well under a ball. All lines are at most 80 characters, three per chapter, and the c17 frames match the text. In my own words: a field must be real because a change takes time to reach the compass, so its energy has to be somewhere on the way. Light comes in steps because each wave of the field swings like a spring, and nature lets a swing hold energy only in equal steps. Ultraviolet steps are bigger because shorter waves swing faster, and skin takes light one step at a time. Electrons are identical because one field sets every step's mass and charge, like one mould. An electron lands as one dot because a step can't be split, and where it lands is chance. Empty space is never still because a swing can't have an exact place and speed at once. We know the theory is right because it predicts how strong a magnet the electron is, including the shimmer's extra, and a trapped electron matches it to more than ten digits. The fields are separate in the Standard Model; the weak force and light's merge at high energy, and full unity is a hope. Gravity won't fit because it is space and time bending, and its pull grows with energy, so at tiny scales the answers come out infinite. What remains is optional polish.",
+        "changes": [
+          "Chapter 4 (optional): the narration now says 'steps' in chapter 3 and line 1 of chapter 4, then switches to 'lumps' without linking the two. 'Photon' is already defined, so suggest 'Skin absorbs light one photon at a time, however bright the light is.' (69) and 'So only ultraviolet photons are big enough to harm DNA directly: that's sunburn.' (80)",
+          "Chapter 11 line 2 (optional): 'joins light's at high energies' drops the noun, so read aloud it isn't clear what of light's it joins. Suggest 'The weak force, behind some radioactivity, joins light's field at high energies.' (80)",
+          "Chapter 12 line 2 (optional): 'at tiny scales' isn't tied to energy for a beginner. The guide already showed that shorter jiggles carry more energy, so suggest 'Its pull grows with energy, and tiny jiggles have the most: answers go infinite.' (80), if the accuracy reviewer agrees.",
+          "Q&A 'How would strings or grains of space fix gravity?' still says 'the collisions that blow up the sums', but the narration no longer mentions sums. Suggest 'which spreads out the collisions that make the answers infinite'.",
+          "Chapter 11 picture (optional): the faint 'many more' sheets show only as stray lines sticking out past the sides of light's field and the electron field (frames 21-22). To me they read as a drawing glitch, not as more fields. Offset them so each faint sheet reads as a whole sheet, or drop them and keep the 'and many more' label.",
+          "Chapter 8 picture (optional): the line says a mirror holds the field still at its face, but outside the mirrors the jiggling line meets each mirror at any height (frames 15-16). Pinning the line to the centre at both outer faces too would show the 'fixed end' that the subtitle describes.",
+          "Chapter 10 picture (optional): the label 'new pair' doesn't say a pair of what. 'new electron pair' (3 words) or 'new particles' would match the narration."
+        ],
+        "blocking_issues": []
+      },
+      "blind_review": {
+        "pass": false,
+        "score": 7,
+        "summary": "Seven of the twelve stills carry their idea on their own: 1 light as a ripple, 4 shorter waves with more energy, 5 identical electrons on their own field, 6 the double slit caught at one spot, 7 the shimmering vacuum, 8 the Casimir push and 9 the 12 matching digits. Chapters 2, 3, 10 and 12 come across only partly, and 11 hardly at all. The multi-step chapters (2, 3, 10, 11) show only their last step, so the reason behind each chapter (the late compass, the energy ladder, the collision, the merge) is missing from the picture.",
+        "changes": [
+          "Ch2: keep the wiggling charge, the spreading ring and the far compass (swung, with the ring just past it) visible in the final rolling-sheet frame, so the still shows that a change takes time to travel and is not just a definition ('a value at every point').",
+          "Ch3: keep the small ladder of equal energy steps beside the train of lumps in the final frame, and put the three lumps at the same depth so they read as the same size. In the current still the left lump looks smaller because of perspective, which goes against 'all the same size'.",
+          "Ch8: leave small, short jiggles on the line between the mirrors. Only the long swells should be gone. A dead-flat line reads as 'no jiggles at all', not 'fewer fit'.",
+          "Ch10: make the glow visibly connect the two sheets (a soft column from the flash on the lower sheet up to the upper sheet). Draw dotted trails from that one flash point to the new lumps on both sheets, including the photons on the upper sheet, which now look unrelated to the event. Bracket both new lumps with the 'new pair' label, or tint them differently from the two originals. At the moment the label points at one lump out of four.",
+          "Ch11: in the final frame show where the merged sheet came from, for example a 'light + weak' tag or a faint ghost of the weak sheet just above it with a down arrow, and keep the word 'light' in the label so it ties back to chapters 1 to 10. If the faint sheets behind are meant to be 'many fields', draw them as separate stacked sheets with their whole edges showing, not lines poking out past the sides of the main sheets.",
+          "Ch12: show that the fields sit on space and time. For example, let the field sheets above dip slightly over the well, or label the dashed sheet 'the stage itself bends'. Make the ball a lump from the fields above, not an unexplained dot. As drawn, a beginner can read the dashed sheet as just a third field, which is the opposite of the point."
+        ],
+        "blocking_issues": [
+          "Ch11 still does not convey its idea: it shows one purple sheet labelled 'electroweak: one force' above the electron field, with no sign that light's field and the weak force became one. The faint grey lines poking out past the left and right edges of both sheets look like a rendering glitch, not 'other fields'."
+        ]
+      }
+    },
+    {
+      "number": 6,
+      "checks": [
+        {
+          "name": "Ripples of a massless field, like light, travel at exactly the speed of light",
+          "pass": true
+        },
+        {
+          "name": "Lumps of a field with mass travel slower than light, nearing it at high energy",
+          "pass": true
+        },
+        {
+          "name": "A field's energy comes in equal steps, one particle each",
+          "pass": true
+        },
+        {
+          "name": "Even with no particles, a field keeps half a step of energy: the vacuum is never still",
+          "pass": true
+        },
+        {
+          "name": "An electron's rest energy is 0.511 MeV",
+          "pass": true
+        },
+        {
+          "name": "An electron and a positron at rest most often turn into two photons of 0.511 MeV each, flying apart",
+          "pass": true
+        },
+        {
+          "name": "Mirrors 1 micrometre apart feel a Casimir pressure of about 1.3 thousandths of a pascal, 16 times more at half the gap",
+          "pass": true
+        },
+        {
+          "name": "In the pictures, light's lumps never stop and always move faster than any electron lump",
+          "pass": true
+        },
+        {
+          "name": "Every lump of one field and one colour is one quantum, drawn the same size",
+          "pass": true
+        },
+        {
+          "name": "A photon's energy grows as its wavelength shrinks: red light about 1.8 eV, blue 2.8 eV, ultraviolet at 300 nm 4.1 eV",
+          "pass": true
+        },
+        {
+          "name": "The electron's magnetism, predicted and measured, agrees in every digit shown (12 significant digits); they differ by about one part in a trillion",
+          "pass": true
+        },
+        {
+          "name": "Drawn photon lumps grow in proportion to energy and their waves shorten with wavelength",
+          "pass": true
+        },
+        {
+          "name": "Subtitles read at most 14.0 characters per second (limit 15)",
+          "pass": true
+        },
+        {
+          "name": "Each chapter has at most 3 subtitle sentences (most: 3)",
+          "pass": true
+        },
+        {
+          "name": "Each subtitle stays up at least 4.2 s (minimum 2.5)",
+          "pass": true
+        },
+        {
+          "name": "Every subtitle is at most 80 characters (longest: 80)",
+          "pass": true
+        },
+        {
+          "name": "Zero-mass control removes the modeled effect",
+          "pass": true
+        },
+        {
+          "name": "Mass control updates the rendered model",
+          "pass": true
+        },
+        {
+          "name": "No-mass step shows zero and restores the chosen mass afterward",
+          "pass": true
+        },
+        {
+          "name": "Seeking reproduces identical canvas pixels",
+          "pass": true
+        },
+        {
+          "name": "At most 12 words of labels on the stage at once (most: 11)",
+          "pass": true
+        },
+        {
+          "name": "Every stage label is at most 5 words (longest: 5)",
+          "pass": true
+        },
+        {
+          "name": "Mobile page fits viewport",
+          "pass": true
+        },
+        {
+          "name": "The end card hint is plain text",
+          "pass": true
+        },
+        {
+          "name": "Labels stay inside the picture and clear of each other at every stage size (10 sizes, 10330 moments)",
+          "pass": true
+        },
+        {
+          "name": "Renderer has no JavaScript errors",
+          "pass": true
+        }
+      ],
+      "accepted": true,
+      "frames": [
+        "published/20261129T062025-qft/revision-6-0.png",
+        "published/20261129T062025-qft/revision-6-1.png",
+        "published/20261129T062025-qft/revision-6-2.png",
+        "published/20261129T062025-qft/revision-6-3.png",
+        "published/20261129T062025-qft/revision-6-4.png",
+        "published/20261129T062025-qft/revision-6-5.png",
+        "published/20261129T062025-qft/revision-6-6.png",
+        "published/20261129T062025-qft/revision-6-7.png",
+        "published/20261129T062025-qft/revision-6-8.png",
+        "published/20261129T062025-qft/revision-6-9.png",
+        "published/20261129T062025-qft/revision-6-10.png",
+        "published/20261129T062025-qft/revision-6-11.png",
+        "published/20261129T062025-qft/revision-6-12.png",
+        "published/20261129T062025-qft/revision-6-13.png",
+        "published/20261129T062025-qft/revision-6-14.png",
+        "published/20261129T062025-qft/revision-6-15.png",
+        "published/20261129T062025-qft/revision-6-16.png",
+        "published/20261129T062025-qft/revision-6-17.png",
+        "published/20261129T062025-qft/revision-6-18.png",
+        "published/20261129T062025-qft/revision-6-19.png",
+        "published/20261129T062025-qft/revision-6-20.png",
+        "published/20261129T062025-qft/revision-6-21.png",
+        "published/20261129T062025-qft/revision-6-22.png",
+        "published/20261129T062025-qft/revision-6-23.png"
+      ],
+      "scene": {
+        "title": "What is a particle, really?",
+        "subtitle": "Light is a wave of a field, and quantum rules let fields hold energy only in whole steps. Follow why, and you see what a particle is, and why gravity won't join in.",
+        "why": "Physics' most precisely tested theory says every particle is a step of energy in a field. Here is why, starting with light.",
+        "opening": "What is a particle, really?",
+        "takeaway": "Fields hold energy only in whole steps, and those steps are particles: that's why electrons are identical and land as dots. Gravity, the bending of space and time, has no full quantum theory yet.",
+        "mass": 1,
+        "distance": 1,
+        "controls": "none",
+        "accent": "orange",
+        "kind": "qft",
+        "show_reference": false,
+        "show_labels": true,
+        "line_width": 2,
+        "duration": 60,
+        "questions": [
+          {
+            "q": "What exactly has been measured so precisely?",
+            "a": "The electron's magnetism: how strong a tiny magnet it is, measured with a single electron held in a trap. It is 1.00115965218 times the value Dirac's simpler 1928 theory gives; quantum field theory predicts the extra 0.00115965218 too, matching every digit shown. The prediction uses the strength of electric charge measured in other experiments."
+          },
+          {
+            "q": "If an electron is a ripple, what decides where it lands?",
+            "a": "Chance: it is more likely to be caught where its ripple is strongest, which is how stripes build up from many single dots. Why it is caught at one spot at all is the measurement problem, still argued over."
+          },
+          {
+            "q": "Is the vacuum's shimmer real, or just maths?",
+            "a": "Its effects are measured: the push between close mirrors, and the Lamb shift, a small shift in hydrogen's energy levels first measured in 1947. How much the shimmer's energy weighs is unsolved: simple estimates come out vastly larger than the dark energy measured in the expanding universe."
+          },
+          {
+            "q": "Are they really different fields, or one?",
+            "a": "The Standard Model treats them as separate fields that interact. Two forces are known to act as one: at energies of a few hundred billion electronvolts, the electromagnetic force and the weak force, behind some radioactivity, join in one description, the electroweak force. Joining the rest, and gravity, is unproven."
+          },
+          {
+            "q": "What about protons and neutrons?",
+            "a": "They aren't single lumps. Each is three quarks held together by gluons, lumps of further fields. Almost 99% of a proton's mass is the energy of the quarks and gluons moving inside it, so most of your own mass comes from that energy, not from the quarks' own masses."
+          },
+          {
+            "q": "What is antimatter?",
+            "a": "Most kinds of particle have an antimatter twin with the opposite charge: the positron is the electron's. A few, like the photon, are their own twin. In quantum field theory both twins are lumps of the same field."
+          },
+          {
+            "q": "What would a quantum of gravity be?",
+            "a": "A graviton: a step of gravity's field, if it has one. None has been detected, and one may never be, since gravity is so weak. Gravitational waves have been detected, but they are huge ripples, not single gravitons."
+          },
+          {
+            "q": "How would strings or grains of space fix gravity?",
+            "a": "String theory makes particles tiny vibrating strings rather than points, which spreads out the collisions that make the answers infinite; one kind of vibration behaves like a graviton. Loop quantum gravity makes space itself come in smallest pieces. Neither has been tested by experiment."
+          }
+        ],
+        "beats": [
+          {
+            "title": "A wave of what?",
+            "body": "You know light as a wave, its colour set by the length of its waves. But light crosses empty space, where there is no material to do the waving. What waves is the electromagnetic field, which fills all of space."
+          },
+          {
+            "title": "Why a field must be real",
+            "body": "Wiggle a charge here, and a distant compass feels it only a moment later. While the change travels, its energy has to be somewhere: in the field. So a field is a real thing, with a value at every point and energy of its own."
+          },
+          {
+            "title": "Why light comes in steps",
+            "body": "Where light passes, each wave in the field swings, like a mass on a spring. Nature lets such a swing hold energy only in equal steps: a basic quantum rule. So light of one colour carries energy in whole steps, and each step is a photon."
+          },
+          {
+            "title": "Why blue steps are bigger",
+            "body": "Shorter waves mean faster swings, so blue light's steps are bigger than red's. Skin absorbs light one photon at a time, however bright the light is. So only ultraviolet photons are big enough to harm DNA directly: that's sunburn."
+          },
+          {
+            "title": "Why every electron is the same",
+            "body": "Electrons are steps too, in a field of their own: the electron field. The field sets each step's mass and charge, like one mould for every copy. So every electron is the same: each is one step of the one electron field."
+          },
+          {
+            "title": "Why it lands in one spot",
+            "body": "Until it's caught, an electron's step spreads like a ripple, through both slits. A step can't be split, so the screen takes it whole: one dot, never half. Where it lands is chance, likeliest where the ripple is strongest."
+          },
+          {
+            "title": "Why empty space shimmers",
+            "body": "A swing can never be perfectly still: its place and speed would both be exact. Quantum rules forbid that, so even the field's lowest state jiggles a little. Every field does this, so even empty space is never quite still."
+          },
+          {
+            "title": "You can measure it",
+            "body": "A mirror holds the field still at its face, like a guitar string's fixed end. Two close mirrors leave no room for long jiggles, so fewer push from inside. Outside, all lengths push, pressing them together: first measured well in 1997."
+          },
+          {
+            "title": "How precise is it?",
+            "body": "An electron is a tiny magnet; stirring light's field makes it a bit stronger. The theory predicts how much; a single trapped electron was measured. They agree to more than ten digits, among the best matches ever made."
+          },
+          {
+            "title": "Why energy can become matter",
+            "body": "Fields are linked: a wiggling charge stirs light's field, as we saw. Making a step with mass costs energy: E equals m c squared. So a crash with enough energy can pay that cost, and new particles appear."
+          },
+          {
+            "title": "One field or many?",
+            "body": "The Standard Model lists every basic particle, each a step of a field. The weak force, behind some radioactivity, joins light's field at high energies. Many suspect they're all faces of something simpler, but no one knows yet."
+          },
+          {
+            "title": "Why gravity won't fit",
+            "body": "Other fields ripple across space; gravity is space and time themselves bending. Its pull grows with energy, so at tiny scales the answers come out infinite. Strings and grains of space are two attempts to fix this; neither is confirmed."
+          }
+        ]
+      },
+      "physics_review": {
+        "pass": true,
+        "score": 8,
+        "summary": "All three blocking issues from round 1 are fixed. Chapter 3 and the disclosure now put the equal steps on each wave, chapter 10 states E = mc² as the cost of making a step with mass, and chapter 11 says 'every basic particle'. The other round-1 changes (gravity's reason, the Q&A wording, the precision caveats, the positron, sunburn, 1997, Pauli exclusion, the research sources, the photon-label bug) are in, and the physics.js numbers and checks are still correct. Nothing remaining is blocking. The main item left is the chapter 9 'shimmer' line, a common but contested shorthand; the rest are a stale accessibility description and disclosure quote, and the chapter 11 picture showing two fields fully merging.",
+        "changes": [
+          "Ch9 line 1: replace 'An electron is a tiny magnet, and the field's shimmer makes it a bit stronger.' with 'An electron is a tiny magnet; stirring light's field makes it a bit stronger.' (77 chars). 'The field's' is ambiguous here (light's field or the electron field?). Crediting the extra 0.00116 to the vacuum jiggle of ch7 is a popular shorthand but physically contested. The effect comes from the electron's constant interplay with light's field: the disturbance it makes and feels again (the radiative correction). Analyses that split it into vacuum fluctuations and radiation reaction (Dupont-Roc, Fabre and Cohen-Tannoudji, 1978) find the fluctuations alone tend to lower the magnet, not raise it. The new wording also ties back to ch2 and ch10 ('a wiggling charge stirs light's field'). Optionally add to the disclosure: 'The extra 0.00116 comes from the electron's constant interplay with light's field, the disturbance it makes and then feels; it is often credited to the vacuum's shimmer, a simplification.'",
+          "Ch3 line 2: 'the core quantum rule' overstates. Equal steps are a consequence of quantum rules for anything that swings like a spring, not the rule itself. Replace with 'Nature lets such a swing hold energy only in equal steps: a basic quantum rule.' (79 chars).",
+          "Ch11 picture: the weak field slides into light's field and becomes one sheet labelled 'electroweak: one force'. Nothing shows this happens only at high energy, and the merged sheet persists into the third line. Relabel it 'high energy: one force' (4 words). Add to the disclosure: 'Chapter 11 draws the weak field joining light's field to show that at high energies they act as one force; in the theory they become parts of one electroweak description, which still has two separate strengths, and light's field is a mixture of two underlying fields.' Also, 'weak force' labels a sheet that sits beside 'light's field' and 'electron field'; 'weak field' would match.",
+          "Ch10 picture: the 'new pair' label sits over a single lump, and the four outgoing electron-field lumps are identical, so which two are 'new' cannot be told (the disclosure says the positron is drawn exactly like the electrons). Put 'new particles' back under the sheet, or place 'new pair' between the two lumps that fly apart along one line.",
+          "Disclosure ch8: it still quotes 'each jiggle pushes a little', which the narration no longer says. Change to: 'fewer push from inside' and 'outside, all lengths push' picture the pressure that comes from the field's energy; a mirror holds the field still at its face only for ideal mirrors, while real metals let very short ripples through.",
+          "Disclosure, Pauli sentence: 'each of its waves can hold at most one electron' will puzzle anyone who knows atomic orbitals hold two. Use 'each of its waves can hold at most two electrons, one of each spin (Pauli exclusion), which is why atoms build up in shells.'",
+          "The aria still describes several old pictures, so it now misdescribes them. Ch2: replace 'then it calms and turns blue, and a nudge at one point spreads out as a ring' with a description of a charge wiggling, a ring spreading, and a distant compass twitching when the ring arrives. Ch3: replace 'One point of the sheet swings up and down' with 'One wave across the sheet swings up and down, beside a ladder of equal energy steps'. Ch11: replace 'A few lumps rest and pass in both fields, two of many' with the weak field joining light's field as one electroweak force. Ch12: replace 'a third sheet, dashed and faint with a shallow dip, rises above the two' with 'beneath the two fields, a dashed sheet, space and time, bends into a deep well under a small ball'.",
+          "Optional, ch12: the picture is the stretched-sheet analogy, with flat fields floating above a bent space-time layer. Disclosure could add: 'The well is only a picture of curved space; the fields live in that same bent space and time, and near Earth most of gravity's pull comes from time running slower lower down.' The narration line 'Its pull grows with energy, so at tiny scales the answers come out infinite.' is acceptable, since the disclosure's paragraph on infinities explains that the other forces' infinities can be tamed."
+        ],
+        "blocking_issues": []
+      },
+      "visual_review": {
+        "pass": true,
+        "score": 8,
+        "summary": "Every round 2 finding is fixed and nothing here blocks publishing; it is calm, legible, uncluttered line art on desktop and phone. My round 2 blocker is gone: no frame falls in chapter 3's line 2, but in the code the ladder now stands 64 px right of the track with its label centred 16 px above the top rung, and the frames show it staying as a three-rung 'equal steps' gauge beside the three photons. Chapter 11 is now clean ('weak field' sliding down into 'high energy: one force', 'two of many fields'), and the new links in chapters 2 and 10, the chapter 6 timing, the chapter 9 dots and the dips over the chapter 12 well all read well. Four small polish items remain.",
+        "changes": [
+          "Chapter 3, line 2: no overlap now, but it is close. The pill's left edge sits at the track's x. At the top of the level-3 swing the bead's top (top0-6) comes within about 6 px of the pill's rounded corner on desktop. On small stages it comes within about 2 px of the pill's bottom edge (top0-7.75). Raise the label to about top0-24 so the bead never grazes it.",
+          "Chapter 10, line 1: 'a charge stirs light' sits at w*.62, above the right electron, but the left electron is the one bobbing and sending the rings (frame 19). Put the label at the left electron's x, between the sheets. The dashed orange link from that electron up to light's field cannot be seen in the capture, so make it a little stronger.",
+          "Chapter 2: ringAt clamps R at 1.45, so each ring stops and parks as a standing ridge near the right edge. It shows in frame 3 and is still there at half height through line 3 (frame 4, top right), where it reads as a fold in the sheet rather than a wave that has passed. Let the rings run off the edge, or fade them once R passes about 1.2.",
+          "Chapter 10, line 3 (optional): just after the crash, the tint makes the left lump of the green pair a muddy mix of brown and green while the right one is clearly green (frame 20). Tint both lumps fully so the pair reads as two matching new particles."
+        ],
+        "blocking_issues": []
+      },
+      "learner_review": {
+        "pass": true,
+        "score": 9,
+        "summary": "All three blocking issues are fixed. Chapter 12 now says, in plain words, that the answers come out infinite. Chapter 10 says making a step with mass costs energy, E equals m c squared, so photons no longer seem to have mass. Chapter 11 says what the weak force is (it is behind some radioactivity), and the picture shows its field merging into light's. The other suggestions also landed and read well: the charge and compass, the ladder of equal steps, the guitar-string mirrors, the shimmer that makes the electron a slightly stronger magnet, chance in chapter 6, and the deep well under a ball. All lines are at most 80 characters, three per chapter, and the c17 frames match the text. In my own words: a field must be real because a change takes time to reach the compass, so its energy has to be somewhere on the way. Light comes in steps because each wave of the field swings like a spring, and nature lets a swing hold energy only in equal steps. Ultraviolet steps are bigger because shorter waves swing faster, and skin takes light one step at a time. Electrons are identical because one field sets every step's mass and charge, like one mould. An electron lands as one dot because a step can't be split, and where it lands is chance. Empty space is never still because a swing can't have an exact place and speed at once. We know the theory is right because it predicts how strong a magnet the electron is, including the shimmer's extra, and a trapped electron matches it to more than ten digits. The fields are separate in the Standard Model; the weak force and light's merge at high energy, and full unity is a hope. Gravity won't fit because it is space and time bending, and its pull grows with energy, so at tiny scales the answers come out infinite. What remains is optional polish.",
+        "changes": [
+          "Chapter 4 (optional): the narration now says 'steps' in chapter 3 and line 1 of chapter 4, then switches to 'lumps' without linking the two. 'Photon' is already defined, so suggest 'Skin absorbs light one photon at a time, however bright the light is.' (69) and 'So only ultraviolet photons are big enough to harm DNA directly: that's sunburn.' (80)",
+          "Chapter 11 line 2 (optional): 'joins light's at high energies' drops the noun, so read aloud it isn't clear what of light's it joins. Suggest 'The weak force, behind some radioactivity, joins light's field at high energies.' (80)",
+          "Chapter 12 line 2 (optional): 'at tiny scales' isn't tied to energy for a beginner. The guide already showed that shorter jiggles carry more energy, so suggest 'Its pull grows with energy, and tiny jiggles have the most: answers go infinite.' (80), if the accuracy reviewer agrees.",
+          "Q&A 'How would strings or grains of space fix gravity?' still says 'the collisions that blow up the sums', but the narration no longer mentions sums. Suggest 'which spreads out the collisions that make the answers infinite'.",
+          "Chapter 11 picture (optional): the faint 'many more' sheets show only as stray lines sticking out past the sides of light's field and the electron field (frames 21-22). To me they read as a drawing glitch, not as more fields. Offset them so each faint sheet reads as a whole sheet, or drop them and keep the 'and many more' label.",
+          "Chapter 8 picture (optional): the line says a mirror holds the field still at its face, but outside the mirrors the jiggling line meets each mirror at any height (frames 15-16). Pinning the line to the centre at both outer faces too would show the 'fixed end' that the subtitle describes.",
+          "Chapter 10 picture (optional): the label 'new pair' doesn't say a pair of what. 'new electron pair' (3 words) or 'new particles' would match the narration."
+        ],
+        "blocking_issues": []
+      },
+      "blind_review": {
+        "pass": false,
+        "score": 7,
+        "summary": "Eight of the twelve stills get their idea across with no subtitles: 1, 3, 4, 5, 6, 7, 8 and 9 (light as a ripple in a field, photons as equal steps, bluer light in bigger steps, identical electrons, the double slit caught at one spot, the shimmering vacuum, the Casimir plates, the 12-digit match). Chapters 2, 10 and 12 only partly land: the still does not show the key motion or contrast, which is the change taking time to travel, which way the lumps are moving, and gravity being space bending rather than another field. Chapter 11 fails: neither the weak field nor the merged light field is named, so a blind viewer sees an empty dashed frame, an unlabelled purple sheet and 'high energy: one force', and cannot read electroweak unification from it.",
+        "changes": [
+          "Ch11: label the dashed outline 'weak field' and keep that label in place after the sheet slides down; give the purple sheet a name such as 'light + weak: one field', so viewers can tell it is light's field (blue in every earlier chapter) now joined with the weak field.",
+          "Ch11: 'two of many fields' sits under three drawn sheets (dashed, purple, rust), so it is unclear which two it means; place or reword it so it clearly counts the two solid sheets.",
+          "Ch10: the still cannot show whether the upper lumps are flying in toward the glow (photons making matter) or out from it (new photons). Add arrowheads to the dotted paths pointing outward from the meeting point and mark the meeting point with a small flash. Either explain the green colour of one new lump on the electron field (for example as its antimatter twin) or make the new lumps one consistent colour.",
+          "Ch2: capture or hold the moment when the ring is between the charge and the compass, before the compass swings, or add a short label such as 'the change travels'. As it stands the still shows only 'a value at every point' and not why the field must be real. Also centre the main hump on the charge, not off to the right.",
+          "Ch12: make light's field and the electron field visibly dip above the ball, as the intent describes, so the fields clearly sit on space that bends. Add a contrast cue (for example 'not a field on space: space itself') so the chapter's point, that gravity won't fit, reads without subtitles.",
+          "Ch12 copy edit: 'space and time itself, bending' does not agree in number; use 'space and time themselves, bending' or 'spacetime itself, bending'.",
+          "Ch4 (minor): after ch3 taught 'each lump: 1 photon', a taller ultraviolet lump can read as more photons; a short '1 photon each' label would keep height meaning energy per photon.",
+          "Ch3 (minor): move the 'equal steps' label off the middle lump's crest so it does not sit on the field lines, and tie the ladder to the lumps (one rung highlighted per lump)."
+        ],
+        "blocking_issues": [
+          "Ch11 does not get its idea across without subtitles: the weak field is never named, the merged sheet loses light's name and colour with no label, and the dashed outline reads as an unexplained empty frame. Electroweak unification cannot be read from the still."
+        ]
       }
     }
   ]

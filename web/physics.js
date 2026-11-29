@@ -813,6 +813,9 @@
     qftColour: { red: 700, blue: 450, ultraviolet: 300 },
     qftColourLump(nm) { return .55 * this.qftPhotonEV(nm) / this.qftPhotonEV(700); },
     qftColourK(nm) { return 22 * 700 / nm; },
+    // The electron's magnetism (g/2): predicted by quantum field theory and measured with one trapped electron, as
+    // 1 + the anomaly 0.001159652181643 and 0.00115965218059; the digits where both agree, as chapter 9 shows them.
+    qftElectronG: { predicted: 1.001159652181643, measured: 1.00115965218059, agreed: '1.00115965218' },
     // How fast the pictures move their lumps, in sheet widths a second: light's lumps never stop and always outrun the
     // electron field's, as qftGroup says (light at exactly c, anything with mass slower).
     qftDraw: { photon: .4, electronIn: .17, electronOut: .06, drift: .01 },
@@ -831,6 +834,7 @@
         'In the pictures, light\'s lumps never stop and always move faster than any electron lump': (() => { const D = this.qftDraw; return D.photon > 0 && D.photon > Math.max(D.electronIn, D.electronOut, D.drift) && this.qftGroup(3, 0) > this.qftGroup(3, 1); })(),
         'Every lump of one field and one colour is one quantum, drawn the same size': this.qftLumpHeight(1) === this.qftLumpHeight(1.2) && this.qftLumpHeight(2) === 2 * this.qftLumpHeight(1),
         'A photon\'s energy grows as its wavelength shrinks: red light about 1.8 eV, blue 2.8 eV, ultraviolet at 300 nm 4.1 eV': near(this.qftPhotonEV(700), 1.77, .01) && near(this.qftPhotonEV(450), 2.76, .01) && near(this.qftPhotonEV(300), 4.13, .01),
+        'The electron\'s magnetism, predicted and measured, agrees in every digit shown (12 significant digits); they differ by about one part in a trillion': (() => { const G = this.qftElectronG; const s = x => x.toFixed(15).slice(0, G.agreed.length); return s(G.predicted) === G.agreed && s(G.measured) === G.agreed && G.agreed.replace(/[^0-9]/g, '').length === 12 && Math.abs(G.predicted - G.measured) < 2e-12; })(),
         'Drawn photon lumps grow in proportion to energy and their waves shorten with wavelength': (() => { const C = this.qftColour; return near(this.qftColourLump(C.blue) / this.qftColourLump(C.red), C.red / C.blue, 1e-9) && near(this.qftColourK(C.ultraviolet) / this.qftColourK(C.red), C.red / C.ultraviolet, 1e-9) && this.qftColourLump(C.ultraviolet) > this.qftColourLump(C.blue); })(),
       }).map(([name, pass]) => ({ name, pass }));
     },
