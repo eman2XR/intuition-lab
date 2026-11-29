@@ -1,0 +1,806 @@
+{
+  "id": "20261129T062025-qft",
+  "status": "reviewed",
+  "question": "What is a particle, really?",
+  "topic": "qft",
+  "created": "2026-11-29T06:20:25.384013+00:00",
+  "research": {
+    "claim": "Light is a ripple in the electromagnetic field, a physical thing with a value at every point that carries energy and whose changes travel at the speed of light. Quantum field theory adds that a field's energy comes in whole steps, one particle each, with a photon's energy set by its frequency (E = h f); every kind of elementary particle, electrons included, is such a step in its own field, so all of a kind are identical. A one-particle ripple spreads like a wave yet is detected whole at one place. Even with no particles the field fluctuates (the vacuum), with measured effects such as the Casimir force; fields exchange energy, so particles are created and destroyed (E = m c squared). Gravity is not yet part of this framework.",
+    "explanation": "A free field is a collection of oscillators, one for each wave; a quantum oscillator's energy levels are equally spaced, E = (n + 1/2) hbar omega, so the field's energy above its lowest state comes in steps (quanta) of hbar omega: photons for the electromagnetic field, electrons for the electron field. The lowest state, the vacuum, has zero-point energy and fluctuations, since a quantum oscillator cannot have both a definite value and a definite rate of change. Between close conducting plates fewer modes fit than outside, giving an attraction (Casimir 1948; measured by Lamoreaux in 1997 within 5%), about 1.3 mPa at 1 micrometre for ideal plates. Interactions between fields let energy pass between them: an electron and a positron at rest most often annihilate into two 0.511 MeV gamma photons. Lamoreaux's 1997 measurement used a curved lens near a flat plate; flat parallel plates were first measured in 2002.",
+    "assumptions": [
+      "Pictures draw a field as a sheet whose height is its value, standing for a field filling three-dimensional space.",
+      "A lump is drawn where a one-particle ripple's energy is; the field's average value for one quantum is zero, and a single quantum has no definite height.",
+      "The vacuum's fluctuations are drawn far larger than real.",
+      "The positron is drawn as a hill like the electron's, labelled; it is an excitation of the same electron field, with the same mass and positive energy.",
+      "Ideal mirrors for the Casimir pressure.",
+      "The equally spaced ladder with a half-step floor describes boson fields such as light's; each mode of the electron field holds at most one quantum (Pauli exclusion), and its zero-point term has the opposite sign.",
+      "Chapter 4 draws photons of red (700 nm), blue (450 nm) and ultraviolet (300 nm) light taller in proportion to their energy (about 1.8, 2.8 and 4.1 eV), with wave spacing in proportion to wavelength.",
+      "Chapter 6 draws how strongly the electron could be found at each place as a ripple through two slits, and one detection at the central bright stripe."
+    ],
+    "prediction": "Particles of one kind are exactly identical; the Casimir pressure between ideal mirrors grows as the inverse fourth power of their gap; an electron and positron at rest annihilate into two 0.511 MeV photons.",
+    "falsifier": "Finding two electrons that differ in any intrinsic property, a Casimir force between close mirrors that is absent or far from the prediction, or two-photon annihilation of a pair at rest giving photons other than 0.511 MeV each.",
+    "limitations": [
+      "The full theory of interacting fields (renormalization, virtual particles) is not shown.",
+      "Gravity is not included in the Standard Model's quantum field theory.",
+      "The energy of the vacuum's fluctuations, if it gravitates, would be vastly larger than the observed dark energy: an open problem.",
+      "How a detector comes to take the whole electron at one spot (the measurement problem) is debated, not settled."
+    ],
+    "misconceptions": [
+      "Particles are tiny solid balls.",
+      "Empty space is perfectly empty and still.",
+      "Virtual particles pop in and out like real ones you could catch.",
+      "A photon is a tiny bullet of light rather than a lump of the electromagnetic field."
+    ],
+    "questions": [],
+    "sources": [
+      {
+        "title": "Quantum field theory (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Quantum_field_theory",
+        "supports": "Between 1928 and 1930 Jordan, Wigner, Heisenberg, Pauli and Fermi found that material particles are excited states of quantum fields, just as photons are of the electromagnetic field; an electron field for electrons; QED results such as the electron's anomalous magnetic moment agreed with experiment to a remarkable degree."
+      },
+      {
+        "title": "Field (physics) (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Field_(physics)",
+        "supports": "A field assigns a value to every point in space, as temperature does."
+      },
+      {
+        "title": "Photon (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Photon",
+        "supports": "The photon is the quantum of the electromagnetic field."
+      },
+      {
+        "title": "Quantum harmonic oscillator (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Quantum_harmonic_oscillator",
+        "supports": "Energy levels are equally spaced; the ground state lies above the potential minimum (zero-point energy), and position and momentum are not fixed, per the uncertainty principle."
+      },
+      {
+        "title": "Zero-point energy (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Zero-point_energy",
+        "supports": "The lowest possible energy of a quantum system; quantum systems constantly fluctuate in their lowest energy state."
+      },
+      {
+        "title": "Quantum vacuum state (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Quantum_vacuum_state",
+        "supports": "The vacuum is the lowest-energy state, with no physical particles, yet not simple empty space: it contains fleeting fluctuations."
+      },
+      {
+        "title": "Casimir effect (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Casimir_effect",
+        "supports": "Predicted by Hendrik Casimir in 1948: conducting plates close together attract because fewer modes fit between them; measured by Steven Lamoreaux in 1997 within 5% of theory."
+      },
+      {
+        "title": "Lamb shift (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Lamb_shift",
+        "supports": "A shift in hydrogen's energy levels measured in 1947 by Lamb and Retherford, observed at about 1057 MHz."
+      },
+      {
+        "title": "Indistinguishable particles (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Indistinguishable_particles",
+        "supports": "Identical particles such as electrons cannot be distinguished from one another, even in principle."
+      },
+      {
+        "title": "Electron–positron annihilation (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Electron%E2%80%93positron_annihilation",
+        "supports": "Most commonly two gamma photons are created, each with the rest energy of the electron (0.511 MeV)."
+      },
+      {
+        "title": "Pair production (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Pair_production",
+        "supports": "Energy can create particle and antiparticle pairs when enough is available."
+      },
+      {
+        "title": "Electron (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Electron",
+        "supports": "The electron's rest mass and energy (0.511 MeV); the positron as its antiparticle."
+      },
+      {
+        "title": "Standard Model (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Standard_Model",
+        "supports": "The theory classifying the known elementary particles and three of the four forces; the Higgs mechanism gives masses to elementary particles."
+      },
+      {
+        "title": "Higgs boson (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Higgs_boson",
+        "supports": "The discovery of the Higgs boson was announced at CERN on 4 July 2012."
+      },
+      {
+        "title": "Precision tests of QED (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Precision_tests_of_QED",
+        "supports": "Measurements of the fine-structure constant by different routes agree to within less than one part in a billion."
+      },
+      {
+        "title": "Electromagnetic radiation (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Electromagnetic_radiation",
+        "supports": "All forms of electromagnetic radiation travel at the speed of light in a vacuum; the waves need no medium to travel through space."
+      },
+      {
+        "title": "Photon energy, in Photon (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Photon",
+        "supports": "A photon's energy is h times its frequency (h nu), Planck's constant times the frequency."
+      },
+      {
+        "title": "Sunburn (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Sunburn",
+        "supports": "Sunburn is a radiation burn of the skin from overexposure to ultraviolet radiation."
+      },
+      {
+        "title": "Double-slit experiment (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Double-slit_experiment",
+        "supports": "Electrons sent one at a time build up an interference pattern as if each passed through both slits; each is detected at one place on the screen."
+      },
+      {
+        "title": "Elementary charge (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Elementary_charge",
+        "supports": "The electron's charge is the elementary charge, the same for every electron."
+      },
+      {
+        "title": "Mass–energy equivalence (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Mass%E2%80%93energy_equivalence",
+        "supports": "Einstein's formula E = m c squared: mass and energy are equivalent."
+      },
+      {
+        "title": "Proton (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Proton",
+        "supports": "The energy of the quarks and gluons in a proton accounts for almost 99% of its mass."
+      },
+      {
+        "title": "Quantum gravity (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Quantum_gravity",
+        "supports": "Quantum gravity seeks to unify gravity with quantum mechanics; approaches include M-theory and loop quantum gravity, none confirmed."
+      },
+      {
+        "title": "Cosmological constant problem (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Cosmological_constant_problem",
+        "supports": "Estimates of the vacuum's energy exceed the observed value by a vast factor, 'the largest discrepancy between theory and experiment in all of science'."
+      }
+    ],
+    "sources_retrieved": true
+  },
+  "scene": {
+    "title": "What is a particle, really?",
+    "subtitle": "You know light as a wave. Follow that wave into the field it ripples in, and particles turn out to be lumps in fields that fill all of space.",
+    "why": "Quantum field theory, the most precisely tested theory in physics, says every particle is a lump in a field. It starts with light.",
+    "opening": "What is a particle, really?",
+    "takeaway": "A particle is one whole lump of a field. Every electron is a lump of the same field, so all are identical. Gravity is the one force no one can yet fully describe this way.",
+    "mass": 1,
+    "distance": 1,
+    "controls": "none",
+    "accent": "orange",
+    "kind": "qft",
+    "show_reference": false,
+    "show_labels": true,
+    "line_width": 2,
+    "duration": 60,
+    "theme": "sand",
+    "questions": [
+      {
+        "q": "If an electron is a ripple, what decides where it lands?",
+        "a": "Chance: it is more likely to be caught where its ripple is strongest, which is how stripes build up from many single dots. Why it is caught at one spot at all is the measurement problem, still argued over."
+      },
+      {
+        "q": "What is a field made of?",
+        "a": "As far as anyone knows, nothing else: in today's physics fields are the basic ingredients, not a material spread through space. Light's field needs no medium to ripple in."
+      },
+      {
+        "q": "Is the vacuum's shimmer real, or just maths?",
+        "a": "Its effects are measured: the push between close mirrors, and the Lamb shift, a small shift in hydrogen's energy levels first measured in 1947. How much the shimmer's energy weighs is unsolved: simple estimates come out vastly larger than the dark energy measured in the expanding universe."
+      },
+      {
+        "q": "How many fields are there?",
+        "a": "One for each kind of elementary particle in the Standard Model, physics' list of the known ones: the quarks, the electron and its relatives, force carriers such as the photon, and the Higgs, whose field gives many particles their mass."
+      },
+      {
+        "q": "What about protons and neutrons?",
+        "a": "They aren't single lumps. Each is three quarks held together by gluons, lumps of further fields. Almost 99% of a proton's mass is the energy of the quarks and gluons moving inside it, so most of your own mass comes from that energy, not from the quarks' own masses."
+      },
+      {
+        "q": "What is antimatter?",
+        "a": "Most kinds of particle have an antimatter twin with the opposite charge: the positron is the electron's. A few, like the photon, are their own twin. In quantum field theory both twins are lumps of the same field."
+      },
+      {
+        "q": "Why doesn't gravity fit?",
+        "a": "At everyday energies gravity can be treated as a quantum field. But gravity is the shape of space and time itself, and at the tiniest scales and highest energies the maths gives nonsense. Approaches such as string theory and loop quantum gravity are being explored; none is confirmed."
+      },
+      {
+        "q": "How well tested is this?",
+        "a": "Very. Its predictions for the electron match measurements to better than one part in a billion, among the most precise tests in all of science."
+      }
+    ],
+    "beats": [
+      {
+        "title": "A wave of what?",
+        "body": "You know light as a wave, its colour set by the length of its waves. But light crosses empty space, where there is no material to do the waving. The answer is a field: light is a ripple in the electromagnetic field."
+      },
+      {
+        "title": "Something real",
+        "body": "Picture a field as a sheet, its height showing the field's value at each point. It's real: it carries energy, and the same field lets a magnet tug a paper clip. Nudge light's field in one place, and the change spreads out at light's speed."
+      },
+      {
+        "title": "Whole lumps",
+        "body": "Here quantum physics adds a twist: light's energy comes in whole lumps. For light of one colour: one lump, or two, or three, never two and a half. Each of those lumps is a photon."
+      },
+      {
+        "title": "Bigger lumps",
+        "body": "Bluer light, with shorter waves, comes in bigger lumps of energy. Your skin takes light one lump at a time, and only a big lump can harm its DNA. So ultraviolet gives you sunburn, and even bright red light never does."
+      },
+      {
+        "title": "One field, every electron",
+        "body": "Electrons are lumps too, in a field of their own: the electron field. Every electron anywhere is one lump of that same field. The field sets each lump's mass and charge, so every electron is the same."
+      },
+      {
+        "title": "Spread out, caught whole",
+        "body": "Until something catches it, an electron's lump spreads out like a ripple. Its ripple can pass through both slits in a wall at once. But a screen takes the whole lump at a single spot: one dot, never half."
+      },
+      {
+        "title": "Never still",
+        "body": "Even with no lumps at all, a field never lies perfectly flat. Quantum rules won't let it be exactly flat and exactly still at once. So empty space, the vacuum, always shimmers a little."
+      },
+      {
+        "title": "Measured",
+        "body": "That shimmer is real: you can measure its effects. Between two mirrors held very close, the longest ripples can't fit. So the busier shimmer outside pushes the mirrors together."
+      },
+      {
+        "title": "Energy into matter",
+        "body": "Give a field enough energy, and a new lump can appear: a new particle. Particle colliders do just this, turning the energy of a crash into particles. Mass is a form of energy, so the crash must pay for the new particles' mass."
+      },
+      {
+        "title": "Fields that touch",
+        "body": "Fields also hand energy to each other. Watch an electron meet its opposite-charge twin, the positron. The two lumps vanish, and their energy becomes two photons."
+      },
+      {
+        "title": "The missing piece",
+        "body": "The Standard Model lists such fields; their lumps make all you see and touch. Only gravity doesn't fully fit yet: it is the bending of space and time. Giving space and time quantum rules is one of physics' great open questions."
+      }
+    ]
+  },
+  "checks": [
+    {
+      "name": "Ripples of a massless field, like light, travel at exactly the speed of light",
+      "pass": true
+    },
+    {
+      "name": "Lumps of a field with mass travel slower than light, nearing it at high energy",
+      "pass": true
+    },
+    {
+      "name": "A field's energy comes in equal steps, one particle each",
+      "pass": true
+    },
+    {
+      "name": "Even with no particles, a field keeps half a step of energy: the vacuum is never still",
+      "pass": true
+    },
+    {
+      "name": "An electron's rest energy is 0.511 MeV",
+      "pass": true
+    },
+    {
+      "name": "An electron and a positron at rest most often turn into two photons of 0.511 MeV each, flying apart",
+      "pass": true
+    },
+    {
+      "name": "Mirrors 1 micrometre apart feel a Casimir pressure of about 1.3 thousandths of a pascal, 16 times more at half the gap",
+      "pass": true
+    },
+    {
+      "name": "In the pictures, light's lumps never stop and always move faster than any electron lump",
+      "pass": true
+    },
+    {
+      "name": "Every lump of one field and one colour is one quantum, drawn the same size",
+      "pass": true
+    },
+    {
+      "name": "A photon's energy grows as its wavelength shrinks: red light about 1.8 eV, blue 2.8 eV, ultraviolet at 300 nm 4.1 eV",
+      "pass": true
+    },
+    {
+      "name": "Drawn photon lumps grow in proportion to energy and their waves shorten with wavelength",
+      "pass": true
+    },
+    {
+      "name": "Subtitles read at most 14.0 characters per second (limit 15)",
+      "pass": true
+    },
+    {
+      "name": "Each chapter has at most 3 subtitle sentences (most: 3)",
+      "pass": true
+    },
+    {
+      "name": "Each subtitle stays up at least 2.8 s (minimum 2.5)",
+      "pass": true
+    },
+    {
+      "name": "Every subtitle is at most 80 characters (longest: 80)",
+      "pass": true
+    },
+    {
+      "name": "Zero-mass control removes the modeled effect",
+      "pass": true
+    },
+    {
+      "name": "Mass control updates the rendered model",
+      "pass": true
+    },
+    {
+      "name": "No-mass step shows zero and restores the chosen mass afterward",
+      "pass": true
+    },
+    {
+      "name": "Seeking reproduces identical canvas pixels",
+      "pass": true
+    },
+    {
+      "name": "At most 12 words of labels on the stage at once (most: 9)",
+      "pass": true
+    },
+    {
+      "name": "Every stage label is at most 5 words (longest: 5)",
+      "pass": true
+    },
+    {
+      "name": "Mobile page fits viewport",
+      "pass": true
+    },
+    {
+      "name": "The end card hint is plain text",
+      "pass": true
+    },
+    {
+      "name": "Labels stay inside the picture and clear of each other at every stage size (10 sizes, 8890 moments)",
+      "pass": true
+    },
+    {
+      "name": "Renderer has no JavaScript errors",
+      "pass": true
+    }
+  ],
+  "provider": "reviewed-agents",
+  "provenance": {
+    "sources_retrieved": true,
+    "retrieved_by": "coordinator",
+    "intro_note": "Made in a coding session at the owner’s request: the quantum field theory draft rethought around the owner’s learning tree. It starts from what the owner knows (light as a wave whose colour is set by its wavelength) and fills the gaps the tree marks: what a field physically is, how a photon’s energy follows its colour, why every electron is the same, a single electron through two slits, and mass as energy; it ends on where this leads, the Standard Model and gravity as the open question. An AI coding agent built the picture, a field drawn in flat line art as a sheet of fine lines, and wrote the guide from sources retrieved in that session. AI reviewers checked it in three rounds: the first-time-reader test passed (9) in round 2, and the accuracy review (9), the visual review (8) and the blind-viewer test (8) passed in round 3. Two small drawing refinements from the last visual review (the photons growing as the pair fades, and the link between the two fields drawn in front) were made after it."
+  },
+  "revisions": [
+    {
+      "number": 1,
+      "checks": [],
+      "accepted": false,
+      "frames": [
+        "published/20261129T062025-qft/revision-1-0.png",
+        "published/20261129T062025-qft/revision-1-1.png"
+      ],
+      "physics_review": {
+        "pass": false,
+        "score": 7.5,
+        "summary": "The physics is mostly sound and honestly hedged. Every physics.js number checks out: electron rest energy 0.51100 MeV, Casimir pressure 1.300 mPa at 1 micrometre and 16 times at half the gap, photon energies 1.77, 2.76 and 4.13 eV, and the drawn speeds keep light fastest everywhere, including the chapter 6 ripple at about 0.18 against 0.40. The disclosure handles the lump, vacuum, measurement and gravity caveats well. One error blocks publishing: the guide defines a particle as the 'smallest lump' a field can carry. Its own chapter 4 contradicts this (a UV lump is 2.3 red lumps, and light has no smallest lump at all), and so does any moving electron. There are also smaller overstatements about gravity, the Casimir picture and the Q&A.",
+        "changes": [
+          "Ch3 sentence 2, say the whole-lump rule holds for one colour. Replace with: 'For light of one colour: one lump, or two, or three, never two and a half.' (74 chars)",
+          "Ch5 sentence 2, drop 'smallest': a fast electron is one lump but carries more energy than one at rest. Replace with: 'Every electron anywhere is one lump of that same field.' Optionally make sentence 3 give the real reason: 'The field sets each lump's mass and charge, so every electron is the same.' (74)",
+          "Takeaway: 'A particle is one whole lump of a field. Every electron is a lump of the same field, so all are identical. Gravity is the one field no one can yet fully describe this way.'",
+          "Ch11 sentence 1 overstates the case: gravity works as a quantum field at low energies. Replace with: 'Only one force doesn't yet fully fit this picture: gravity.' Sentence 3: 'Giving space and time quantum rules is one of physics' great open questions.' (76)",
+          "Ch11 label 'gravity: still missing' suggests gravity has no field. Use 'gravity: no full quantum theory' (5 words). Consider retitling the chapter from 'One field missing' to 'The missing piece'.",
+          "Ch4 sentence 3 skips the key step: a single lump has to be big enough to do the damage, and brightness only adds more lumps. Replace with: 'That's why ultraviolet burns: one lump can break a molecule in your skin.' (73) Optionally, sentence 2 can state E = h f in plain words: 'The shorter the waves, the bigger the lump: half the length, twice the energy.' (78)",
+          "Disclosure, after the chapter 4 sentence, add: 'In real light a brighter beam has more lumps, not bigger ones; a lump's energy is set by its colour alone. Ultraviolet is invisible and is drawn violet.' The picture shows energy as wave height, and a viewer who knows light as a wave may read taller as brighter.",
+          "Ch1 sentence 2, since the guide then puts a field there: 'But light crosses empty space, where there is no material to do the waving.' (75)",
+          "Ch2 sentence 3: a massive field's disturbance mostly lags behind light (the reason electrons move slower). Replace with: 'Nudge light's field in one place, and the change spreads out at light's speed.' (78)",
+          "Ch8 picture: the line between the mirrors is almost flat, which says the gap has nearly no shimmer, and the disclosure itself says that is false. Draw the ripples inside at about the height of the short ripples outside, including the longest one that fits (half a wave across the gap), so the visible difference is the long swells outside that have no match inside.",
+          "Disclosure, chapter 6: the drawn ripple goes up and down, but a probability can't be negative. Replace 'draws how strongly the electron could be found at each place' with 'draws the electron's ripple, whose size at each place sets how likely it is to be found there'.",
+          "Disclosure, Casimir: replace 'flat parallel plates were first measured precisely in 2002' with 'flat parallel plates were measured, to about 15%, in 2002'. Add: 'The same pull can also be worked out from forces between the charges in the two mirrors; both pictures give the same answer.' Using the Casimir effect as proof of the vacuum's shimmer is the standard reading, but it is not the only one.",
+          "Disclosure, chapter 9: add 'a new electron is always made together with a positron, so the total charge stays the same.'",
+          "Q&A antimatter: 'Most kinds of particle have an antimatter twin with the opposite charge: the positron is the electron's. A few, like the photon, are their own twin. In quantum field theory both twins are lumps of the same field.'",
+          "Q&A protons: replace 'so most of your own mass is energy' with 'so most of your own mass comes from that energy, not from the quarks' own masses.'",
+          "Q&A gravity: start the answer with 'At everyday energies gravity can be treated as a quantum field.' Then say 'but at the tiniest scales and highest energies the maths gives nonsense.'",
+          "Aria: replace 'shorter and taller the bluer it is' with 'the shorter its waves, the taller the lump'."
+        ],
+        "blocking_issues": [
+          "'Smallest lump' as the definition of a particle is wrong and contradicts the guide itself. Light has no smallest lump: chapter 4 shows the UV lump 2.3 times the red one, and radio photons are smaller still. A moving electron is one lump with more energy than one at rest. Fix ch3 sentence 2, ch5 sentence 2 and the takeaway with the wording in changes, so a lump means one whole quantum of a field (for light, of one colour), and electrons are identical because they are lumps of the same field."
+        ]
+      },
+      "visual_review": {
+        "pass": false,
+        "score": 7,
+        "summary": "The guide is calm and handsome: the fine-line sheets are consistent from chapter to chapter, most pictures match their subtitles at the captured moment, and labels are legible pills that sit clear of each other on desktop and phone. Two of the new pictures need one more polish pass. In chapter 4 the colour tints leave hard-edged wedges and a mauve blend, and the lumps reshuffle as they wrap. In chapter 6 the 'caught' label sits on the screen line and the screen has a kink. Smaller placement and story issues remain in chapters 2, 3, 9 and 10.",
+        "changes": [
+          "Chapter 4 (frames 7-8): each tint is re-stroked over |u-uc|<.4, much wider than the lump. This leaves hard-edged pale wedges at the ends of the band (frame 7 near x=410 and x=1000-1060; frame 8 near x=170-200), and a mauve blend between the blue and red lumps that reads like violet light before ultraviolet arrives. Fade each tint's alpha with a Gaussian in u that matches the lump (about exp(-((u-uc)/.18)^2)) and cut it off by about ±.3.",
+          "Chapter 4: the three lumps wrap one at a time, so their order scrambles (frame 8 reads red, ultraviolet, blue). Keep a fixed left-to-right order of red, blue, ultraviolet, so the eye reads shorter waves and taller lumps in one sweep. Either drift the trio slowly as one group without wrapping, or wrap it as a group.",
+          "Chapter 6 (frame 12): the pill 'caught whole, at one spot' covers the screen line just above the dot. Move it beside the dot on the open side beyond the screen (for example left-aligned at dot x+24, dot y), clamped on narrow stages.",
+          "Chapter 6 (frames 11-12): the screen polyline has only 10 segments, so with the z^1.25 projection it shows a visible kink at its far end (around x=843-865, y=115-135). Draw it with 30 or more segments.",
+          "Chapter 6 (frame 11): the incoming ripple ends in a vertical cliff along the wall, so the sheet looks folded or torn there. Taper the wave to zero over the last ~.04 in u before the wall, except at the slit openings.",
+          "Chapter 6: the dark broken line can read as cracks in the sheet. During the first line, replace the top-centre 'spreading out' (the motion already shows that) with 'wall with two slits', placed just above the wall's far end.",
+          "Chapter 2 (frame 4): 'spreading at light speed' floats at top centre, about 200 px from the ring, which starts left of centre. Move the nudge point to u=0 so the label sits over the ring and the ring has room to spread both ways. At this size the ring also reads a little like a crater; a slightly wider ring profile (d/.12 instead of d/.09) would read more as a ripple.",
+          "Chapter 3 (frame 5): '1 lump' sits over flat sheet at the centre while the only lump is at the far left. Anchor the count above the newest lump, or show it as a fixed counter beside the 'light's field' label.",
+          "Chapter 9 (frame 18): 'E = mc²' floats in the top-right corner above light's field, attached to nothing, and repeats the subtitle. Place it just above the crash glow on the electron field, where energy becomes lumps, or drop it.",
+          "Chapter 10 (frame 20): on the last line two electron-field lumps fade in right after the electron and positron vanished. That reads as the pair coming back, and nothing looks 'bound together'. Bring the resting lumps in away from the meeting point, only after the photons have left. Then show a pair held close (for example two lumps slowly circling one point), or drop 'bound together' from the line.",
+          "Chapter 5 (frames 9-10): the three 'identical' electrons sit at different depths, so perspective draws them at different widths and heights. Put them at nearly the same depth (z of about .55-.7), so they look the same, which is the chapter's point.",
+          "Chapter 11 (frames 21-22): [3,5] dashes on 1 px rows read as a stipple of dots. Longer dashes (about [6,5]) in slightly darker ink would read clearly as a dashed sheet that is not yet drawn. Keep this sheet still (drop its jitter) so the dashes do not crawl.",
+          "Chapters 10-11 (frame 22, mobile.png): a photon lump leaving the light field at the right makes the sheet's front-right corner bulge raggedly. Fade passing lumps out a little earlier (for example from |u|>.85)."
+        ],
+        "blocking_issues": [
+          "Chapter 4 (red, blue and ultraviolet lumps): the tints leave hard-edged coloured wedges and a mauve blend between blue and red that can be mistaken for violet light, and the lumps reshuffle as they wrap (red, ultraviolet, blue in frame 8). Both blur the side-by-side comparison that is the chapter's point.",
+          "Chapter 6 (caught at one dot): the label 'caught whole, at one spot' collides with the screen line right above the dot, and the screen line has a visible kink at its far end, so the key 'one dot' moment looks cluttered."
+        ]
+      },
+      "learner_review": {
+        "pass": false,
+        "score": 7,
+        "summary": "It reads as a real story with a point, from 'a wave of what?' to gravity left open. The pictures are calm, and every line is short and easy to say aloud, so I could follow nearly every step. In my own words: a field is something real with a value at every point of space; it carries energy and pushes on things, and light is a ripple in one. Ultraviolet burns because its shorter waves come in bigger lumps of energy. A particle is the smallest whole lump a field can carry: it spreads out like a ripple but is caught whole at one spot. Every electron is identical because each is a lump of the same single field. Gravity is the open question because it is the shape of space and time, which no one knows how to give quantum rules. What the guide did not let me answer: why one big lump burns when lots of small red ones never do, what a field's 'value' is in terms I can feel, and why gravity, being space itself, doesn't fit. The Standard Model is also never named in the narration.",
+        "changes": [
+          "Chapter 4 (fixes the blocking issue): replace the three lines with: 'Bluer light, with shorter waves, comes in bigger lumps of energy.' / 'Your skin takes light one lump at a time, and only a big lump can harm its DNA.' / 'So ultraviolet gives you sunburn, and even bright red light never does.'",
+          "Chapter 2, line 2: replace 'A field is no bookkeeping trick: it carries energy, and it pushes on things.' with 'It's real: it carries energy, and it's how a magnet tugs a paper clip.' 'Bookkeeping trick' is an insider phrase that a beginner trips on, and a felt example fills the 'what is a field, physically' gap better than 'pushes on things'.",
+          "Chapter 5, line 3: replace 'So every electron has exactly the same mass and exactly the same charge.' with 'Mass and charge belong to the field, so every electron has exactly the same.' This says why being lumps of one field makes them identical. It also avoids a clash with chapter 4, where lumps of one field came in different sizes.",
+          "Chapter 6, line 1: replace 'Between detections, an electron's lump spreads out across its field.' with 'Until something catches it, an electron's lump spreads out like a ripple.' 'Between detections' sounds technical, and nothing has been detected yet when it is said.",
+          "Chapter 8, line 2: replace 'Between two mirrors held very close, fewer ripples fit than outside.' with 'Between two mirrors held very close, the longest ripples can't fit.' This says why there are fewer ripples, and it matches the disclosure's note that only the longest are missing.",
+          "Chapter 9, line 3: replace 'It works because mass is a form of energy: E equals m c squared.' with 'Mass is a form of energy, so a crash must pay at least the new particle's mass.' This ties 'enough energy' to a number the learner can picture, and it avoids reading 'm c squared' aloud with c never defined. Keep the 'E = mc²' label on the picture.",
+          "Chapter 10, line 2: replace 'An electron and its antimatter twin can meet and become two photons.' with 'An electron and its opposite-charge twin, a positron, can become two photons.' This defines 'antimatter twin', and it says 'positron' aloud, a word otherwise seen only as a label.",
+          "Chapter 10, line 3: replace 'Everything around you is lumps of a few fields like these, bound together.' with 'The Standard Model lists such fields; their lumps make everything around you.' This names the bigger picture inside the story rather than only in the Q&A, and it sets up chapter 11's 'only one force'.",
+          "Chapter 11, line 2: replace 'Gravity is the shape of space and time themselves.' with 'Other fields ripple across space; gravity is the bending of space and time.' This gives the why: gravity is the stage itself, not something on it.",
+          "Minor: the chapter 6 label 'spreading out' repeats the subtitle word for word; consider dropping it so the picture carries that moment."
+        ],
+        "blocking_issues": [
+          "Chapter 4's 'That's why ultraviolet light gives you sunburn, and red light never does' doesn't follow from the line before it. A beginner will think a bright red lamp delivers more energy in total. The guide never says that skin takes light one lump at a time, or that only a single lump big enough can damage it. That step is what answers 'why does UV burn when red doesn't', and it has to be in the narration."
+        ]
+      },
+      "blind_review": {
+        "pass": false,
+        "score": 6,
+        "summary": "Six of eleven stills carry their idea on their own: 1 (a ripple in light's field), 3 (equal lumps, one photon each), 5 (identical electrons), 7 (the shimmering vacuum), 8 (the Casimir plates) and 11 (gravity's dashed sheet). Chapters 2, 4, 6 and 9 come across only partly: 2 loses the 'value at every point' half, 4 puts its lumps out of order, 6 shows no spreading wave, and 9 shows no photons or source of the energy. Chapter 10 fails: its still shows only two lumps on each sheet, with nothing that says the fields touch or that a pair turned into light.",
+        "changes": [
+          "Ch10: capture the moment the electron and positron lumps fade at one spot on the lower sheet while two photon lumps rise directly above it on the upper sheet, with a faint vertical link or glow joining the two spots and a short label such as 'pair becomes two photons'; make the positron look different from the electron (tint or an upside-down lump).",
+          "Ch6: show the spreading half in the still. Leave the electron's ripple (or its faint fringe pattern) visible past both slits when the dot lands, label the sheet 'electron field', and draw the wall thicker so the two gaps read as slits.",
+          "Ch4: order the lumps red, blue, ultraviolet from left to right, as the intent says, so 'shorter waves, taller lump' reads as a steady trend. Add one short label such as 'shorter waves, bigger lump' so a beginner does not take height to mean brightness.",
+          "Ch9: show the photon lumps racing out on the upper sheet in the captured frame (or capture before they leave). Make the two incoming lumps' paths distinct from the new lumps' outgoing paths so the viewer can see what is new. Move 'E = mc²' next to the flash instead of the far corner.",
+          "Ch2: label the sheet (its grey colour matches no named field) and consider a still that still shows the gentle rolling of the whole sheet next to the ring, so 'a value at every point' comes through as well as the spreading ring.",
+          "Ch5: put the three electron lumps at the same depth, side by side, so perspective does not make them look like different sizes; 'every electron is the same' then reads at a glance, as the photons do in ch3.",
+          "Ch8: add a small label such as 'light's field, side on' so the single line is linked to the sheets in the other chapters; the plates could be labelled 'mirrors'."
+        ],
+        "blocking_issues": [
+          "Ch10's still does not carry its idea at all: no annihilation, no link between the sheets, no photons rising above the meeting point. A blind viewer sees only scattered lumps on two fields.",
+          "Ch6's still shows a flat field and a single dot on a screen, which reads as an ordinary particle hit. The 'spread out through both slits' half, the core of the chapter, is missing."
+        ]
+      }
+    },
+    {
+      "number": 2,
+      "checks": [],
+      "accepted": false,
+      "frames": [
+        "published/20261129T062025-qft/revision-2-0.png",
+        "published/20261129T062025-qft/revision-2-1.png"
+      ],
+      "physics_review": {
+        "pass": false,
+        "score": 8,
+        "summary": "Round 1's blocking issue is fixed: 'smallest lump' is gone, chapter 3 says 'of one colour', chapter 5 and the takeaway put identity in the shared field, and the chapter 4 sunburn chain, the gravity hedges, the Q&A and the disclosure additions are all accurate. The physics.js numbers are unchanged and correct, and the new screen bands in chapter 6 match the drawn ripple's wavelength with the central bright stripe where the dot lands. Two new factual errors need fixing: chapter 11 now calls gravity 'space itself, bending', and the disclosure sentence I suggested last round says a new electron is 'always' made with a positron, which beta decay contradicts.",
+        "changes": [
+          "Ch11 sentence 2: gravity is the bending of space and time, not space alone. Everyday falling comes mostly from time's warping, which links to the time dilation the owner already knows, and the next line itself says 'space and time'. Replace with: 'Only gravity doesn't fully fit yet: it is the bending of space and time.' (72)",
+          "Disclosure, chapter 9: replace 'so a new electron is always made together with a positron' with 'so in a crash like this a new electron comes with a positron'. Beta decay makes an electron without a positron: the neutron that becomes a proton balances the charge.",
+          "Ch11 sentence 1: 'these fields' sounds like only the two drawn, and 'everything around you' takes in dark matter, which passes through you but is not in the Standard Model. Replace with: 'The Standard Model lists such fields; their lumps make all you see and touch.' (77)",
+          "Aria, chapter 8: replace 'with only a gentle ripple between them' with 'with the short ripples still between them but no long swells'.",
+          "Aria, chapter 10: delete '; a few lumps rest and pass in both fields'. That now happens only in the last chapter, which the aria already describes.",
+          "Optional, ch2 sentence 2: make it clear that the magnet's field is light's field. 'It's real: it carries energy, and the same field lets a magnet tug a paper clip.' (80) Also switch the 'a field' label to 'light's field' once the nudge starts, to match the subtitle.",
+          "Optional, ch8 picture: the ripples between the mirrors still look about half as tall as the short ripples outside (frame 16). Raising their height about 1.4 times would match the disclosure's 'shorter ones shimmer about as much as outside'."
+        ],
+        "blocking_issues": [
+          "Ch11 says gravity 'is space itself, bending'. It is the bending of space and time; use the replacement above.",
+          "The disclosure says a new electron 'is always made together with a positron', which beta decay contradicts. Limit it to crashes like the one shown, with the wording above."
+        ]
+      },
+      "visual_review": {
+        "pass": false,
+        "score": 7,
+        "summary": "Most round-1 fixes landed: chapter 2's ring is centred and reads as a spreading ripple, the chapter 4 tints now fade with no wedges or mauve blend, chapter 5's electrons look identical, chapter 6's screen is smooth with its label clear of it, chapter 9's E = mc² sits on the crash, and chapters 10 and 11 now match their lines with a clearer dashed gravity sheet. The new group motion in chapter 4 creates a worse problem than the one it fixed: the trio is rarely all in view. The captured first line ('Bluer light...') shows only the red lump, and ultraviolet appears about 2 s after the line that names it. Smaller issues remain in chapters 2, 3 and 6.",
+        "changes": [
+          "Chapter 4: with spacing .6, speed .4 and wrap length 3.04, the trio is all in view only about 1.4 s per chapter, just before T92. On line 1, blue is visible from about 0.8 to 5.2 s and red from about 2.3 to 6.7 s, so frame 7 shows red alone under 'Bluer light, with shorter waves, comes in bigger lumps'. On line 3, the group is off-sheet until it wraps at about 14.4 s, so ultraviolet is named about 2 s before it appears. Fix: tighten the spacing to about .45, then set the phase from the line timings so the group is centred (gc=0) at the middle of line 1 (red and blue only) and again at the middle of line 3 (wrap length about .4×(mid3−mid1), or half that). Let ultraviolet fade in as it enters at the start of line 3, and do the wrap during line 2.",
+          "Chapter 3 (frame 5): clamp(q[0], w*.4, w*.78) still holds '1 lump' about 200 px right of the lump (label x≈495, lump x≈295). At y≈152 the label cannot meet 'light's field' (y≈64), so lower the clamp to about w*.2 so the count sits over the newest lump.",
+          "Chapter 6 (frame 12): the 'could have landed' bands are 9 px wide at alpha up to .9, in the same orange as the dot's glow. Much of the screen glows, which competes with 'one dot, never half'. Draw them at the screen's 6 px width in a paler, dimmer tone (alpha at most about .35), and dim them by about 70% as the dot lands so the dot is the only bright thing.",
+          "Chapter 2: the sheet is plain brown and labelled 'a field', but line 3 now says 'Nudge light's field'. At line 3, cross-fade the ink to light's blue and the label to 'light's field', to match chapters 1 and 3.",
+          "Chapter 11 (optional): line 2 says gravity 'is space itself, bending', but the dashed sheet is perfectly flat. A shallow static dip in the dashed sheet would give that line a picture and keep it still.",
+          "Chapter 10 (optional): the positron's teal tint could suggest a second field. Add 'tinted only to tell it apart' to the disclosure's positron sentence."
+        ],
+        "blocking_issues": [
+          "Chapter 4: travelling and wrapping as one group, the red, blue and ultraviolet lumps are all on the sheet only about 1.4 s before the chapter ends. On line 1 only the red lump is visible under 'Bluer light, with shorter waves, comes in bigger lumps of energy' (frame 7). On line 3, ultraviolet is named about 2 s before it enters. Retime and tighten the group so each line's lumps are in view while it is spoken."
+        ]
+      },
+      "learner_review": {
+        "pass": true,
+        "score": 9,
+        "summary": "Every round-1 finding is fixed and nothing new blocks: the sunburn step now follows (skin takes light one lump at a time, so only a big UV lump harms DNA), the magnet and paper clip make a field feel real, chapter 5 says why electrons match, chapter 8 says why fewer ripples fit, the Standard Model is named, and gravity is 'space itself, bending', with every line at 80 characters or less and the c12 frames calm and in step with the text. In my own words: a field is something real with a value at every point that carries energy and pushes on things; ultraviolet burns because its shorter waves come in bigger lumps and the skin takes them one at a time; a particle is one whole lump of a field, spread out like a ripple until caught whole; every electron is identical because the one field sets each lump's mass and charge; and gravity is open because it is the bending of space and time itself, and no one yet knows how to give that quantum rules. What remains is optional polish.",
+        "changes": [
+          "Chapter 11, line 1 (optional, small accuracy point): 'The Standard Model lists these fields' sounds like it lists only the two sheets on screen. Suggest 'The Standard Model lists such fields; their lumps make everything around you.' (77 characters)",
+          "Chapter 2, line 2 (optional): nothing says the magnet's field is light's own field, so a beginner may miss that link. Suggest 'It's real: light's field carries energy, and lets a magnet tug a paper clip.' (76 characters)",
+          "Chapter 9, line 3 (optional): 'the new mass' is a little abstract when read aloud. Suggest 'Mass is a form of energy, so the crash must pay for the new particles' mass.' (76 characters)"
+        ],
+        "blocking_issues": []
+      },
+      "blind_review": {
+        "pass": false,
+        "score": 7,
+        "summary": "Eight of the eleven stills carry their idea on their own: light as a ripple, the spreading ring, equal photon lumps, bluer light in bigger lumps, identical electrons, the shimmering vacuum, the Casimir plates and the missing gravity field. Three only partly do. Chapter 6's still shows a flat electron field, a wall with gaps and one dot, which can read as a plain particle going through one gap. Chapters 9 and 10 do not clearly show which lumps met and which were born, or how the electron sheet passes its energy to light's sheet.",
+        "changes": [
+          "Chapter 6: when the dot lands, leave a fading trace of the ripple on the electron field: arcs fanning out from both slits and overlapping between the wall and the screen. The still should show that the ripple went through both gaps before being caught at one spot.",
+          "Chapter 10: keep the electron and positron lumps, in their different tints, faintly visible as they fade into the glow, or start the photon trails directly above the glow with a faint vertical link between the two sheets. Right now the lower sheet is empty and the photons sit at the far edges with no visible tie to it.",
+          "Chapter 9: make the incoming pair look different from the new lumps (fade their trails, or put direction marks on the dotted paths), and draw dotted paths from the flash to the two lumps on light's field so the photons clearly come from the same event. Place 'E = mc²' beside the glow, not between lumps.",
+          "Chapter 4: change the bottom label to 'shorter waves, more energy' so beginners don't read lump height as brightness, which is what wave height means in the everyday wave picture.",
+          "Chapter 3: keep the third lump clear of the sheet's right edge in the captured frame. Pressed against the edge, it looks lower and clipped, which weakens 'all exactly the same size'."
+        ],
+        "blocking_issues": [
+          "Chapter 6 ('Spread out, caught whole'): the still shows no spread at all. The field is flat and nothing shows that both slits were involved, so the headline idea is missing and the picture can support the classical one-particle-through-one-gap reading."
+        ]
+      }
+    },
+    {
+      "number": 3,
+      "scene": {
+        "title": "What is a particle, really?",
+        "subtitle": "You know light as a wave. Follow that wave into the field it ripples in, and particles turn out to be lumps in fields that fill all of space.",
+        "why": "Quantum field theory, the most precisely tested theory in physics, says every particle is a lump in a field. It starts with light.",
+        "opening": "What is a particle, really?",
+        "takeaway": "A particle is one whole lump of a field. Every electron is a lump of the same field, so all are identical. Gravity is the one force no one can yet fully describe this way.",
+        "mass": 1,
+        "distance": 1,
+        "controls": "none",
+        "accent": "orange",
+        "kind": "qft",
+        "show_reference": false,
+        "show_labels": true,
+        "line_width": 2,
+        "duration": 60,
+        "questions": [
+          {
+            "q": "If an electron is a ripple, what decides where it lands?",
+            "a": "Chance: it is more likely to be caught where its ripple is strongest, which is how stripes build up from many single dots. Why it is caught at one spot at all is the measurement problem, still argued over."
+          },
+          {
+            "q": "What is a field made of?",
+            "a": "As far as anyone knows, nothing else: in today's physics fields are the basic ingredients, not a material spread through space. Light's field needs no medium to ripple in."
+          },
+          {
+            "q": "Is the vacuum's shimmer real, or just maths?",
+            "a": "Its effects are measured: the push between close mirrors, and the Lamb shift, a small shift in hydrogen's energy levels first measured in 1947. How much the shimmer's energy weighs is unsolved: simple estimates come out vastly larger than the dark energy measured in the expanding universe."
+          },
+          {
+            "q": "How many fields are there?",
+            "a": "One for each kind of elementary particle in the Standard Model, physics' list of the known ones: the quarks, the electron and its relatives, force carriers such as the photon, and the Higgs, whose field gives many particles their mass."
+          },
+          {
+            "q": "What about protons and neutrons?",
+            "a": "They aren't single lumps. Each is three quarks held together by gluons, lumps of further fields. Almost 99% of a proton's mass is the energy of the quarks and gluons moving inside it, so most of your own mass comes from that energy, not from the quarks' own masses."
+          },
+          {
+            "q": "What is antimatter?",
+            "a": "Most kinds of particle have an antimatter twin with the opposite charge: the positron is the electron's. A few, like the photon, are their own twin. In quantum field theory both twins are lumps of the same field."
+          },
+          {
+            "q": "Why doesn't gravity fit?",
+            "a": "At everyday energies gravity can be treated as a quantum field. But gravity is the shape of space and time itself, and at the tiniest scales and highest energies the maths gives nonsense. Approaches such as string theory and loop quantum gravity are being explored; none is confirmed."
+          },
+          {
+            "q": "How well tested is this?",
+            "a": "Very. Its predictions for the electron match measurements to better than one part in a billion, among the most precise tests in all of science."
+          }
+        ],
+        "beats": [
+          {
+            "title": "A wave of what?",
+            "body": "You know light as a wave, its colour set by the length of its waves. But light crosses empty space, where there is no material to do the waving. The answer is a field: light is a ripple in the electromagnetic field."
+          },
+          {
+            "title": "Something real",
+            "body": "Picture a field as a sheet, its height showing the field's value at each point. It's real: it carries energy, and the same field lets a magnet tug a paper clip. Nudge light's field in one place, and the change spreads out at light's speed."
+          },
+          {
+            "title": "Whole lumps",
+            "body": "Here quantum physics adds a twist: light's energy comes in whole lumps. For light of one colour: one lump, or two, or three, never two and a half. Each of those lumps is a photon."
+          },
+          {
+            "title": "Bigger lumps",
+            "body": "Bluer light, with shorter waves, comes in bigger lumps of energy. Your skin takes light one lump at a time, and only a big lump can harm its DNA. So ultraviolet gives you sunburn, and even bright red light never does."
+          },
+          {
+            "title": "One field, every electron",
+            "body": "Electrons are lumps too, in a field of their own: the electron field. Every electron anywhere is one lump of that same field. The field sets each lump's mass and charge, so every electron is the same."
+          },
+          {
+            "title": "Spread out, caught whole",
+            "body": "Until something catches it, an electron's lump spreads out like a ripple. Its ripple can pass through both slits in a wall at once. But a screen takes the whole lump at a single spot: one dot, never half."
+          },
+          {
+            "title": "Never still",
+            "body": "Even with no lumps at all, a field never lies perfectly flat. Quantum rules won't let it be exactly flat and exactly still at once. So empty space, the vacuum, always shimmers a little."
+          },
+          {
+            "title": "Measured",
+            "body": "That shimmer is real: you can measure its effects. Between two mirrors held very close, the longest ripples can't fit. So the busier shimmer outside pushes the mirrors together."
+          },
+          {
+            "title": "Energy into matter",
+            "body": "Give a field enough energy, and a new lump can appear: a new particle. Particle colliders do just this, turning the energy of a crash into particles. Mass is a form of energy, so the crash must pay for the new particles' mass."
+          },
+          {
+            "title": "Fields that touch",
+            "body": "Fields also hand energy to each other. Watch an electron meet its opposite-charge twin, the positron. The two lumps vanish, and their energy becomes two photons."
+          },
+          {
+            "title": "The missing piece",
+            "body": "The Standard Model lists such fields; their lumps make all you see and touch. Only gravity doesn't fully fit yet: it is the bending of space and time. Giving space and time quantum rules is one of physics' great open questions."
+          }
+        ]
+      },
+      "checks": [
+        {
+          "name": "Ripples of a massless field, like light, travel at exactly the speed of light",
+          "pass": true
+        },
+        {
+          "name": "Lumps of a field with mass travel slower than light, nearing it at high energy",
+          "pass": true
+        },
+        {
+          "name": "A field's energy comes in equal steps, one particle each",
+          "pass": true
+        },
+        {
+          "name": "Even with no particles, a field keeps half a step of energy: the vacuum is never still",
+          "pass": true
+        },
+        {
+          "name": "An electron's rest energy is 0.511 MeV",
+          "pass": true
+        },
+        {
+          "name": "An electron and a positron at rest most often turn into two photons of 0.511 MeV each, flying apart",
+          "pass": true
+        },
+        {
+          "name": "Mirrors 1 micrometre apart feel a Casimir pressure of about 1.3 thousandths of a pascal, 16 times more at half the gap",
+          "pass": true
+        },
+        {
+          "name": "In the pictures, light's lumps never stop and always move faster than any electron lump",
+          "pass": true
+        },
+        {
+          "name": "Every lump of one field and one colour is one quantum, drawn the same size",
+          "pass": true
+        },
+        {
+          "name": "A photon's energy grows as its wavelength shrinks: red light about 1.8 eV, blue 2.8 eV, ultraviolet at 300 nm 4.1 eV",
+          "pass": true
+        },
+        {
+          "name": "Drawn photon lumps grow in proportion to energy and their waves shorten with wavelength",
+          "pass": true
+        },
+        {
+          "name": "Subtitles read at most 14.0 characters per second (limit 15)",
+          "pass": true
+        },
+        {
+          "name": "Each chapter has at most 3 subtitle sentences (most: 3)",
+          "pass": true
+        },
+        {
+          "name": "Each subtitle stays up at least 2.8 s (minimum 2.5)",
+          "pass": true
+        },
+        {
+          "name": "Every subtitle is at most 80 characters (longest: 80)",
+          "pass": true
+        },
+        {
+          "name": "Zero-mass control removes the modeled effect",
+          "pass": true
+        },
+        {
+          "name": "Mass control updates the rendered model",
+          "pass": true
+        },
+        {
+          "name": "No-mass step shows zero and restores the chosen mass afterward",
+          "pass": true
+        },
+        {
+          "name": "Seeking reproduces identical canvas pixels",
+          "pass": true
+        },
+        {
+          "name": "At most 12 words of labels on the stage at once (most: 9)",
+          "pass": true
+        },
+        {
+          "name": "Every stage label is at most 5 words (longest: 5)",
+          "pass": true
+        },
+        {
+          "name": "Mobile page fits viewport",
+          "pass": true
+        },
+        {
+          "name": "The end card hint is plain text",
+          "pass": true
+        },
+        {
+          "name": "Labels stay inside the picture and clear of each other at every stage size (10 sizes, 8890 moments)",
+          "pass": true
+        },
+        {
+          "name": "Renderer has no JavaScript errors",
+          "pass": true
+        }
+      ],
+      "accepted": true,
+      "frames": [
+        "published/20261129T062025-qft/revision-3-0.png",
+        "published/20261129T062025-qft/revision-3-1.png",
+        "published/20261129T062025-qft/revision-3-2.png",
+        "published/20261129T062025-qft/revision-3-3.png",
+        "published/20261129T062025-qft/revision-3-4.png",
+        "published/20261129T062025-qft/revision-3-5.png",
+        "published/20261129T062025-qft/revision-3-6.png",
+        "published/20261129T062025-qft/revision-3-7.png",
+        "published/20261129T062025-qft/revision-3-8.png",
+        "published/20261129T062025-qft/revision-3-9.png",
+        "published/20261129T062025-qft/revision-3-10.png",
+        "published/20261129T062025-qft/revision-3-11.png",
+        "published/20261129T062025-qft/revision-3-12.png",
+        "published/20261129T062025-qft/revision-3-13.png",
+        "published/20261129T062025-qft/revision-3-14.png",
+        "published/20261129T062025-qft/revision-3-15.png",
+        "published/20261129T062025-qft/revision-3-16.png",
+        "published/20261129T062025-qft/revision-3-17.png",
+        "published/20261129T062025-qft/revision-3-18.png",
+        "published/20261129T062025-qft/revision-3-19.png",
+        "published/20261129T062025-qft/revision-3-20.png",
+        "published/20261129T062025-qft/revision-3-21.png"
+      ],
+      "physics_review": {
+        "pass": true,
+        "score": 9,
+        "summary": "Both round 2 blocking issues are fixed. Chapter 11 now says gravity is the bending of space and time, and the disclosure limits pairing to 'in a crash like this a new electron comes with a positron'. The other round 2 edits are accurate (the Standard Model line, the magnet sentence, the chapter 9 'pay for the new particles' mass', the positron tint note and the aria), the physics.js numbers are unchanged and correct, and nothing new in the pictures is false: chapter 4's following view, chapter 6's late catch with paler bands, the taller Casimir ripples and the gravity sheet's still dip.",
+        "changes": [
+          "Optional, disclosure: after 'gravity's field is drawn dashed', add 'its still dip stands for space and time bent around a mass, not a lump'. A viewer who has learned that hills are particles might otherwise read the dip as a particle of gravity."
+        ],
+        "blocking_issues": []
+      },
+      "visual_review": {
+        "pass": true,
+        "score": 8,
+        "summary": "Every round-2 finding is fixed: chapter 4 now keeps red and blue side by side through line 1 and all three in order through line 3, chapter 3's count sits over its lump, chapter 2 turns blue as 'light's field' with its caption below the sheet, chapter 6's bands are faint, and chapter 11's dashed sheet has a quiet dip. The pictures are calm and consistent and match their lines, and the labels are legible and clear of each other on desktop and phone. Three small timing and drawing-order refinements remain, none blocking.",
+        "changes": [
+          "Chapter 6 (frame 12): the ripple now fades over 1.8 s after the dot lands (gone=smooth((t-hit)/1.8)). Half the ripple is still spread across the sheet under 'one dot, never half', which weakens 'takes the whole lump'. Fade it over about 0.6-0.8 s so the catch visibly takes the whole ripple. Also, because hit = T92 - 0.9, the dot lands about 4 s into the line that announces it. About at(2)+1.5 would sync it better.",
+          "Chapter 10 (frame 20): under 'The two lumps vanish', a lump about 40% high still sits at the meeting point while both photons are already full size and far apart. Photons grow in 0.6 s, but the pair fades over 1.6 s. Tie the photons' growth to the pair's fade (grow = 1 - k), so the energy visibly passes from one to the other.",
+          "Chapters 9-10: the 'stronger' link between the sheets is still invisible on desktop. qftBridge is drawn before the sheets, and the top sheet's background fill runs down to box.y+H+amp (about y=288, just above the electron field), so it covers the glow. Draw the bridge after the top sheet (or after both sheets) so it shows in the gap.",
+          "Chapter 9 (frame 18): 'E = mc²' now sits right of the crash glow, near the right lump's dotted tail. Nudge it back over the glow's centre if the layout check allows."
+        ],
+        "blocking_issues": []
+      },
+      "learner_review": {
+        "pass": true,
+        "score": 9,
+        "summary": "Every round-1 finding is fixed and nothing new blocks: the sunburn step now follows (skin takes light one lump at a time, so only a big UV lump harms DNA), the magnet and paper clip make a field feel real, chapter 5 says why electrons match, chapter 8 says why fewer ripples fit, the Standard Model is named, and gravity is 'space itself, bending', with every line at 80 characters or less and the c12 frames calm and in step with the text. In my own words: a field is something real with a value at every point that carries energy and pushes on things; ultraviolet burns because its shorter waves come in bigger lumps and the skin takes them one at a time; a particle is one whole lump of a field, spread out like a ripple until caught whole; every electron is identical because the one field sets each lump's mass and charge; and gravity is open because it is the bending of space and time itself, and no one yet knows how to give that quantum rules. What remains is optional polish.",
+        "changes": [
+          "Chapter 11, line 1 (optional, small accuracy point): 'The Standard Model lists these fields' sounds like it lists only the two sheets on screen. Suggest 'The Standard Model lists such fields; their lumps make everything around you.' (77 characters)",
+          "Chapter 2, line 2 (optional): nothing says the magnet's field is light's own field, so a beginner may miss that link. Suggest 'It's real: light's field carries energy, and lets a magnet tug a paper clip.' (76 characters)",
+          "Chapter 9, line 3 (optional): 'the new mass' is a little abstract when read aloud. Suggest 'Mass is a form of energy, so the crash must pay for the new particles' mass.' (76 characters)"
+        ],
+        "blocking_issues": []
+      },
+      "blind_review": {
+        "pass": true,
+        "score": 8,
+        "summary": "Read blind, eight of the eleven stills came across as intended: a field with a ripple, a ring spreading out, equal photon lumps, shorter waves carrying more energy, identical electrons on their own field, the shimmering vacuum, the Casimir plates, and gravity as the dashed field that is still missing. Chapters 6, 9 and 10 only partly came across, mostly because the still shows the moment after the key event, so you cannot see the two-slit spreading, the collision that makes new particles, or the electron and positron meeting. None of this blocks publishing, but small fixes to those three pictures would make the causes visible on their own.",
+        "changes": [
+          "Chapter 9: add faint dotted paths on the upper sheet that start directly above the flash and lead to the two photon lumps. Without them the photons look like a separate, earlier event, or even the cause, instead of products of the collision.",
+          "Chapter 9: keep the two incoming lumps' converging dotted paths visible after the flash and make the flash a little brighter, so a single frame shows two lumps meeting and new lumps leaving.",
+          "Chapter 10: in the electron field, the dotted line runs edge to edge and looks like a reference line. Draw it as two paths that end at the glow, and leave a hint of the two tints (electron and positron) at the meeting point, so the still shows two different particles merging instead of one small lump fading.",
+          "Chapter 10: link the fading spot to where the photons start, for example by starting the upper dotted line directly above the glow, so it reads as the pair's energy passing up into light's field.",
+          "Chapter 6: draw the wall as one solid bar with two clear gaps instead of three short posts, and show two fans of ripples from the slits overlapping before the screen, so a beginner sees the lump going through both slits before being caught at one spot.",
+          "Chapter 8: give a cue that the jittery line is the same field seen from the side, such as a short tilt from sheet to edge-on at the start, or by keeping the sheet's colours and line weight. The jump from a 3D sheet to a 1D line is not explained in the still.",
+          "Chapter 4: in chapter 2, height means the field's value, so a beginner may read the taller ultraviolet lump as brighter light. Have a subtitle say that here a taller lump means more energy in that one lump."
+        ],
+        "blocking_issues": []
+      }
+    }
+  ]
+}

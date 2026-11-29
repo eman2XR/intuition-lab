@@ -807,6 +807,12 @@
     // The equally spaced ladder above describes boson fields such as light's; each mode of the electron field holds at
     // most one quantum (Pauli exclusion), and its zero-point term has the opposite sign.
     qftLumpHeight(quanta) { return Math.max(0, Math.round(quanta)) * 1; },
+    // A photon's energy in electronvolts from its wavelength in nanometres (E = h c / wavelength), and the three
+    // colours chapter 4 draws, with their drawn heights in proportion to energy and wave spacing to wavelength.
+    qftPhotonEV(nm) { return 1239.841984 / nm; },
+    qftColour: { red: 700, blue: 450, ultraviolet: 300 },
+    qftColourLump(nm) { return .55 * this.qftPhotonEV(nm) / this.qftPhotonEV(700); },
+    qftColourK(nm) { return 22 * 700 / nm; },
     // How fast the pictures move their lumps, in sheet widths a second: light's lumps never stop and always outrun the
     // electron field's, as qftGroup says (light at exactly c, anything with mass slower).
     qftDraw: { photon: .4, electronIn: .17, electronOut: .06, drift: .01 },
@@ -823,7 +829,9 @@
         'An electron and a positron at rest most often turn into two photons of 0.511 MeV each, flying apart': (() => { const g = this.qftAnnihilate(K.me); return g.length === 2 && g.every(x => near(x.MeV, .511, .0005)) && near(g[0].MeV + g[1].MeV, 2 * this.qftRestMeV(K.me), 1e-9) && g[0].MeV * g[0].dir + g[1].MeV * g[1].dir === 0; })(),
         'Mirrors 1 micrometre apart feel a Casimir pressure of about 1.3 thousandths of a pascal, 16 times more at half the gap': near(this.qftCasimir(1e-6) * 1e3, 1.30, .01) && near(this.qftCasimir(.5e-6) / this.qftCasimir(1e-6), 16, 1e-9),
         'In the pictures, light\'s lumps never stop and always move faster than any electron lump': (() => { const D = this.qftDraw; return D.photon > 0 && D.photon > Math.max(D.electronIn, D.electronOut, D.drift) && this.qftGroup(3, 0) > this.qftGroup(3, 1); })(),
-        'Every lump drawn is one quantum, drawn the same size': this.qftLumpHeight(1) === this.qftLumpHeight(1.2) && this.qftLumpHeight(2) === 2 * this.qftLumpHeight(1),
+        'Every lump of one field and one colour is one quantum, drawn the same size': this.qftLumpHeight(1) === this.qftLumpHeight(1.2) && this.qftLumpHeight(2) === 2 * this.qftLumpHeight(1),
+        'A photon\'s energy grows as its wavelength shrinks: red light about 1.8 eV, blue 2.8 eV, ultraviolet at 300 nm 4.1 eV': near(this.qftPhotonEV(700), 1.77, .01) && near(this.qftPhotonEV(450), 2.76, .01) && near(this.qftPhotonEV(300), 4.13, .01),
+        'Drawn photon lumps grow in proportion to energy and their waves shorten with wavelength': (() => { const C = this.qftColour; return near(this.qftColourLump(C.blue) / this.qftColourLump(C.red), C.red / C.blue, 1e-9) && near(this.qftColourK(C.ultraviolet) / this.qftColourK(C.red), C.red / C.ultraviolet, 1e-9) && this.qftColourLump(C.ultraviolet) > this.qftColourLump(C.blue); })(),
       }).map(([name, pass]) => ({ name, pass }));
     },
     // Why a flame points up. Burning heats the gas in the flame to about 1400 °C; at the same pressure a gas's density
