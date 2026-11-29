@@ -5536,8 +5536,6 @@ function filmFrame(w,h){
  if(playing&&held){if(!v.paused)v.pause();}
  else if(playing){if(v.paused)v.play().catch(()=>{});if(Math.abs(v.currentTime-time)>.35)v.currentTime=time;}
  else{if(!v.paused)v.pause();if(started&&Math.abs(v.currentTime-time)>.04)v.currentTime=time;}
- // A film read aloud live: the narrator (talk.js) is handed the lines and the clock, on a device with a Gemini key.
- window.CouncilTalk?.narrate?.(spec.narration?.live&&SOUND.on?{id:f.video,voice:spec.narration.voice,flow:!!spec.narration.flow,lines:timeline.chapters.flatMap((c,ci)=>c.lines.map(l=>({...l,chapter:ci,chapterEnd:c.end})))}:null,time,playing&&started);
  // Captions: the frame nearest the clock, placed over the video's picture (letterboxed in the stage).
  const c=FILM.caps;FILM.layer.replaceChildren();if(!c||!started)return;
  const ar=c.size[0]/c.size[1], bw=box.clientWidth, bh=box.clientHeight, pw=Math.min(bw,bh*ar), ph=pw/ar, px=(bw-pw)/2, py=(bh-ph)/2;
@@ -5551,9 +5549,9 @@ function filmFrame(w,h){
 }
 // With a flowing live narration on, the voice can hold a film at a section's end until it has told that section, and the
 // subtitle shown is the phrase the voice is on.
-const flowing=()=>!!(spec?.film&&spec.narration?.live&&spec.narration.flow&&SOUND.on&&window.CouncilTalk?.hasKey());
+const flowing=()=>!!(spec?.narration?.live&&spec.narration.flow&&SOUND.on&&window.CouncilTalk?.hasKey());
 const narrationHeld=()=>flowing()&&!!window.CouncilTalk?.narrationHold?.();
-function draw(ctx,w,h,spec,state){if(spec.film){filmFrame(w,h);return;}FILM.video?.closest('.stage')?.classList.remove('has-film');window.CouncilTalk?.narrate?.(null);engineOf(spec).draw(ctx,w,h,spec,{...state,dark:!!themeOf(spec).dark});}
+function draw(ctx,w,h,spec,state){if(spec.film){filmFrame(w,h);return;}FILM.video?.closest('.stage')?.classList.remove('has-film');engineOf(spec).draw(ctx,w,h,spec,{...state,dark:!!themeOf(spec).dark});}
 window.CouncilDraw={draw,accent:spec=>ACCENT[spec.accent]||ACCENT.mint,disclosure:spec=>engineOf(spec).disclosure||'',theme:themeOf,themes:()=>Object.keys(THEMES),darkReady:kind=>DARK_READY.has(kind)};
 window.CouncilLab={draw:drawLab,hit:labHit,view:()=>labXf};
 // Subtitle pacing: comfortable reading speed, a minimum time on screen, and a pause between sentences.
@@ -5683,7 +5681,7 @@ const fmt=s=>`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`;
 // Sound: plucked strings sound at the moments an engine plucks one (playback crossing a pluck, or the viewer moving a
 // control), and a siren sounds a steady tone while its picture asks for one. Nothing sounds before the viewer presses
 // play.
-const SOUND={ctx:null,out:null,buffers:new Map(),queue:[],on:(()=>{try{return localStorage.getItem('council-sound')!=='off';}catch{return true;}})()};
+const SOUND={ctx:null,out:null,buffers:new Map(),queue:[],on:(()=>{try{if(!localStorage.getItem('council-voiceover-default')){localStorage.setItem('council-voiceover-default','1');localStorage.removeItem('council-sound');}return localStorage.getItem('council-sound')!=='off';}catch{return true;}})()};
 const sounds=e=>!!(e&&(e.plucks||e.tone));
 function audioStart(){
  // iPhones send web audio through the ringer, so a phone on silent heard nothing; a page that asks for playback is
@@ -5706,6 +5704,13 @@ function stringBuffer(freq){
  const buffer=a.createBuffer(1,n,rate);buffer.copyToChannel(y,0);SOUND.buffers.set(key,buffer);return buffer;
 }
 function soundPluck(freq,gain=1){SOUND.queue.push([freq,gain]);}
+// The voiceover: the guide's narration read aloud live by a Gemini voice (talk.js), handed the lines and the clock, on
+// a device that keeps a Gemini key, unless the sound is off.
+function voiceover(){
+ const on=spec?.narration?.live&&SOUND.on;
+ window.CouncilTalk?.narrate?.(on?{id:spec.film?.video||'guide:'+(spec.title||spec.opening||''),voice:spec.narration.voice,flow:!!spec.narration.flow,
+  lines:timeline.chapters.flatMap((c,ci)=>c.lines.map(l=>({...l,chapter:ci,chapterEnd:c.end})))}:null,time,mode==='playing'&&started);
+}
 // A steady tone (a siren) fades out a moment after frames stop asking for it (a pause, another guide, a hidden tab).
 function voice(){
  const a=SOUND.ctx, want=SOUND.on?TONE.want:null;TONE.want=null;
@@ -5759,7 +5764,7 @@ function paint(){
  // Engines time each chapter from the chapters passed here; previews pass none and fall back to their own frame.
  draw(ctx,w,h,spec,{t:time,since,stage,mass:shown,distance,labels:spec.show_labels,live,touched,playing:mode==='playing',chapters:timeline.chapters});
  lastLabels=LABELS;LABELS=null;
- voice();
+ voice();voiceover();
  const value=target();
  // An engine may leave its readout empty for a moment, hiding the pill (the rope during its single shake).
  const m=engineOf(spec).measure;
@@ -5847,6 +5852,7 @@ function configure(){
 }
 function load(scene){
  exploreOpen=null;SOUND.queue.length=0;
+ if(scene&&!scene.narration&&SOUND.on&&window.CouncilTalk?.hasKey?.())scene={...scene,narration:{live:true,flow:true,voice:'Algenib',auto:true}};
  // Before playback the stage shows the opening frame of chapter 1.
  spec=scene;buildTimeline();
  $('ticks').replaceChildren(...timeline.chapters.slice(1).map((c,i)=>{const tick=document.createElement('button');tick.type='button';tick.dataset.beat=String(i+1);tick.style.left=`calc(12px + (100% - 24px) * ${c.start/timeline.total})`;tick.title=`Chapter ${i+2}: ${spec.beats[i+1].title}`;tick.setAttribute('aria-label',tick.title);tick.onclick=e=>{e.stopPropagation();chapter(i+1);};return tick;}));mass=scene.mass;distance=scene.distance;time=0;mode='live';started=false;ended=false;captionKey='';
