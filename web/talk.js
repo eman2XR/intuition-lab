@@ -90,7 +90,7 @@ function open(opts={}){
  const sheet=document.createElement('div');sheet.className='voice-sheet';sheet.setAttribute('role','dialog');sheet.setAttribute('aria-label','Talk to the editors');
  const about=context.pinned?`Chapter ${context.section.index+1}: ${context.section.title}`:context.title||'Intuition Lab';
  sheet.innerHTML=`<div class="voice-head"><div><p class="voice-title">Talk to the editors</p><p class="voice-about">${esc(about)}</p></div><span class="voice-status">Connecting…</span></div>
-  <p class="voice-hint">${context.pinned?'Ask about this chapter, or say what to change in it.':'Ask a question about the guide, or tell us what to improve.'} Voices nearby can be picked up too.</p>
+  <p class="voice-hint">${context.pinned?'Ask about this chapter, or say what to change in it.':context.page==='lab'?'Ask a question, suggest something to investigate, or give feedback.':'Ask a question about the guide, or tell us what to improve.'} Voices nearby can be picked up too.</p>
   <div class="voice-log" aria-live="polite"></div>
   <form class="voice-form" autocomplete="off"><input name="t" type="text" enterkeyhint="send" placeholder="Speak, or type here" aria-label="Type a question or feedback"><button type="submit" class="pill">Send</button></form>
   <div class="voice-actions"><button type="button" class="pill voice-mute" aria-pressed="false">Mute mic</button><button type="button" class="pill send voice-end">End</button></div>`;

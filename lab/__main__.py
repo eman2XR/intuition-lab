@@ -14,7 +14,7 @@ from .topics import TOPICS
 def main():
     parser=argparse.ArgumentParser(description='Intuition Lab: visual research and review')
     parser.add_argument('command',choices=['run','check','daily','schedule','export','push','approve-engine','archive','unarchive','feature','checkin','poster','talks','tree'])
-    parser.add_argument('push_args',nargs='*',metavar='push-arg',help="For push: keys | inbox-keys | inbox | add '<code>' | test | announce <guide-id>. For approve-engine: the candidate branch name. For archive/unarchive: a published guide id. For tree: next | cover <guide-id> [idea ...] | set <idea> <level> '<evidence>' | sync.")
+    parser.add_argument('push_args',nargs='*',metavar='push-arg',help="For push: keys | inbox-keys | inbox | add '<code>' | test | announce <guide-id>. For approve-engine: the candidate branch name. For archive/unarchive: a published guide id. For tree: next | ask '<question>' [source] | cover <guide-id> [idea ... | beyond:<theme> | ask] | set <idea> <level> '<evidence>' | sync.")
     parser.add_argument('--run-dir',help='For export: folder of an accepted run, e.g. from a batch snapshot.')
     parser.add_argument('--provider',choices=['codex','claude','openai','fixture'],default=os.environ.get('COUNCIL_PROVIDER','codex'))
     parser.add_argument('--model',help='Optional CLI model override; required for the direct OpenAI API.')
@@ -123,11 +123,13 @@ def main():
                 learning.save(learning.cover(doc,a[1],a[2:],ROOT),ROOT);print(learning.status(doc))
             elif a[0]=='set' and len(a)>=4:
                 learning.save(learning.assess(doc,a[1],a[2],' '.join(a[3:])),ROOT);print(learning.status(doc))
+            elif a[0]=='ask' and len(a)>=2:
+                learning.save(learning.ask(doc,a[1],' '.join(a[2:])),ROOT);print(learning.status(doc))
             elif a==['sync']:
                 added=learning.sync(doc,root=ROOT);learning.save(doc,ROOT)
                 print(f"Recorded {len(added)} watched guide{'' if len(added)==1 else 's'}."+(' '+', '.join(w['guide'] for w in added) if added else ''))
             else:
-                parser.error("tree takes: next | cover <guide-id> [idea ...] | set <idea> <level> '<evidence>' | sync")
+                parser.error("tree takes: next | ask '<question>' [source] | cover <guide-id> [idea ... | beyond:<theme> | ask] | set <idea> <level> '<evidence>' | sync")
         except ValueError as error:
             parser.exit(2,f'Learning tree: {error}\n')
         return

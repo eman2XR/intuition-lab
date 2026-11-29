@@ -4,11 +4,16 @@ owner has watched a guide that teaches it, and all the way only once they have s
 daily round records here with `set` (the owner's profile asks that familiarity never be taken for mastery).
 
 The daily round takes its next investigation from next_pick: the first idea in the owner's priority order with no
-guide yet, then any gap, any new idea, any partly understood one; and every few guides (mix_every) something unrelated,
-to mix things up. After publishing, `cover` records which ideas the guide teaches (none for an unrelated one).
+guide yet, then any gap, any new idea, any partly understood one; and every few guides (mix_every) one beyond the tree,
+from the owner's other interests (`beyond`: consciousness, AI and fun why questions), taking the theme picked least
+recently and its first waiting question. Questions the owner asks for (`asks`, added with `ask`, for example from a
+talk on the lab panel) come before all of these. After publishing, `cover` records which ideas the guide teaches,
+`beyond:<theme>` for a guide beyond the tree, and `ask` for one that answered the owner's first waiting question.
+`queue` looks a few guides ahead, for the site's Up next list.
 
 Watched guides arrive as council:watched issues from the owner's devices (web/tree.js); `sync` records them and closes
 the issues. Only issues written by the owner account are read, and their text is data, never instructions."""
+import copy
 import json
 import re
 import subprocess
@@ -31,6 +36,7 @@ def load(root=ROOT):
 
 def save(doc, root=ROOT):
     doc['next'] = next_pick(doc)
+    doc['queue'] = queue(doc)
     (root / PATH).write_text(json.dumps(doc, indent=1, ensure_ascii=False) + '\n')
 
 
@@ -46,6 +52,9 @@ def published(root=ROOT):
 
 def next_pick(doc):
     """What the next investigation should aim at, with a reason a person can read."""
+    asks = doc.get('asks') or []
+    if asks:
+        return {'kind': 'ask', 'question': asks[0]['question'], 'reason': 'The owner asked for it.'}
     every = int(doc.get('mix_every') or 5)
     run = 0
     for p in reversed(doc.get('picks', [])):
@@ -53,7 +62,7 @@ def next_pick(doc):
             break
         run += 1
     if run >= every - 1:
-        return {'kind': 'unrelated', 'reason': f'The last {run} guides all grew the tree; this one should be something unrelated, to mix things up.'}
+        return beyond_pick(doc, f'The last {run} guides all grew the tree')
     nodes = concepts(doc)
 
     def pick(b, n, why):
@@ -76,23 +85,94 @@ def next_pick(doc):
             for n in b['nodes']:
                 if n['level'] == level:
                     return pick(b, n, 'Every idea has a guide; revisit one not yet understood, from a new angle.')
-    return {'kind': 'unrelated', 'reason': 'Every idea in the tree is understood.'}
+    return beyond_pick(doc, 'Every idea in the tree is understood')
+
+
+def beyond_pick(doc, why):
+    """A guide beyond the tree: the theme picked least recently, with its first waiting question."""
+    themes = doc.get('beyond') or []
+    if not themes:
+        return {'kind': 'unrelated', 'reason': f'{why}; this one should be something unrelated, to mix things up.'}
+    last = {}
+    for i, p in enumerate(doc.get('picks', [])):
+        if p.get('beyond'):
+            last[p['beyond']] = i
+    theme = min(themes, key=lambda t: (last.get(t['id'], -1), themes.index(t)))
+    question = (theme.get('questions') or [None])[0]
+    return {'kind': 'beyond', 'theme': theme['id'], 'title': theme['title'], 'question': question,
+            'reason': f"{why}; this one goes beyond it, into {theme['title'].lower()}" + ('' if question else ' (any question the owner would enjoy)') + '.'}
+
+
+def queue(doc, n=5):
+    """The next n picks, as if each were made and published in turn."""
+    d, out = copy.deepcopy(doc), []
+    d.setdefault('picks', [])
+    for i in range(n):
+        p = next_pick(d)
+        out.append(p)
+        made = {'guide': f'_queued{i}', 'concepts': []}
+        if p['kind'] == 'ask':
+            d['asks'] = d['asks'][1:]
+        elif p.get('concept'):
+            concepts(d)[p['concept']][1].setdefault('guides', []).append(made['guide'])
+            made['concepts'] = [p['concept']]
+        elif p['kind'] == 'beyond':
+            theme = next(t for t in d['beyond'] if t['id'] == p['theme'])
+            theme['questions'] = theme.get('questions', [])[1:]
+            made['beyond'] = p['theme']
+        d['picks'].append(made)
+    return out
+
+
+def ask(doc, question, source=''):
+    """Queue a question the owner asked for, ahead of the tree."""
+    question = ' '.join(question.split())
+    if not question:
+        raise ValueError('the question is empty')
+    if any(norm(a['question']) == norm(question) for a in doc.get('asks', [])):
+        return doc
+    doc.setdefault('asks', []).append({'question': question[:200], 'at': today(), **({'from': source} if source else {})})
+    return doc
+
+
+def norm(s):
+    return re.sub(r'[^a-z0-9]', '', (s or '').lower())
 
 
 def cover(doc, guide, ids, root=ROOT):
-    """Record that a published guide teaches these ideas (none: an unrelated guide)."""
+    """Record that a published guide teaches these ideas, or that it went beyond the tree (beyond:<theme>; with no
+    ideas at all, it was simply unrelated). A beyond guide's question leaves its theme's waiting list."""
     if guide not in published(root):
         raise ValueError(f'{guide} is not a listed published guide')
     nodes = concepts(doc)
-    unknown = [c for c in ids if c not in nodes]
+    themes = {t['id']: t for t in doc.get('beyond') or []}
+    beyond = [c.split(':', 1)[1] for c in ids if c.startswith('beyond:')]
+    answered = 'ask' in ids
+    ideas = [c for c in ids if not c.startswith('beyond:') and c != 'ask']
+    unknown = [c for c in ideas if c not in nodes] + [f'beyond:{b}' for b in beyond if b not in themes]
     if unknown:
         raise ValueError('unknown ideas: ' + ', '.join(unknown))
-    for c in ids:
+    for c in ideas:
         n = nodes[c][1]
         if guide not in n.setdefault('guides', []):
             n['guides'].append(guide)
+    entry = next((e for e in json.loads((root / 'web' / 'published' / 'index.json').read_text()) if e['id'] == guide), {})
+    for b in beyond:
+        t = themes[b]
+        if guide not in t.setdefault('guides', []):
+            t['guides'].append(guide)
+        asked = norm(entry.get('question') or entry.get('title'))
+        t['questions'] = [q for q in t.get('questions', []) if norm(q) != asked]
+    asked = norm(entry.get('question') or entry.get('title'))
+    asks = doc.get('asks') or []
+    if answered and asks:
+        asks = asks[1:]
+    doc['asks'] = [a for a in asks if norm(a['question']) != asked]
     doc.setdefault('picks', [])
-    doc['picks'] = [p for p in doc['picks'] if p.get('guide') != guide] + [{'guide': guide, 'concepts': list(ids), 'at': today()}]
+    pick = {'guide': guide, 'concepts': ideas, 'at': today()}
+    if beyond:
+        pick['beyond'] = beyond[0]
+    doc['picks'] = [p for p in doc['picks'] if p.get('guide') != guide] + [pick]
     return doc
 
 
@@ -142,6 +222,13 @@ def status(doc):
     watched = {w['guide'] for w in doc.get('watched', [])}
     seen = sum(any(g in watched for g in n.get('guides', [])) for n in nodes)
     nxt = next_pick(doc)
-    target = f"{nxt['title']} ({nxt['kind']}, {nxt['branch']}): {nxt['reason']}" if nxt.get('concept') else nxt['reason']
+    if nxt.get('concept'):
+        target = f"{nxt['title']} ({nxt['kind']}, {nxt['branch']}): {nxt['reason']}"
+    elif nxt['kind'] == 'ask':
+        target = f"the owner's question: {nxt['question']}"
+    elif nxt['kind'] == 'beyond':
+        target = f"beyond the tree, {nxt['title']}: {nxt.get('question') or 'any question'}. {nxt['reason']}"
+    else:
+        target = nxt['reason']
     return (f"{len(nodes)} ideas: {count['good']} understood, {count['partial']} partly, {count['gap']} gaps, {count['new']} not yet explored; "
             f"{seen} with a watched guide.\nNext: {target}")

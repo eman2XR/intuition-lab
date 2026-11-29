@@ -311,13 +311,10 @@ async function refreshDashboard(){
   const step=stepOf(state);labStatus=state;drawLabStill();
   $('steps').hidden=!active;
   $('steps').replaceChildren(...STEPS.map((name,i)=>el('li',{className:i<step?'done':i===step?'active':'',textContent:name})));
-  put('dashboard-phase',active?plain(state.events?.at(-1)?.message):state.updated?`Updated ${new Date(state.updated).toLocaleString(undefined,{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}`:'');
+  put('dashboard-phase',active?plain(state.events?.at(-1)?.message):'');if($('lab-now'))$('lab-now').hidden=!active;
   put('dashboard-freshness',active&&age>15*60*1000?'No update for a while. The Mac may be offline or unable to publish.':age>36*60*60*1000?'No update in more than a day. The Mac may be asleep or a run was missed.':'');
-  const benched=[...new Map((state.attempts||[]).filter(a=>a.status==='needs_review'&&a.question).map(a=>[a.question,a])).values()].slice(-3).reverse();
-  $('bench').hidden=!benched.length;
-  $('bench-list').replaceChildren(...benched.map(a=>el('li',{textContent:a.question})));
   document.body.dataset.paused=schedule?.enabled?'no':'yes';
-  renderNext();renderPath();renderCards();if(labPreview)labPreview.shown='';
+  renderNext();renderPath();renderQueue();renderCards();if(labPreview)labPreview.shown='';
  }catch{
   document.body.dataset.paused='yes';labStatus=null;drawLabStill();
   put('dashboard-status','No status yet');put('now-title','No status published yet');put('next-title','—');
@@ -506,27 +503,42 @@ function startLab(){
   if(hit.kind==='person'){labEvents.poke={who:hit.who,at:performance.now()/1000};showTip(hit,true);}
   else if(hit.kind==='machine')showTip({...hit,who:'machine'},true);
   else if(hit.kind==='frame'){const guide=[...entries].sort((x,y)=>new Date(x.created)-new Date(y.created))[hit.index];if(guide)location.href='?guide='+encodeURIComponent(guide.id);}
-  else if(hit.kind==='notes'){$('lab').open=true;$('guide-text').focus({preventScroll:true});$('lab').scrollIntoView({behavior:reduceMotion?'auto':'smooth',block:'nearest'});}
+  else if(hit.kind==='notes')openLabTalk();
   else if(hit.kind==='board'){$('lab').open=true;$('lab').scrollIntoView({behavior:reduceMotion?'auto':'smooth',block:'nearest'});}});
  // With reduced motion the picture is one still frame, painted again when its state changes; a sample run steps on
  // once a second.
  requestAnimationFrame(reduceMotion?paintLab:tick);
  if(reduceMotion)setInterval(()=>{if(labPreview?.state==='run')drawLabStill();},1000);
  addEventListener('resize',()=>paintLab(performance.now()));
- const syncSend=()=>{$('guide-send').disabled=!$('guide-text').value.trim();};
- $('guide-form').onsubmit=e=>{e.preventDefault();const text=$('guide-text').value.trim();if(!text)return;
-  const kind=$('tell-type').value;
-  window.open(tellURL(kind,text),'_blank','noopener');
-  if(kind==='guidance'){saveNotes([...localNotes(),{id:Date.now(),text:text.slice(0,400),at:Date.now()}]);renderNotes();
-   labEvents.note=performance.now()/1000;drawLabStill();labCanvas.scrollIntoView({behavior:reduceMotion?'auto':'smooth',block:'nearest'});}
-  $('guide-text').value='';syncSend();};
- $('guide-text').addEventListener('input',syncSend);syncSend();
+ $('lab-talk').onclick=openLabTalk;
  $('lab-states')?.replaceChildren(...LAB_STATES.map(([label])=>{const b=el('button',{type:'button',className:'chip',textContent:label});b.onclick=()=>tryState(label);return b;}));
  markStates();
  // ?lab=review (or any state's name) opens the page in that state.
  const asked=norm(params.get('lab')), wanted=asked&&LAB_STATES.find(([l])=>norm(l)===asked);
  if(wanted){const p=$('lab-preview');if(p)p.open=true;tryState(wanted[0]);}
- loadNotes();
+ loadNotes();loadQueue();
+}
+/* Up next: questions the owner has sent that wait for a round, then the lab's own queue from the learning tree
+   (learning.json: the owner's asks, ideas the tree still needs, and every third guide one beyond the tree). */
+let learning=null, queueFirst='';
+const THEME_TAG={mind:'Mind',ai:'AI',why:'Why?'};
+async function loadQueue(){
+ try{learning=await (await fetch('learning.json',{cache:'no-store'})).json();}catch{learning=null;}
+ renderQueue();
+ const asked=(await labelled('council:question')).filter(i=>i.state==='open');
+ waitingAsks=asked.map(i=>i.title.replace(/^Question:\s*/,'').trim()).filter(Boolean);renderQueue();
+}
+let waitingAsks=[];
+function renderQueue(){
+ const list=$('queue-list');if(!list)return;
+ const branchOf=id=>learning?.branches?.find(b=>b.nodes.some(n=>n.id===id));
+ const items=[...waitingAsks.map(q=>({text:q,tag:'Your question'})),
+  ...(learning?.queue||[]).map(p=>p.kind==='ask'?{text:p.question,tag:'Your question'}:p.concept?{text:p.title,tag:`Tree · ${branchOf(p.concept)?.short||'idea'}`,tree:true}
+   :p.kind==='beyond'?{text:p.question||p.title,tag:THEME_TAG[p.theme]||p.title}:{text:'Something unrelated, to mix things up',tag:'Beyond the tree'})];
+ const seenText=new Set(), shown=items.filter(i=>{const k=norm(i.text);if(seenText.has(k)||(labActive&&k===norm(labQuestion)))return false;seenText.add(k);return true;}).slice(0,5);
+ queueFirst=shown[0]?.text||'';
+ list.replaceChildren(...(shown.length?shown.map((i,n)=>el('li',{className:n?'':'first'},el('span',{className:'q',textContent:i.text}),el('span',{className:'tag'+(i.tree?' tree':''),textContent:i.tag})))
+  :[el('li',{className:'empty-q',textContent:'Nothing queued yet. Talk to the lab to add a question.'})]));
 }
 
 /* Talk: what the reader is looking at, for the live conversation with the editors (talk.js). On a guide the model gets
@@ -540,6 +552,10 @@ function talkSection(){
 }
 function talkContext(){
  const s=current?.scene;
+ if(talkFrom==='lab'&&VIEW==='home'){const q=[...($('queue-list')?.querySelectorAll('li .q')||[])].map(n=>n.textContent);
+  return {page:'lab',title:'The lab',text:['The reader opened this from the lab\'s status panel on the home page, to talk to the lab: to ask a question they would like a future guide to answer, to suggest something to investigate, or to give feedback about the site or the lab.',
+   q.length?`Up next in the lab's queue: ${q.join('; ')}.`:'',`Guides already published: ${entries.filter(e=>!e.archived).map(e=>e.title||e.question).join('; ')}.`,
+   'When the reader asks for a question or topic to be investigated, confirm it back in one short sentence that begins with the word "Queued:", naming the question as a guide would ask it, and say the next daily round will read it. Feedback still begins with "Noted:". You can also answer their questions directly, briefly.'].filter(Boolean).join('\n')};}
  if(VIEW!=='article'||!s)return {page:'home',title:'Intuition Lab',text:`The reader is on the home page of Intuition Lab, which lists these guides: ${entries.filter(e=>!e.archived).map(e=>e.title||e.question).join('; ')}.`};
  const sec=talkSection(), guide=current.id&&current.provider!=='fixture'?current.id:'example', title=(s.title||'').replace(/\n/g,' ');
  const lines=[`The reader is on the guide "${title}" (id ${guide}).`,s.why?`Its opening line: ${s.why}`:'',
@@ -549,7 +565,10 @@ function talkContext(){
   sec&&sec.started?`On screen now: chapter ${sec.index+1}, "${sec.title}"${sec.line?`, with the subtitle "${sec.line}"`:''}.`:'The reader has not started the guide yet.'];
  return {page:'guide',guide,title,section:sec&&sec.started?{index:sec.index,title:sec.title}:sec?{index:0,title:(s.beats||[])[0]?.title||''}:null,text:lines.filter(Boolean).join('\n')};
 }
-function openTalk(pinned){if(!window.CouncilTalk)return;CouncilScene.pause?.();CouncilTalk.open({pinned});}
+function openTalk(pinned){if(!window.CouncilTalk)return;talkFrom='';CouncilScene.pause?.();CouncilTalk.open({pinned});}
+// From the lab panel: a conversation about what to investigate, questions for future guides, and feedback on the lab.
+let talkFrom='';
+function openLabTalk(){if(!window.CouncilTalk)return;talkFrom='lab';CouncilTalk.open({pinned:false});}
 if(window.CouncilTalk){CouncilTalk.setContext(talkContext);// Ask a question opens the live voice conversation (on a device without a Gemini key, it asks for one first).
  {const so=$('settings-open');if(so)so.onclick=()=>window.CouncilTalk?.settings();}
  $('ask').addEventListener('click',e=>{e.preventDefault();openTalk(false);});$('talk-chapter').onclick=e=>openTalk(e.currentTarget.dataset.pinned==='1');CouncilTalk.flush();}
@@ -625,7 +644,7 @@ function renderPath(){
  const next=pick||ready[0];
  // When nothing has a ready picture yet, name the next question that is waiting for one, so the section is never a bare placeholder.
  const coming=!next&&later.length?later[0]:null;
- labNext=next?.question||coming?.question||'';
+ labNext=queueFirst||next?.question||coming?.question||'';
  if(schedule?.enabled){
   put('next-pick',labActive?labQuestion:next?`${pick?'Your pick':'Next'}: ${next.question}`:coming?`Coming up: ${coming.question}`:'Nothing queued right now');
  }else put('next-pick',labActive?labQuestion:schedule?.state==='paused'?'New investigations are paused':schedule?.state==='blocked'?'Daily runs need setup':'Investigations are started by hand');

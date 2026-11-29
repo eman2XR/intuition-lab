@@ -605,9 +605,150 @@
   "intervals",
   "bound-systems"
  ],
- "mix_every": 5,
+ "mix_every": 3,
  "picks": [],
- "watched": [],
+ "watched": [
+  {
+   "guide": "20261127T192316-holography",
+   "at": "2026-11-28",
+   "note": "owner: assume all guides watched"
+  },
+  {
+   "guide": "20261127T013120-flame",
+   "at": "2026-11-28",
+   "note": "owner: assume all guides watched"
+  },
+  {
+   "guide": "20261125T192306-arrow-of-time",
+   "at": "2026-11-28",
+   "note": "owner: assume all guides watched"
+  },
+  {
+   "guide": "20261124T084818-expansion",
+   "at": "2026-11-28",
+   "note": "owner: assume all guides watched"
+  },
+  {
+   "guide": "20261122T084338-doppler",
+   "at": "2026-11-28",
+   "note": "owner: assume all guides watched"
+  },
+  {
+   "guide": "20261120T235402-seasons",
+   "at": "2026-11-28",
+   "note": "owner: assume all guides watched"
+  },
+  {
+   "guide": "20261118T190258-monty-hall",
+   "at": "2026-11-28",
+   "note": "owner: assume all guides watched"
+  },
+  {
+   "guide": "20261117T200743-eratosthenes",
+   "at": "2026-11-28",
+   "note": "owner: assume all guides watched"
+  },
+  {
+   "guide": "20261116T192404-two-slit-particles",
+   "at": "2026-11-28",
+   "note": "owner: assume all guides watched"
+  },
+  {
+   "guide": "20261115T201917-light-clock",
+   "at": "2026-11-28",
+   "note": "owner: assume all guides watched"
+  },
+  {
+   "guide": "20261114T182923-simultaneity",
+   "at": "2026-11-28",
+   "note": "owner: assume all guides watched"
+  },
+  {
+   "guide": "20261101T172324-12e71822",
+   "at": "2026-11-28",
+   "note": "owner: assume all guides watched"
+  },
+  {
+   "guide": "20261101T170219-falling-lift",
+   "at": "2026-11-28",
+   "note": "owner: assume all guides watched"
+  },
+  {
+   "guide": "20261101T170218-who-is-falling",
+   "at": "2026-11-28",
+   "note": "owner: assume all guides watched"
+  },
+  {
+   "guide": "20261101T170217-twin-paths",
+   "at": "2026-11-28",
+   "note": "owner: assume all guides watched"
+  },
+  {
+   "guide": "20261101T170216-curvature",
+   "at": "2026-11-28",
+   "note": "owner: assume all guides watched"
+  },
+  {
+   "guide": "20261101T170215-moon-two-tides",
+   "at": "2026-11-28",
+   "note": "owner: assume all guides watched"
+  },
+  {
+   "guide": "20261101T170214-river-black-hole",
+   "at": "2026-11-28",
+   "note": "owner: assume all guides watched"
+  },
+  {
+   "guide": "20261101T071813-sky-colour",
+   "at": "2026-11-28",
+   "note": "owner: assume all guides watched"
+  },
+  {
+   "guide": "20261101T071812-shared-birthdays",
+   "at": "2026-11-28",
+   "note": "owner: assume all guides watched"
+  },
+  {
+   "guide": "20261029T175059-82fa6e44",
+   "at": "2026-11-28",
+   "note": "owner: assume all guides watched"
+  },
+  {
+   "guide": "20261027T163256-3e5bd32e",
+   "at": "2026-11-28",
+   "note": "owner: assume all guides watched"
+  },
+  {
+   "guide": "20261027T163007-b6176074",
+   "at": "2026-11-28",
+   "note": "owner: assume all guides watched"
+  },
+  {
+   "guide": "20261027T162558-9d749f98",
+   "at": "2026-11-28",
+   "note": "owner: assume all guides watched"
+  },
+  {
+   "guide": "20261027T160931-173edbbc",
+   "at": "2026-11-28",
+   "note": "owner: assume all guides watched"
+  },
+  {
+   "guide": "20261027T160200-e017fbe8",
+   "at": "2026-11-28",
+   "note": "owner: assume all guides watched"
+  },
+  {
+   "guide": "20261027T154449-550db489",
+   "at": "2026-11-28",
+   "note": "owner: assume all guides watched"
+  },
+  {
+   "guide": "20261027T041411-61589ffe",
+   "at": "2026-11-28",
+   "note": "owner: assume all guides watched"
+  }
+ ],
  "journal": [],
  "next": {
   "kind": "gap",
@@ -615,5 +756,98 @@
   "title": "Atomic structure",
   "branch": "matter",
   "reason": "Priority 1 in the owner's learning profile, with no guide yet."
- }
+ },
+ "beyond": [
+  {
+   "id": "mind",
+   "title": "The nature of consciousness",
+   "short": "Mind",
+   "questions": [
+    "Why does anything feel like something at all?",
+    "How does your brain decide what you notice?",
+    "What switches off when anaesthesia takes consciousness away?",
+    "Why can’t you tickle yourself?",
+    "Why do we dream?",
+    "Can consciousness be measured?"
+   ],
+   "guides": []
+  },
+  {
+   "id": "ai",
+   "title": "Artificial intelligence",
+   "short": "AI",
+   "questions": [
+    "How does a neural network learn from its mistakes?",
+    "Why do AI chatbots sometimes make things up?",
+    "How does an image generator turn noise into a picture?",
+    "How can the meaning of a word be a direction in space?",
+    "Why do bigger AI models keep getting better?",
+    "Could an AI be conscious, and how would we know?"
+   ],
+   "guides": [
+    "20261029T175059-82fa6e44"
+   ]
+  },
+  {
+   "id": "why",
+   "title": "Fun why questions",
+   "short": "Why?",
+   "questions": [
+    "Why is ice slippery?",
+    "How does a falling cat always land on its feet?",
+    "Why doesn’t a spinning top fall over?",
+    "Why does a curveball curve?",
+    "Why is the sea salty?",
+    "Why do onions make you cry?"
+   ],
+   "guides": [
+    "20261127T013120-flame",
+    "20261122T084338-doppler",
+    "20261120T235402-seasons",
+    "20261117T200743-eratosthenes",
+    "20261101T170215-moon-two-tides",
+    "20261027T160931-173edbbc",
+    "20261027T160200-e017fbe8",
+    "20261027T163256-3e5bd32e",
+    "20261027T162558-9d749f98"
+   ]
+  }
+ ],
+ "queue": [
+  {
+   "kind": "gap",
+   "concept": "atoms",
+   "title": "Atomic structure",
+   "branch": "matter",
+   "reason": "Priority 1 in the owner's learning profile, with no guide yet."
+  },
+  {
+   "kind": "partial",
+   "concept": "nucleons",
+   "title": "Electrons, protons and neutrons",
+   "branch": "matter",
+   "reason": "Priority 2 in the owner's learning profile, with no guide yet."
+  },
+  {
+   "kind": "beyond",
+   "theme": "mind",
+   "title": "The nature of consciousness",
+   "question": "Why does anything feel like something at all?",
+   "reason": "The last 2 guides all grew the tree; this one goes beyond it, into the nature of consciousness."
+  },
+  {
+   "kind": "new",
+   "concept": "quarks",
+   "title": "Quarks and elementary particles",
+   "branch": "matter",
+   "reason": "Priority 3 in the owner's learning profile, with no guide yet."
+  },
+  {
+   "kind": "partial",
+   "concept": "fields",
+   "title": "Physical meaning of fields",
+   "branch": "em",
+   "reason": "Priority 4 in the owner's learning profile, with no guide yet."
+  }
+ ]
 }

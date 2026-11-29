@@ -274,6 +274,38 @@ function hookBud(g,name){
  g.addEventListener('focus',show);g.addEventListener('blur',hideTip);g.addEventListener('click',e=>{e.stopPropagation();show();});
 }
 
+/* Beyond the tree: the owner's other interests (consciousness, AI, fun why questions), each a small plant whose leaves
+   are its guides, filled once watched, with a bud for the question waiting next. */
+function plant(theme,next){
+ const s=node('svg',{viewBox:'0 0 140 100',width:140,height:100,'aria-hidden':'true',class:'plant'});
+ const id='p'+theme.id;node('path',{d:LEAF},node('clipPath',{id:`${id}-clip`,clipPathUnits:'userSpaceOnUse'},node('defs',{},s)));
+ node('path',{class:'plant-soil',d:'M28 92Q70 84 112 92Z'},s);
+ const guides=(theme.guides||[]).filter(g=>titles[g]).slice(0,12), n=guides.length, top=n?Math.max(24,82-n*6):62;
+ const stem=[[70,91],[66,75],[75,top+18],[71,top]];
+ node('path',{class:'plant-stem',d:`M${stem[0].join(' ')}C${stem[1].join(' ')} ${stem[2].join(' ')} ${stem[3].join(' ')}`},s);
+ guides.forEach((g,i)=>{const u=.22+.72*(n===1?.5:i/(n-1)), [x,y]=bz(stem,u), side=i%2?1:-1, ang=-Math.PI/2+side*(1.05-.35*u), f=seen.has(g)?1:0;
+  const lg=node('g',{class:`leaf${f?' full':''}`,transform:`translate(${f1(x)} ${f1(y)}) rotate(${f1(ang*180/Math.PI)}) scale(15)`},s);
+  node('path',{d:LEAF,class:'leaf-bg'},lg);node('rect',{x:0,y:-.4,width:f,height:.8,class:'leaf-fill','clip-path':`url(#${id}-clip)`},lg);
+  node('path',{d:LEAF,class:'leaf-line','vector-effect':'non-scaling-stroke'},lg);
+  node('title',{},lg).textContent=titles[g];});
+ if((theme.questions||[]).length){if(next)node('circle',{class:'next-halo',cx:stem[3][0],cy:stem[3][1]-6,r:11},s);
+  node('path',{class:'bud-shape',transform:`translate(${stem[3][0]} ${stem[3][1]}) scale(11)`,d:'M0 0C-.38-.28-.34-.78 0-1C.34-.78.38-.28 0 0Z','vector-effect':'non-scaling-stroke'},s);}
+ return s;
+}
+function beyond(){
+ const box=$('tree-beyond'), themes=doc.beyond||[];if(!box)return;box.hidden=!themes.length;if(!themes.length)return;
+ box.replaceChildren(html('div',{className:'section-head'},html('h2',{textContent:'Beyond the tree'}),html('span',{className:'muted',textContent:'Other things worth wondering about'})),
+  html('div',{className:'beyond-row'},...themes.map(t=>{
+   const next=doc.next?.kind==='beyond'&&doc.next.theme===t.id, guides=(t.guides||[]).filter(g=>titles[g]), q=(t.questions||[])[0];
+   const links=guides.map(g=>html('a',{href:`?guide=${encodeURIComponent(g)}`,textContent:titles[g]}));
+   return html('section',{className:'beyond-card'+(next?' is-next':'')},plant(t,next),
+    html('h3',{textContent:t.title}),
+    html('p',{className:'state',textContent:guides.length?`${guides.length} guide${guides.length===1?'':'s'}, ${guides.filter(g=>seen.has(g)).length} watched`:'No guides yet'}),
+    ...(links.length?[html('p',{className:'guides'},...links.flatMap((a,i)=>i?[' · ',a]:[a]))]:[]),
+    ...(q?[html('p',{className:'waiting'},html('span',{className:'label small',textContent:next?'Next up':'Waiting'}),' ',q)]:[]));
+  })));
+}
+
 /* The text around the picture: a summary, what comes next, the legend and every branch as a list. */
 function mini(f,level){
  const s=node('svg',{viewBox:'-.08 -.4 1.16 .8',width:22,height:15,'aria-hidden':'true',class:`mini leaf ${level}${f>=1?' full':''}`});
@@ -287,9 +319,11 @@ function text(){
  $('tree-goal').textContent=doc.goal||'';
  $('tree-stats').textContent=`${good} of ${all.length} ideas understood, ${part} partly, ${gaps} gap${gaps===1?'':'s'} to fill.`;
  const nx=doc.next, target=nx?.concept&&all.find(n=>n.id===nx.concept), branch=target&&doc.branches.find(b=>b.nodes.includes(target));
+ const every=doc.mix_every||3, word=n=>['one','two','three','four','five','six'][n-1]||String(n), mix=`${word(every-1).replace(/^./,c=>c.toUpperCase())} guides in every ${word(every)} grow the tree, and one goes beyond it.`;
  $('tree-next').replaceChildren(html('p',{className:'label small',textContent:'Next investigation'}),
-  html('p',{className:'next-what',textContent:nx?.kind==='unrelated'?'Something unrelated, to mix things up':target?`${target.title}`:'Chosen at the next daily round'}),
-  html('p',{className:'fine',textContent:nx?.kind==='unrelated'?'The last few guides all grew the tree.':target?`${SAY[target.level]} in ${branch.title.toLowerCase()}. About one guide in ${doc.mix_every||5} is something unrelated, to mix things up.`:''}));
+  html('p',{className:'next-what',textContent:nx?.kind==='beyond'?(nx.question||nx.title):nx?.kind==='unrelated'?'Something unrelated, to mix things up':target?`${target.title}`:'Chosen at the next daily round'}),
+  html('p',{className:'fine',textContent:nx?.kind==='beyond'?`Beyond the tree: ${nx.title.toLowerCase()}. ${mix}`:nx?.kind==='unrelated'?'The last few guides all grew the tree.':target?`${SAY[target.level]} in ${branch.title.toLowerCase()}. ${mix}`:''}));
+ beyond();
  $('tree-legend').replaceChildren(...[[0,'new','Not yet explored'],[0,'gap','A gap to fill'],[.5,'partial','Partly understood, or watched'],[1,'good','Understood']]
   .map(([f,l,t])=>html('span',{className:'key'},mini(f,l),t)),
   html('p',{className:'fine',textContent:'A leaf fills partway when you watch a guide about it, and all the way once you’ve shown you understand it, for example by explaining it in Talk.'}));

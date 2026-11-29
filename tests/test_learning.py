@@ -48,6 +48,23 @@ class LearningTreeTest(unittest.TestCase):
         self.assertNotEqual(learning.next_pick(tiny(tree[:3]))['kind'], 'unrelated')
         self.assertNotEqual(learning.next_pick(tiny([*tree, {'guide': 'x', 'concepts': []}]))['kind'], 'unrelated')
 
+    def test_beyond_themes_take_turns_and_asks_come_first(self):
+        doc = tiny([{'guide': 'a', 'concepts': ['atoms']}, {'guide': 'b', 'concepts': ['charge']}])
+        doc['mix_every'] = 3
+        doc['beyond'] = [{'id': 'mind', 'title': 'Mind', 'questions': ['Why do we dream?'], 'guides': []},
+                         {'id': 'ai', 'title': 'AI', 'questions': ['How do networks learn?'], 'guides': []}]
+        p = learning.next_pick(doc)
+        self.assertEqual((p['kind'], p['theme'], p['question']), ('beyond', 'mind', 'Why do we dream?'))
+        doc['picks'] += [{'guide': 'c', 'concepts': [], 'beyond': 'mind'}, {'guide': 'd', 'concepts': ['atoms']}, {'guide': 'e', 'concepts': ['atoms']}]
+        self.assertEqual(learning.next_pick(doc)['theme'], 'ai')
+        learning.ask(doc, '  Why is   the sky dark? ', 'talk #3')
+        learning.ask(doc, 'why is the sky dark', 'again')
+        self.assertEqual(len(doc['asks']), 1)
+        self.assertEqual(learning.next_pick(doc), {'kind': 'ask', 'question': 'Why is the sky dark?', 'reason': 'The owner asked for it.'})
+        kinds = [q['kind'] for q in learning.queue(doc, 4)]
+        self.assertEqual(kinds[0], 'ask')
+        self.assertEqual(len(doc['asks']), 1)  # the look-ahead leaves the real document alone
+
     def test_cover_assess_and_watched_issues(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
@@ -58,9 +75,18 @@ class LearningTreeTest(unittest.TestCase):
             self.assertEqual(doc['branches'][1]['nodes'][0]['guides'], ['20261201T101010-atoms'])
             self.assertEqual(doc['picks'][-1]['concepts'], ['atoms'])
             with self.assertRaises(ValueError):
-                learning.cover(doc, '20261202T101010-old', [], root)
+                learning.cover(doc, '20261202T101010-nope', [], root)
             with self.assertRaises(ValueError):
                 learning.cover(doc, '20261201T101010-atoms', ['nope'], root)
+            doc['beyond'] = [{'id': 'why', 'title': 'Why', 'questions': ['What are atoms made of?', 'Why is ice slippery?'], 'guides': []}]
+            (root / 'web' / 'published' / 'index.json').write_text(json.dumps([{'id': '20261201T101010-atoms', 'question': 'What are atoms made of?'}]))
+            learning.ask(doc, 'What are atoms made of?')
+            learning.cover(doc, '20261201T101010-atoms', ['atoms', 'beyond:why', 'ask'], root)
+            self.assertEqual(doc['beyond'][0]['questions'], ['Why is ice slippery?'])
+            self.assertEqual(doc['asks'], [])
+            self.assertEqual(doc['picks'][-1]['beyond'], 'why')
+            with self.assertRaises(ValueError):
+                learning.cover(doc, '20261201T101010-atoms', ['beyond:nope'], root)
             learning.assess(doc, 'atoms', 'good', 'Explained why electrons do not fall in, in their own words.')
             self.assertEqual(doc['branches'][1]['nodes'][0]['level'], 'good')
             self.assertEqual(doc['journal'][-1]['from'], 'new')

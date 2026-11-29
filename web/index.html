@@ -32,35 +32,24 @@
  <details id="lab" class="lab-panel" aria-label="The lab: progress, the next investigation, and sending a command">
   <summary class="lab-summary"><span class="pulse" aria-hidden="true"></span><strong id="dashboard-status">Checking status…</strong><span id="next-title" class="now-when"></span></summary>
   <div class="lab-body">
-   <div class="lab-now">
+   <div id="lab-now" class="lab-now" hidden>
     <p id="now-title" class="now-sub"></p>
     <p id="dashboard-question" class="now-q"></p>
     <ol id="steps" class="steps" hidden></ol>
     <p id="dashboard-phase" class="fine"></p>
-    <p id="dashboard-freshness" class="fine warn"></p>
    </div>
-   <div class="lab-next">
-    <p class="label small">Next</p>
-    <p class="next-line"><span id="next-pick" class="next-q"></span><span id="next-pick-action" class="next-act"></span></p>
-    <details id="next-more" class="next-more" hidden><summary><span id="next-count"></span></summary><ul id="next-list" class="items"></ul></details>
-    <p id="dashboard-schedule" class="fine"></p>
+   <p id="dashboard-freshness" class="fine warn lab-warn"></p>
+   <div class="lab-queue">
+    <p class="label small">Up next</p>
+    <ol id="queue-list" class="queue"></ol>
+    <p class="fine"><a class="tree-link" href="./?view=tree">See your learning tree</a></p>
    </div>
-   <form id="guide-form" class="lab-tell">
-    <label for="guide-text" class="label small">Tell the lab</label>
-    <textarea id="guide-text" rows="2" maxlength="400" placeholder="Ask a question, suggest what to work on, or give feedback"></textarea>
-    <div class="tell-row">
-     <label class="tell-as"><span class="tell-as-label">Send as</span>
-      <select id="tell-type">
-       <option value="question">Question</option>
-       <option value="guidance">Idea</option>
-       <option value="feedback">Feedback</option>
-      </select></label>
-     <button type="submit" id="guide-send" class="pill send">Send</button>
-    </div>
-    <p class="fine">Opens a public GitHub issue the next daily run reads.</p>
+   <div class="lab-tell">
+    <p class="label small">Tell the lab</p>
+    <button id="lab-talk" class="pill send" type="button">Talk to the lab</button>
+    <p class="fine">Ask a question, suggest something to investigate, or give feedback, by voice or typing. The next daily round reads it.</p>
     <ul id="guide-notes" class="guide-notes"></ul>
-   </form>
-   <div id="bench" hidden><p class="label small">Drafts that didn’t pass review</p><ul id="bench-list"></ul></div>
+   </div>
   </div>
  </details>
  </div>
@@ -143,6 +132,7 @@
    <div id="tree-next" class="tree-next"></div>
    <div id="tree-legend" class="tree-legend"></div>
   </div>
+  <section id="tree-beyond" class="tree-beyond" aria-label="Beyond the tree" hidden></section>
   <div id="tree-branches" class="tree-branches"></div>
   <p id="tree-sync" class="fine tree-sync"></p>
  </section>

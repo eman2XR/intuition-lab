@@ -39,10 +39,21 @@ def feedback(talk):
     return out
 
 
+def queued(talk):
+    """What the reader asked the lab to investigate, as the editor confirmed it ("Queued: ..."), for lab tree ask."""
+    out = []
+    for before, after in zip(talk['turns'], talk['turns'][1:]):
+        found = re.match(r'\s*queued:\s*(.+)', after['text'], re.I | re.S) if before['who'] == 'you' and after['who'] == 'editor' else None
+        if found:
+            out.append({'asked': before['text'], 'queued': found.group(1).strip()})
+    return out
+
+
 def summary(talk):
     where = f" chapter {talk['section']['index'] + 1} ({talk['section']['title']})" if talk.get('section') else ''
     lines = [f"#{talk.get('issue')} {talk.get('kind', '?')}: {talk.get('title') or talk.get('page')}{where}{' [pinned]' if talk.get('pinned') else ''}"]
     lines += [f"  feedback (chapter {f['chapter'] or '?'}): {f['text']}" for f in feedback(talk)]
+    lines += [f"  queue this (python3 -m lab tree ask): {q['queued']}" for q in queued(talk)]
     lines += [f"  {t['who']}: {t['text'][:200]}" for t in talk['turns'][:12]]
     return '\n'.join(lines)
 

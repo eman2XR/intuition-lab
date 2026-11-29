@@ -72,12 +72,12 @@ body[data-view=article] .lab-wrap{display:none}
 .lab-summary::after{content:"+";margin-left:auto;color:var(--faint);font-size:16px}
 .lab-panel[open] .lab-summary{border-bottom:1px solid var(--line)}
 .lab-panel[open] .lab-summary::after{content:"–"}
-.lab-body{display:grid;grid-template-columns:1fr 1fr}
-.lab-body>div,.lab-body>form{padding:16px 18px}
-.lab-now{border-bottom:1px solid var(--line)}
-.lab-next{border-bottom:1px solid var(--line);border-left:1px solid var(--line)}
-.lab-tell{grid-column:1/-1}
-#bench{grid-column:1/-1;border-top:1px solid var(--line)}
+.lab-body{display:grid;grid-template-columns:1.35fr 1fr}
+.lab-body>div{padding:16px 18px}
+.lab-now{grid-column:1/-1;border-bottom:1px solid var(--line)}
+.lab-warn{grid-column:1/-1;padding:12px 18px 0}
+.lab-warn:empty{display:none}
+.lab-tell{border-left:1px solid var(--line)}
 .lab-panel .label.small{margin:0 0 8px}
 .lab-panel .fine:empty{display:none}
 /* Now: status in one glance. */
@@ -91,31 +91,21 @@ body[data-view=article] .lab-wrap{display:none}
 .now-q:empty{display:none}
 .lab-now .steps{margin:12px 0 4px}
 .lab-now .fine{margin-top:8px}
-/* Next: the investigation the planner would pick, with a one-tap pick and the rest behind a disclosure. */
-.next-line{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
-.next-q{font:500 16px/1.4 var(--serif);color:var(--ink)}
-.next-q:empty{display:none}
-.next-act:empty{display:none}
-.next-more{margin:10px 0 0;padding:0!important}
-.next-more>summary{list-style:none;cursor:pointer;font:600 13px var(--sans);color:var(--orange-ink);padding:4px 0}
-.next-more>summary::-webkit-details-marker{display:none}
-.next-more>summary::after{content:"+";margin-left:8px;color:var(--faint)}
-.next-more[open]>summary::after{content:"–"}
-.next-more .items{margin:6px 0 0}
-.lab-next .fine{margin-top:12px}
-.up-later{color:var(--faint);font-size:13px}
-.up-later-li{grid-template-columns:1fr!important;color:var(--faint)}
-/* Tell the lab: one note, a type and a single Send. */
-.lab-tell textarea{display:block;width:100%;box-sizing:border-box;margin:0 0 10px;padding:10px 12px;font:15px/1.45 var(--sans);color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:10px;resize:vertical;min-height:2.6em}
-.lab-tell textarea:focus{outline:2px solid var(--orange-ink);outline-offset:-1px}
-.tell-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
-.tell-as{display:inline-flex;align-items:center;gap:8px;font:600 12px var(--sans);color:var(--faint)}
-.tell-as select{font:500 14px var(--sans);color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:8px;padding:7px 10px;min-height:36px}
-.tell-as select:focus-visible{outline:2px solid var(--orange-ink);outline-offset:2px}
 .pill.send{background:var(--orange-ink);color:#fff;border-color:var(--orange-ink);min-height:36px;padding:8px 20px}
 .pill.send:hover:not(:disabled){background:#92400e;border-color:#92400e}
 .pill.send:disabled{background:#f1ede6;color:var(--faint);border-color:var(--line)}
 .lab-tell .fine{margin-top:10px}
+.lab-tell .send{margin-top:2px}
+/* Up next: the questions and ideas queued for the coming rounds. */
+.queue{list-style:none;margin:0;padding:0}
+.queue li{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:7px 0;border-top:1px solid var(--line);font-size:14px;line-height:1.4}
+.queue li:first-child{border-top:0;padding-top:0}
+.queue li.first .q{font:500 16px/1.4 var(--serif)}
+.queue .tag{flex:none;font-size:11px;font-weight:600;letter-spacing:.04em;color:var(--faint)}
+.queue .tag.tree{color:#3f8a57}
+.queue .empty-q{color:var(--muted)}
+.lab-queue .fine{margin-top:10px}
+.tree-link{color:var(--orange-ink);text-decoration:underline;text-underline-offset:2px}
 /* The notes you have sent, kept in this browser until the run replies. */
 .guide-notes{list-style:none;margin:12px 0 0;padding:0}
 .guide-notes li{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:14px}
@@ -143,7 +133,6 @@ body[data-view=article] .lab-wrap{display:none}
 .steps li:first-child::after{display:none}
 .steps li.done{color:var(--muted)}.steps li.done::before{background:var(--ink)}
 .steps li.active{color:var(--ink);font-weight:600}.steps li.active::before{background:var(--warm);animation:pulse 1.6s ease-out infinite}
-#bench ul{margin:6px 0 0;padding:0;list-style:none;font-size:13px;color:var(--muted)}
 
 /* Article head */
 .hero{padding:40px 0 8px}
@@ -396,6 +385,22 @@ svg.mini{flex:none;overflow:visible;cursor:default;margin-top:1px}
 .branch-card .guides{font-size:11px}
 .branch-card li.is-next .name{font-weight:600}
 .tree-sync{text-align:center;margin-top:20px}
+.tree-beyond{max-width:1100px;margin:40px auto 0}
+.tree-beyond .section-head{margin-bottom:14px}
+.beyond-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
+.beyond-card{border:1px solid var(--line);border-radius:12px;padding:12px 16px 14px;background:#fff;display:flex;flex-direction:column;gap:3px}
+.beyond-card.is-next{border-color:var(--orange)}
+.beyond-card .plant{display:block;margin:0 auto 4px;overflow:visible}
+.beyond-card h3{font:700 16px/1.3 var(--serif);margin:0}
+.beyond-card .state{font-size:12px;color:var(--faint)}
+.beyond-card .guides{font-size:12px}
+.beyond-card .guides a{color:var(--orange-ink);text-decoration:underline;text-underline-offset:2px}
+.beyond-card .waiting{font-size:13px;color:var(--muted);margin-top:6px}
+.beyond-card .waiting .label{margin-right:4px}
+.plant-soil{fill:#efe7d8}
+.plant-stem{fill:none;stroke:#9e8d7d;stroke-width:1.8;stroke-linecap:round}
+.plant .leaf{cursor:default}
+.bud-shape{fill:#f6e9df;stroke:#c99b7a;stroke-width:1.1}
 @media(max-width:700px){.tree-page{padding:2px 16px 0}.tree-under{grid-template-columns:1fr;gap:6px}.tree-legend{padding-top:8px}}
 
 footer{max-width:1240px;margin:90px auto 0;padding:28px 32px 44px;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--faint);border-top:1px solid var(--line)}
@@ -407,7 +412,7 @@ footer{max-width:1240px;margin:90px auto 0;padding:28px 32px 44px;display:flex;j
 @media (max-width:560px){
  .top{padding:14px 18px}
  .lab-body{grid-template-columns:1fr}
- .lab-next{border-left:0}
+ .lab-tell{border-left:0;border-top:1px solid var(--line)}
  .lab-caption{margin-top:14px}
  .lab-intro{font-size:16px}
  .mark{width:28px;height:28px}
