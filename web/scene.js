@@ -4067,6 +4067,9 @@ function atomHand(ctx,x,y,s,y0){
  ctx.strokeStyle='rgba(122,72,44,.35)';ctx.lineWidth=1.1;for(const [dx,len] of fingers){const fy=y-(16+len*.5)*s, fx=x+dx*1.06*s;ctx.beginPath();ctx.moveTo(fx-3.5*s,fy);ctx.lineTo(fx+3.5*s,fy);ctx.stroke();}
  ctx.restore();
 }
+// A brick wall face on: a pale rectangle with staggered courses.
+function atomWall(ctx,wx,wy,ww,wh,a=1){if(a<=0)return;ctx.save();ctx.globalAlpha=a;ctx.fillStyle='#ddd2ea';ctx.fillRect(wx,wy,ww,wh);ctx.strokeStyle='rgba(59,47,85,.22)';ctx.lineWidth=1;const bh=wh/10;
+ for(let r=0;r<=10;r++){const y=wy+r*bh;ctx.beginPath();ctx.moveTo(wx,y);ctx.lineTo(wx+ww,y);ctx.stroke();if(r<10)for(let x=wx+(r%2?ww/8:0);x<wx+ww;x+=ww/4){ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x,y+bh);ctx.stroke();}}ctx.restore();}
 function drawAtoms(ctx,w,h,spec,st){
  const still=!!st.live&&!st.touched&&st.since!==undefined;
  if(still||st.live){const c=st.chapters?.at(-1);st={...st,live:false,stage:(st.chapters?.length||5)-1,since:c?c.end-c.start:14};}
@@ -4089,9 +4092,7 @@ function drawAtoms(ctx,w,h,spec,st){
   // nuclei, and settles on one atom: a tiny nucleus in a wide, faint cloud of electrons (second and third).
   const z=smooth((t-at(1)+.3)/.9), one=smooth((t-at(1)-1.4)/.9);
   const ww=w*.56, wx=(w-ww)/2, wy=h*.08, wh=h*.84, s=Math.min(w,h)*.0042;
-  if(z<1){ctx.save();ctx.globalAlpha=1-smooth(z*1.8);ctx.fillStyle='#ddd2ea';ctx.fillRect(wx,wy,ww,wh);ctx.strokeStyle='rgba(59,47,85,.22)';ctx.lineWidth=1;const bh=wh/10;
-   for(let r=0;r<=10;r++){const y=wy+r*bh;ctx.beginPath();ctx.moveTo(wx,y);ctx.lineTo(wx+ww,y);ctx.stroke();if(r<10)for(let x=wx+(r%2?ww/8:0);x<wx+ww;x+=ww/4){ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x,y+bh);ctx.stroke();}}
-   ctx.restore();if(t<at(1)-.3)words.push(['a wall',cx,wy+22]);}
+  if(z<1){atomWall(ctx,wx,wy,ww,wh,1-smooth(z*1.8));if(t<at(1)-.3)words.push(['a wall',cx,wy+22]);}
   if(z>0&&one<1){const n=small?5:7, g1=Math.min(w/n,h/3.4), g0=ww/(n+1), g=g0+(g1-g0)*z, zc=smooth((z-.4)/.6), ca=smooth((z-.35)/.5);
    ctx.save();ctx.globalAlpha=smooth((z-.25)*2.5)*(1-one);
    for(let i=-1;i<=n;i++)for(let j=-1;j<=4;j++){const x=cx+(i-(n-1)/2)*g, y=h*.5+(j-1.5)*g;atomCloud(ctx,x,y,g*.6,{a:.8});atomCore(ctx,x,y,1.4,ca);}ctx.restore();
@@ -4182,18 +4183,26 @@ function drawAtoms(ctx,w,h,spec,st){
   meter('energy cost',cost,smooth((t-at(1)+.2)/.6));
  }
  else{
-  // Matter with the rule, roomy (left), beside matter without it, collapsing into one dense clump (right; first two
-  // lines); then a dead star, a white dwarf held up by its electrons against gravity's arrows (third).
-  const k=smooth((t-at(1)+.2)/1.6), star=smooth((t-at(2)+.4)/.8), gap=Math.min(w*.13,h/4.4), lx=w*.27, rx=w*.73, ly=cy+h*.03;
+  // Matter with the rule, roomy (left), beside matter without it, collapsing into one dark smudge (right; first line);
+  // a dead star, a white dwarf held up by its electrons against gravity's arrows (second); and back to the opening, the
+  // hand pressed on the wall, a soft violet glow round it for the push that holds it off (third).
+  const k=smooth((t-at(0)-.6)/1.6), star=smooth((t-at(1)+.4)/.8), home=smooth((t-at(2)+.4)/.8), gap=Math.min(w*.13,h/4.4), lx=w*.27, rx=w*.73, ly=cy+h*.03;
   if(star<1){ctx.save();ctx.globalAlpha=1-star;
    for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++){atomCloud(ctx,lx+i*gap,ly+j*gap,gap*.56,{a:.8});atomCore(ctx,lx+i*gap,ly+j*gap,1.5);
     const g=gap*(1-.84*k);atomCloud(ctx,rx+i*g,ly+j*g,gap*.56*(1-.6*k),{a:.8*(1-.7*k)});atomCore(ctx,rx+i*g,ly+j*g,1.5,1-k);}
    if(k>0){atomCloud(ctx,rx,ly,gap*.55,{a:1.3*k,col:'76,29,149'});atomCloud(ctx,rx,ly,gap*.3,{a:1.2*k,col:'60,20,120'});}ctx.restore();
    if(star<.5){words.push(['with the rule',lx,ly-gap*1.6]);words.push([k>.5?'without it: collapse':'without the rule',rx,k<.3?ly-gap*1.6:ly-Math.max(gap*(1-.84*k)*1.6,gap*.62)-12]);}}
-  if(star>0){ctx.save();ctx.globalAlpha=star;const r=R*.36, g=ctx.createRadialGradient(cx,cy,0,cx,cy,r*1.5);g.addColorStop(0,'#ffffff');g.addColorStop(.45,'#eef1ff');g.addColorStop(.68,'rgba(170,190,255,.7)');g.addColorStop(1,'rgba(170,190,255,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(cx,cy,r*1.5,0,TAU);ctx.fill();
+  const sa=star*(1-home);
+  if(sa>0){ctx.save();ctx.globalAlpha=sa;const r=R*.36, g=ctx.createRadialGradient(cx,cy,0,cx,cy,r*1.5);g.addColorStop(0,'#ffffff');g.addColorStop(.45,'#eef1ff');g.addColorStop(.68,'rgba(170,190,255,.7)');g.addColorStop(1,'rgba(170,190,255,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(cx,cy,r*1.5,0,TAU);ctx.fill();
    for(let q=0;q<8;q++){const a=q/8*TAU;atomArrow(ctx,cx+Math.cos(a)*r*1.05,cy+Math.sin(a)*r*1.05,cx+Math.cos(a)*r*1.45,cy+Math.sin(a)*r*1.45,JIG,2);}
    for(let q=0;q<8;q++){const a=q/8*TAU+Math.PI/8;atomArrow(ctx,cx+Math.cos(a)*R*.98,cy+Math.sin(a)*R*.98,cx+Math.cos(a)*R*.68,cy+Math.sin(a)*R*.68,'rgba(59,47,85,.55)',1.8);}ctx.restore();
-   if(star>.5){words.push(['gravity squeezing',cx,cy-R*1.2]);words.push(['a dead star, held up',cx,cy+R*1.2]);}}
+   if(sa>.5){words.push(['gravity squeezing',cx,cy-R*1.2]);words.push(['a dead star, held up',cx,cy+R*1.2]);}}
+  if(home>0){const ww=w*.56, wx=(w-ww)/2, wy=h*.08, wh=h*.84, s=Math.min(w,h)*.0042, hx=cx-w*.04, hy=h*.56;
+   atomWall(ctx,wx,wy,ww,wh,home);
+   // The push: a soft violet glow on the wall round the hand, where its atoms meet the wall's.
+   ctx.save();ctx.globalAlpha=home*(.55+.15*Math.sin(t*2));atomCloud(ctx,hx,hy-14*s,62*s,{a:.9,squash:1.25});ctx.restore();
+   ctx.save();ctx.globalAlpha=home;atomHand(ctx,hx,hy,s,h+40);ctx.restore();
+   if(home>.5)words.push(['the push you feel',cx,wy+22]);}
  }
  for(const [s,x,y,c] of words)tag(s,x,y,c);
 }
@@ -5666,7 +5675,7 @@ const ENGINES={
   effect:a=>Physics.atomPushCost(clamp(a)),
   measure:null,scale:'',
   disclosure:'An atom’s electrons are drawn as soft clouds whose brightness shows where an electron is likely to be found; a real cloud has no edge, and many are not round. The nucleus is drawn as a dot far too large: a hydrogen atom is about 60,000 times as wide as its nucleus, and heavier atoms a few tens of thousands of times. The atoms beside each other and pressed together are the simplest full atom, helium: two electrons in one cloud and a nucleus of charge two, so the plus and minus signs balance and from outside it is neutral. Bigger atoms have several clouds, some larger than others, each holding at most two electrons; a third electron cannot join a full cloud and must take another, at a higher energy. The dots only count electrons: each electron is spread through its whole cloud. The wavy loop inside a cloud stands for the electron’s wave: it always has the same number of wiggles, so a squeezed cloud holds a shorter wave; this is a picture of the idea, not a computed wave. For the squeezed cloud the energy grows as one over the size squared, as the uncertainty principle requires; a string’s pitch rises as one over its length, and for an electron a faster wave means more energy. The balance of that cost with the nucleus’s pull sets an atom’s size (for hydrogen, a radius of about 0.05 nanometres). Each cloud holds at most two electrons, with opposite spins (Pauli exclusion). When two full atoms overlap, the overlap can hold only two of their four electrons in the lowest wave; the other two must take a wave that changes sign between the atoms, so a shorter wave. The four dots crowding into the overlap, and the fuchsia loop with many wiggles that two of them take, picture that. The push comes from exclusion and electric forces together: exclusion makes overlap cost energy, and the electric forces deliver that cost as a push. The energy meters show the trend, not computed values: between atoms the cost is nearly zero until the clouds begin to overlap, then rises steeply. The white dwarf, a dead star about as wide as Earth, is held up by its electrons resisting being crowded; heavier dead stars are crushed further, into neutron stars or black holes.',
-  try:'',aria:'A hand pressed flat on a brick wall; the view zooms into the wall, a field of faint violet clouds, atoms; then one atom, a tiny nucleus in a wide faint cloud of electrons. Two atoms drift toward each other, two minus signs in each cloud and two plus signs on each nucleus, coming close with nothing pushing them apart. A cloud squeezed from both sides, the wiggles of its wavy loop crowding as an energy meter rises; a guitar string shortened by a fingertip, vibrating faster; then the atom again, arrows pulling in and pushing out until it settles at one size. One atom with two electrons and a nucleus with two plus signs; a third electron comes close and is turned away; the wall’s atom slides in and the two are pressed together until their clouds overlap, all four electrons crowding into the overlap; two of them move onto a fuchsia wavy loop with many wiggles round it, a meter fills and violet arrows push the atoms apart. A roomy field of atoms beside the same field collapsing into one dark smudge; last, a glowing white dwarf, violet arrows pushing out against gravity’s arrows pushing in.'},
+  try:'',aria:'A hand pressed flat on a brick wall; the view zooms into the wall, a field of faint violet clouds, atoms; then one atom, a tiny nucleus in a wide faint cloud of electrons. Two atoms drift toward each other, two minus signs in each cloud and two plus signs on each nucleus, coming close with nothing pushing them apart. A cloud squeezed from both sides, the wiggles of its wavy loop crowding as an energy meter rises; a guitar string shortened by a fingertip, vibrating faster; then the atom again, arrows pulling in and pushing out until it settles at one size. One atom with two electrons and a nucleus with two plus signs; a third electron comes close and is turned away; the wall’s atom slides in and the two are pressed together until their clouds overlap, all four electrons crowding into the overlap; two of them move onto a fuchsia wavy loop with many wiggles round it, a meter fills and violet arrows push the atoms apart. A roomy field of atoms beside the same field collapsing into one dark smudge; a glowing white dwarf, violet arrows pushing out against gravity’s arrows pushing in; last, the hand pressed on the brick wall again, a soft violet glow round it.'},
  'qft':{draw:drawQFT,demo:false,a:['Energy','the energy given to the field'],b:['Unused','',''],
   fa:a=>Math.round(clamp(a)*3)+' lumps',fb:b=>'',
   // The modelled effect for the render checks: how many whole lumps (particles) that energy makes.

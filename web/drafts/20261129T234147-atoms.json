@@ -137,7 +137,7 @@
       },
       {
         "title": "Room to exist",
-        "body": "So your hand's atoms resist crowding into the wall's: that's the push you feel. Without the rule, atoms could merge freely, and all matter would collapse. The same rule holds up dead stars, where gravity crushes atoms together."
+        "body": "Without the rule, atoms could merge freely, and all matter would collapse. The same rule holds up dead stars, where gravity crushes atoms together. And it's why your hand stops dead: its atoms resist crowding into the wall's."
       }
     ]
   },
@@ -211,7 +211,7 @@
       "pass": true
     },
     {
-      "name": "Every stage label is at most 5 words (longest: 5)",
+      "name": "Every stage label is at most 5 words (longest: 4)",
       "pass": true
     },
     {
@@ -223,7 +223,7 @@
       "pass": true
     },
     {
-      "name": "Labels stay inside the picture and clear of each other at every stage size (10 sizes, 4680 moments)",
+      "name": "Labels stay inside the picture and clear of each other at every stage size (10 sizes, 4670 moments)",
       "pass": true
     },
     {
@@ -235,7 +235,7 @@
   "provenance": {
     "sources_retrieved": true,
     "retrieved_by": "coordinator",
-    "intro_note": "Made in a coding session at the owner's request, after they found the first, nine-chapter version of this guide confusing in every way: rebuilt as five chapters about just the wall, in plain words, building on the guitar-string guide. An AI coding agent built the picture, soft electron clouds on a lilac stage, and wrote the guide from sources retrieved in that session. AI reviewers checked it in three rounds. The accuracy review passed (8) and the first-time-reader test passed (8), but in the last round the visual review (7) and the blind-viewer test (7) failed on the main-answer picture (the extra electrons' wave drawn across both nuclei) and a key placed by the wrong arrow. Those, their other notes and the reader's copy edits were changed after the last round and not reviewed again, so this draft awaits review before publishing."
+    "intro_note": "Made in a coding session at the owner's request, after they found the first, nine-chapter version of this guide confusing in every way: rebuilt as five chapters about just the wall, in plain words, building on the guitar-string guide. An AI coding agent built the picture, soft electron clouds on a lilac stage, and wrote the guide from sources retrieved in that session. AI reviewers checked it in three rounds. The accuracy review passed (8) and the first-time-reader test passed (8), but in the last round the visual review (7) and the blind-viewer test (7) failed on the main-answer picture (the extra electrons' wave drawn across both nuclei) and a key placed by the wrong arrow. Those, their other notes and the reader's copy edits were changed after the last round and not reviewed again, so this draft awaits review before publishing. At the owner's request it now ends where it began, on the hand pressed against the wall."
   },
   "revisions": [
     {
@@ -378,7 +378,7 @@
           },
           {
             "title": "Room to exist",
-            "body": "So your hand's atoms resist crowding into the wall's: that's the push you feel. Without the rule, atoms could merge freely, and all matter would collapse. The same rule holds up dead stars, where gravity crushes atoms together."
+            "body": "Without the rule, atoms could merge freely, and all matter would collapse. The same rule holds up dead stars, where gravity crushes atoms together. And it's why your hand stops dead: its atoms resist crowding into the wall's."
           }
         ]
       },
@@ -452,7 +452,7 @@
           "pass": true
         },
         {
-          "name": "Every stage label is at most 5 words (longest: 5)",
+          "name": "Every stage label is at most 5 words (longest: 4)",
           "pass": true
         },
         {
@@ -464,7 +464,7 @@
           "pass": true
         },
         {
-          "name": "Labels stay inside the picture and clear of each other at every stage size (10 sizes, 4680 moments)",
+          "name": "Labels stay inside the picture and clear of each other at every stage size (10 sizes, 4670 moments)",
           "pass": true
         },
         {
@@ -484,7 +484,7 @@
         "drafts/20261129T234147-atoms/revision-4-8.png",
         "drafts/20261129T234147-atoms/revision-4-9.png"
       ],
-      "note": "Changed after the last review round, not reviewed again."
+      "note": "Changed after the last review round, not reviewed again; the last chapter now ends back on the hand and the wall, at the owner's request."
     }
   ]
 }
