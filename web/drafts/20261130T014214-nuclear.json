@@ -123,6 +123,18 @@
         "a": "A particle in the nucleus with about the same mass as a proton but no electric charge. Nuclei are made of protons and neutrons: neutrons add grip without adding push, which is why heavy nuclei have more neutrons than protons."
       },
       {
+        "q": "How is uranium different from ordinary materials?",
+        "a": "Its nuclei are far bigger: 92 protons, against iron's 26 or oxygen's 8. In middle-sized nuclei such as iron the strong force's grip easily beats the push, so they are held tightest of all; in uranium the push nearly wins, which is why it can split."
+      },
+      {
+        "q": "How was splitting discovered?",
+        "a": "In December 1938 the chemists Otto Hahn and Fritz Strassmann fired neutrons at uranium and found a far lighter element among the products. In January 1939 Lise Meitner and Otto Frisch explained it: the nucleus had split in two, like a dividing drop, releasing about 200 MeV. The neutrons came from radioactive elements mixed with beryllium, which gives off neutrons when struck by their rays."
+      },
+      {
+        "q": "Are neutrinos related to neutrons?",
+        "a": "Only in name. A neutrino is a far lighter particle with no charge that barely touches anything else; one comes out whenever a neutron turns into a proton, as happens in the fission pieces as they settle down. Neutrons sit in nuclei and make the splits happen."
+      },
+      {
         "q": "Why doesn't uranium in the ground go off?",
         "a": "Only 0.7% of natural uranium is the kind that splits easily, uranium-235. In ore, most stray neutrons escape or are absorbed by other atoms without causing a split, so no chain reaction can build up. Most reactors use uranium enriched to a few percent uranium-235, and bombs far more. About 1.7 billion years ago, when ore held about 3% uranium-235, natural reactors did run at Oklo, in Gabon."
       },
@@ -375,6 +387,18 @@
           {
             "q": "What is a neutron?",
             "a": "A particle in the nucleus with about the same mass as a proton but no electric charge. Nuclei are made of protons and neutrons: neutrons add grip without adding push, which is why heavy nuclei have more neutrons than protons."
+          },
+          {
+            "q": "How is uranium different from ordinary materials?",
+            "a": "Its nuclei are far bigger: 92 protons, against iron's 26 or oxygen's 8. In middle-sized nuclei such as iron the strong force's grip easily beats the push, so they are held tightest of all; in uranium the push nearly wins, which is why it can split."
+          },
+          {
+            "q": "How was splitting discovered?",
+            "a": "In December 1938 the chemists Otto Hahn and Fritz Strassmann fired neutrons at uranium and found a far lighter element among the products. In January 1939 Lise Meitner and Otto Frisch explained it: the nucleus had split in two, like a dividing drop, releasing about 200 MeV. The neutrons came from radioactive elements mixed with beryllium, which gives off neutrons when struck by their rays."
+          },
+          {
+            "q": "Are neutrinos related to neutrons?",
+            "a": "Only in name. A neutrino is a far lighter particle with no charge that barely touches anything else; one comes out whenever a neutron turns into a proton, as happens in the fission pieces as they settle down. Neutrons sit in nuclei and make the splits happen."
           },
           {
             "q": "Why doesn't uranium in the ground go off?",
