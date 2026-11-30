@@ -4,7 +4,7 @@
   "question": "The wall you can't walk through",
   "title": "The wall you can't walk through",
   "topic": "atoms",
-  "created": "2026-11-29T23:41:47.457451+00:00",
+  "created": "2026-11-30T21:20:29.342511+00:00",
   "research": {
     "claim": "Matter is almost all empty space at the scale of nuclei, yet it is stiff because of two quantum facts: an electron confined to a smaller region must have more energy of motion (its wave is shorter; the uncertainty principle), which balances the nucleus's pull and sets an atom's size (the Bohr radius, 0.0529 nm); and at most two electrons share one cloud (Pauli exclusion), so pressing filled atoms together forces electrons into shorter-wave, higher-energy states. Together with electric forces this makes matter push back and keeps it from collapsing (Dyson and Lenard, 1967); electron degeneracy pressure holds up white dwarfs.",
     "explanation": "For hydrogen, the energy E(r) = hbar^2/(2 m r^2) - k e^2/r: the first term, the cost of confining the electron's wave to size r, grows four times when r halves (a wave of half the length); its balance with the pull falls at r = 0.0529 nm. Each orbital holds at most two electrons of opposite spin. When filled atoms overlap, the extra electrons' wavefunctions must change sign between the atoms (a node), so their waves are shorter and their energy higher; the energy rises as the atoms approach, which is a repulsive force.",
@@ -77,7 +77,7 @@
     "subtitle": "Every atom in a wall is almost all empty space, yet your hand stops dead. What holds it off: electrons resist being squeezed, and at most two can share one cloud.",
     "why": "A wall is almost entirely empty space. Electrons that resist being squeezed, and a rule about how many can share one cloud, are why it still stops you.",
     "opening": "The wall you can't walk through",
-    "takeaway": "Electrons resist being squeezed, and at most two fit in one cloud. Press atoms together and the extras must squeeze: that cost is the push you feel.",
+    "takeaway": "Electrons resist being squeezed, and at most two fit in one cloud. Press atoms together and the extras must take shorter waves: that cost is the push you feel.",
     "mass": 1,
     "distance": 1,
     "controls": "none",
@@ -90,6 +90,10 @@
     "theme": "lilac",
     "questions": [
       {
+        "q": "So is an atom really empty?",
+        "a": "Empty of mass: almost all of it sits in the tiny nucleus. But the electrons' waves fill the whole cloud, thinly, and that springy filling is what pushes back."
+      },
+      {
         "q": "If atoms are so empty, why can't light pass through a wall?",
         "a": "Light is stopped by the electrons' clouds, not by the nuclei: the wall's electrons absorb and scatter visible light. Glass is full of electron clouds too, but they can't absorb visible light, so it passes. Radio waves go through walls, and X-rays through skin."
       },
@@ -99,7 +103,7 @@
       },
       {
         "q": "So is it the rule or electric repulsion that stops my hand?",
-        "a": "Both together. Between neutral atoms the electric forces nearly cancel until the clouds overlap. The two-per-cloud rule is what makes overlap cost energy, since the extra electrons must take shorter waves, and the electric forces deliver that cost as a push."
+        "a": "Both together. Between neutral atoms the electric forces nearly cancel until the clouds overlap. The two-per-cloud rule makes overlap cost energy: the extra electrons must take shorter waves, which avoid the space between the atoms, so the nuclei are less shielded and the electric forces push them apart."
       },
       {
         "q": "Why can two electrons share a cloud, but not three?",
@@ -107,7 +111,7 @@
       },
       {
         "q": "What happens in stars heavier than a white dwarf?",
-        "a": "If a dead star's core is heavier than about 1.4 Suns, gravity crushes electrons into protons, making neutrons: a neutron star, held up by its neutrons resisting in the same way and by the strong force between them. Heavier still, nothing known can stop the collapse, and it becomes a black hole."
+        "a": "If a dying star's core is heavier than about 1.4 Suns, gravity crushes electrons into protons, making neutrons: a neutron star, held up by its neutrons resisting in the same way and by the strong force between them. Heavier still, nothing known can stop the collapse, and it becomes a black hole."
       },
       {
         "q": "What about atoms with more than two electrons?",
@@ -121,23 +125,23 @@
     "beats": [
       {
         "title": "Mostly nothing",
-        "body": "Press your hand on a wall, and it stops you dead. Yet each atom is nearly empty: a tiny nucleus in a faint cloud of electrons. If the nucleus were a pea, its cloud would fill a football stadium."
+        "body": "Press your hand on a wall, and it stops you dead. Yet its atoms are nearly empty: a tiny core, the nucleus, in an electron cloud. If the nucleus were a pea, its cloud would fill a stadium: so what stops you?"
       },
       {
         "title": "The usual answer",
-        "body": "The usual answer: electrons are negative, so they push each other away. But each atom's positive nucleus balances its electrons: overall, it's neutral. Neutral atoms barely push or pull each other, so what stops them overlapping?"
+        "body": "The usual answer: electrons carry negative charge, and like charges push apart. But each nucleus is positive and cancels its electrons: every atom is neutral. Neutral atoms barely push or pull each other, so what stops them overlapping?"
       },
       {
         "title": "Squeeze a wave",
-        "body": "An electron's cloud is a wave, and squeezing the cloud makes the wave shorter. A shorter wave jiggles faster, like a shortened string, and holds more energy. The nucleus pulls in, the squeezed wave pushes back: they balance at one size."
+        "body": "First, each electron is a wave filling its cloud; squeeze it, the wave shortens. Shorter waves jiggle faster, like a short guitar string, and hold more energy. The nucleus pulls in, the wave pushes back, and the atom settles at one size."
       },
       {
         "title": "The push",
-        "body": "There is a rule: a cloud is full with two electrons; a third finds no room. Where full clouds overlap they share one space: four electrons, room for two. The extra two must take shorter waves; that costs energy, so they push back."
+        "body": "Second, a rule: a cloud holds two electrons at most; a third must go elsewhere. Push two full clouds together, and four electrons crowd into room for two. The extras squeeze into shorter waves, costing energy, so the atoms push apart."
       },
       {
         "title": "Room to exist",
-        "body": "Without the rule, atoms could merge freely, and all matter would collapse. The same rule holds up dead stars, where gravity crushes atoms together. And it's why your hand stops dead: its atoms resist crowding into the wall's."
+        "body": "Without the rule, atoms could merge freely, and all matter would collapse. It even holds up white dwarfs, burnt-out stars crushed by their gravity. That's why your hand stops dead: its electrons can't crowd in with the wall's."
       }
     ]
   },
@@ -187,7 +191,7 @@
       "pass": true
     },
     {
-      "name": "Every subtitle is at most 80 characters (longest: 79)",
+      "name": "Every subtitle is at most 80 characters (longest: 80)",
       "pass": true
     },
     {
@@ -223,7 +227,7 @@
       "pass": true
     },
     {
-      "name": "Labels stay inside the picture and clear of each other at every stage size (10 sizes, 4670 moments)",
+      "name": "Labels stay inside the picture and clear of each other at every stage size (10 sizes, 4740 moments)",
       "pass": true
     },
     {
@@ -235,7 +239,7 @@
   "provenance": {
     "sources_retrieved": true,
     "retrieved_by": "coordinator",
-    "intro_note": "Made in a coding session at the owner's request, after they found the first, nine-chapter version of this guide confusing in every way: rebuilt as five chapters about just the wall, in plain words, building on the guitar-string guide. An AI coding agent built the picture, soft electron clouds on a lilac stage, and wrote the guide from sources retrieved in that session. AI reviewers checked it in three rounds. The accuracy review passed (8) and the first-time-reader test passed (8), but in the last round the visual review (7) and the blind-viewer test (7) failed on the main-answer picture (the extra electrons' wave drawn across both nuclei) and a key placed by the wrong arrow. Those, their other notes and the reader's copy edits were changed after the last round and not reviewed again, so this draft awaits review before publishing. At the owner's request it now ends where it began, on the hand pressed against the wall."
+    "intro_note": "Made in a coding session at the owner's request, after they found the first, nine-chapter version of this guide confusing in every way: rebuilt as five chapters about just the wall, in plain words. An AI coding agent built the picture, soft electron clouds on a lilac stage, and wrote the guide from sources retrieved in that session. Resumed on 2026-11-30 for three more rounds of five reviews, now including a separate review of the narration read on its own: the accuracy review (9), the narration review (8), the first-time reader (8) and the visual review (8) passed, but the blind-viewer test (7) found the last push picture's arrows starting at the moved electrons, so they read as electrons flung out rather than atoms pushed apart. That and its other notes were changed after the last round and not reviewed again, so this draft awaits review before publishing."
   },
   "revisions": [
     {
@@ -246,22 +250,27 @@
       "physics_review": {
         "pass": false,
         "score": 7,
-        "summary": "Core physics right; the string meter claimed energy grows as one over length squared, and the last line said white dwarfs are where gravity squeezes hardest."
+        "summary": "Sound physics and numbers; the push picture drew the extra electrons between the nuclei, where exclusion drains charge away."
       },
       "visual_review": {
-        "pass": false,
-        "score": 7,
-        "summary": "Calm and legible; chapter 4's atoms read as faces, the overlap appeared late as straight stripes unlike chapter 3's waves."
+        "pass": true,
+        "score": 8,
+        "summary": "Calm and easy to read; polish left in the push chapter."
       },
       "learner_review": {
-        "pass": false,
-        "score": 7,
-        "summary": "Far clearer than the long version; chapter 4 leaned on 'full atoms' and 'the extras' without saying what they are."
+        "pass": true,
+        "score": 8,
+        "summary": "Clear enough to say back after one read."
       },
       "blind_review": {
+        "pass": true,
+        "score": 8,
+        "summary": "Chapters 1, 2 and 4 read alone; 3 and 5 partly."
+      },
+      "narration_review": {
         "pass": false,
-        "score": 6,
-        "summary": "One plus against six minus signs made the atoms look negatively charged."
+        "score": 7,
+        "summary": "Tight script; 'nucleus' undefined and the main answer blurred at its two key lines."
       }
     },
     {
@@ -271,23 +280,18 @@
       "checks": [],
       "physics_review": {
         "pass": true,
-        "score": 8,
-        "summary": "The physics holds up and every number checks out; a few overstatements and the string comparison attached to energy, none blocking."
-      },
-      "visual_review": {
-        "pass": false,
-        "score": 7,
-        "summary": "Calm and attractive; the push chapter did not show four electrons crowding room for two, and the third electron on a dashed ring read as an orbit."
-      },
-      "learner_review": {
-        "pass": false,
-        "score": 7,
-        "summary": "Understood chapters 1, 2, 3 and 5; chapter 4's 'room meant for two' was stated rather than built."
+        "score": 9,
+        "summary": "The physics holds up and the push picture is now right."
       },
       "blind_review": {
+        "pass": false,
+        "score": 7,
+        "summary": "Chapters 1, 2 and 5 read alone; the wave in 3 and the moved electrons in 4 did not stand out."
+      },
+      "narration_review": {
         "pass": true,
         "score": 8,
-        "summary": "Chapters 1, 2 and 5 came across, 3 mostly, 4 partly; nothing blocking."
+        "summary": "Coherent read aloud: the puzzle asked, the usual answer set aside, two reasons, back to the hand."
       }
     },
     {
@@ -295,20 +299,10 @@
       "accepted": false,
       "frames": [],
       "checks": [],
-      "visual_review": {
-        "pass": false,
-        "score": 7,
-        "summary": "Most pictures read at a glance; in the main-answer frame the fuchsia loop crossed both nuclei over the atoms' tangled loops, and the push key sat by an orange arrow."
-      },
-      "learner_review": {
-        "pass": true,
-        "score": 8,
-        "summary": "Could answer all five questions after one viewing; far clearer than the long version; a few steps still taken on trust."
-      },
       "blind_review": {
         "pass": false,
         "score": 7,
-        "summary": "The pictures carry the outline; chapter 4's loop and glow were drawn over both nuclei."
+        "summary": "Chapters 1 to 3 read alone; chapter 4's arrows started at the pink electrons, so they looked flung out."
       }
     },
     {
@@ -319,7 +313,7 @@
         "subtitle": "Every atom in a wall is almost all empty space, yet your hand stops dead. What holds it off: electrons resist being squeezed, and at most two can share one cloud.",
         "why": "A wall is almost entirely empty space. Electrons that resist being squeezed, and a rule about how many can share one cloud, are why it still stops you.",
         "opening": "The wall you can't walk through",
-        "takeaway": "Electrons resist being squeezed, and at most two fit in one cloud. Press atoms together and the extras must squeeze: that cost is the push you feel.",
+        "takeaway": "Electrons resist being squeezed, and at most two fit in one cloud. Press atoms together and the extras must take shorter waves: that cost is the push you feel.",
         "mass": 1,
         "distance": 1,
         "controls": "none",
@@ -331,6 +325,10 @@
         "duration": 60,
         "questions": [
           {
+            "q": "So is an atom really empty?",
+            "a": "Empty of mass: almost all of it sits in the tiny nucleus. But the electrons' waves fill the whole cloud, thinly, and that springy filling is what pushes back."
+          },
+          {
             "q": "If atoms are so empty, why can't light pass through a wall?",
             "a": "Light is stopped by the electrons' clouds, not by the nuclei: the wall's electrons absorb and scatter visible light. Glass is full of electron clouds too, but they can't absorb visible light, so it passes. Radio waves go through walls, and X-rays through skin."
           },
@@ -340,7 +338,7 @@
           },
           {
             "q": "So is it the rule or electric repulsion that stops my hand?",
-            "a": "Both together. Between neutral atoms the electric forces nearly cancel until the clouds overlap. The two-per-cloud rule is what makes overlap cost energy, since the extra electrons must take shorter waves, and the electric forces deliver that cost as a push."
+            "a": "Both together. Between neutral atoms the electric forces nearly cancel until the clouds overlap. The two-per-cloud rule makes overlap cost energy: the extra electrons must take shorter waves, which avoid the space between the atoms, so the nuclei are less shielded and the electric forces push them apart."
           },
           {
             "q": "Why can two electrons share a cloud, but not three?",
@@ -348,7 +346,7 @@
           },
           {
             "q": "What happens in stars heavier than a white dwarf?",
-            "a": "If a dead star's core is heavier than about 1.4 Suns, gravity crushes electrons into protons, making neutrons: a neutron star, held up by its neutrons resisting in the same way and by the strong force between them. Heavier still, nothing known can stop the collapse, and it becomes a black hole."
+            "a": "If a dying star's core is heavier than about 1.4 Suns, gravity crushes electrons into protons, making neutrons: a neutron star, held up by its neutrons resisting in the same way and by the strong force between them. Heavier still, nothing known can stop the collapse, and it becomes a black hole."
           },
           {
             "q": "What about atoms with more than two electrons?",
@@ -362,23 +360,23 @@
         "beats": [
           {
             "title": "Mostly nothing",
-            "body": "Press your hand on a wall, and it stops you dead. Yet each atom is nearly empty: a tiny nucleus in a faint cloud of electrons. If the nucleus were a pea, its cloud would fill a football stadium."
+            "body": "Press your hand on a wall, and it stops you dead. Yet its atoms are nearly empty: a tiny core, the nucleus, in an electron cloud. If the nucleus were a pea, its cloud would fill a stadium: so what stops you?"
           },
           {
             "title": "The usual answer",
-            "body": "The usual answer: electrons are negative, so they push each other away. But each atom's positive nucleus balances its electrons: overall, it's neutral. Neutral atoms barely push or pull each other, so what stops them overlapping?"
+            "body": "The usual answer: electrons carry negative charge, and like charges push apart. But each nucleus is positive and cancels its electrons: every atom is neutral. Neutral atoms barely push or pull each other, so what stops them overlapping?"
           },
           {
             "title": "Squeeze a wave",
-            "body": "An electron's cloud is a wave, and squeezing the cloud makes the wave shorter. A shorter wave jiggles faster, like a shortened string, and holds more energy. The nucleus pulls in, the squeezed wave pushes back: they balance at one size."
+            "body": "First, each electron is a wave filling its cloud; squeeze it, the wave shortens. Shorter waves jiggle faster, like a short guitar string, and hold more energy. The nucleus pulls in, the wave pushes back, and the atom settles at one size."
           },
           {
             "title": "The push",
-            "body": "There is a rule: a cloud is full with two electrons; a third finds no room. Where full clouds overlap they share one space: four electrons, room for two. The extra two must take shorter waves; that costs energy, so they push back."
+            "body": "Second, a rule: a cloud holds two electrons at most; a third must go elsewhere. Push two full clouds together, and four electrons crowd into room for two. The extras squeeze into shorter waves, costing energy, so the atoms push apart."
           },
           {
             "title": "Room to exist",
-            "body": "Without the rule, atoms could merge freely, and all matter would collapse. The same rule holds up dead stars, where gravity crushes atoms together. And it's why your hand stops dead: its atoms resist crowding into the wall's."
+            "body": "Without the rule, atoms could merge freely, and all matter would collapse. It even holds up white dwarfs, burnt-out stars crushed by their gravity. That's why your hand stops dead: its electrons can't crowd in with the wall's."
           }
         ]
       },
@@ -428,7 +426,7 @@
           "pass": true
         },
         {
-          "name": "Every subtitle is at most 80 characters (longest: 79)",
+          "name": "Every subtitle is at most 80 characters (longest: 80)",
           "pass": true
         },
         {
@@ -464,7 +462,7 @@
           "pass": true
         },
         {
-          "name": "Labels stay inside the picture and clear of each other at every stage size (10 sizes, 4670 moments)",
+          "name": "Labels stay inside the picture and clear of each other at every stage size (10 sizes, 4740 moments)",
           "pass": true
         },
         {
@@ -484,7 +482,7 @@
         "drafts/20261129T234147-atoms/revision-4-8.png",
         "drafts/20261129T234147-atoms/revision-4-9.png"
       ],
-      "note": "Changed after the last review round, not reviewed again; the last chapter now ends back on the hand and the wall, at the owner's request."
+      "note": "Changed after the last review round, not reviewed again."
     }
   ]
 }
