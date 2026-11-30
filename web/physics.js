@@ -897,6 +897,39 @@
         'A chain of doublings counts 1, 3, 7, 15 splits after 0 to 3 generations; a reactor\'s one more each counts 1, 2, 3, 4': this.nucSplits(3) === 15 && this.nucSplits(1) === 3 && this.nucSplits(3, 1) === 4,
       }).map(([name, pass]) => ({ name, pass }));
     },
+    // Quantum gravity: the Planck length from gravity's strength, light's speed and quantum theory's constant; the
+    // wavelength below which a probing wave's energy would make a black hole larger than itself; Hawking's temperature
+    // for a black hole of mass M (kg); and the fractional difference between gravity's speed and light's that a delay of
+    // dt seconds over D megaparsecs allows (GW170817: gamma rays 1.74 s after the waves, from at least 26 Mpc).
+    qgK: { hbar: 1.054571817e-34, h: 6.62607015e-34, G: 6.6743e-11, c: 299792458, kB: 1.380649e-23, sun: 1.989e30, protonD: 1.68e-15, cmb: 2.725, mpc: 3.0857e22 },
+    qgPlanck() { const K = this.qgK; return Math.sqrt(K.hbar * K.G / K.c ** 3); },
+    qgProbeLimit() { const K = this.qgK; return Math.sqrt(2 * K.G * K.h / K.c ** 3); },
+    qgHawkingK(M) { const K = this.qgK; return K.hbar * K.c ** 3 / (8 * Math.PI * K.G * M * K.kB); },
+    qgSpeedBound(dt, D) { const K = this.qgK; return K.c * dt / (D * K.mpc); },
+    qgChecks() {
+      const near = (a, b, e) => Math.abs(a - b) <= e, lp = this.qgPlanck();
+      return Object.entries({
+        'The Planck length is about 1.616 × 10⁻³⁵ m': near(lp / 1.616255e-35, 1, .001),
+        'It is about a hundred billion billion times smaller than a proton': lp / this.qgK.protonD > 3e-21 && lp / this.qgK.protonD < 3e-20,
+        'A wave short enough to see detail near 3.5 Planck lengths carries energy enough to make a black hole that size': near(this.qgProbeLimit() / lp, Math.sqrt(4 * Math.PI), .01),
+        'A black hole of the Sun\'s mass would glow at about 60 billionths of a degree, far colder than the sky': near(this.qgHawkingK(this.qgK.sun) / 6.17e-8, 1, .02) && this.qgHawkingK(this.qgK.sun) < this.qgK.cmb,
+        'Gravitational waves travel at light\'s speed to within a few parts in a thousand million million': near(this.qgSpeedBound(1.74, 26) / 6.5e-16, 1, .03) && Math.abs(this.qgSpeedBound(1.74 - 10, 26)) < 4e-15,
+      }).map(([name, pass]) => ({ name, pass }));
+    },
+    // The tomato's first step: how strongly each kind of cone cell answers light of a given wavelength (nm), as a bell
+    // curve around its peak (short 420, medium 534, long 564 nm), the measurable part of seeing red.
+    mindCone(nm, peak) { return Math.exp(-(((nm - peak) / 60) ** 2)); },
+    mindK: { mary: 1982, hard: 1995, test: { iit: [2, 3], gnwt: [0, 3], year: 2025 } },
+    mindChecks() {
+      const c = nm => [this.mindCone(nm, 420), this.mindCone(nm, 534), this.mindCone(nm, 564)], r = c(650), g = c(530);
+      return Object.entries({
+        'Red light (650 nm) excites long-wavelength cones most, then medium, then short': r[2] > r[1] && r[1] > r[0],
+        'Green light (530 nm) excites medium cones far more than red light does, so the medium-to-long balance tells red from green': g[1] > r[1] * 5 && g[1] / g[2] > r[1] / r[2],
+        'From 500 to 650 nm the long cones\' answer grows steadily against the medium cones\'': [500, 550, 600, 650].every((nm, i, a) => i === 0 || this.mindCone(nm, 564) / this.mindCone(nm, 534) > this.mindCone(a[i - 1], 564) / this.mindCone(a[i - 1], 534)),
+        'Mary\'s room (1982) came before the hard problem was first published (1995)': this.mindK.mary < this.mindK.hard,
+        'In the 2025 test the integrated theory passed two of three predictions, the workspace theory none': this.mindK.test.iit[0] === 2 && this.mindK.test.gnwt[0] === 0 && this.mindK.test.year === 2025,
+      }).map(([name, pass]) => ({ name, pass }));
+    },
     qftChecks() {
       const near = (a, b, e) => Math.abs(a - b) <= e, K = this.qftK;
       return Object.entries({
@@ -1078,7 +1111,7 @@
     },
     checkSets() {
       return {'gravity-clocks':this.clockChecks,'spacetime':this.spacetimeChecks,'interference':this.waveChecks,
-        'two-slit-particles':this.waveChecks,'seasons':this.seasonChecks,'standing-waves':this.ropeChecks,'tunneling':this.tunnelChecks,'wave-packet':this.packetChecks,'quantum-well':this.wellChecks,'falling-time':this.fallChecks,'diffraction':this.gapChecks,'twin-trip':this.spacetimeChecks,'spacetime-paths':this.pathChecks,'light-clock':this.lightClockChecks,'river':this.riverChecks,'fall-views':this.viewsChecks,'tides':this.tidesChecks,'lift':this.liftChecks,'moon-tides':this.moonChecks,'attention':this.attentionChecks,'speed-limit':this.limitChecks,'birthdays':this.birthdayChecks,'sky-colour':this.skyChecks,'night-sky':this.nightChecks,'simultaneity':this.simulChecks,'eratosthenes':this.earthChecks,'monty-hall':this.montyChecks,'simpson':this.simpsonChecks,'doppler':this.dopplerChecks,'radio':this.radioChecks,'moon-phases':this.phaseChecks,'expansion':this.expansionChecks,'arrow-of-time':this.arrowChecks,'flame':this.flameChecks,'holography':this.holoChecks,'qft':this.qftChecks,'atoms':this.atomChecks,'nuclear':this.nucChecks,
+        'two-slit-particles':this.waveChecks,'seasons':this.seasonChecks,'standing-waves':this.ropeChecks,'tunneling':this.tunnelChecks,'wave-packet':this.packetChecks,'quantum-well':this.wellChecks,'falling-time':this.fallChecks,'diffraction':this.gapChecks,'twin-trip':this.spacetimeChecks,'spacetime-paths':this.pathChecks,'light-clock':this.lightClockChecks,'river':this.riverChecks,'fall-views':this.viewsChecks,'tides':this.tidesChecks,'lift':this.liftChecks,'moon-tides':this.moonChecks,'attention':this.attentionChecks,'speed-limit':this.limitChecks,'birthdays':this.birthdayChecks,'sky-colour':this.skyChecks,'night-sky':this.nightChecks,'simultaneity':this.simulChecks,'eratosthenes':this.earthChecks,'monty-hall':this.montyChecks,'simpson':this.simpsonChecks,'doppler':this.dopplerChecks,'radio':this.radioChecks,'moon-phases':this.phaseChecks,'expansion':this.expansionChecks,'arrow-of-time':this.arrowChecks,'flame':this.flameChecks,'holography':this.holoChecks,'qft':this.qftChecks,'atoms':this.atomChecks,'nuclear':this.nucChecks,'mind':this.mindChecks,'quantum-gravity':this.qgChecks,
         /* AGENT-ENGINES: checkSets. kind->checks entries for agent-built engines are spliced in above this line. */};
     },
     checksFor(kind) { return this.checkSets()[kind]?.call(this) || this.checks(); },

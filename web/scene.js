@@ -4417,6 +4417,172 @@ const nucleus=(x,y,n,z,s,{a=1,tf=null,hot=-1,dim=1,list=null}={})=>{const balls=
  for(const [s,x,y,c] of words)tag(s,x,y,c);
 }
 
+// Quantum gravity (kind quantum-gravity) is a film guide: its pictures are a pre-rendered video (film/quantum-gravity.js).
+// This draws the stage behind and before the video, and the card when no poster is set: a dark sky over a grid of space
+// curving into a well.
+function drawQuantumGravity(ctx,w,h,spec,st){
+ ctx.fillStyle='#000';ctx.fillRect(0,0,w,h);for(let k=0;k<60;k++){ctx.fillStyle=`rgba(255,255,255,${.2+.5*nucRnd(k+400)})`;ctx.fillRect(nucRnd(k+100)*w,nucRnd(k+200)*h*.55,1.3,1.3);}
+ const cx=w/2, hy=h*.55;ctx.strokeStyle='rgba(110,170,255,.7)';ctx.lineWidth=1.2;
+ const P=(x,z)=>{const r=Math.hypot(x,z), d=-1.4/Math.sqrt(r*r+.5), s=1/(z+4);return [cx+x*s*w*.5,hy+(.9-d)*s*h*.5-(.9)*h*.05];};
+ for(let i=-6;i<=6;i++){ctx.beginPath();for(let k=0;k<=40;k++){const z=-2+k*.2, p=P(i*.6,z);k?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]);}ctx.stroke();ctx.beginPath();for(let k=0;k<=40;k++){const x=-4+k*.2, p=P(x,-2+(i+6)*.6);k?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]);}ctx.stroke();}
+}
+// The hard problem of consciousness (kind mind): bold, flat colour fields on a light stage. A tomato's light reaching
+// an eye and a brain; the easy problems ticked off beside the hard one left glowing; Mary's grey room, whose door opens
+// onto a red rose; a broadcast hub against a network acting as one whole; a self-portrait trick against feeling in
+// every grain of matter; and a person and a machine facing the same tomato.
+const MIND={red:'#e0402e',redDark:'#b02a1d',leaf:'#3f8f3a',brain:'#f2c6cf',brainLine:'#c98b98',ink:'#24324a',sig:'#f2b705',grey:'#9aa0a8'};
+function mindTomato(ctx,x,y,r,a=1){if(a<=0)return;ctx.save();ctx.globalAlpha=a;
+ const g=ctx.createRadialGradient(x-r*.35,y-r*.35,r*.1,x,y,r);g.addColorStop(0,'#ff7a5c');g.addColorStop(.6,MIND.red);g.addColorStop(1,MIND.redDark);ctx.fillStyle=g;ctx.beginPath();ctx.ellipse(x,y,r*1.08,r,0,0,TAU);ctx.fill();
+ ctx.fillStyle=MIND.leaf;ctx.beginPath();for(let k=0;k<10;k++){const a2=-Math.PI/2+k/10*TAU, rr=k%2?r*.12:r*.38;const px=x+Math.cos(a2)*rr, py=y-r*.86+Math.sin(a2)*rr*.45;k?ctx.lineTo(px,py):ctx.moveTo(px,py);}ctx.closePath();ctx.fill();
+ ctx.fillStyle='rgba(255,255,255,.45)';ctx.beginPath();ctx.ellipse(x-r*.42,y-r*.3,r*.16,r*.1,-.6,0,TAU);ctx.fill();ctx.restore();}
+function mindEye(ctx,x,y,r,a=1){if(a<=0)return;ctx.save();ctx.globalAlpha=a;ctx.fillStyle='#fff';ctx.strokeStyle=MIND.ink;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x-r,y);ctx.quadraticCurveTo(x,y-r*.9,x+r,y);ctx.quadraticCurveTo(x,y+r*.9,x-r,y);ctx.fill();ctx.stroke();
+ ctx.fillStyle='#3d7ac2';ctx.beginPath();ctx.arc(x,y,r*.38,0,TAU);ctx.fill();ctx.fillStyle='#10161f';ctx.beginPath();ctx.arc(x,y,r*.17,0,TAU);ctx.fill();ctx.fillStyle='rgba(255,255,255,.8)';ctx.beginPath();ctx.arc(x-r*.1,y-r*.12,r*.06,0,TAU);ctx.fill();ctx.restore();}
+// A brain from the side, front to the left: a rounded cortex with folds, a cerebellum bump at the lower back and the
+// stem below it, off centre. glow lists [x, y, radius, colour with A for alpha, alpha] in units of r.
+function mindBrain(ctx,x,y,r,a=1,glow=null){if(a<=0)return;ctx.save();ctx.globalAlpha=a;ctx.strokeStyle=MIND.brainLine;ctx.lineWidth=2.4;
+ ctx.fillStyle='#e9b3bf';ctx.beginPath();ctx.moveTo(x+r*.1,y+r*.45);ctx.lineTo(x+r*.02,y+r*1.02);ctx.lineTo(x+r*.26,y+r*1.02);ctx.lineTo(x+r*.34,y+r*.5);ctx.closePath();ctx.fill();ctx.stroke();
+ ctx.beginPath();ctx.ellipse(x+r*.58,y+r*.5,r*.32,r*.2,.2,0,TAU);ctx.fill();ctx.stroke();
+ ctx.fillStyle=MIND.brain;ctx.beginPath();ctx.moveTo(x-r,y+r*.1);ctx.bezierCurveTo(x-r*1.05,y-r*.75,x-r*.2,y-r*.98,x+r*.35,y-r*.82);ctx.bezierCurveTo(x+r*.95,y-r*.66,x+r*1.1,y-r*.05,x+r*.92,y+r*.3);
+ ctx.bezierCurveTo(x+r*.78,y+r*.48,x+r*.4,y+r*.46,x+r*.15,y+r*.42);ctx.bezierCurveTo(x-r*.35,y+r*.6,x-r*.95,y+r*.5,x-r,y+r*.1);ctx.closePath();ctx.fill();ctx.stroke();
+ ctx.strokeStyle='rgba(160,90,105,.5)';ctx.lineWidth=1.5;
+ for(const [a0,a1,b0,b1,k] of [[-.82,-.2,-.45,-.62,.1],[-.45,-.62,-.1,-.4,-.12],[-.1,-.45,.25,-.7,.12],[.25,-.7,.55,-.4,-.1],[.55,-.4,.85,-.15,.12],[-.8,.15,-.45,.05,-.1],[-.45,.05,-.05,.2,.1],[-.05,.2,.35,.1,-.1],[.35,.1,.7,.18,.1],[-.6,-.25,-.25,-.05,.12],[.05,-.15,.45,-.1,-.12]]){
+  ctx.beginPath();ctx.moveTo(x+a0*r,y+a1*r);ctx.quadraticCurveTo(x+(a0+b0)/2*r,y+((a1+b1)/2+k)*r,x+b0*r,y+b1*r);ctx.stroke();}
+ if(glow)for(const [gx,gy,gr,gc,ga] of glow){if(ga<=0)continue;const G=ctx.createRadialGradient(x+gx*r,y+gy*r,0,x+gx*r,y+gy*r,gr*r);G.addColorStop(0,gc.replace('A',String(ga)));G.addColorStop(1,gc.replace('A','0'));ctx.fillStyle=G;ctx.beginPath();ctx.arc(x+gx*r,y+gy*r,gr*r,0,TAU);ctx.fill();}
+ ctx.restore();}
+// A simple person: head, hair (bun or short) and shoulders.
+function mindPerson(ctx,x,y,s,col='#5a6b85',a=1,hair=null){if(a<=0)return;ctx.save();ctx.globalAlpha=a;
+ if(hair){ctx.fillStyle=hair.col;ctx.beginPath();ctx.arc(x,y-s*.66,s*.29,Math.PI,TAU);ctx.fill();if(hair.bun){ctx.beginPath();ctx.arc(x+s*.2,y-s*.92,s*.11,0,TAU);ctx.fill();}else{ctx.fillRect(x-s*.29,y-s*.66,s*.08,s*.22);ctx.fillRect(x+s*.21,y-s*.66,s*.08,s*.22);}}
+ ctx.fillStyle=col;ctx.beginPath();ctx.arc(x,y-s*.62,s*.25,0,TAU);ctx.fill();ctx.beginPath();ctx.moveTo(x-s*.42,y+s*.32);ctx.quadraticCurveTo(x-s*.42,y-s*.3,x,y-s*.3);ctx.quadraticCurveTo(x+s*.42,y-s*.3,x+s*.42,y+s*.32);ctx.closePath();ctx.fill();ctx.restore();}
+function mindRobot(ctx,x,y,s,a=1){if(a<=0)return;ctx.save();ctx.globalAlpha=a;ctx.fillStyle='#8792a6';ctx.strokeStyle=MIND.ink;ctx.lineWidth=2;
+ ctx.beginPath();ctx.rect(x-s*.28,y-s*.92,s*.56,s*.5);ctx.fill();ctx.stroke();ctx.fillStyle='#e8eef7';ctx.beginPath();ctx.arc(x-s*.11,y-s*.7,s*.06,0,TAU);ctx.arc(x+s*.11,y-s*.7,s*.06,0,TAU);ctx.fill();
+ ctx.beginPath();ctx.moveTo(x,y-s*.92);ctx.lineTo(x,y-s*1.06);ctx.stroke();ctx.beginPath();ctx.arc(x,y-s*1.09,s*.04,0,TAU);ctx.fillStyle=MIND.sig;ctx.fill();
+ ctx.fillStyle='#8792a6';ctx.beginPath();ctx.rect(x-s*.4,y-s*.36,s*.8,s*.68);ctx.fill();ctx.stroke();ctx.restore();}
+function drawMind(ctx,w,h,spec,st){
+ const still=!!st.live&&!st.touched&&st.since!==undefined;
+ if(still||st.live){const c=st.chapters?.at(-1);st={...st,live:false,stage:(st.chapters?.length||6)-1,since:c?c.end-c.start:14};}
+ const small=w<520, labels=st.labels, size=small?11:13;
+ const preview=st.since===undefined, last=(st.chapters?.length||6)-1, stage=preview?0:Math.min(st.stage,last), since=preview?4:Math.max(0,st.since);
+ const ch=st.chapters?.[stage], at=i=>ch?.lines?.[i]?ch.lines[i].start-ch.start:1+4.5*i, t=since;
+ const T=themeOf(spec), bg=ctx.createLinearGradient(0,0,0,h);bg.addColorStop(0,T.top);bg.addColorStop(1,T.bottom);ctx.fillStyle=bg;ctx.fillRect(0,0,w,h);
+ const words=[], half=s=>{ctx.font=`700 ${size}px ${FONT}`;return ctx.measureText(s).width/2+8;},
+  tag=(s,x,y,color='rgba(40,32,22,.88)')=>{if(!labels||!s)return;const hw=half(s);pill(ctx,s,clamp(x,hw,w-hw),clamp(y,size+12,h-size-4),{align:'center',size,weight:700,color});};
+ const cx=w/2, cy=h*.5, R=Math.min(w,h)*.3, ink=MIND.ink;
+ const mixc=(f,a,b)=>{const q=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)), A=q(a), B=q(b);return `rgb(${A.map((v,i)=>Math.round(v+(B[i]-v)*Math.max(0,Math.min(1,f)))).join(',')})`;};
+ const qmark=(x,y,r,a=1)=>{if(a<=0)return;ctx.save();ctx.globalAlpha=a;const g=ctx.createRadialGradient(x,y,0,x,y,r*1.6);g.addColorStop(0,'rgba(255,220,120,.85)');g.addColorStop(1,'rgba(255,220,120,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,r*1.6,0,TAU);ctx.fill();
+  ctx.fillStyle=ink;ctx.font=`800 ${Math.round(r*1.5)}px ${FONT}`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('?',x,y+r*.05);ctx.restore();};
+ const pic=['tomato','easy','mary','theories','trick','machine'][stage]||'machine';
+ // The poster: a tomato beside a glowing question where its redness should be.
+ if(preview){mindTomato(ctx,w*.36,h*.56,Math.min(w,h)*.22);qmark(w*.68,h*.46,Math.min(w,h)*.13);return;}
+ if(pic==='tomato'){
+  // A tomato's light travels to an eye (first line); signals pulse to the lower back of the brain, the visual cortex,
+  // and a speech bubble says red (second); a glowing question sits there, where the redness should be (third).
+  const tx=w*.14, ty=cy+h*.04, tr=Math.min(w*.08,R*.42), ex=w*.38, ey=ty, er=Math.min(w*.05,R*.28), bx=w*.72, by=cy-h*.02, br=Math.min(w*.18,R*1.05);
+  const lw=smooth((t-at(0)-.4)/1.4), sg=smooth((t-at(1)-.2)/(Math.max(2,at(2)-at(1))*.6)), q=smooth((t-at(2)-.3)/1), vc=[bx+br*.72,by+br*.12];
+  mindTomato(ctx,tx,ty,tr);mindEye(ctx,ex,ey,er);
+  mindBrain(ctx,bx,by,br,1,[[.72,.12,.36,'rgba(242,183,5,A)',.7*smooth((sg-.75)/.25)*(1-q)]]);
+  if(lw>0){const x0=tx+tr*1.15, x1=x0+(ex-er*1.05-x0)*lw;ctx.save();ctx.strokeStyle='rgba(120,110,95,.85)';ctx.lineWidth=3;ctx.beginPath();for(let x=x0;x<=x1;x+=2){const y=ty+Math.sin((x-x0)/7-t*6)*6;x===x0?ctx.moveTo(x,y):ctx.lineTo(x,y);}ctx.stroke();ctx.restore();}
+  if(sg>0){const pts=[[ex+er*1.05,ey],[ex+er*2.6,ey+br*.1],[bx-br*.2,by+br*.38],[bx+br*.35,by+br*.3],vc];ctx.save();ctx.strokeStyle='rgba(36,50,74,.35)';ctx.setLineDash([3,5]);ctx.lineWidth=2;ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.stroke();ctx.restore();
+   const segs=pts.slice(1).map((p,i)=>Math.hypot(p[0]-pts[i][0],p[1]-pts[i][1])), L=segs.reduce((a,b)=>a+b,0);
+   for(let k=0;k<4;k++){let d=((sg*L)-k*L*.12);if(d<0||d>L)continue;let i=0;while(i<segs.length-1&&d>segs[i]){d-=segs[i];i++;}const f=Math.min(1,d/segs[i]), px=pts[i][0]+(pts[i+1][0]-pts[i][0])*f, py=pts[i][1]+(pts[i+1][1]-pts[i][1])*f;
+    ctx.fillStyle=MIND.sig;ctx.beginPath();ctx.arc(px,py,5,0,TAU);ctx.fill();}}
+  const sb=smooth((sg-.7)/.3)*(1-q);if(sb>0){ctx.save();ctx.globalAlpha=sb;ctx.fillStyle='#fff';ctx.strokeStyle=ink;ctx.lineWidth=2;const sx=bx-br*.55, sy=by-br*1.12;ctx.beginPath();ctx.ellipse(sx,sy,br*.3,br*.19,0,0,TAU);ctx.fill();ctx.stroke();ctx.beginPath();ctx.moveTo(sx+br*.1,sy+br*.17);ctx.lineTo(sx+br*.22,sy+br*.32);ctx.lineTo(sx+br*.2,sy+br*.15);ctx.fill();
+   ctx.fillStyle=MIND.red;ctx.font=`800 ${Math.round(br*.18)}px ${FONT}`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('red!',sx,sy);ctx.restore();}
+  if(q>0)qmark(vc[0],vc[1],br*.24,q);
+  if(t>at(0)+.6&&q<.5)words.push(['light',(tx+ex)/2,ty-28]);if(sg>.2&&q<.5)words.push(['signals',(ex+bx)/2-br*.1,ey+br*.22+16]);if(q>.5)words.push(['where is the red?',vc[0]-br*.15,vc[1]-br*.5]);
+ }
+ else if(pic==='easy'){
+  // The brain with the easy problems around it, each ticked as science works on it (first two lines); then the hard
+  // one, a warm glow inside with a question, while the ticked ones stay, faint, beside it (third).
+  const bx=cx, by=cy+h*.02, br=Math.min(w*.2,R*1.05), hard=smooth((t-at(2)+.2)/1);
+  mindBrain(ctx,bx,by,br,1,[[.05,-.1,.6,'rgba(255,200,90,A)',.7*hard]]);
+  const items=[['tell colours apart',1.5,-.62,at(0)+.6],['name it',-1.4,-.55,at(0)+2.2],['remember it',-1.3,.75,at(1)+.4],['react',1.35,.75,at(1)+1.2]];
+  for(const [s,dx,dy,t0] of items){const a=smooth((t-t0)/.6)*(1-.6*hard);if(a<=0)continue;const x=bx+dx*br, y=by+dy*br;ctx.save();ctx.globalAlpha=a;ctx.strokeStyle='rgba(36,50,74,.3)';ctx.setLineDash([3,4]);ctx.beginPath();ctx.moveTo(bx+dx*br*.55,by+dy*br*.55);ctx.lineTo(x-Math.sign(dx)*half(s)*.4,y);ctx.stroke();ctx.restore();
+   if(a>.3){const hw=half(s), lx=clamp(x,hw,w-hw);words.push([s,lx,y,hard>.5?'rgba(30,110,60,.5)':'rgba(30,110,60,.95)']);
+    // A tick beside each, drawn rather than written.
+    ctx.save();ctx.globalAlpha=a;ctx.strokeStyle='rgba(30,130,70,.95)';ctx.lineWidth=3;ctx.lineCap='round';const kx=lx+hw+8, ky=y;ctx.beginPath();ctx.moveTo(kx-5,ky);ctx.lineTo(kx-1,ky+5);ctx.lineTo(kx+7,ky-6);ctx.stroke();ctx.restore();}}
+  if(hard>0)qmark(bx+br*.05,by-br*.1,br*.26,hard);
+  if(hard>.5)words.push(['hard: why the feeling?',bx-br*.05,by+br*.18]);
+ }
+ else if(pic==='mary'){
+  // A grey room, with a floor and a doorway cut in its right wall: Mary, grey, at a desk under charts of the cones'
+  // answers (first line); she gets up and walks to the doorway as the door swings open (second); a red rose just outside,
+  // its colour washing softly in, and Mary takes on colour as the red reaches her (third).
+  const rx=w*.06, ry=h*.12, rw=w*.54, rh=h*.74, walk=smooth((t-at(1)-.2)/2.4), out=smooth((t-at(2)-.2)/1.4), door=smooth((t-at(1)-.4)/1.2), rose=smooth((t-at(2)-.1)/1.2), redM=smooth((t-at(2)-.9)/1.4);
+  const dy=ry+rh*.3, dh=rh*.52, dx=rx+rw;
+  ctx.fillStyle='#dcdcdc';ctx.fillRect(rx,ry,rw,rh);ctx.fillStyle='#c4c4c4';ctx.fillRect(rx,ry+rh*.82,rw,rh*.18);ctx.strokeStyle='#6b6b6b';ctx.lineWidth=3;
+  ctx.beginPath();ctx.moveTo(dx,dy);ctx.lineTo(dx,ry);ctx.lineTo(rx,ry);ctx.lineTo(rx,ry+rh);ctx.lineTo(dx,ry+rh);ctx.lineTo(dx,dy+dh);ctx.stroke();
+  // The cone charts: short, medium and long cones' answers, medium and long close together.
+  const sx=rx+rw*.06, sy=ry+rh*.1, sw=rw*.5, shh=rh*.22;ctx.fillStyle='#c9c9c9';ctx.fillRect(sx,sy,sw,shh);ctx.strokeStyle='#777';ctx.lineWidth=1.6;
+  for(const pk of [420,534,564]){ctx.beginPath();for(let k=0;k<=60;k++){const nm=380+k*(320/60), xx=sx+sw*k/60, yy=sy+shh*.9-Physics.mindCone(nm,pk)*shh*.75;k?ctx.lineTo(xx,yy):ctx.moveTo(xx,yy);}ctx.stroke();}
+  // The door swings outward from the right wall.
+  const dw=Math.min(w*.08,rh*.24);ctx.save();ctx.fillStyle='#8a8a8a';ctx.strokeStyle='#5a5a5a';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(dx,dy);ctx.lineTo(dx+dw*door,dy-dh*.05*door);ctx.lineTo(dx+dw*door,dy+dh*(1+.05*door));ctx.lineTo(dx,dy+dh);ctx.closePath();ctx.fill();ctx.stroke();ctx.restore();
+  const fr=Math.min(w,h)*.085, msz=Math.min(rh*.4,rw*.24), fx=Math.min(w-fr*1.2,dx+dw+msz*.45+msz*.6+fr*1.2), fy=dy+dh*.32;
+  if(rose>0){ctx.save();ctx.globalAlpha=rose;ctx.strokeStyle=MIND.leaf;ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(fx,fy+fr*.6);ctx.quadraticCurveTo(fx-fr*.2,fy+fr*2,fx,fy+fr*3.6);ctx.stroke();ctx.fillStyle=MIND.leaf;ctx.beginPath();ctx.ellipse(fx-fr*.35,fy+fr*1.7,fr*.35,fr*.15,-.6,0,TAU);ctx.fill();
+   for(let k=0;k<6;k++){const a=k/6*TAU, px=fx+Math.cos(a)*fr*.45, py=fy+Math.sin(a)*fr*.4;ctx.fillStyle=k%2?MIND.red:MIND.redDark;ctx.beginPath();ctx.ellipse(px,py,fr*.55,fr*.42,a,0,TAU);ctx.fill();}ctx.fillStyle=MIND.redDark;ctx.beginPath();ctx.arc(fx,fy,fr*.3,0,TAU);ctx.fill();ctx.restore();
+   const g=ctx.createRadialGradient(fx,fy,0,fx,fy,fr*3);g.addColorStop(0,`rgba(224,64,46,${.18*rose})`);g.addColorStop(1,'rgba(224,64,46,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(fx,fy,fr*3,0,TAU);ctx.fill();}
+  const ms=Math.min(rh*.4,rw*.24), mx0=rx+rw*.32, mx1=dx-ms*.1, mx2=dx+dw+ms*.45, mx=walk<1?mx0+(mx1-mx0)*walk:mx1+(mx2-mx1)*out, my=ry+rh*.82-ms*.32;ctx.fillStyle='#a8a8a8';ctx.fillRect(rx+rw*.14,ry+rh*.62,rw*.34,ms*.1);
+  mindPerson(ctx,mx,my,ms,mixc(redM,'#707070','#c98f6b'),1,{col:mixc(redM,'#505050','#5a3b2e'),bun:true});
+  if(t>at(0)+.5)words.push(['colour facts',sx+sw/2,sy-14]);
+  if(t>at(0)+.5&&rose<.5)words.push(['knows every physical fact',rx+rw*.72,ry-14]);if(rose>.5){words.push(['a red rose',fx,fy-fr*1.3]);words.push(['something new?',rx+rw*.72,ry-14]);}
+ }
+ else if(pic==='theories'){
+  // Left: a hub sending each message out to every part at once, a ring spreading and all the spokes lighting together
+  // (first line). Right: a network whose parts all influence each other, acting as one whole (second). Then a balance
+  // with each idea on a hung pan, tipped a little toward the second, the 2025 result: no clear winner (third).
+  const lx=w*.27, rx=w*.73, yy=cy-h*.06, rr=Math.min(w*.16,R*.82), bA=smooth((t-at(0)-.2)/.8), wA=smooth((t-at(1)-.2)/.8), sc=smooth((t-at(2)-.1)/1);
+  const nodes=k=>{const a=k/10*TAU+.3, d=rr*(.62+.28*((k*37)%5)/4);return [Math.cos(a)*d,Math.sin(a)*d*.8];};
+  const hubNet=(x,y,s,a,pulse)=>{if(a<=0)return;ctx.save();ctx.globalAlpha=a;const on=pulse>0&&pulse<.55;for(let k=0;k<10;k++){const [nx,ny]=nodes(k).map(v=>v*s/rr);ctx.strokeStyle=on?'rgba(242,183,5,.9)':'rgba(36,50,74,.3)';ctx.lineWidth=on?2.6:1.4;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+nx,y+ny);ctx.stroke();ctx.fillStyle=on?MIND.sig:'#9fb4d0';ctx.beginPath();ctx.arc(x+nx,y+ny,s*.07,0,TAU);ctx.fill();}
+   if(pulse>0&&pulse<1){ctx.strokeStyle=`rgba(242,183,5,${.6*(1-pulse)})`;ctx.lineWidth=2;ctx.beginPath();ctx.arc(x,y,s*pulse,0,TAU);ctx.stroke();}ctx.fillStyle='#3d7ac2';ctx.beginPath();ctx.arc(x,y,s*.14,0,TAU);ctx.fill();ctx.restore();};
+  const web=(x,y,s,a)=>{if(a<=0)return;ctx.save();ctx.globalAlpha=a;const P2=[];for(let k=0;k<9;k++){const ang=k/9*TAU+.2, d=s*(.4+.5*(((k*53)%7)/6));P2.push([x+Math.cos(ang)*d,y+Math.sin(ang)*d*.8]);}
+   ctx.strokeStyle='rgba(61,122,194,.6)';ctx.lineWidth=1.5;for(let i=0;i<P2.length;i++)for(let j=i+1;j<P2.length;j++){ctx.beginPath();ctx.moveTo(P2[i][0],P2[i][1]);ctx.lineTo(P2[j][0],P2[j][1]);ctx.stroke();}
+   P2.forEach(([px,py],k)=>{ctx.fillStyle=['#3d7ac2','#5b9bd5','#2a5a9a','#7fb2e5'][k%4];ctx.beginPath();ctx.arc(px,py,s*(.055+.035*((k*7)%4)/3),0,TAU);ctx.fill();});ctx.restore();};
+  const pulse=((t-at(0))%2.4)/1.6;hubNet(lx,yy,rr,bA*(1-sc),pulse);web(rx,yy,rr,wA*(1-sc));
+  if(sc>0){const px=cx, py=h*.5, arm=Math.min(w*.2,R*1.1), tilt=.06*sc, ends=[-1,1].map(sd=>[px+sd*Math.cos(tilt)*arm,py+sd*Math.sin(tilt)*arm]);ctx.save();ctx.globalAlpha=sc;ctx.strokeStyle=ink;ctx.lineWidth=3;ctx.lineCap='round';
+   ctx.beginPath();ctx.moveTo(ends[0][0],ends[0][1]);ctx.lineTo(ends[1][0],ends[1][1]);ctx.moveTo(px,py);ctx.lineTo(px,py+h*.2);ctx.moveTo(px-24,py+h*.2);ctx.lineTo(px+24,py+h*.2);ctx.stroke();ctx.fillStyle=ink;ctx.beginPath();ctx.arc(px,py,4,0,TAU);ctx.fill();
+   for(const e of ends){const pyy=e[1]+h*.11;ctx.lineWidth=1.4;ctx.beginPath();ctx.moveTo(e[0],e[1]);ctx.lineTo(e[0]-arm*.3,pyy);ctx.moveTo(e[0],e[1]);ctx.lineTo(e[0]+arm*.3,pyy);ctx.stroke();ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(e[0]-arm*.36,pyy);ctx.quadraticCurveTo(e[0],pyy+h*.04,e[0]+arm*.36,pyy);ctx.stroke();}
+   ctx.restore();hubNet(ends[0][0],ends[0][1]+h*.11-arm*.2,arm*.24,sc,-1);web(ends[1][0],ends[1][1]+h*.11-arm*.2,arm*.24,sc);
+   if(sc>.5){words.push(['broadcast',ends[0][0],ends[0][1]+h*.11+h*.04+18]);words.push(['more than its parts',ends[1][0],ends[1][1]+h*.11+h*.04+18]);}}
+  if(bA>.5&&sc<.5)words.push(['broadcast',lx,yy-rr-18]);if(wA>.5&&sc<.5)words.push(['more than its parts',rx,yy-rr-18]);if(sc>.5)words.push(['favours one, proves neither',cx,h*.5-28]);
+ }
+ else if(pic==='trick'){
+  // Left: a person whose thought bubble holds a little copy of themself looking at a tomato, sparkles on its redness:
+  // the brain's picture of itself (first line). Right: a pebble, shaded, with a shadow, some of its grains glowing:
+  // feeling in every bit of matter (second). Between them, the question no test yet decides (third).
+  const lx=w*.25, rx=w*.75, yy=cy+h*.1, s=Math.min(w*.15,R*.85), a1=smooth((t-at(0)-.2)/.8), a2=smooth((t-at(1)-.2)/.8);
+  if(a1>0){ctx.save();ctx.globalAlpha=a1;mindPerson(ctx,lx,yy+s*.5,s,'#5a6b85',1,{col:'#2c2c2c',bun:false});mindTomato(ctx,lx+s*.62,yy+s*.62,s*.16);for(const [ox,oy,r] of [[.16,-.6,.04],[.22,-.74,.055],[.27,-.9,.07]]){ctx.fillStyle='#fff';ctx.strokeStyle=ink;ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(lx+ox*s,yy+oy*s+s*.5,r*s,0,TAU);ctx.fill();ctx.stroke();}
+   const bx=lx+s*.3, by=yy-s*1.12, bw=s*.85, bh=s*.42;ctx.fillStyle='#fff';ctx.strokeStyle=ink;ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(bx,by,bw,bh,0,0,TAU);ctx.fill();ctx.stroke();
+   ctx.strokeStyle=ink;ctx.lineWidth=1.6;const fx2=bx-bw*.35, fy2=by+bh*.1;ctx.beginPath();ctx.arc(fx2,fy2-bh*.22,bh*.14,0,TAU);ctx.moveTo(fx2-bh*.22,fy2+bh*.35);ctx.quadraticCurveTo(fx2,fy2-bh*.12,fx2+bh*.22,fy2+bh*.35);ctx.stroke();
+   ctx.fillStyle=MIND.red;ctx.beginPath();ctx.arc(bx+bw*.35,by+bh*.05,bh*.26,0,TAU);ctx.fill();
+   for(let k=0;k<5;k++){const a=k/5*TAU+t*.8, px=bx+bw*.35+Math.cos(a)*bh*.45, py=by+bh*.05+Math.sin(a)*bh*.4, r=2.2+1.2*Math.sin(t*3+k);ctx.fillStyle='rgba(242,183,5,.95)';ctx.beginPath();ctx.arc(px,py,Math.max(.6,r),0,TAU);ctx.fill();}ctx.restore();}
+  if(a2>0){ctx.save();ctx.globalAlpha=a2;ctx.fillStyle='rgba(36,50,74,.15)';ctx.beginPath();ctx.ellipse(rx,yy+s*.46,s*.8,s*.12,0,0,TAU);ctx.fill();
+   ctx.beginPath();for(let k=0;k<=24;k++){const a=k/24*TAU, rr=1+.1*Math.sin(a*3+1)+.06*Math.sin(a*5);const px=rx+Math.cos(a)*s*.78*rr, py=yy+Math.sin(a)*s*.45*rr;k?ctx.lineTo(px,py):ctx.moveTo(px,py);}ctx.closePath();
+   const g=ctx.createLinearGradient(0,yy-s*.45,0,yy+s*.45);g.addColorStop(0,'#c9c6c0');g.addColorStop(1,'#7d7a75');ctx.fillStyle=g;ctx.fill();ctx.strokeStyle='#5c5a56';ctx.lineWidth=1.5;ctx.stroke();ctx.save();ctx.clip();
+   for(let k=0;k<30;k++){const u=nucRnd(k), v=nucRnd(k+50), a=u*TAU, d=Math.sqrt(v), px=rx+Math.cos(a)*d*s*.7, py=yy+Math.sin(a)*d*s*.4;if(k%3){ctx.fillStyle='rgba(60,58,54,.4)';ctx.beginPath();ctx.arc(px,py,1.4,0,TAU);ctx.fill();}
+    if(k%4===0){const gl=.45+.4*Math.sin(t*2.6+k*1.3), G=ctx.createRadialGradient(px,py,0,px,py,s*.1);G.addColorStop(0,`rgba(255,190,120,${Math.max(.1,gl)})`);G.addColorStop(1,'rgba(255,190,120,0)');ctx.fillStyle=G;ctx.beginPath();ctx.arc(px,py,s*.1,0,TAU);ctx.fill();}}ctx.restore();ctx.restore();}
+  if(t>at(2)-.2){ctx.save();ctx.strokeStyle='rgba(36,50,74,.35)';ctx.setLineDash([4,6]);ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(lx+s*.9,yy+s*.1);ctx.lineTo(rx-s*.9,yy+s*.1);ctx.stroke();ctx.restore();}
+  if(a1>.5)words.push(['the brain\'s self-sketch',lx+s*.3,yy-s*1.12-s*.42-20]);if(a2>.5)words.push(['feeling in all matter?',rx,yy-s*.45-24]);if(t>at(2)-.2)words.push(['no test decides yet',cx,yy+s*.1+22]);
+ }
+ else{
+  // A person and a machine face the same tomato (first line); by the broadcast idea the machine's head lights (first
+  // half of the second line), by the whole-system idea it stays dark (second half); then the three stay, with the
+  // question glowing over the tomato (third).
+  const fin=smooth((t-at(2)+.2)/1.2), px=w*.22, mx=w*.78, yy=cy+h*.16, s=Math.min(w*.16,R*.9,h*.18)*(1-.15*fin), tx=cx, ty=cy-h*.02, tr=Math.min(w*.07,R*.36);
+  const mid=at(1)+(at(2)-at(1))*.5, lit=smooth((t-at(1)-.2)/.4)*(1-smooth((t-mid+.5)/.4));
+  ctx.save();ctx.strokeStyle='rgba(36,50,74,.22)';ctx.setLineDash([3,6]);ctx.lineWidth=1.4;for(const [hx,hy] of [[px+s*.2,yy-s*.62],[mx-s*.2,yy-s*.67]]){ctx.beginPath();ctx.moveTo(hx,hy);ctx.lineTo(tx+(hx<tx?-tr:tr),ty);ctx.stroke();}ctx.restore();
+  ctx.save();const g=ctx.createRadialGradient(px,yy-s*.62,0,px,yy-s*.62,s*.55);g.addColorStop(0,'rgba(255,200,90,.7)');g.addColorStop(1,'rgba(255,200,90,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(px,yy-s*.62,s*.55,0,TAU);ctx.fill();ctx.restore();
+  mindPerson(ctx,px,yy,s,'#5a6b85',1,{col:'#3a2a20',bun:false});
+  if(lit>0){const g2=ctx.createRadialGradient(mx,yy-s*.67,0,mx,yy-s*.67,s*.6);g2.addColorStop(0,`rgba(255,200,90,${.85*lit})`);g2.addColorStop(1,'rgba(255,200,90,0)');ctx.fillStyle=g2;ctx.beginPath();ctx.arc(mx,yy-s*.67,s*.6,0,TAU);ctx.fill();}
+  mindRobot(ctx,mx,yy,s);mindTomato(ctx,tx,ty,tr);if(fin>.2)qmark(tx,ty-tr*2.1,tr*.6,fin);
+  // Each theory's little icon beside the robot while its verdict is shown: a hub with spokes, then an all-linked mesh.
+  if(t>at(1)-.2&&fin<.5){const ix=mx+s*.62, iy=yy-s*.95, ir=s*.2;ctx.save();ctx.globalAlpha=1-fin*2;if(t<mid){for(let k=0;k<8;k++){const a=k/8*TAU;ctx.strokeStyle='rgba(242,183,5,.9)';ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(ix,iy);ctx.lineTo(ix+Math.cos(a)*ir,iy+Math.sin(a)*ir);ctx.stroke();}ctx.fillStyle='#3d7ac2';ctx.beginPath();ctx.arc(ix,iy,ir*.25,0,TAU);ctx.fill();}
+   else{const P2=[0,1,2,3,4,5].map(k=>[ix+Math.cos(k/6*TAU)*ir,iy+Math.sin(k/6*TAU)*ir]);ctx.strokeStyle='rgba(61,122,194,.8)';ctx.lineWidth=1.3;for(let i=0;i<6;i++)for(let j=i+1;j<6;j++){ctx.beginPath();ctx.moveTo(P2[i][0],P2[i][1]);ctx.lineTo(P2[j][0],P2[j][1]);ctx.stroke();}}ctx.restore();}
+  words.push(['feels the red',px,yy+s*.5+18]);
+  if(t>at(1)-.2&&fin<.5)words.push([t<mid?'if broadcast: could feel':'by the second: may not',mx,yy+s*.5+18]);else if(fin>=.5)words.push(['depends on the theory',mx,yy+s*.5+18]);
+  if(fin>.5)words.push(['why any feeling at all?',tx,ty+tr*1.6]);
+ }
+ for(const [s,x,y,c] of words)tag(s,x,y,c);
+}
+
 const HOLO_BITGL='#2563eb', HOLO_OFFGL='#c9d6ea';
 // The film-look pilot of the holography guide (kind holography-gl, on the Drafts shelf): the same chapters on a dark
 // stage, with the black holes drawn by the WebGL tracer in web/blackhole.js.
@@ -5893,6 +6059,21 @@ const ENGINES={
   measure:null,scale:'',
   disclosure:'Nucleons are drawn as shaded balls, protons red with a plus and neutrons grey; a real nucleus has no hard parts, and its protons and neutrons are spread out as waves. The nuclei are drawn with far fewer nucleons than uranium’s 236, and at sizes that can be seen. The tonne of coal is drawn at its real size beside the hand, a heap about two and a half metres across and eighty centimetres high, some twenty-eight palm widths; a magnified circle shows the pellet on the fingertip. A flat picture shows only about six of the up to twelve neighbours a nucleon touches. Barely held does not mean falling apart: uranium still holds each particle by about 7.6 MeV, and uranium-238 lasts billions of years; it means that a small nudge, the roughly 6 MeV a captured neutron brings, is enough to split uranium-235. The red dashed lines show the electric push one proton feels from every other proton; the gold links show the strong force’s grip, which reaches only to touching neighbours (about two to two and a half femtometres), while the push reaches across the whole nucleus. The split is drawn as two equal halves; uranium-235 usually splits unequally, and it releases about 200 MeV, about 168 MeV of it as the halves’ motion, driven apart by their electric push. The balance exaggerates the tilt: the pieces weigh about a thousandth less (0.09%). No particles are destroyed: the Hiroshima bomb, about 15 kilotons, came from less than a kilogram of uranium splitting, and its pieces ended about 0.7 g lighter, a little less than a paperclip. The chain shows two neutrons per split for clarity (the average is about 2.4); a real bomb doubles about eighty times in about a microsecond. A reactor is kept at one more split each by control rods, which can keep up because some neutrons come out a little late. The curve is how tightly each particle is held, from the semi-empirical mass formula without its odd-even term (helium is its measured value), highest near iron; its upper part is stretched so the gentle fall can be seen: iron holds about 8.8 MeV per particle, uranium about 7.6. Uranium is thought to be forged by rapid neutron capture in neutron star collisions and perhaps rare exploding stars; which made most of it is still being worked out.',
   try:'',aria:'A tiny dark uranium pellet on a small hand’s fingertip, magnified in a circle, beside a heap of coal many times wider that grows, then flames on the coal; the view dives into the pellet to a nucleus of red and grey balls. One proton glows, red dashed lines running to every other proton; gold links join only touching neighbours; the nucleus grows larger and jitters. A grey neutron drifts in and joins; the nucleus wobbles, stretches into two lumps, gold links across the neck fade, and the halves fly apart with red arrows, a warm glow and two neutrons. A balance with the uranium nucleus on one pan and the two halves on the other; the halves’ pan rises, a warm glow rises from the pieces, and a paperclip appears on a small pan. A branching chain of splits doubling from left to right; then a single chain with grey control rods taking the spare neutrons. A curve of how tightly each particle is held, rising to iron and falling, with arrows climbing from both ends; two bright dead stars spiral together and burst; last, the pellet glowing warm, a small disc of night sky with two merging stars beside it.'},
+ 'mind':{draw:drawMind,demo:false,a:['Unused','',''],b:['Unused','',''],
+  fa:a=>'',fb:b=>'',
+  // The modelled effect for the render checks: how strongly long-wavelength cones answer red light (650 nm), the first
+  // measurable step in the tomato story.
+  effect:a=>clamp(a)*Physics.mindCone(650,564),
+  measure:null,scale:'',
+  disclosure:'The eye, the signals and the brain are drawn as simple flat shapes, not anatomy: red light excites long-wavelength cone cells in the eye most, and the signals pass along the optic nerve to the visual cortex at the back of the brain. The ticked items stand for the easy problems in David Chalmers’s 1995 sense: a tick means science has a clear way to explain it, not that the work is finished. Mary’s room is Frank Jackson’s 1982 thought experiment, drawn as a grey room; her charts show the three cone types’ answers to light, two of them close together. Jackson himself later rejected the argument; many reply that Mary gains a new ability, or a new way of knowing facts she already had. The two theories are each reduced to one picture: the global (neuronal) workspace, where what you are aware of is broadcast widely across the brain, and integrated information theory, where consciousness is how much a system’s parts act as one whole, beyond what they do separately (its integrated information). Their head-to-head test, agreed in advance by both sides, first shown in 2023 and published in Nature in April 2025, passed two of three of the integrated theory’s predictions and none of the workspace theory’s, yet challenged key claims of both; it is not a verdict. Illusionism and panpsychism are drawn as a self-portrait and a pebble whose grains glow; most panpsychists say only the tiniest bits of matter have the simplest flicker of experience, not that a pebble feels, and how such flickers would combine into a mind is unsolved. In a 2020 survey of philosophers, about 62% said the hard problem is real and about 30% said it is not. Integrated information theory denies feeling to an ordinary computer simulating a brain, not to every machine: hardware wired with the right feedback could, by its lights, be conscious. Many other theories are not shown.',
+  try:'',aria:'A tomato’s red light wave reaches an eye; yellow signals race along a dotted path to the lower back of a pink brain, a speech bubble says red, and a glowing question mark sits where the signals end. The brain with ticked labels around it for what science is working out, then a warm glow and a question inside while the labels stay faint. A grey room with a chart of three curves and a grey woman at a desk; she walks to a doorway in the wall as the door opens, a red rose appears just outside, its colour washes softly in and she takes on colour. A hub sending a pulse to every node beside a network whose nodes all link to each other, then a balance holding one of each, tipped slightly toward the network. A person whose thought bubble shows a small copy of themself looking at a tomato, beside a shaded pebble whose grains glow. A person with a glowing head, a tomato and a robot whose head lights and then goes dark; last, a glowing question mark above the tomato.'},
+ 'quantum-gravity':{draw:drawQuantumGravity,demo:false,a:['Unused','',''],b:['Unused','',''],
+  fa:a=>'',fb:b=>'',
+  // The modelled effect for the render checks: the Planck length (in units of 10⁻³⁵ m), where the two theories clash.
+  effect:a=>clamp(a)*Physics.qgPlanck()/1e-35,
+  measure:null,scale:'',
+  disclosure:'A film: the pictures are rendered, not drawn live. Space and time are drawn as a glowing grid sheet bent downward around a planet; the real curvature is of four-dimensional spacetime, and the sheet is a picture of it. Near Earth, most of gravity’s pull comes from time running slower lower down, which a bent sheet cannot show. The jitter of the sheet is a picture of quantum fluctuations, not a computed one, and nothing so large jitters visibly. The other forces’ quantum sums give infinities too; they can be absorbed into a few measured numbers, such as the electron’s charge. Gravity pulls on all energy, so its strength grows with the energy involved (pulling on itself is not the problem: the strong force’s carriers pull on each other, yet its infinities can be tamed), and taming its infinities would need a new number at every step, and the theory stops predicting near the Planck energy. At everyday energies, gravity can still be treated as a quantum field. The probing wave stands for any probe: seeing finer detail takes shorter waves with more energy, and below a few times 10⁻³⁵ metres (about 3.5 Planck lengths, a rough estimate whose exact factor depends on how one counts) that energy would form a black hole larger than the detail. The black holes are traced through curved space. The warm rim round the shrinking one stands for Hawking radiation, a prediction never observed from a real black hole and hugely exaggerated here; its real waves would be many times longer than the hole is wide, so it would show as a faint blur over the dark disc and around it, not a sharp rim: a black hole of the Sun’s mass would glow at about 60 billionths of a degree, colder than the 2.7-degree sky, so today it takes in more than it gives off; only far smaller black holes, or the far future, would see one fade. The clue it gives is theoretical: what happens to the details of what fell in, since in Hawking’s calculation the glow carries none of them, which any theory of quantum gravity must explain. Infinite density at a black hole’s centre is what Einstein’s equations predict (for a spinning black hole the maths gives a ring, not a point), and inside a non-spinning black hole it is less a place at the bottom than a moment every infalling path reaches; it marks where the theory breaks, not what is there. The Big Bang was not an explosion at a point: run backward, every distance everywhere shrinks toward zero, drawn as the whole grid crowding together and heating, then a boiling glow filling the frame with no centre; its swirls only suggest heat: the early universe was smooth to about one part in 100,000. The strings and the network of pieces are pictures of two proposals, string theory and loop quantum gravity, drawn hugely magnified; neither has been confirmed by experiment. String theory needs six extra dimensions of space, curled up too small to see, and the vast number of ways to curl them has kept it from a unique testable prediction; loop quantum gravity has not yet been shown to give Einstein’s smooth gravity at large scales: these are the main open problems of each. The ripples spreading from two orbiting neutron stars, which merge in a flash, are gravitational waves; waves from merging black holes were first detected in 2015. In 2017 a neutron star merger about 130 million light-years away was seen in both: its gamma rays arrived 1.7 seconds after its gravitational waves, so the two speeds agree to within a few parts in a thousand million million, assuming the gamma rays left within ten seconds of the waves. The fine woven threads at the end are a picture of the idea, not of any theory. That space and time might emerge from something deeper is a serious idea, not an established result.',
+  try:'',aria:'A film. A planet sits in a well in a glowing blue grid of space and time while its moon circles; a fine golden grid of a quantum field carries bright travelling lumps; then the two lie side by side. The golden grid shimmers, then the blue grid of space itself jitters, two markers on it wobbling closer and apart. A wave train travels toward a tiny point, its waves shortening and its colour shifting toward violet, until its energy collapses into a small black hole that swallows the wave, a hot corona flickering round it. A glowing particle crosses the grid, its dent far too small to see; a black hole with a glowing disk; the whole grid crowds together and heats into a boiling glow that fills the frame. Glowing loops of string vibrate, one in gold; the blue grid breaks into a network of glowing points and links; the strings and the network side by side. A black hole with a faint flickering rim shrinks; ripples spread across the grid from two glowing stars that spiral in and merge in a flash; the opening grid with its planet returns, and as the camera comes close its lines resolve into fine woven threads.'},
  'qft':{draw:drawQFT,demo:false,a:['Energy','the energy given to the field'],b:['Unused','',''],
   fa:a=>Math.round(clamp(a)*3)+' lumps',fb:b=>'',
   // The modelled effect for the render checks: how many whole lumps (particles) that energy makes.
@@ -5983,7 +6164,7 @@ const THEMES={
  // A dark page as well as a dark stage, like a cinema: for film guides (never offered by the daily rotation).
  cinema:{page:'#000000',top:'#000000',bottom:'#000000',accent:'#f59e0b',end:'rgba(18,22,30,.94)',dark:true,pageDark:true},
 };
-const DARK_READY=new Set(['light-clock','night-sky','speed-limit','holography-gl','expansion-film']);
+const DARK_READY=new Set(['light-clock','night-sky','speed-limit','holography-gl','expansion-film','quantum-gravity']);
 function themeOf(spec){const t=THEMES[spec?.theme];return t&&(!t.dark||DARK_READY.has(spec.kind))?t:THEMES.paper;}
 // A film guide (spec.film: a pre-rendered video, its captions and poster) plays its video in the stage, kept on the
 // guide's own clock so the subtitles stay in step, with its captions laid out as text over the picture.

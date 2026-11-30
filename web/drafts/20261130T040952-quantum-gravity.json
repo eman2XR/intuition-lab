@@ -1,0 +1,330 @@
+{
+  "id": "20261130T040952-quantum-gravity",
+  "status": "draft",
+  "question": "Where our best theories collide",
+  "title": "Where our best theories collide",
+  "topic": "quantum-gravity",
+  "created": "2026-11-30T05:26:52.199145+00:00",
+  "research": {
+    "claim": "General relativity describes gravity as the curvature of spacetime and passes every test; quantum field theory describes the other forces as quantized fields with vacuum fluctuations. Quantizing gravity means quantizing spacetime itself; treated as a field of gravitons it is non-renormalizable, its high-energy calculations producing infinities that cannot be absorbed into a few parameters. At the Planck length, about 1.6e-35 m, probing a region would require energy enough to form a black hole of about that size. General relativity predicts singularities in black holes and at the Big Bang, signalling its breakdown. Candidate theories include string theory (strings whose vibrations include the graviton) and loop quantum gravity (spin networks giving space a discrete structure at the Planck scale); neither has experimental confirmation. Hawking radiation and the black hole information paradox, and gravitational-wave observations such as GW170817, which confirmed that gravitational waves travel at the speed of light, are among the clues.",
+    "explanation": "A wave of wavelength L carries energy about hc/L; the Schwarzschild radius of that energy is 2G(hc/L)/c^4. The two are equal when L^2 = 2Gh/c^3, that is L = sqrt(4 pi) lP, about 5.7e-35 m, where lP = sqrt(hbar G/c^3) = 1.616e-35 m is the Planck length: below that, a probe would make a black hole larger than the detail it was meant to see (a rough estimate; the exact factor depends on how one counts). Gravity couples to all energy, so its effective strength grows with energy (pulling on itself is not the problem: the strong force's carriers pull on each other, yet its infinities can be tamed), and the infinities in its quantum sums need a new measured number at every order and the theory stops predicting near the Planck energy. GW170817: gamma rays arrived 1.74 s after the gravitational waves, from about 40 Mpc (at least 26 Mpc), so c dt/D is below about 7e-16.",
+    "assumptions": [
+      "Spacetime is drawn as a glowing grid sheet bent downward; the real curvature is in four dimensions.",
+      "The jitter of space is drawn as a shimmer of the grid, a picture of quantum fluctuations, not a computed one.",
+      "Strings and the network of loop quantum gravity are drawn hugely magnified; both are pictures of proposals."
+    ],
+    "prediction": "Quantum gravity effects should appear near the Planck length or Planck energy; gravitational waves travel at the speed of light; black holes emit Hawking radiation.",
+    "falsifier": "Gravitational waves travelling at a speed different from light's, or quantum effects of gravity appearing at scales far larger than the Planck length in a way no candidate allows.",
+    "limitations": [
+      "Renormalization is described only in words.",
+      "Other approaches (asymptotic safety, causal sets, emergent gravity) are not shown.",
+      "The holographic principle is only touched on in the questions."
+    ],
+    "misconceptions": [
+      "Quantum gravity has been solved.",
+      "String theory has been confirmed.",
+      "Gravity is simply too weak to matter in quantum theory."
+    ],
+    "questions": [],
+    "sources": [
+      {
+        "title": "Quantum gravity (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Quantum_gravity",
+        "supports": "The search for a quantum theory of gravity; general relativity treated as a quantum field theory is nonrenormalizable; effects expected near the Planck scale."
+      },
+      {
+        "title": "Planck units (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Planck_units",
+        "supports": "The Planck length is 1.616255e-35 m, about 1e-20 times the diameter of a proton, speculated to be an approximate lower limit at which a black hole could form."
+      },
+      {
+        "title": "Graviton (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Graviton",
+        "supports": "The graviton is the hypothetical particle of gravity; there is no complete quantum field theory of gravitons because of renormalization; string theory includes it as a string state."
+      },
+      {
+        "title": "Renormalization (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Renormalization",
+        "supports": "How infinities in quantum field theory are absorbed into a few parameters, and why non-renormalizable theories fail at high energies."
+      },
+      {
+        "title": "General relativity (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/General_relativity",
+        "supports": "Gravity as the curvature of spacetime by mass and energy; its experimental tests."
+      },
+      {
+        "title": "Gravitational singularity (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Gravitational_singularity",
+        "supports": "General relativity predicts singularities in black holes and at the Big Bang, where it is expected to break down."
+      },
+      {
+        "title": "String theory (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/String_theory",
+        "supports": "Point-like particles are replaced by one-dimensional strings whose vibrations give particles."
+      },
+      {
+        "title": "Loop quantum gravity (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Loop_quantum_gravity",
+        "supports": "Spin networks give space a discrete structure at about the Planck length, below which smaller scales are meaningless."
+      },
+      {
+        "title": "Quantum foam (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Quantum_foam",
+        "supports": "The proposed fluctuation of spacetime itself at very small scales."
+      },
+      {
+        "title": "Hawking radiation (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Hawking_radiation",
+        "supports": "Black holes are predicted to emit thermal radiation and slowly evaporate."
+      },
+      {
+        "title": "Black hole information paradox (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Black_hole_information_paradox",
+        "supports": "The clash between quantum theory and black hole evaporation over what happens to information."
+      },
+      {
+        "title": "Gravitational wave (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Gravitational_wave",
+        "supports": "Ripples in spacetime predicted by general relativity and detected since 2015."
+      },
+      {
+        "title": "GW170817 (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/GW170817",
+        "supports": "A neutron star merger seen in gravitational waves and light, limiting any difference between the speeds of gravity and light."
+      }
+    ],
+    "sources_retrieved": true
+  },
+  "scene": {
+    "title": "Where our best theories collide",
+    "subtitle": "Einstein's gravity and quantum theory both pass every test, yet they cannot both be the whole story. Here is where they break, and what might mend them.",
+    "why": "Gravity is the shape of space and time, and quantum theory says every field jitters: so space itself would jitter, and at the smallest scales its sums blow up beyond the usual fix.",
+    "opening": "Where our best theories collide",
+    "takeaway": "Gravity is the shape of space and time, and quantum theory makes every field jitter. At the smallest scales the two clash, and mending them may show space is built from something deeper.",
+    "mass": 1,
+    "distance": 1,
+    "controls": "none",
+    "accent": "blue",
+    "kind": "quantum-gravity",
+    "show_reference": false,
+    "show_labels": true,
+    "line_width": 2,
+    "duration": 60,
+    "theme": "cinema",
+    "narration": {
+      "live": true,
+      "voice": "Algenib",
+      "flow": true
+    },
+    "film_script": "quantum-gravity",
+    "questions": [
+      {
+        "q": "What is the Planck length?",
+        "a": "About 1.6 × 10⁻³⁵ metres, roughly a hundred billion billion times smaller than a proton. It is built from gravity's strength, the speed of light and quantum theory's constant, and it is roughly where packing enough energy to see a smaller detail would make a tiny black hole. Most physicists expect quantum gravity to matter at about this scale."
+      },
+      {
+        "q": "Why not just treat gravity like the other forces?",
+        "a": "Physicists tried: gravity's ripples would come in lumps called gravitons. At everyday energies that works well enough. But the calculations throw up infinities that, unlike for the other forces, cannot be absorbed by adjusting a few numbers: each step needs a new one, so near the Planck energy the theory stops predicting. It is called non-renormalizable."
+      },
+      {
+        "q": "Is there any evidence for gravitons?",
+        "a": "No. A single graviton interacts so weakly that detecting one is thought impossible with any realistic detector, though some recent proposals argue it might be done. What we have detected are gravitational waves, ripples in space and time predicted by Einstein, which tell us about gravity but not yet about its lumps."
+      },
+      {
+        "q": "Doesn't Einstein's theory also break down at a singularity?",
+        "a": "Yes, and that is the point: an infinite density is a sign the theory has been pushed past where it works. Quantum effects should matter long before the infinity, so a quantum theory of gravity is needed to say what is really there."
+      },
+      {
+        "q": "How would string theory or loop quantum gravity avoid infinities?",
+        "a": "Both bring in a smallest scale, in different ways. In string theory particles are tiny strings rather than points, which softens their collisions at short distances and includes the graviton as one way a string vibrates. In loop quantum gravity, space itself is made of discrete pieces, so it cannot be squeezed without limit; in simplified loop models of the early universe the squeeze stops at a highest density and the universe bounces instead of starting from infinity, a model result, not an established one. Both theories remain unproven."
+      },
+      {
+        "q": "Could space and time really emerge from something deeper?",
+        "a": "It is a serious idea, not an established result. Black holes hint at it: the information a black hole can hold grows with the area of its surface, not its volume, as the guide on holography explains. In some string theory models, a model universe with gravity, shaped unlike ours, appears, from strong evidence but no proof, to be described exactly by a theory without gravity on its boundary."
+      }
+    ],
+    "beats": [
+      {
+        "title": "Two triumphs",
+        "body": "Einstein's gravity: mass curves space and time, and things follow the curves. Quantum theory: every other force is a field whose energy comes in tiny lumps. Both pass all tests so far, from GPS clocks to the electron's magnet, yet clash."
+      },
+      {
+        "title": "The jittery stage",
+        "body": "Quantum fields jitter even in empty space, as the two mirrors hinted. Gravity's field is space and time, so at tiny scales space itself would jitter. Finer jitters carry more energy, and gravity pulls on energy, so they pull most."
+      },
+      {
+        "title": "Where the maths breaks",
+        "body": "To see something smaller, you need a shorter wave, which carries more energy. Energy bends space too: far smaller than a proton, it would make a black hole. Others' infinities fit in a few measured numbers; gravity's need endless ones."
+      },
+      {
+        "title": "Where it matters",
+        "body": "Usually gravity is too weak to matter for tiny things, so the clash hides. But inside a black hole, Einstein's maths crushes matter to infinite density. Rewind to the Big Bang: infinite density everywhere, a sign his maths broke."
+      },
+      {
+        "title": "Two guesses",
+        "body": "String theory: each particle is a tiny vibrating string; one note is gravity. Loop quantum gravity: space itself comes in tiny pieces, with nothing smaller. Both hint at a smallest size, where infinities and crushes may stop; unproven."
+      },
+      {
+        "title": "Listening for clues",
+        "body": "Black holes should glow away, yet quantum rules say no detail can be lost. Ripples and light from a star crash arrived together: new theories must match. Mending the clash may show space and time are woven from something deeper."
+      }
+    ],
+    "film": {
+      "video": "drafts/20261130T040952-quantum-gravity/film.mp4",
+      "captions": "drafts/20261130T040952-quantum-gravity/captions.json",
+      "poster": "drafts/20261130T040952-quantum-gravity/poster.jpg"
+    }
+  },
+  "checks": [
+    {
+      "name": "Every caption is at most 5 words (longest: 4)",
+      "pass": true
+    },
+    {
+      "name": "At most 12 words of captions on the picture at once (most: 8)",
+      "pass": true
+    },
+    {
+      "name": "Captions stay inside the picture",
+      "pass": true
+    },
+    {
+      "name": "Every subtitle is at most 80 characters (longest: 80)",
+      "pass": true
+    },
+    {
+      "name": "Each section has at most 6 subtitle sentences (most: 3)",
+      "pass": true
+    },
+    {
+      "name": "The takeaway is at most about 200 characters (186)",
+      "pass": true
+    },
+    {
+      "name": "No \"not to scale\" notes",
+      "pass": true
+    }
+  ],
+  "provider": "reviewed-agents",
+  "provenance": {
+    "sources_retrieved": true,
+    "retrieved_by": "coordinator",
+    "intro_note": "Made in a coding session at the owner's request (their question: why won't gravity fit with the other forces, and what might a quantum theory of gravity look like?), as a film-look guide: an AI coding agent wrote the guide from sources retrieved in that session and rendered the pictures with the lab's film engine. AI reviewers checked it in three rounds: in the last, the accuracy review (8) and the first-time reader (8) passed, but the visual review (7) found the star-crash line shown over two black holes with no light, and the blind-viewer test (6) read the ending as a repeat of the opening. Those and their other notes were changed after the last round (glowing neutron stars that merge in a flash, a closer woven ending) and not reviewed again, so this draft awaits review before publishing."
+  },
+  "revisions": [
+    {
+      "number": 1,
+      "scene": {
+        "title": "Where our best theories collide",
+        "subtitle": "Einstein's gravity and quantum theory both pass every test, yet they cannot both be the whole story. Here is where they break, and what might mend them.",
+        "why": "Gravity is the shape of space and time, and quantum theory says every field jitters: so space itself would jitter, and at the smallest scales its sums blow up beyond the usual fix.",
+        "opening": "Where our best theories collide",
+        "takeaway": "Gravity is the shape of space and time, and quantum theory makes every field jitter. At the smallest scales the two clash, and mending them may show space is built from something deeper.",
+        "mass": 1,
+        "distance": 1,
+        "controls": "none",
+        "accent": "blue",
+        "kind": "quantum-gravity",
+        "show_reference": false,
+        "show_labels": true,
+        "line_width": 2,
+        "duration": 60,
+        "narration": {
+          "live": true,
+          "voice": "Algenib",
+          "flow": true
+        },
+        "film_script": "quantum-gravity",
+        "questions": [
+          {
+            "q": "What is the Planck length?",
+            "a": "About 1.6 × 10⁻³⁵ metres, roughly a hundred billion billion times smaller than a proton. It is built from gravity's strength, the speed of light and quantum theory's constant, and it is roughly where packing enough energy to see a smaller detail would make a tiny black hole. Most physicists expect quantum gravity to matter at about this scale."
+          },
+          {
+            "q": "Why not just treat gravity like the other forces?",
+            "a": "Physicists tried: gravity's ripples would come in lumps called gravitons. At everyday energies that works well enough. But the calculations throw up infinities that, unlike for the other forces, cannot be absorbed by adjusting a few numbers: each step needs a new one, so near the Planck energy the theory stops predicting. It is called non-renormalizable."
+          },
+          {
+            "q": "Is there any evidence for gravitons?",
+            "a": "No. A single graviton interacts so weakly that detecting one is thought impossible with any realistic detector, though some recent proposals argue it might be done. What we have detected are gravitational waves, ripples in space and time predicted by Einstein, which tell us about gravity but not yet about its lumps."
+          },
+          {
+            "q": "Doesn't Einstein's theory also break down at a singularity?",
+            "a": "Yes, and that is the point: an infinite density is a sign the theory has been pushed past where it works. Quantum effects should matter long before the infinity, so a quantum theory of gravity is needed to say what is really there."
+          },
+          {
+            "q": "How would string theory or loop quantum gravity avoid infinities?",
+            "a": "Both bring in a smallest scale, in different ways. In string theory particles are tiny strings rather than points, which softens their collisions at short distances and includes the graviton as one way a string vibrates. In loop quantum gravity, space itself is made of discrete pieces, so it cannot be squeezed without limit; in simplified loop models of the early universe the squeeze stops at a highest density and the universe bounces instead of starting from infinity, a model result, not an established one. Both theories remain unproven."
+          },
+          {
+            "q": "Could space and time really emerge from something deeper?",
+            "a": "It is a serious idea, not an established result. Black holes hint at it: the information a black hole can hold grows with the area of its surface, not its volume, as the guide on holography explains. In some string theory models, a model universe with gravity, shaped unlike ours, appears, from strong evidence but no proof, to be described exactly by a theory without gravity on its boundary."
+          }
+        ],
+        "beats": [
+          {
+            "title": "Two triumphs",
+            "body": "Einstein's gravity: mass curves space and time, and things follow the curves. Quantum theory: every other force is a field whose energy comes in tiny lumps. Both pass all tests so far, from GPS clocks to the electron's magnet, yet clash."
+          },
+          {
+            "title": "The jittery stage",
+            "body": "Quantum fields jitter even in empty space, as the two mirrors hinted. Gravity's field is space and time, so at tiny scales space itself would jitter. Finer jitters carry more energy, and gravity pulls on energy, so they pull most."
+          },
+          {
+            "title": "Where the maths breaks",
+            "body": "To see something smaller, you need a shorter wave, which carries more energy. Energy bends space too: far smaller than a proton, it would make a black hole. Others' infinities fit in a few measured numbers; gravity's need endless ones."
+          },
+          {
+            "title": "Where it matters",
+            "body": "Usually gravity is too weak to matter for tiny things, so the clash hides. But inside a black hole, Einstein's maths crushes matter to infinite density. Rewind to the Big Bang: infinite density everywhere, a sign his maths broke."
+          },
+          {
+            "title": "Two guesses",
+            "body": "String theory: each particle is a tiny vibrating string; one note is gravity. Loop quantum gravity: space itself comes in tiny pieces, with nothing smaller. Both hint at a smallest size, where infinities and crushes may stop; unproven."
+          },
+          {
+            "title": "Listening for clues",
+            "body": "Black holes should glow away, yet quantum rules say no detail can be lost. Ripples and light from a star crash arrived together: new theories must match. Mending the clash may show space and time are woven from something deeper."
+          }
+        ],
+        "film": {
+          "video": "drafts/20261130T040952-quantum-gravity/film.mp4",
+          "captions": "drafts/20261130T040952-quantum-gravity/captions.json",
+          "poster": "drafts/20261130T040952-quantum-gravity/poster.jpg"
+        }
+      },
+      "checks": [
+        {
+          "name": "Every caption is at most 5 words (longest: 4)",
+          "pass": true
+        },
+        {
+          "name": "At most 12 words of captions on the picture at once (most: 8)",
+          "pass": true
+        },
+        {
+          "name": "Captions stay inside the picture",
+          "pass": true
+        },
+        {
+          "name": "Every subtitle is at most 80 characters (longest: 80)",
+          "pass": true
+        },
+        {
+          "name": "Each section has at most 6 subtitle sentences (most: 3)",
+          "pass": true
+        },
+        {
+          "name": "The takeaway is at most about 200 characters (186)",
+          "pass": true
+        },
+        {
+          "name": "No \"not to scale\" notes",
+          "pass": true
+        }
+      ],
+      "accepted": false,
+      "frames": []
+    }
+  ]
+}

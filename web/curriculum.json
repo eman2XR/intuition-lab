@@ -225,6 +225,17 @@
           "model": "nuclear"
         }
       ]
+    },
+    {
+      "title": "The mind",
+      "engine": "flat colour fields",
+      "items": [
+        {
+          "id": "12.1",
+          "question": "The redness of red",
+          "model": "mind"
+        }
+      ]
     }
   ]
 }

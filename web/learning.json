@@ -892,6 +892,11 @@
    "reason": "The owner asked for it."
   },
   {
+   "kind": "ask",
+   "question": "Why won't gravity fit with the other forces, and what might a quantum theory of gravity look like?",
+   "reason": "The owner asked for it."
+  },
+  {
    "kind": "gap",
    "concept": "atoms",
    "title": "Atomic structure",
@@ -915,15 +920,6 @@
    "title": "The nature of consciousness",
    "hook": "The hard problem of consciousness",
    "reason": "The last 2 guides all grew the tree; this one goes beyond it, into the nature of consciousness."
-  },
-  {
-   "kind": "new",
-   "concept": "quarks",
-   "title": "Quarks and elementary particles",
-   "branch": "matter",
-   "reason": "Priority 3 in the owner's learning profile, with no guide yet.",
-   "hook": "The particles no one has ever seen on their own",
-   "bigger": "The pull between quarks grows as they move apart, so they can never be freed: a hint that particles are better thought of as features of fields."
   }
  ],
  "style": "Tree guides are not textbook lessons: each opens on a real puzzle or surprise, lets the viewer guess before the reveal where it fits, and ends on where the idea leads in the bigger picture: how it connects to other branches and to the long-term questions about matter, space, time and the universe, saying plainly what is established and what is still open. Titles and openings vary: a surprising claim, a what-if, a challenge, a scene or a plain name as often as a question, and rarely a question that starts with Why.",
@@ -932,6 +928,11 @@
    "question": "Atomic energy and the atomic bomb: where does that energy come from, and how is it released?",
    "at": "2026-11-30",
    "from": "talk #35"
+  },
+  {
+   "question": "Why won't gravity fit with the other forces, and what might a quantum theory of gravity look like?",
+   "at": "2026-11-30",
+   "from": "owner request in session"
   }
  ]
 }
