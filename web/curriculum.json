@@ -218,6 +218,11 @@
           "id": "11.1",
           "question": "The wall you can't walk through",
           "model": "atoms"
+        },
+        {
+          "id": "11.2",
+          "question": "A pellet worth a tonne of coal",
+          "model": "nuclear"
         }
       ]
     }

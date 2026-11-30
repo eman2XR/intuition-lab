@@ -4207,6 +4207,216 @@ function drawAtoms(ctx,w,h,spec,st){
  for(const [s,x,y,c] of words)tag(s,x,y,c);
 }
 
+// Atomic energy (kind nuclear): where the energy in a uranium pellet comes from. Nucleons are drawn as soft shaded
+// balls (protons warm red with a plus, neutrons pale grey-blue) on a rose stage: the electric push every proton feels
+// from every other, the strong force's grip between neighbours only, a nucleus that wobbles, stretches and splits, the
+// lighter pieces on a balance, a chain of splits, and the grip-per-particle curve with iron at its peak.
+const NUC={push:'rgba(205,52,40,.55)',grip:'#d99a1e',ink:'#4a2a2e'};
+// A deterministic number in [0, 1) for scattering drawn things (coal lumps) the same way every frame.
+function nucRnd(i){const x=Math.sin(i*12.9898+78.233)*43758.5453;return x-Math.floor(x);}
+// One nucleon: a shaded ball, a proton with a small plus when large enough to show it.
+function nucBall(ctx,x,y,r,proton,a=1){if(a<=0||r<=0)return;ctx.save();ctx.globalAlpha=a;const g=ctx.createRadialGradient(x-r*.35,y-r*.4,r*.1,x,y,r);
+ if(proton){g.addColorStop(0,'#ffd6c8');g.addColorStop(.55,'#e0573d');g.addColorStop(1,'#a32f1f');}else{g.addColorStop(0,'#f6f8fb');g.addColorStop(.55,'#b3bccb');g.addColorStop(1,'#717d90');}
+ ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,r,0,TAU);ctx.fill();
+ if(proton&&r>=7){ctx.strokeStyle='rgba(255,255,255,.9)';ctx.lineWidth=Math.max(1.3,r*.18);ctx.lineCap='round';ctx.beginPath();ctx.moveTo(x-r*.38,y);ctx.lineTo(x+r*.38,y);ctx.moveTo(x,y-r*.38);ctx.lineTo(x,y+r*.38);ctx.stroke();}ctx.restore();}
+// A nucleus of n nucleons, z of them protons spread evenly through it, packed on a sunflower spiral of ball size s;
+// returns [x, y, proton] offsets from the centre.
+function nucCluster(n,z,s){const out=[];for(let i=0;i<n;i++){const rr=s*.95*Math.sqrt(i+.5), a=i*2.39996;out.push([Math.cos(a)*rr,Math.sin(a)*rr,Math.floor((i+1)*z/n)>Math.floor(i*z/n)]);}return out;}
+function nucBalanced(n,z,s){const b=nucCluster(n,z,s), side=q=>q[0]<0?0:1, cnt=[0,0];b.forEach(q=>{if(q[2])cnt[side(q)]++;});
+ while(Math.abs(cnt[0]-cnt[1])>1){const hi=cnt[0]>cnt[1]?0:1, lo=1-hi, from=b.filter(q=>q[2]&&side(q)===hi).sort((u,v)=>Math.abs(v[0])-Math.abs(u[0]))[0], to=b.filter(q=>!q[2]&&side(q)===lo).sort((u,v)=>Math.abs(v[0])-Math.abs(u[0]))[0];if(!from||!to)break;from[2]=false;to[2]=true;cnt[hi]--;cnt[lo]++;}return b;}
+// A small nucleus for the chain pictures: four balls, two protons and two neutrons; split, two pairs parting.
+function nucMini(ctx,x,y,r,part=0,a=1){const o=r*.62, d=part*r*1.6;nucBall(ctx,x-o-d,y-o*.4,r*.62,true,a);nucBall(ctx,x-o*.3-d,y+o*.7,r*.62,false,a);nucBall(ctx,x+o+d,y+o*.4,r*.62,false,a);nucBall(ctx,x+o*.3+d,y-o*.7,r*.62,true,a);}
+function nucArrow(ctx,x0,y0,x1,y1,col,lw=2){const a=Math.atan2(y1-y0,x1-x0);ctx.save();ctx.strokeStyle=col;ctx.fillStyle=col;ctx.lineWidth=lw;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(x0,y0);ctx.lineTo(x1,y1);ctx.stroke();
+ ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x1-Math.cos(a-.45)*9,y1-Math.sin(a-.45)*9);ctx.lineTo(x1-Math.cos(a+.45)*9,y1-Math.sin(a+.45)*9);ctx.closePath();ctx.fill();ctx.restore();}
+// A uranium fuel pellet resting on a fingertip: a short dark ceramic cylinder; glow warms it (the last chapter).
+function nucPellet(ctx,x,y,s,glow=0,y0=y+s*12){const pw=s*1.1, ph=s*1.3, fw=pw*2.1, tip=y+ph/2+fw*.45;
+ if(y0!==null){ctx.save();ctx.lineCap='round';ctx.strokeStyle='rgba(122,72,44,.62)';ctx.lineWidth=fw+3;ctx.beginPath();ctx.moveTo(x,y0);ctx.lineTo(x,tip);ctx.stroke();ctx.strokeStyle='#e9bb98';ctx.lineWidth=fw;ctx.stroke();
+ ctx.fillStyle='rgba(255,236,226,.9)';ctx.strokeStyle='rgba(122,72,44,.4)';ctx.lineWidth=1;ctx.beginPath();ctx.ellipse(x,tip+fw*.2,fw*.3,fw*.36,0,0,TAU);ctx.fill();ctx.stroke();
+ ctx.strokeStyle='rgba(122,72,44,.35)';ctx.lineWidth=1.2;for(const k of [1.4,2.9]){const cyk=tip+fw*k;if(cyk<y0-4){ctx.beginPath();ctx.moveTo(x-fw*.28,cyk);ctx.quadraticCurveTo(x,cyk+fw*.08,x+fw*.28,cyk);ctx.stroke();}}ctx.restore();}
+ if(glow>0){ctx.save();const g=ctx.createRadialGradient(x,y,0,x,y,s*4);g.addColorStop(0,`rgba(255,170,90,${.55*glow})`);g.addColorStop(1,'rgba(255,170,90,0)');ctx.fillStyle=g;ctx.fillRect(x-s*4,y-s*4,s*8,s*8);ctx.restore();}
+ const g=ctx.createLinearGradient(x-pw/2,0,x+pw/2,0);g.addColorStop(0,'#2a2a2e');g.addColorStop(.45,'#5c5c63');g.addColorStop(1,'#232327');
+ ctx.fillStyle=g;ctx.fillRect(x-pw/2,y-ph/2,pw,ph);ctx.fillStyle='#6f6f78';ctx.beginPath();ctx.ellipse(x,y-ph/2,pw/2,pw*.18,0,0,TAU);ctx.fill();ctx.fillStyle='#232327';ctx.beginPath();ctx.ellipse(x,y+ph/2,pw/2,pw*.18,0,0,Math.PI);ctx.fill();}
+function drawNuclear(ctx,w,h,spec,st){
+ const still=!!st.live&&!st.touched&&st.since!==undefined;
+ if(still||st.live){const c=st.chapters?.at(-1);st={...st,live:false,stage:(st.chapters?.length||6)-1,since:c?c.end-c.start:14};}
+ const small=w<520, labels=st.labels, size=small?11:13;
+ const preview=st.since===undefined, last=(st.chapters?.length||6)-1, stage=preview?0:Math.min(st.stage,last), since=preview?4:Math.max(0,st.since);
+ const ch=st.chapters?.[stage], at=i=>ch?.lines?.[i]?ch.lines[i].start-ch.start:1+4.5*i, t=since;
+ const T=themeOf(spec), bg=ctx.createLinearGradient(0,0,0,h);bg.addColorStop(0,T.top);bg.addColorStop(1,T.bottom);ctx.fillStyle=bg;ctx.fillRect(0,0,w,h);
+ const words=[], half=s=>{ctx.font=`700 ${size}px ${FONT}`;return ctx.measureText(s).width/2+8;},
+  tag=(s,x,y,color='rgba(40,32,22,.88)')=>{if(!labels||!s)return;const hw=half(s);pill(ctx,s,clamp(x,hw,w-hw),clamp(y,size+12,h-size-4),{align:'center',size,weight:700,color});};
+ const cx=w/2, cy=h*.5, R=Math.min(w,h)*.3, P=Physics, ink=NUC.ink;
+ // A nucleus drawn ball by ball, back to front; tf maps each ball's offset (for wobble, stretch and split).
+const nucleus=(x,y,n,z,s,{a=1,tf=null,hot=-1,dim=1,list=null}={})=>{const balls=(list||nucCluster(n,z,s)).map(([dx,dy,p],i)=>{const q=tf?tf(dx,dy,i):[dx,dy];return [x+q[0],y+q[1],p,i];});
+  balls.sort((u,v)=>u[1]-v[1]).forEach(([bx,by,p,i])=>nucBall(ctx,bx,by,s*(i===hot?1.12:1),p,i===hot?a:a*dim));return balls;};
+ const pic=['pellet','held','split','mass','chain','stars'][stage]||'stars';
+ // The poster: a nucleus caught as it splits, two halves with a bright gap and the push between them.
+ if(preview){const s=Math.min(w,h)*.045, gap=s*3.2;
+  const g=ctx.createRadialGradient(cx,cy,0,cx,cy,s*7);g.addColorStop(0,'rgba(255,200,130,.95)');g.addColorStop(1,'rgba(255,214,160,0)');ctx.fillStyle=g;ctx.fillRect(cx-s*7,cy-s*7,s*14,s*14);
+  const mix=nucCluster(26,10,s).map(([x,y],i)=>[x,y,nucRnd(i*7+3)<.3]);nucleus(cx-gap*1.35,cy,26,10,s,{list:mix,tf:(x,y)=>[x*.8-Math.abs(y)*.1,y]});nucleus(cx+gap*1.35,cy,26,10,s,{list:mix,tf:(x,y)=>[x*.8+Math.abs(y)*.1,y]});return;}
+ if(pic==='pellet'){
+  // A uranium pellet on the fingertip of a small hand (left) beside a tonne of coal drawn at its real size beside it, a
+  // heap some fourteen hand widths across that grows as the question is asked (first line); the heap's flames: burning
+  // moves electrons (second); then the view dives into the pellet: a small nucleus in a cloud of electrons (third).
+  const dive=smooth((t-at(2)+.2)/1.4), grow=smooth((t-at(0)-.3)/Math.max(2,at(1)-at(0)));
+  if(dive<.6){ctx.save();ctx.globalAlpha=1-smooth(dive*1.8);const base=h*.92, hx0=w*.09, xL0=w*.2, xR=w*.98;
+   let pw=xR-xL0, ph=pw/3;if(ph>h*.7){ph=h*.7;pw=ph*3;}const sh=pw/28/52, xL=Math.max(xL0,hx0+40*sh), hx=(xL+xR)/2;pw=xR-xL;
+   const s=sh*6.2, py=base-(16+52)*sh-6*sh-s*.75-40*sh, hy0=base-40*sh;
+   // The pellet balanced on the tip of the hand's middle finger (the hand drawn as in the wall guide).
+   if(typeof atomHand==='function')atomHand(ctx,hx0+6.5*1.12*sh,hy0,sh,h+60);nucPellet(ctx,hx0,py,s,0,null);
+   // A magnified circle of the fingertip and pellet, joined to them by a thin line.
+   const mr=Math.min(w,h)*.15, mx=Math.max(mr+8,Math.min(w*.16,xL-mr-8)), my=h*.3, k=mr/(s*5.2);
+   ctx.save();ctx.strokeStyle='rgba(74,42,46,.4)';ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(hx0+s*.8,py+s*.6);ctx.lineTo(mx+mr*.7,my+mr*.7);ctx.stroke();
+   ctx.beginPath();ctx.arc(mx,my,mr,0,TAU);ctx.fillStyle='rgba(255,252,248,.95)';ctx.fill();ctx.clip();
+   ctx.translate(mx,my+mr*.15);ctx.scale(k,k);ctx.translate(-hx0,-py);if(typeof atomHand==='function')atomHand(ctx,hx0+6.5*1.12*sh,hy0,sh,h+60);nucPellet(ctx,hx0,py,s,0,null);ctx.restore();
+   ctx.save();ctx.strokeStyle='rgba(74,42,46,.55)';ctx.lineWidth=1.6;ctx.beginPath();ctx.arc(mx,my,mr,0,TAU);ctx.stroke();ctx.restore();
+   const M=520, rl=Math.max(2.5,16*sh);
+   const lumps=[];for(let k=0;k<M*grow;k++){const u=nucRnd(k), v=nucRnd(k+99), hf=1-Math.sqrt(v);lumps.push([hx+(u-.5)*pw*(1-hf*.92),base-hf*ph,k]);}
+   lumps.sort((p,q)=>p[1]-q[1]).forEach(([x,y,k])=>{ctx.fillStyle=nucRnd(k+7)>.5?'#2b2a2f':'#38363c';ctx.beginPath();for(let j=0;j<6;j++){const a=j/6*TAU+nucRnd(k+j)*.6, rr=rl*(.7+.5*nucRnd(k*3+j));j?ctx.lineTo(x+Math.cos(a)*rr,y+Math.sin(a)*rr*.8):ctx.moveTo(x+Math.cos(a)*rr,y+Math.sin(a)*rr*.8);}ctx.closePath();ctx.fill();ctx.strokeStyle='rgba(255,255,255,.12)';ctx.lineWidth=1;ctx.stroke();});
+   const fl=smooth((t-at(1)+.2)/.8);if(fl>0){for(let k=0;k<11;k++){const fx=hx+(k-5)*pw*.07, fy=base-ph*.78+Math.abs(k-5)*ph*.12, fh=ph*(.16+.08*Math.sin(t*6+k*1.9)+.04*Math.sin(t*11+k))*fl;
+     for(let j=0;j<3;j++){const yy=fy-fh*(.25+.3*j), rr=pw*.04*(1-.25*j)*(1+.15*Math.sin(t*9+k+j));const g=ctx.createRadialGradient(fx,yy,0,fx,yy,rr*1.6);g.addColorStop(0,`rgba(255,${200+20*j},${110+40*j},${.55*fl})`);g.addColorStop(1,'rgba(255,150,60,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(fx,yy,rr*1.6,0,TAU);ctx.fill();}}}
+   ctx.restore();
+   if(dive<.5){const mr=Math.min(w,h)*.15, mx=Math.max(mr+8,Math.min(w*.16,xL-mr-8));words.push(['one uranium pellet',Math.max(half('one uranium pellet'),mx),h*.3-mr-16]);words.push([t>at(1)-.2?'about a tonne of coal':'how much coal?',hx,base-ph-24]);if(fl>.5){const bl='burning: electrons move';words.push([bl,Math.min(w-half(bl),xR-pw*.18),base-ph*.42-26]);}}}
+  if(dive>.3){const s=R*.075*smooth((dive-.45)/.55), rE=Math.min(R*1.75,h*.42, w*.42);ctx.save();ctx.globalAlpha=dive;
+   if(typeof atomCloud==='function')atomCloud(ctx,cx,cy,rE*1.15,{a:.38});ctx.restore();if(s>1)nucleus(cx,cy,30,13,s,{a:dive});
+   if(dive>.6){const ea=Math.max(0,Math.min(1,dive*2.5-1.5));for(const a of [.5,2.2,3.9,5.4])atomDot?.(ctx,cx+Math.cos(a)*rE,cy+Math.sin(a)*rE*.8,3.6,ea,'#5b2ca0');
+    const cr=s*.95*Math.sqrt(30)+s;words.push(['the nucleus',cx+cr+half('the nucleus')+8,cy]);words.push(['its electrons, far out',cx,cy+rE*.8+20]);}}
+ }
+ else if(pic==='held'){
+  // A nucleus of twenty: one proton's push from every other proton (red lines, first line); gold grips only between
+  // touching neighbours (second); it grows to a big nucleus, jittering, pushed by all, gripped by few (third).
+  const big=smooth((t-at(2)+.2)/1.6), n=Math.round(20+70*big), z=Math.round(9+27*big), sBig=Math.min(R*.1,w/36), s=R*.17+(sBig-R*.17)*big, jit=big*1.6;
+  const tf=(x,y,i)=>[x+Math.sin(t*9+i*1.3)*jit,y+Math.cos(t*8+i*.7)*jit];
+  const list=n===90?nucBalanced(90,36,s):nucCluster(n,z,s), pts=list.map(([dx,dy,p],i)=>{const q=tf(dx,dy,i);return [cx+q[0],cy+q[1],p];});
+  const hot=pts.findIndex(p=>p[2]&&Math.hypot(p[0]-cx,p[1]-cy)>s*1.5);
+  const pa=smooth((t-at(0)-.3)/.8), ga=smooth((t-at(1)+.1)/.8);
+  // Grips: short gold links between touching neighbours.
+  nucleus(cx,cy,n,z,s,{tf,hot,dim:1-.4*Math.max(pa*big,ga*.6),list});
+  if(ga>0){ctx.save();ctx.strokeStyle=NUC.grip;ctx.globalAlpha=.9*ga;ctx.lineWidth=2.6;ctx.lineCap='round';
+   for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){const d=Math.hypot(pts[i][0]-pts[j][0],pts[i][1]-pts[j][1]);if(d<s*2.15&&i!==hot&&j!==hot){ctx.globalAlpha=.95*ga*.14*(1-big);const mx=(pts[i][0]+pts[j][0])/2, my=(pts[i][1]+pts[j][1])/2, ux=(pts[j][0]-pts[i][0])/d, uy=(pts[j][1]-pts[i][1])/d, hl=Math.min(d*.3,s*.55);ctx.beginPath();ctx.moveTo(mx-ux*hl,my-uy*hl);ctx.lineTo(mx+ux*hl,my+uy*hl);ctx.stroke();}}ctx.restore();}
+  // Pushes: from the highlighted proton to every other proton, near and far, drawn over the balls.
+  if(pa>0&&hot>=0){const [hx,hy]=pts[hot];ctx.save();ctx.globalAlpha=pa;ctx.strokeStyle='rgba(205,52,40,.8)';ctx.lineWidth=2.1;ctx.setLineDash([4,4]);
+   pts.forEach(([x,y,p],i)=>{if(!p||i===hot)return;ctx.beginPath();ctx.moveTo(hx,hy);ctx.lineTo(x,y);ctx.stroke();});ctx.restore();
+   if(big<.3){ctx.save();ctx.globalAlpha=pa*(1-big/.3);pts.map((q,i)=>[q,i]).filter(([q,i])=>q[2]&&i!==hot).sort((u,v)=>Math.hypot(v[0][0]-hx,v[0][1]-hy)-Math.hypot(u[0][0]-hx,u[0][1]-hy)).slice(0,3).forEach(([[x,y]])=>{const d=Math.hypot(hx-x,hy-y)||1, ux=(hx-x)/d, uy=(hy-y)/d;nucArrow(ctx,hx+ux*s*1.45,hy+uy*s*1.45,hx+ux*s*3.4,hy+uy*s*3.4,'rgba(205,52,40,.95)',2.6);});ctx.restore();}
+   ctx.save();ctx.globalAlpha=pa;ctx.strokeStyle='rgba(205,52,40,.95)';ctx.lineWidth=2.4;ctx.beginPath();ctx.arc(hx,hy,s*1.3,0,TAU);ctx.stroke();ctx.restore();}
+  if(ga>0&&hot>=0){const [hx,hy]=pts[hot];ctx.save();ctx.globalAlpha=ga;ctx.lineCap='round';pts.forEach(([x,y],i)=>{if(i===hot)return;const d=Math.hypot(x-hx,y-hy);if(d<s*2.3){const ux=(x-hx)/d, uy=(y-hy)/d, a0=s*.55, a1=d-s*.55;ctx.strokeStyle='rgba(255,250,235,.9)';ctx.lineWidth=8;ctx.beginPath();ctx.moveTo(hx+ux*a0,hy+uy*a0);ctx.lineTo(hx+ux*a1,hy+uy*a1);ctx.stroke();ctx.strokeStyle=NUC.grip;ctx.lineWidth=4.5;ctx.stroke();}});ctx.restore();}
+  const top=cy-R*1.25;
+  if(big>.5){words.push(['uranium: barely held',cx,top]);words.push(['all push, few grip',cx,cy+R*1.25]);}
+  else if(ga>.5)words.push(['grip: neighbours only',cx,top,'rgba(150,100,10,.95)']);else if(pa>.5)words.push(['every proton pushes',cx,top,'rgba(170,40,30,.95)']);
+ }
+ else if(pic==='split'){
+  // A neutron drifts in from the left, slowly, and joins, ringed (first line); the nucleus wobbles, then stretches into a
+  // peanut, two lumps joined by a narrow bridge whose gold grips snap near the end of the line (second); the push flings
+  // the halves apart, each rounding into a ball, with red arrows, a warm glow, two neutrons trailing dots upward, and
+  // faint neighbouring atoms at the sides that warm as the halves crash into them (third).
+  const n=90, z=36, s=Math.min(R*.1,w/40), R0=s*.95*Math.sqrt(n), L0=at(1)-at(0), L1=at(2)-at(1);
+  const inN=smooth((t-at(0)-.2)/Math.max(1.6,L0*.62)), wob=smooth((t-at(0)-L0*.6)/1.2)*(1-smooth((t-at(1))/1));
+  const st2=smooth((t-at(1)+.2)/Math.max(1.6,L1*.45)), neck=smooth((t-at(1)-L1*.25)/Math.max(.8,L1*.35)), snap=smooth((t-at(2)+.9)/.5), fly=smooth((t-at(2)+.1)/2.2);
+  const e=(st2*.6+wob*.22*Math.sin(t*7))*(1-fly), ex=1+e*.9, c=R0*ex*.42, grow=1+.41*fly;
+  const gapX=Math.min(R0*1.6*fly,Math.max(0,w/2-(c+(R0*ex-c)*grow)-s*1.6));
+  const tf=(x,y)=>{const side=x<0?-1:1, ax=Math.abs(x)*ex, ax2=c+(ax-c)*grow, prof=Math.exp(-((x/(R0*.3))**2));return [side*(ax2+gapX),y*(1-.12*e)*(1-.72*neck*prof*(1-fly))*(1-.29*fly)];};
+  const list=nucBalanced(n,z,s);
+  if(fly>0){const g=ctx.createRadialGradient(cx,cy,0,cx,cy,R*1.6);g.addColorStop(0,`rgba(255,190,110,${.55*Math.sin(Math.min(1,fly*1.4)*Math.PI*.9)+.12*fly})`);g.addColorStop(1,'rgba(255,190,110,0)');ctx.fillStyle=g;ctx.fillRect(0,0,w,h);}
+  // Neighbouring atoms at the sides, warming as the halves crash into them.
+  if(fly>0&&typeof atomCloud==='function'){const warm=smooth((fly-.6)/.4);for(const sd of [-1,1]){const ax=cx+sd*(w/2-R*.18), ay=cy+R*.5;atomCloud(ctx,ax,ay,R*.22,{a:.6*fly});if(warm>0){const g=ctx.createRadialGradient(ax,ay,0,ax,ay,R*.3);g.addColorStop(0,`rgba(255,170,90,${.7*warm})`);g.addColorStop(1,'rgba(255,170,90,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(ax,ay,R*.3,0,TAU);ctx.fill();}}}
+  const pts=list.map(([dx,dy])=>{const q=tf(dx,dy);return [cx+q[0],cy+q[1],dx];});
+  nucleus(cx,cy,n,z,s,{tf,list});
+  // Grips across the bridge, until they snap.
+  if(neck>.2&&snap<1){ctx.save();ctx.strokeStyle=NUC.grip;ctx.lineCap='round';ctx.lineWidth=Math.max(3,s*.34);
+   for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){if(Math.sign(pts[i][2])===Math.sign(pts[j][2]))continue;const d=Math.hypot(pts[i][0]-pts[j][0],pts[i][1]-pts[j][1]);if(d<s*2.3){ctx.globalAlpha=.95*(1-snap)*Math.min(1,neck*2);const mx=(pts[i][0]+pts[j][0])/2, my=(pts[i][1]+pts[j][1])/2, ux=(pts[j][0]-pts[i][0])/d, uy=(pts[j][1]-pts[i][1])/d, hl=Math.min(d*.32,s*.6);ctx.beginPath();ctx.moveTo(mx-ux*hl,my-uy*hl);ctx.lineTo(mx+ux*hl,my+uy*hl);ctx.stroke();}}ctx.restore();}
+  const nIn=cx-R0*ex-s*.2;
+  if(inN<1){const nx=nIn-(w*.42)*(1-inN);nucBall(ctx,nx,cy-s*.5,s,false);}
+  else if(t<at(1)){nucBall(ctx,nIn,cy-s*.5,s,false);ctx.save();ctx.strokeStyle='rgba(74,42,46,.75)';ctx.lineWidth=2;ctx.beginPath();ctx.arc(nIn,cy-s*.5,s*1.35,0,TAU);ctx.stroke();ctx.restore();}
+  if(fly>0){const inner=gapX-R0*.1;if(inner>s*3)for(const sd of [-1,1])nucArrow(ctx,cx+sd*s*.8,cy,cx+sd*(inner-s*.6),cy,'rgba(205,52,40,.9)',3);
+   for(const [dx,dy] of [[-.28,-1],[.28,-1]]){const d=fly*R*1.4, L=Math.hypot(dx,dy), nx=cx+dx*d, ny=cy+dy*d, al=Math.min(1,fly*3);
+    for(let k=1;k<=6;k++){const td=Math.min(d,R*.5)*k/6;ctx.fillStyle=`rgba(113,125,144,${.55*al*(1-k/7)})`;ctx.beginPath();ctx.arc(nx-dx/L*td,ny-dy/L*td,Math.max(1.5,s*.22),0,TAU);ctx.fill();}
+    nucBall(ctx,nx,ny,s*.9,false,al);}}
+  if(inN>.05&&t<at(1)-.3){const nx=inN<1?nIn-(w*.42)*(1-inN):nIn, nl='a neutron, no charge';words.push([nl,Math.max(half(nl),Math.min(nx,nIn-half(nl)-s*.6)),cy-s*.5-s*1.4-16]);}
+  if(neck>.3&&t<at(2)-.3)words.push(['the neck',cx,cy-R0*1.05]);
+  if(fly>.3)words.push(['pushed apart',cx,cy+s*2.4]);
+ }
+ else if(pic==='mass'){
+  // A balance: on the left the uranium nucleus and the neutron that split it; on the right the two halves and the freed
+  // neutrons. The right pan rises: the pieces are lighter (first line); the missing bit leaves as a bright speck that
+  // swells into light, the energy (second); then a small grain stands for Hiroshima's less than a gram (third).
+  const tilt=-.12*smooth((t-at(0)-1.2)/1.4), px=cx, py=cy-R*.75, arm=Math.min(w*.3,R*1.5), s=R*.058, fade=1-.45*smooth((t-at(2)+.2)/.8);
+  const ends=[-1,1].map(sd=>[px+sd*Math.cos(tilt)*arm,py+sd*Math.sin(tilt)*arm]);
+  ctx.save();ctx.globalAlpha=fade;ctx.strokeStyle=ink;ctx.lineWidth=3;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(ends[0][0],ends[0][1]);ctx.lineTo(ends[1][0],ends[1][1]);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(px,py);ctx.lineTo(px-14,cy+R*.9);ctx.moveTo(px,py);ctx.lineTo(px+14,cy+R*.9);ctx.moveTo(px-R*.32,cy+R*.9);ctx.lineTo(px+R*.32,cy+R*.9);ctx.stroke();ctx.fillStyle=ink;ctx.beginPath();ctx.arc(px,py,5,0,TAU);ctx.fill();
+  const panY=e=>e[1]+R*.85, panW=arm*.74;
+  ends.forEach(e=>{ctx.lineWidth=1.4;ctx.beginPath();ctx.moveTo(e[0],e[1]);ctx.lineTo(e[0]-panW*.45,panY(e));ctx.moveTo(e[0],e[1]);ctx.lineTo(e[0]+panW*.45,panY(e));ctx.stroke();ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(e[0]-panW/2,panY(e));ctx.quadraticCurveTo(e[0],panY(e)+R*.14,e[0]+panW/2,panY(e));ctx.stroke();});ctx.restore();
+  const show=smooth((t-at(0)-.2)/.8);
+  const sa=show*fade;nucleus(ends[0][0]-s*1.5,panY(ends[0])-s*5.4,30,12,s,{a:sa});nucBall(ctx,ends[0][0]+s*4.2,panY(ends[0])-s*.9,s,false,sa);
+  nucleus(ends[1][0]-s*5,panY(ends[1])-s*4,15,6,s,{a:sa});nucleus(ends[1][0]+s*5,panY(ends[1])-s*4,14,6,s,{a:sa});
+  nucBall(ctx,ends[1][0]-s*1.05,panY(ends[1])-s*.8,s,false,sa);nucBall(ctx,ends[1][0]+s*1.05,panY(ends[1])-s*.8,s,false,sa);
+  if(show>.5&&t<at(2)-.3){words.push(['before',ends[0][0],panY(ends[0])+R*.3]);words.push(['the pieces: lighter',ends[1][0],panY(ends[1])+R*.3]);}
+  // The energy: a warm glow rising from the lighter pan and staying above it, gently pulsing.
+  const sp=smooth((t-at(1)+.3)/1.6);if(sp>0){const gx=ends[1][0], gy=panY(ends[1])-s*6-R*.22*sp, rr=R*(.12+.2*sp)*(1+.06*Math.sin(t*3)), g=ctx.createRadialGradient(gx,gy,0,gx,gy,rr);g.addColorStop(0,`rgba(255,226,170,${.9*fade})`);g.addColorStop(.5,`rgba(255,180,100,${.5*fade})`);g.addColorStop(1,'rgba(255,170,90,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(gx,gy,rr,0,TAU);ctx.fill();
+   if(t<at(2)-.3&&sp>.5)words.push(['the missing mass: energy',gx,gy-rr-14]);}
+  if(t>at(2)-.3){const ga2=smooth((t-at(2)+.3)/.6), cl=R*.38, gx=Math.min(w-cl*.8,cx+arm*.7), gy=cy+R*1.02;
+   ctx.save();ctx.globalAlpha=ga2;ctx.strokeStyle=ink;ctx.lineWidth=2.4;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(gx-cl*.75,gy+cl*.22);ctx.quadraticCurveTo(gx,gy+cl*.42,gx+cl*.75,gy+cl*.22);ctx.stroke();ctx.beginPath();ctx.moveTo(gx,gy+cl*.32);ctx.lineTo(gx,gy+cl*.6);ctx.moveTo(gx-cl*.25,gy+cl*.6);ctx.lineTo(gx+cl*.25,gy+cl*.6);ctx.stroke();
+   // A paperclip, about a gram: two nested rounded loops of wire, resting on a small scale pan.
+   ctx.strokeStyle='#5d6470';ctx.lineWidth=2.6;const pr=(x0,y0,x1,y1,r)=>{ctx.moveTo(x1,y0+r);ctx.lineTo(x1,y1-r);ctx.arc(x1-r,y1-r,r,0,Math.PI/2);ctx.lineTo(x0+r,y1);ctx.arc(x0+r,y1-r,r,Math.PI/2,Math.PI);ctx.lineTo(x0,y0+r);ctx.arc(x0+r,y0+r,r,Math.PI,Math.PI*1.5);ctx.lineTo(x1-r*1.2,y0);};
+   const py0=gy+cl*.05;ctx.beginPath();pr(gx-cl*.6,py0-cl*.16,gx+cl*.6,py0+cl*.16,cl*.16);ctx.stroke();ctx.beginPath();pr(gx-cl*.42,py0-cl*.08,gx+cl*.45,py0+cl*.08,cl*.08);ctx.stroke();ctx.restore();
+   if(ga2>.5)words.push(['Hiroshima: one paperclip lighter',gx,gy-cl*.4-16]);}
+ }
+ else if(pic==='chain'){
+  // A chain of splits, left to right: one nucleus splits and sends neutrons to two more (first line), and the splits
+  // double generation after generation (second); then a reactor: control rods take every spare neutron, so the chain runs
+  // on one split at a time (third) (Physics.nucSplits).
+  const re=smooth((t-at(2)+.3)/.8), G=small?3:4, x0=w*.1, dx=w*.8/G, y0=h*.12, y1=h*.82, s=Math.max(5,Math.min(R*.09,(y1-y0)/2**G*.4));
+  const gen=t<at(1)-.2?Math.min(1,Math.floor((t-at(0)-.4)/1.3)):1+Math.floor((t-at(1)+.2)/((at(2)-at(1))/(G)));
+  const live=Math.max(-1,Math.min(G,gen));
+  if(re<1){ctx.save();ctx.globalAlpha=1-re;
+   for(let g=0;g<=G;g++){const m=2**g;for(let k=0;k<m;k++){const x=x0+g*dx, y=y0+(y1-y0)*(k+.5)/m;
+     if(g<=live+1&&g>0){const pyy=y0+(y1-y0)*(Math.floor(k/2)+.5)/(m/2);ctx.strokeStyle=g<=live?'rgba(74,42,46,.6)':'rgba(74,42,46,.25)';ctx.lineWidth=1.4;ctx.beginPath();ctx.moveTo(x-dx+s,pyy);ctx.lineTo(x-s,y);ctx.stroke();
+      if(g===live+1){const f=(t*.8)%1;nucBall(ctx,x-dx+s+(dx-2*s)*f,pyy+(y-pyy)*f,Math.max(2,s*.55),false);}}
+     const sg=s*(1+.35*Math.max(0,2-g));if(g<=live){nucMini(ctx,x,y,sg,1);const gl=ctx.createRadialGradient(x,y,0,x,y,s*2.5);gl.addColorStop(0,'rgba(255,200,120,.45)');gl.addColorStop(1,'rgba(255,200,120,0)');ctx.fillStyle=gl;ctx.beginPath();ctx.arc(x,y,s*2.5,0,TAU);ctx.fill();}
+     else if(g<=live+1)nucMini(ctx,x,y,sg,0);}}
+   ctx.restore();
+   if(re<.5&&live>=0)words.push([`splits so far: ${P.nucSplits(live)}`,cx,h*.93]);
+   if(re<.5&&t>at(1)-.2)words.push(['a bomb: doubling',cx,h*.06+size]);}
+  if(re>0){const N=small?3:6, ry=cy+R*.32, s2=Math.max(8,R*.13), xs=k=>w*.1+k*(w*.8/(N-1)), on=Math.min(N,1+Math.floor((t-at(2)+.3)/.7));
+   ctx.save();ctx.globalAlpha=re;
+   for(let k=0;k<N-1;k++){const xm=(xs(k)+xs(k+1))/2;ctx.fillStyle='rgba(90,96,110,.45)';ctx.fillRect(xm-7,ry-R*1.05,14,R*.5);}
+   for(let k=0;k<N;k++){const x=xs(k);if(k<on){const gl=ctx.createRadialGradient(x,ry,0,x,ry,s2*2.4);gl.addColorStop(0,'rgba(255,200,120,.5)');gl.addColorStop(1,'rgba(255,200,120,0)');ctx.fillStyle=gl;ctx.beginPath();ctx.arc(x,ry,s2*2.4,0,TAU);ctx.fill();nucMini(ctx,x,ry,s2,1.3);
+     if(k<N-1&&k<on-1){const xn=xs(k+1), xm=(x+xn)/2;nucArrow(ctx,x+s2*.4,ry,xn-s2*1.6,ry,'rgba(110,120,140,.85)',1.6);nucArrow(ctx,x+s2*.2,ry-s2*.4,xm-2,ry-R*.6,'rgba(110,120,140,.85)',1.6);nucBall(ctx,xm,ry-R*.68,Math.max(3,s2*.4),false);}}
+    else nucMini(ctx,x,ry,s2,0);}
+   ctx.restore();if(re>.5){words.push(['a reactor: one more each',cx,ry+s2*2.2+16]);words.push(['rods soak up neutrons',cx,ry-R*1.15]);}}
+ }
+ else{
+  // Grip per particle against the size of the nucleus (Physics.nucPerNucleon), highest at iron: small nuclei climb it by
+  // joining, the Sun's fusion; uranium by splitting (first line). Two dead stars spiral together and burst, forging
+  // uranium (second). Back to the pellet on its fingertip, glowing with that stored energy (third).
+  const toB=smooth((t-at(1)+.6)/1.5), toC=smooth((t-at(2)+.6)/1.5), aA=1-toB, aB=toB*(1-toC);
+  if(aA>0){const gx0=w*.14, gx1=w*.86, gy0=h*.8, gy1=h*.2, Amax=240, X=A=>gx0+(gx1-gx0)*A/Amax, f=v=>v<6?v/6*.3:.3+(v-6)/3*.7, Y=v=>gy0-(gy0-gy1)*f(v), C=A=>P.nucCurve(A);
+   ctx.save();ctx.globalAlpha=aA;ctx.strokeStyle='rgba(74,42,46,.45)';ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(gx0,gy1-10);ctx.lineTo(gx0,gy0);ctx.lineTo(gx1+8,gy0);ctx.stroke();
+   ctx.strokeStyle=ink;ctx.lineWidth=2.6;ctx.beginPath();ctx.moveTo(X(1),Y(0));ctx.lineTo(X(4),Y(C(4)));ctx.lineTo(X(12),Y(C(12)));for(let A=14;A<=238;A+=2)ctx.lineTo(X(A),Y(C(A)));ctx.stroke();
+   ctx.fillStyle=ink;ctx.beginPath();ctx.arc(X(238),Y(C(238)),3.5,0,TAU);ctx.fill();
+   const fa=smooth((t-at(0)-.4)/1);if(fa>0){const ax0=X(8), ay0=Y(C(8))+18, ax1=X(48), ay1=Y(C(48))+18;nucArrow(ctx,ax0,ay0,ax0+(ax1-ax0)*fa,ay0+(ay1-ay0)*fa,'rgba(217,154,30,.95)',3);
+    nucArrow(ctx,X(232),Y(C(232))+16,X(232)-(X(232)-X(120))*fa,Y(C(232))+16-(Y(C(232))-Y(C(120)))*fa,'rgba(217,154,30,.95)',3);}
+   ctx.fillStyle=ink;ctx.beginPath();ctx.arc(X(56),Y(C(56)),4.5,0,TAU);ctx.fill();ctx.restore();
+   if(aA>.5){words.push(['iron',X(56),Y(C(56))+24]);words.push(['bigger nuclei',gx1-half('bigger nuclei'),gy0+18]);words.push(['how tightly held',gx0+half('how tightly held'),gy1-44]);
+    if(fa>.5){words.push(['joining: in stars',X(28),Y(C(28))+46]);words.push(['splitting: uranium',X(196),Y(C(196))+44]);}}}
+  if(aB>0){const L1=at(2)-at(1), sp=smooth((t-at(1)-.1)/Math.max(2.4,L1*.75)), burst=smooth((sp-.88)/.12), rr=R*.85*(1-sp*.95), ang=t*1.1+sp*sp*16;
+   ctx.save();ctx.globalAlpha=aB*.9;ctx.fillStyle='#2a2140';ctx.fillRect(0,0,w,h);ctx.globalAlpha=aB;
+   for(let k=0;k<40;k++){ctx.fillStyle=`rgba(255,255,255,${.25+.5*nucRnd(k+300)})`;ctx.fillRect(nucRnd(k+100)*w,nucRnd(k+200)*h,1.4,1.4);}
+   if(burst<1){for(const sd of [-1,1]){ctx.strokeStyle='rgba(190,210,255,.35)';ctx.lineWidth=2;ctx.beginPath();for(let q=0;q<=30;q++){const aa=ang-q*.08, r2=rr*(1+q*.012);const x=cx+Math.cos(aa)*r2*sd, y=cy+Math.sin(aa)*r2*sd*.45;q?ctx.lineTo(x,y):ctx.moveTo(x,y);}ctx.stroke();
+     const x=cx+Math.cos(ang)*rr*sd, y=cy+Math.sin(ang)*rr*sd*.45, g=ctx.createRadialGradient(x,y,0,x,y,R*.2);g.addColorStop(0,'#ffffff');g.addColorStop(.35,'rgba(200,220,255,.95)');g.addColorStop(1,'rgba(190,210,255,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,R*.2,0,TAU);ctx.fill();}}
+   if(burst>0){const g=ctx.createRadialGradient(cx,cy,0,cx,cy,R*(.3+1.1*burst));g.addColorStop(0,'rgba(255,236,200,.95)');g.addColorStop(.4,'rgba(255,150,90,.7)');g.addColorStop(1,'rgba(220,80,60,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(cx,cy,R*(.3+1.1*burst),0,TAU);ctx.fill();
+    for(let k=0;k<26;k++){const a=k/26*TAU+nucRnd(k)*.3, d=R*(.4+1.3*burst)*(.7+.4*nucRnd(k+50));ctx.fillStyle=`rgba(255,${200+Math.round(50*nucRnd(k+9))},170,${.9*(1-burst*.4)})`;ctx.beginPath();ctx.arc(cx+Math.cos(a)*d,cy+Math.sin(a)*d*.8,2.2,0,TAU);ctx.fill();}}
+   ctx.restore();if(aB>.5)words.push([burst>.3?'uranium forged':'two dead stars collide',cx,cy-R*1.3]);}
+  if(toC>0){const gl=smooth((t-at(2)-.4)/1.4);ctx.save();ctx.globalAlpha=toC;nucPellet(ctx,cx,cy,Math.min(w,h)*.06,gl,null);
+   // A faint ghost of the two dead stars merging, high to one side, with a dotted trail down to the pellet: where its
+   // energy was packed in.
+   if(gl>0){const sx=cx+R*.95, sy=cy-R*.7, dr=R*.28;ctx.save();ctx.globalAlpha=gl;ctx.fillStyle='#2a2140';ctx.beginPath();ctx.arc(sx,sy,dr,0,TAU);ctx.fill();
+    for(const sd of [-1,1]){const g2=ctx.createRadialGradient(sx+sd*dr*.28,sy,0,sx+sd*dr*.28,sy,dr*.4);g2.addColorStop(0,'#ffffff');g2.addColorStop(.4,'rgba(200,220,255,.95)');g2.addColorStop(1,'rgba(190,210,255,0)');ctx.fillStyle=g2;ctx.beginPath();ctx.arc(sx+sd*dr*.28,sy,dr*.4,0,TAU);ctx.fill();}
+    ctx.strokeStyle='rgba(150,110,90,.6)';ctx.lineWidth=1.6;ctx.setLineDash([3,6]);ctx.beginPath();ctx.moveTo(sx-dr*.7,sy+dr*.7);ctx.quadraticCurveTo(cx+R*.7,cy-R*.05,cx+R*.18,cy-R*.02);ctx.stroke();ctx.setLineDash([]);ctx.restore();}
+   ctx.restore();if(toC>.5)words.push(['packed in by dead stars',cx,cy-R*.95]);}
+ }
+ for(const [s,x,y,c] of words)tag(s,x,y,c);
+}
+
 const HOLO_BITGL='#2563eb', HOLO_OFFGL='#c9d6ea';
 // The film-look pilot of the holography guide (kind holography-gl, on the Drafts shelf): the same chapters on a dark
 // stage, with the black holes drawn by the WebGL tracer in web/blackhole.js.
@@ -5676,6 +5886,13 @@ const ENGINES={
   measure:null,scale:'',
   disclosure:'An atom’s electrons are drawn as soft clouds whose brightness shows where an electron is likely to be found; a real cloud has no edge, and many are not round. The nucleus is drawn as a dot far too large: a hydrogen atom is about 60,000 times as wide as its nucleus, and heavier atoms a few tens of thousands of times. The atoms beside each other and pressed together are the simplest full atom, helium: two electrons in one cloud and a nucleus of charge two, so the plus and minus signs balance and from outside it is neutral. Bigger atoms have several clouds, some larger than others, each holding at most two electrons; a third electron cannot join a full cloud and must take another, at a higher energy. The dots only count electrons: each electron is spread through its whole cloud. The wavy loop inside a cloud stands for the electron’s wave: it always has the same number of wiggles, so a squeezed cloud holds a shorter wave; this is a picture of the idea, not a computed wave. For the squeezed cloud the energy grows as one over the size squared, as the uncertainty principle requires; a string’s pitch rises as one over its length, and for an electron a faster wave means more energy. The balance of that cost with the nucleus’s pull sets an atom’s size (for hydrogen, a radius of about 0.05 nanometres). Each cloud holds at most two electrons, with opposite spins (Pauli exclusion). When two full atoms overlap, the overlap can hold only two of their four electrons in the lowest wave; the other two must take a wave that changes sign between the atoms, so a shorter wave. The four dots crowding into the overlap, and the fuchsia loop with many wiggles that two of them take, picture that. The push comes from exclusion and electric forces together: exclusion makes overlap cost energy, and the electric forces deliver that cost as a push. The energy meters show the trend, not computed values: between atoms the cost is nearly zero until the clouds begin to overlap, then rises steeply. The white dwarf, a dead star about as wide as Earth, is held up by its electrons resisting being crowded; heavier dead stars are crushed further, into neutron stars or black holes.',
   try:'',aria:'A hand pressed flat on a brick wall; the view zooms into the wall, a field of faint violet clouds, atoms; then one atom, a tiny nucleus in a wide faint cloud of electrons. Two atoms drift toward each other, two minus signs in each cloud and two plus signs on each nucleus, coming close with nothing pushing them apart. A cloud squeezed from both sides, the wiggles of its wavy loop crowding as an energy meter rises; a guitar string shortened by a fingertip, vibrating faster; then the atom again, arrows pulling in and pushing out until it settles at one size. One atom with two electrons and a nucleus with two plus signs; a third electron comes close and is turned away; the wall’s atom slides in and the two are pressed together until their clouds overlap, all four electrons crowding into the overlap; two of them move onto a fuchsia wavy loop with many wiggles round it, a meter fills and violet arrows push the atoms apart. A roomy field of atoms beside the same field collapsing into one dark smudge; a glowing white dwarf, violet arrows pushing out against gravity’s arrows pushing in; last, the hand pressed on the brick wall again, a soft violet glow round it.'},
+ 'nuclear':{draw:drawNuclear,demo:false,a:['Energy','the energy released by one split'],b:['Unused','',''],
+  fa:a=>Math.round(clamp(a)*200)+' MeV',fb:b=>'',
+  // The modelled effect for the render checks: the energy one uranium split releases (MeV), scaled by the control.
+  effect:a=>clamp(a)*Physics.nucFissionQ(),
+  measure:null,scale:'',
+  disclosure:'Nucleons are drawn as shaded balls, protons red with a plus and neutrons grey; a real nucleus has no hard parts, and its protons and neutrons are spread out as waves. The nuclei are drawn with far fewer nucleons than uranium’s 236, and at sizes that can be seen. The tonne of coal is drawn at its real size beside the hand, a heap about two and a half metres across and eighty centimetres high, some twenty-eight palm widths; a magnified circle shows the pellet on the fingertip. A flat picture shows only about six of the up to twelve neighbours a nucleon touches. Barely held does not mean falling apart: uranium still holds each particle by about 7.6 MeV, and uranium-238 lasts billions of years; it means that a small nudge, the roughly 6 MeV a captured neutron brings, is enough to split uranium-235. The red dashed lines show the electric push one proton feels from every other proton; the gold links show the strong force’s grip, which reaches only to touching neighbours (about two to two and a half femtometres), while the push reaches across the whole nucleus. The split is drawn as two equal halves; uranium-235 usually splits unequally, and it releases about 200 MeV, about 168 MeV of it as the halves’ motion, driven apart by their electric push. The balance exaggerates the tilt: the pieces weigh about a thousandth less (0.09%). No particles are destroyed: the Hiroshima bomb, about 15 kilotons, came from less than a kilogram of uranium splitting, and its pieces ended about 0.7 g lighter, a little less than a paperclip. The chain shows two neutrons per split for clarity (the average is about 2.4); a real bomb doubles about eighty times in about a microsecond. A reactor is kept at one more split each by control rods, which can keep up because some neutrons come out a little late. The curve is how tightly each particle is held, from the semi-empirical mass formula without its odd-even term (helium is its measured value), highest near iron; its upper part is stretched so the gentle fall can be seen: iron holds about 8.8 MeV per particle, uranium about 7.6. Uranium is thought to be forged by rapid neutron capture in neutron star collisions and perhaps rare exploding stars; which made most of it is still being worked out.',
+  try:'',aria:'A tiny dark uranium pellet on a small hand’s fingertip, magnified in a circle, beside a heap of coal many times wider that grows, then flames on the coal; the view dives into the pellet to a nucleus of red and grey balls. One proton glows, red dashed lines running to every other proton; gold links join only touching neighbours; the nucleus grows larger and jitters. A grey neutron drifts in and joins; the nucleus wobbles, stretches into two lumps, gold links across the neck fade, and the halves fly apart with red arrows, a warm glow and two neutrons. A balance with the uranium nucleus on one pan and the two halves on the other; the halves’ pan rises, a warm glow rises from the pieces, and a paperclip appears on a small pan. A branching chain of splits doubling from left to right; then a single chain with grey control rods taking the spare neutrons. A curve of how tightly each particle is held, rising to iron and falling, with arrows climbing from both ends; two bright dead stars spiral together and burst; last, the pellet glowing warm, a small disc of night sky with two merging stars beside it.'},
  'qft':{draw:drawQFT,demo:false,a:['Energy','the energy given to the field'],b:['Unused','',''],
   fa:a=>Math.round(clamp(a)*3)+' lumps',fb:b=>'',
   // The modelled effect for the render checks: how many whole lumps (particles) that energy makes.

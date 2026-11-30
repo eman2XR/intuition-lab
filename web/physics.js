@@ -850,6 +850,53 @@
         'Pressing atoms together costs almost nothing until their clouds overlap, then more and more steeply': this.atomPushCost(.1) === 0 && this.atomPushCost(this.atomTouch) === 0 && this.atomPushCost(.5) > 0 && this.atomPushCost(1) - this.atomPushCost(.8) > this.atomPushCost(.6) - this.atomPushCost(.4),
       }).map(([name, pass]) => ({ name, pass }));
     },
+    // Atomic energy: a nucleus's binding from the semi-empirical mass formula (MeV): a grip for every nucleon (volume),
+    // less at the surface, less for every pair of protons pushing apart (Coulomb), less for an imbalance of neutrons and
+    // protons, and a pairing term. Grip per nucleon peaks near iron; splitting uranium-236 into two halves releases about
+    // 190 MeV, about a thousandth of its mass, most of it the electric push between the halves.
+    nucK: { aV: 15.75, aS: 17.8, aC: 0.711, aA: 23.7, aP: 11.18, u: 931.494, ke2: 1.44, MeV: 1.602176634e-13, c: 299792458, NA: 6.02214076e23, kt: 4.184e12 },
+    nucBind(A, Z) { const K = this.nucK, N = A - Z, d = Z % 2 === 0 && N % 2 === 0 ? K.aP / Math.sqrt(A) : Z % 2 === 1 && N % 2 === 1 ? -K.aP / Math.sqrt(A) : 0;
+      return K.aV * A - K.aS * A ** (2 / 3) - K.aC * Z * (Z - 1) / A ** (1 / 3) - K.aA * (N - Z) ** 2 / A + d; },
+    // The most stable number of protons for A nucleons (the valley of stability), and the grip per nucleon there.
+    nucZ(A) { const K = this.nucK; return Math.max(1, Math.round(A / (2 + K.aC / (2 * K.aA) * A ** (2 / 3)))); },
+    nucPerNucleon(A) { return this.nucBind(A, this.nucZ(A)) / A; },
+    // The drawn curve of grip per nucleon: hydrogen holds nothing, helium-4 its measured 7.07 MeV, and from about A = 12
+    // the formula without its odd-even pairing term (which would make the drawn line zigzag). The formula is rough for
+    // the lightest nuclei, so they are not drawn from it.
+    nucCurve(A) { if (A <= 1) return 0; if (A === 4) return 7.074; const Z = this.nucZ(A), K = this.nucK, N = A - Z;
+      return (K.aV * A - K.aS * A ** (2 / 3) - K.aC * Z * (Z - 1) / A ** (1 / 3) - K.aA * (N - Z) ** 2 / A) / A; },
+    // The pushes and grips one proton feels in a nucleus of Z protons: pushed by every other proton, gripped by about
+    // twelve touching neighbours at most (the drawn counts).
+    nucPushes(Z) { return Math.max(0, Z - 1); },
+    nucGrips(A) { return Math.min(12, Math.max(0, A - 1)); },
+    // Uranium-236 split into two equal halves: the energy released (MeV) and the share of the mass it was.
+    nucFissionQ() { return 2 * this.nucBind(118, 46) - this.nucBind(236, 92); },
+    nucMassShare() { return this.nucFissionQ() / (236 * this.nucK.u); },
+    // The electric push between two halves of charge Z at distance d fm (MeV). At the 18 fm drawn for the moment the
+    // halves part, it matches the measured 168 MeV of the fragments' motion; 18 fm is chosen to match, not predicted.
+    nucPush(Z, d) { return this.nucK.ke2 * Z * Z / d; },
+    // A blast of kt kilotons: the mass that became energy (grams) and the uranium-235 that split (kilograms) at 200 MeV each.
+    nucBombGrams(kt) { return kt * this.nucK.kt / this.nucK.c ** 2 * 1000; },
+    nucBombKg(kt) { const K = this.nucK; return kt * K.kt / (200 * K.MeV) * 235 / K.NA / 1000; },
+    // Splits after g generations when each split sets off m more (the chain tree's count).
+    nucSplits(g, m = 2) { let total = 0, now = 1; for (let i = 0; i <= g; i++) { total += now; now *= m; } return total; },
+    nucChecks() {
+      const near = (a, b, e) => Math.abs(a - b) <= e;
+      let peak = 4; for (let A = 4; A < 250; A++) if (this.nucPerNucleon(A) > this.nucPerNucleon(peak)) peak = A;
+      const Q = this.nucFissionQ(), splits = this.nucBombKg(15) * 1000 / 235 * this.nucK.NA;
+      return Object.entries({
+        'Grip per nucleon peaks in the iron region, near 8.8 MeV': peak >= 50 && peak <= 65 && near(this.nucPerNucleon(peak), 8.8, .2),
+        'Uranium is held less tightly per nucleon than iron, about 7.6 MeV': near(this.nucBind(236, 92) / 236, 7.6, .1) && this.nucBind(236, 92) / 236 < this.nucPerNucleon(peak) - 1,
+        'Splitting uranium-236 in two releases close to 200 MeV': Q > 170 && Q < 220,
+        'The pieces weigh about a thousandth less than the nucleus': this.nucMassShare() > .0007 && this.nucMassShare() < .0012,
+        'The electric push between the halves at 18 fm gives most of it, about 168 MeV': near(this.nucPush(46, 18), 168, 10) && this.nucPush(46, 18) > Q * .7,
+        'The drawn curve starts at zero for hydrogen, puts helium-4 at 7.07 MeV, and peaks between them and uranium': this.nucCurve(1) === 0 && near(this.nucCurve(4), 7.07, .01) && this.nucCurve(58) > this.nucCurve(12) && this.nucCurve(58) > this.nucCurve(236),
+        'In uranium each proton is pushed by 91 others but gripped by at most 12 neighbours': this.nucPushes(92) === 91 && this.nucGrips(236) === 12,
+        'Hiroshima, about 15 kilotons: less than a gram of mass, less than a kilogram of uranium split': this.nucBombGrams(15) < 1 && near(this.nucBombGrams(15), .7, .02) && this.nucBombKg(15) < 1,
+        'That many splits takes about 80 doublings, within the hundred a microsecond allows': near(Math.log2(splits), 81, 1) && Math.log2(splits) < 100,
+        'A chain of doublings counts 1, 3, 7, 15 splits after 0 to 3 generations; a reactor\'s one more each counts 1, 2, 3, 4': this.nucSplits(3) === 15 && this.nucSplits(1) === 3 && this.nucSplits(3, 1) === 4,
+      }).map(([name, pass]) => ({ name, pass }));
+    },
     qftChecks() {
       const near = (a, b, e) => Math.abs(a - b) <= e, K = this.qftK;
       return Object.entries({
@@ -1031,7 +1078,7 @@
     },
     checkSets() {
       return {'gravity-clocks':this.clockChecks,'spacetime':this.spacetimeChecks,'interference':this.waveChecks,
-        'two-slit-particles':this.waveChecks,'seasons':this.seasonChecks,'standing-waves':this.ropeChecks,'tunneling':this.tunnelChecks,'wave-packet':this.packetChecks,'quantum-well':this.wellChecks,'falling-time':this.fallChecks,'diffraction':this.gapChecks,'twin-trip':this.spacetimeChecks,'spacetime-paths':this.pathChecks,'light-clock':this.lightClockChecks,'river':this.riverChecks,'fall-views':this.viewsChecks,'tides':this.tidesChecks,'lift':this.liftChecks,'moon-tides':this.moonChecks,'attention':this.attentionChecks,'speed-limit':this.limitChecks,'birthdays':this.birthdayChecks,'sky-colour':this.skyChecks,'night-sky':this.nightChecks,'simultaneity':this.simulChecks,'eratosthenes':this.earthChecks,'monty-hall':this.montyChecks,'simpson':this.simpsonChecks,'doppler':this.dopplerChecks,'radio':this.radioChecks,'moon-phases':this.phaseChecks,'expansion':this.expansionChecks,'arrow-of-time':this.arrowChecks,'flame':this.flameChecks,'holography':this.holoChecks,'qft':this.qftChecks,'atoms':this.atomChecks,
+        'two-slit-particles':this.waveChecks,'seasons':this.seasonChecks,'standing-waves':this.ropeChecks,'tunneling':this.tunnelChecks,'wave-packet':this.packetChecks,'quantum-well':this.wellChecks,'falling-time':this.fallChecks,'diffraction':this.gapChecks,'twin-trip':this.spacetimeChecks,'spacetime-paths':this.pathChecks,'light-clock':this.lightClockChecks,'river':this.riverChecks,'fall-views':this.viewsChecks,'tides':this.tidesChecks,'lift':this.liftChecks,'moon-tides':this.moonChecks,'attention':this.attentionChecks,'speed-limit':this.limitChecks,'birthdays':this.birthdayChecks,'sky-colour':this.skyChecks,'night-sky':this.nightChecks,'simultaneity':this.simulChecks,'eratosthenes':this.earthChecks,'monty-hall':this.montyChecks,'simpson':this.simpsonChecks,'doppler':this.dopplerChecks,'radio':this.radioChecks,'moon-phases':this.phaseChecks,'expansion':this.expansionChecks,'arrow-of-time':this.arrowChecks,'flame':this.flameChecks,'holography':this.holoChecks,'qft':this.qftChecks,'atoms':this.atomChecks,'nuclear':this.nucChecks,
         /* AGENT-ENGINES: checkSets. kind->checks entries for agent-built engines are spliced in above this line. */};
     },
     checksFor(kind) { return this.checkSets()[kind]?.call(this) || this.checks(); },

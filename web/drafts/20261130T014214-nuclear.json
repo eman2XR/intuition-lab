@@ -1,0 +1,542 @@
+{
+  "id": "20261130T014214-nuclear",
+  "status": "draft",
+  "question": "A pellet worth a tonne of coal",
+  "title": "A pellet worth a tonne of coal",
+  "topic": "nuclear",
+  "created": "2026-11-30T01:42:14.019642+00:00",
+  "research": {
+    "claim": "A nucleus holds protons, which all repel one another electrically, and neutrons, by the strong force, which grips far harder but only between neighbouring nucleons (about 2 to 2.5 fm); the electric push reaches across the whole nucleus. In heavy nuclei the push grows faster than the grip, so uranium is barely bound (the semi-empirical mass formula's Coulomb term). A slow neutron absorbed by uranium-235 sets the nucleus oscillating; it elongates, and once the neck is too thin for the short-range grip, the electric repulsion drives the fragments apart with about 168 MeV of the roughly 200 MeV released. The products weigh about 0.1% less than the nucleus (E = mc^2). Each fission frees two or three neutrons, so the number of fissions can double about a hundred times in a microsecond (a bomb), or be held at one more each by neutron absorbers (a reactor). Light nuclei release energy by fusing, because grip per nucleon peaks near iron; uranium was made by rapid neutron capture in neutron star mergers and perhaps rare supernovae.",
+    "explanation": "Semi-empirical mass formula with aV = 15.75, aS = 17.8, aC = 0.711, aA = 23.7 and aP = 11.18 MeV: binding per nucleon peaks near A = 58 at about 8.9 MeV; uranium-236 has about 7.6 MeV per nucleon; a symmetric split into two A = 118, Z = 46 nuclei releases about 188 MeV, about 0.09% of the mass. The Coulomb energy of two Z = 46 fragments 18 fm apart is about 169 MeV, close to the measured fragment kinetic energy. A 15-kiloton yield is 6.3e13 J, the energy of 0.70 g of mass and about 2e24 fissions (0.76 kg of uranium-235, about 81 doublings).",
+    "assumptions": [
+      "Nucleons are drawn as shaded balls; a real nucleus has no sharp parts and its nucleons are spread out as waves.",
+      "The nucleus is drawn with far fewer nucleons than uranium's 236 where it would be too crowded to read.",
+      "The split is drawn as a symmetric split into two equal halves; real uranium-235 usually splits unequally.",
+      "The chain reaction tree shows two neutrons per split for clarity; the average is about 2.4."
+    ],
+    "prediction": "Uranium-235 fission releases about 200 MeV, of which about 168 MeV is the fragments' motion; the products are about 0.1% lighter; a 15-kiloton bomb converts about 0.7 g of mass; fusing four hydrogen nuclei into helium releases 26.7 MeV, 0.7% of their mass.",
+    "falsifier": "Fission fragments weighing as much as the nucleus, binding per nucleon rising steadily with size, or fission energy that does not match the electric push between the fragments.",
+    "limitations": [
+      "The fission barrier and its quantum tunnelling are not shown.",
+      "Delayed neutrons, which make reactors controllable, are only mentioned in the questions.",
+      "Radioactive fission products and waste are not covered."
+    ],
+    "misconceptions": [
+      "The energy comes from breaking the strong force's bonds.",
+      "Atomic energy destroys matter entirely.",
+      "A reactor is a slow-burning bomb."
+    ],
+    "questions": [],
+    "sources": [
+      {
+        "title": "Nuclear fission (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Nuclear_fission",
+        "supports": "Neutron-induced fission of U-235 releases 207 MeV, about 200 MeV recoverable, 168 MeV as fragment kinetic energy; Meitner and Frisch's liquid-drop picture; fission frees free energy about 100 million times that of burning one carbon atom; the fission barrier."
+      },
+      {
+        "title": "Nuclear force (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Nuclear_force",
+        "supports": "The nuclear force overcomes the protons' electric repulsion at short range; beyond about 2 to 2.5 fm the Coulomb repulsion is the only significant force between protons."
+      },
+      {
+        "title": "Semi-empirical mass formula (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Semi-empirical_mass_formula",
+        "supports": "The binding energy formula and its coefficients, including the Coulomb term from each pair of protons."
+      },
+      {
+        "title": "Nuclear binding energy (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Nuclear_binding_energy",
+        "supports": "Binding per nucleon peaks near iron and nickel; light nuclei release energy by fusion, heavy nuclei by fission; the trend reverses because of the growing positive charge."
+      },
+      {
+        "title": "Nuclear fuel (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Nuclear_fuel",
+        "supports": "A single uranium fuel pellet in a light-water reactor produces more heat than burning one ton of coal."
+      },
+      {
+        "title": "Mass–energy equivalence (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Mass%E2%80%93energy_equivalence",
+        "supports": "E = mc^2; a 21.5-kiloton bomb produces about one gram of heat and radiation."
+      },
+      {
+        "title": "Little Boy (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Little_Boy",
+        "supports": "The Hiroshima bomb held 64 kg of uranium, of which less than a kilogram fissioned; yield about 15 kilotons."
+      },
+      {
+        "title": "Nuclear weapon design (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Nuclear_weapon_design",
+        "supports": "The number of fissions can theoretically double a hundred times in a microsecond."
+      },
+      {
+        "title": "Shake (unit) (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Shake_(unit)",
+        "supports": "One step of a chain reaction takes about 10 nanoseconds."
+      },
+      {
+        "title": "Nuclear chain reaction (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Nuclear_chain_reaction",
+        "supports": "Fission frees neutrons that can cause further fissions; reactors operate in a delayed-critical state for controllable release."
+      },
+      {
+        "title": "Control rod (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Control_rod",
+        "supports": "Control rods of boron, cadmium, silver, hafnium or indium absorb neutrons and reduce reactivity."
+      },
+      {
+        "title": "Uranium-235 (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Uranium-235",
+        "supports": "Uranium-235 is about 0.72% of natural uranium and sustains a fission chain reaction."
+      },
+      {
+        "title": "Proton–proton chain (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Proton%E2%80%93proton_chain",
+        "supports": "The proton-proton chain fuses hydrogen into helium in the Sun's core."
+      },
+      {
+        "title": "R-process (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/R-process",
+        "supports": "Heavy elements form by rapid neutron capture in core-collapse supernovae and neutron star mergers; a 2017 merger was seen ejecting r-process matter; whether mergers make most heavy elements is still being assessed."
+      }
+    ],
+    "sources_retrieved": true
+  },
+  "scene": {
+    "title": "A pellet worth a tonne of coal",
+    "subtitle": "A uranium pellet smaller than your fingertip gives as much heat as a tonne of coal. The energy was locked inside its nuclei, and it is how both reactors and atomic bombs work.",
+    "why": "The energy in uranium comes from nuclei that are barely held together: split one, and its protons' push flings the halves apart.",
+    "opening": "A pellet worth a tonne of coal",
+    "takeaway": "A big nucleus is barely held: its protons' push almost overpowers their grip. Split it, and the push flings the halves apart; the pieces weigh a little less.",
+    "mass": 1,
+    "distance": 1,
+    "controls": "none",
+    "accent": "rose",
+    "kind": "nuclear",
+    "show_reference": false,
+    "show_labels": true,
+    "line_width": 2,
+    "duration": 60,
+    "theme": "rose",
+    "questions": [
+      {
+        "q": "What is a neutron?",
+        "a": "A particle in the nucleus with about the same mass as a proton but no electric charge. Nuclei are made of protons and neutrons: neutrons add grip without adding push, which is why heavy nuclei have more neutrons than protons."
+      },
+      {
+        "q": "Why doesn't uranium in the ground go off?",
+        "a": "Only 0.7% of natural uranium is the kind that splits easily, uranium-235. In ore, most stray neutrons escape or are absorbed by other atoms without causing a split, so no chain reaction can build up. Most reactors use uranium enriched to a few percent uranium-235, and bombs far more. About 1.7 billion years ago, when ore held about 3% uranium-235, natural reactors did run at Oklo, in Gabon."
+      },
+      {
+        "q": "Is the energy from the mass, or from the electric push?",
+        "a": "They are one story: the push stores the energy and releases it, and the mass is what that stored energy weighs. The strained nucleus stores electric energy, and stored energy has mass. When the push flings the halves apart, that energy leaves as motion and heat, with a little more carried off by neutrons and rays, and the pieces weigh less by all the energy that left divided by the speed of light squared."
+      },
+      {
+        "q": "Could a reactor blow up like a bomb?",
+        "a": "No. Reactor fuel holds only a few percent uranium-235, far too little for the runaway doubling of a bomb, and a few neutrons come out a little late, which slows the chain reaction enough for control rods to steer it. At Chernobyl the chain reaction did surge, but steam blew the reactor apart: a steam explosion and fire, not a nuclear blast."
+      },
+      {
+        "q": "Why do both splitting and joining release energy?",
+        "a": "How tightly each particle is held peaks in middle-sized nuclei such as iron. Small nuclei are held tighter by joining, which is fusion: each particle gains gripping neighbours. Big ones are held tighter by splitting, which is fission: each proton loses more push than grip. Either way the products are more tightly held, and the difference comes out as energy."
+      },
+      {
+        "q": "Where was uranium made?",
+        "a": "In the rapid capture of neutrons that only the most violent events provide: collisions of neutron stars, which telescopes saw throwing out heavy elements in 2017, and perhaps some rare exploding stars. Which kind made most of it is still being worked out."
+      }
+    ],
+    "beats": [
+      {
+        "title": "A pellet worth a tonne",
+        "body": "How much coal would match the heat of one fingertip-sized uranium pellet? About a tonne: burning coal only moves electrons between atoms. Uranium's heat is in nuclei, where charges sit far closer and store far more."
+      },
+      {
+        "title": "Held, barely",
+        "body": "A nucleus packs protons and neutrons tight, and every proton repels every other. The strong force grips far harder than the push, but only touching neighbours. Of uranium's 92 protons, each feels 91 pushes but about 12 grips: barely held."
+      },
+      {
+        "title": "The split",
+        "body": "A neutron has no charge, so it slips in, and the grip it gains sets it wobbling. It stretches into two lumps, and the thin neck has too few neighbours to hold. The push flings them apart; their crash into nearby atoms is most of the heat."
+      },
+      {
+        "title": "The missing gram",
+        "body": "Weigh the pieces: about a thousandth lighter, since the push's energy left. Stored energy has weight: E = mc², energy is mass times light's speed squared. Light's speed is so huge that Hiroshima's pieces ended under a gram lighter."
+      },
+      {
+        "title": "One splits two",
+        "body": "Each split also frees two or three neutrons, and each can split another nucleus. In a bomb they double about eighty times in a millionth of a second: one blast. A reactor soaks up spare neutrons, so each split sets off just one: steady heat."
+      },
+      {
+        "title": "Packed in by stars",
+        "body": "Tiny nuclei have few neighbours; joining grips them tighter and lights the Sun. Uranium is thought to be forged as dead stars collide, or rare stars explode. That forging left 92 protons packed in: a pellet's heat is that stored push."
+      }
+    ]
+  },
+  "checks": [
+    {
+      "name": "Grip per nucleon peaks in the iron region, near 8.8 MeV",
+      "pass": true
+    },
+    {
+      "name": "Uranium is held less tightly per nucleon than iron, about 7.6 MeV",
+      "pass": true
+    },
+    {
+      "name": "Splitting uranium-236 in two releases close to 200 MeV",
+      "pass": true
+    },
+    {
+      "name": "The pieces weigh about a thousandth less than the nucleus",
+      "pass": true
+    },
+    {
+      "name": "The electric push between the halves at 18 fm gives most of it, about 168 MeV",
+      "pass": true
+    },
+    {
+      "name": "The drawn curve starts at zero for hydrogen, puts helium-4 at 7.07 MeV, and peaks between them and uranium",
+      "pass": true
+    },
+    {
+      "name": "In uranium each proton is pushed by 91 others but gripped by at most 12 neighbours",
+      "pass": true
+    },
+    {
+      "name": "Hiroshima, about 15 kilotons: less than a gram of mass, less than a kilogram of uranium split",
+      "pass": true
+    },
+    {
+      "name": "That many splits takes about 80 doublings, within the hundred a microsecond allows",
+      "pass": true
+    },
+    {
+      "name": "A chain of doublings counts 1, 3, 7, 15 splits after 0 to 3 generations; a reactor's one more each counts 1, 2, 3, 4",
+      "pass": true
+    },
+    {
+      "name": "Subtitles read at most 14.0 characters per second (limit 15)",
+      "pass": true
+    },
+    {
+      "name": "Each chapter has at most 3 subtitle sentences (most: 3)",
+      "pass": true
+    },
+    {
+      "name": "Each subtitle stays up at least 4.5 s (minimum 2.5)",
+      "pass": true
+    },
+    {
+      "name": "Every subtitle is at most 80 characters (longest: 80)",
+      "pass": true
+    },
+    {
+      "name": "Zero-mass control removes the modeled effect",
+      "pass": true
+    },
+    {
+      "name": "Mass control updates the rendered model",
+      "pass": true
+    },
+    {
+      "name": "No-mass step shows zero and restores the chosen mass afterward",
+      "pass": true
+    },
+    {
+      "name": "Seeking reproduces identical canvas pixels",
+      "pass": true
+    },
+    {
+      "name": "At most 12 words of labels on the stage at once (most: 11)",
+      "pass": true
+    },
+    {
+      "name": "Every stage label is at most 5 words (longest: 5)",
+      "pass": true
+    },
+    {
+      "name": "Mobile page fits viewport",
+      "pass": true
+    },
+    {
+      "name": "The end card hint is plain text",
+      "pass": true
+    },
+    {
+      "name": "Labels stay inside the picture and clear of each other at every stage size (10 sizes, 5640 moments)",
+      "pass": true
+    },
+    {
+      "name": "Renderer has no JavaScript errors",
+      "pass": true
+    }
+  ],
+  "provider": "reviewed-agents",
+  "provenance": {
+    "sources_retrieved": true,
+    "retrieved_by": "coordinator",
+    "intro_note": "Made in a coding session at the owner's request (their spoken question: where does atomic energy come from, and how does a bomb or a reactor release it). An AI coding agent built the picture, soft shaded protons and neutrons on a rose stage, and wrote the guide from sources retrieved in that session. AI reviewers checked it in three rounds. In the last round the first-time-reader test (8) and the blind-viewer test (8) passed, but the accuracy review (7) found the coal heap drawn at about half a tonne's real width and one answer misusing 'grip', and the visual review (6) found that the split did not show its thin neck at that line and that the pellet was too small on a phone. Those, their other notes and the reader's copy edits were changed after the last round and not reviewed again, so this draft awaits review before publishing."
+  },
+  "revisions": [
+    {
+      "number": 1,
+      "accepted": false,
+      "frames": [],
+      "checks": [],
+      "physics_review": {
+        "pass": false,
+        "score": 7,
+        "summary": "Physics well sourced and numbers check out; the takeaway said the push beats the grip, the star origin blurred dead and dying stars, and one split half had too few protons."
+      },
+      "visual_review": {
+        "pass": false,
+        "score": 6,
+        "summary": "Calm shaded balls; the fingertip read as a bottle, the colliding stars barely showed, and the balance did not show the missing mass."
+      },
+      "learner_review": {
+        "pass": false,
+        "score": 7,
+        "summary": "Could retell most of it; the opening puzzle had no reason, and E = mc2 was not linked to the push."
+      },
+      "blind_review": {
+        "pass": false,
+        "score": 6,
+        "summary": "Chapters 2 and 3 carried; the closing pellet read as a battery and the Hiroshima label invited a false reading."
+      }
+    },
+    {
+      "number": 2,
+      "accepted": false,
+      "frames": [],
+      "checks": [],
+      "physics_review": {
+        "pass": false,
+        "score": 7,
+        "summary": "Sound physics; the coal heap drawn beside a life-size hand was about a kilogram, not a tonne."
+      },
+      "visual_review": {
+        "pass": false,
+        "score": 7,
+        "summary": "A calm set; labels on what they name, a brief neutron, and the heap running into the hand on a phone."
+      },
+      "learner_review": {
+        "pass": false,
+        "score": 7,
+        "summary": "Answers the question; E = mc2 unexplained in words and the closing link to the stars missing."
+      },
+      "blind_review": {
+        "pass": false,
+        "score": 6,
+        "summary": "The grips invisible at stage size; the closing still could read as a reactor making energy like stars."
+      }
+    },
+    {
+      "number": 3,
+      "accepted": false,
+      "frames": [],
+      "checks": [],
+      "physics_review": {
+        "pass": false,
+        "score": 7,
+        "summary": "The chain of reasons holds and every number checks; the disclosure's real-size claim for the heap was about half, and one answer said big nuclei gain grip by splitting."
+      },
+      "visual_review": {
+        "pass": false,
+        "score": 6,
+        "summary": "Mostly calm and clear on desktop; the split did not show its neck at that line, the pellet was a speck on a phone, and two pictures ran off phone stages."
+      },
+      "learner_review": {
+        "pass": true,
+        "score": 8,
+        "summary": "A single chain of reasons I could explain back; small gaps only."
+      },
+      "blind_review": {
+        "pass": true,
+        "score": 8,
+        "summary": "Chapters 2 to 5 read almost exactly as intended; 1 and 6 partly; nothing blocking."
+      }
+    },
+    {
+      "number": 4,
+      "accepted": false,
+      "scene": {
+        "title": "A pellet worth a tonne of coal",
+        "subtitle": "A uranium pellet smaller than your fingertip gives as much heat as a tonne of coal. The energy was locked inside its nuclei, and it is how both reactors and atomic bombs work.",
+        "why": "The energy in uranium comes from nuclei that are barely held together: split one, and its protons' push flings the halves apart.",
+        "opening": "A pellet worth a tonne of coal",
+        "takeaway": "A big nucleus is barely held: its protons' push almost overpowers their grip. Split it, and the push flings the halves apart; the pieces weigh a little less.",
+        "mass": 1,
+        "distance": 1,
+        "controls": "none",
+        "accent": "rose",
+        "kind": "nuclear",
+        "show_reference": false,
+        "show_labels": true,
+        "line_width": 2,
+        "duration": 60,
+        "questions": [
+          {
+            "q": "What is a neutron?",
+            "a": "A particle in the nucleus with about the same mass as a proton but no electric charge. Nuclei are made of protons and neutrons: neutrons add grip without adding push, which is why heavy nuclei have more neutrons than protons."
+          },
+          {
+            "q": "Why doesn't uranium in the ground go off?",
+            "a": "Only 0.7% of natural uranium is the kind that splits easily, uranium-235. In ore, most stray neutrons escape or are absorbed by other atoms without causing a split, so no chain reaction can build up. Most reactors use uranium enriched to a few percent uranium-235, and bombs far more. About 1.7 billion years ago, when ore held about 3% uranium-235, natural reactors did run at Oklo, in Gabon."
+          },
+          {
+            "q": "Is the energy from the mass, or from the electric push?",
+            "a": "They are one story: the push stores the energy and releases it, and the mass is what that stored energy weighs. The strained nucleus stores electric energy, and stored energy has mass. When the push flings the halves apart, that energy leaves as motion and heat, with a little more carried off by neutrons and rays, and the pieces weigh less by all the energy that left divided by the speed of light squared."
+          },
+          {
+            "q": "Could a reactor blow up like a bomb?",
+            "a": "No. Reactor fuel holds only a few percent uranium-235, far too little for the runaway doubling of a bomb, and a few neutrons come out a little late, which slows the chain reaction enough for control rods to steer it. At Chernobyl the chain reaction did surge, but steam blew the reactor apart: a steam explosion and fire, not a nuclear blast."
+          },
+          {
+            "q": "Why do both splitting and joining release energy?",
+            "a": "How tightly each particle is held peaks in middle-sized nuclei such as iron. Small nuclei are held tighter by joining, which is fusion: each particle gains gripping neighbours. Big ones are held tighter by splitting, which is fission: each proton loses more push than grip. Either way the products are more tightly held, and the difference comes out as energy."
+          },
+          {
+            "q": "Where was uranium made?",
+            "a": "In the rapid capture of neutrons that only the most violent events provide: collisions of neutron stars, which telescopes saw throwing out heavy elements in 2017, and perhaps some rare exploding stars. Which kind made most of it is still being worked out."
+          }
+        ],
+        "beats": [
+          {
+            "title": "A pellet worth a tonne",
+            "body": "How much coal would match the heat of one fingertip-sized uranium pellet? About a tonne: burning coal only moves electrons between atoms. Uranium's heat is in nuclei, where charges sit far closer and store far more."
+          },
+          {
+            "title": "Held, barely",
+            "body": "A nucleus packs protons and neutrons tight, and every proton repels every other. The strong force grips far harder than the push, but only touching neighbours. Of uranium's 92 protons, each feels 91 pushes but about 12 grips: barely held."
+          },
+          {
+            "title": "The split",
+            "body": "A neutron has no charge, so it slips in, and the grip it gains sets it wobbling. It stretches into two lumps, and the thin neck has too few neighbours to hold. The push flings them apart; their crash into nearby atoms is most of the heat."
+          },
+          {
+            "title": "The missing gram",
+            "body": "Weigh the pieces: about a thousandth lighter, since the push's energy left. Stored energy has weight: E = mc², energy is mass times light's speed squared. Light's speed is so huge that Hiroshima's pieces ended under a gram lighter."
+          },
+          {
+            "title": "One splits two",
+            "body": "Each split also frees two or three neutrons, and each can split another nucleus. In a bomb they double about eighty times in a millionth of a second: one blast. A reactor soaks up spare neutrons, so each split sets off just one: steady heat."
+          },
+          {
+            "title": "Packed in by stars",
+            "body": "Tiny nuclei have few neighbours; joining grips them tighter and lights the Sun. Uranium is thought to be forged as dead stars collide, or rare stars explode. That forging left 92 protons packed in: a pellet's heat is that stored push."
+          }
+        ]
+      },
+      "checks": [
+        {
+          "name": "Grip per nucleon peaks in the iron region, near 8.8 MeV",
+          "pass": true
+        },
+        {
+          "name": "Uranium is held less tightly per nucleon than iron, about 7.6 MeV",
+          "pass": true
+        },
+        {
+          "name": "Splitting uranium-236 in two releases close to 200 MeV",
+          "pass": true
+        },
+        {
+          "name": "The pieces weigh about a thousandth less than the nucleus",
+          "pass": true
+        },
+        {
+          "name": "The electric push between the halves at 18 fm gives most of it, about 168 MeV",
+          "pass": true
+        },
+        {
+          "name": "The drawn curve starts at zero for hydrogen, puts helium-4 at 7.07 MeV, and peaks between them and uranium",
+          "pass": true
+        },
+        {
+          "name": "In uranium each proton is pushed by 91 others but gripped by at most 12 neighbours",
+          "pass": true
+        },
+        {
+          "name": "Hiroshima, about 15 kilotons: less than a gram of mass, less than a kilogram of uranium split",
+          "pass": true
+        },
+        {
+          "name": "That many splits takes about 80 doublings, within the hundred a microsecond allows",
+          "pass": true
+        },
+        {
+          "name": "A chain of doublings counts 1, 3, 7, 15 splits after 0 to 3 generations; a reactor's one more each counts 1, 2, 3, 4",
+          "pass": true
+        },
+        {
+          "name": "Subtitles read at most 14.0 characters per second (limit 15)",
+          "pass": true
+        },
+        {
+          "name": "Each chapter has at most 3 subtitle sentences (most: 3)",
+          "pass": true
+        },
+        {
+          "name": "Each subtitle stays up at least 4.5 s (minimum 2.5)",
+          "pass": true
+        },
+        {
+          "name": "Every subtitle is at most 80 characters (longest: 80)",
+          "pass": true
+        },
+        {
+          "name": "Zero-mass control removes the modeled effect",
+          "pass": true
+        },
+        {
+          "name": "Mass control updates the rendered model",
+          "pass": true
+        },
+        {
+          "name": "No-mass step shows zero and restores the chosen mass afterward",
+          "pass": true
+        },
+        {
+          "name": "Seeking reproduces identical canvas pixels",
+          "pass": true
+        },
+        {
+          "name": "At most 12 words of labels on the stage at once (most: 11)",
+          "pass": true
+        },
+        {
+          "name": "Every stage label is at most 5 words (longest: 5)",
+          "pass": true
+        },
+        {
+          "name": "Mobile page fits viewport",
+          "pass": true
+        },
+        {
+          "name": "The end card hint is plain text",
+          "pass": true
+        },
+        {
+          "name": "Labels stay inside the picture and clear of each other at every stage size (10 sizes, 5640 moments)",
+          "pass": true
+        },
+        {
+          "name": "Renderer has no JavaScript errors",
+          "pass": true
+        }
+      ],
+      "frames": [
+        "drafts/20261130T014214-nuclear/revision-4-0.png",
+        "drafts/20261130T014214-nuclear/revision-4-1.png",
+        "drafts/20261130T014214-nuclear/revision-4-2.png",
+        "drafts/20261130T014214-nuclear/revision-4-3.png",
+        "drafts/20261130T014214-nuclear/revision-4-4.png",
+        "drafts/20261130T014214-nuclear/revision-4-5.png",
+        "drafts/20261130T014214-nuclear/revision-4-6.png",
+        "drafts/20261130T014214-nuclear/revision-4-7.png",
+        "drafts/20261130T014214-nuclear/revision-4-8.png",
+        "drafts/20261130T014214-nuclear/revision-4-9.png",
+        "drafts/20261130T014214-nuclear/revision-4-10.png",
+        "drafts/20261130T014214-nuclear/revision-4-11.png"
+      ],
+      "note": "Changed after the last review round, not reviewed again."
+    }
+  ]
+}
