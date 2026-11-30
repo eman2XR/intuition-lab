@@ -4,7 +4,7 @@
   "question": "The redness of red",
   "title": "The redness of red",
   "topic": "mind",
-  "created": "2026-11-30T04:17:26.714727+00:00",
+  "created": "2026-11-30T07:52:35.411999+00:00",
   "research": {
     "claim": "The 'easy problems' of consciousness (how brains discriminate, integrate information, attend and report) are open to mechanistic explanation; the 'hard problem' (Chalmers 1995) is why such processing is accompanied by subjective experience at all. Thought experiments such as Jackson's Mary (1982) and philosophical zombies argue that physical facts leave experience out; illusionists (Frankish, Dennett) argue the problem arises from how the brain represents itself; panpsychists hold experience is fundamental to matter. Leading scientific theories include the global (neuronal) workspace theory, where conscious contents are broadcast across the brain, and integrated information theory, where consciousness is integrated information (phi). An adversarial collaboration published in Nature in 2025 matched two of three IIT predictions and none of the pre-agreed GNWT predictions, while challenging both.",
     "explanation": "Colour vision: long-wavelength light (around 600-700 nm) excites long-wavelength cone cells more than the others; the signals pass through the optic nerve to the visual cortex at the back of the brain. Every stage is measurable. The hard problem asks why this is accompanied by experience; the knowledge argument and zombie arguments press the point; illusionism and panpsychism are opposite responses; GNWT and IIT make testable predictions about brain activity and, by extension, about machines (GNWT: a system with the right broadcast architecture could be conscious; IIT: a conventional computer simulating a brain has little integrated information, so it would not be).",
@@ -73,6 +73,11 @@
         "supports": "Qualia are the subjective, felt qualities of experience, such as the redness of red."
       },
       {
+        "title": "Cerebral achromatopsia (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Cerebral_achromatopsia",
+        "supports": "Colour blindness caused by damage to the cerebral cortex rather than the eye; patients deny any experience of colour."
+      },
+      {
         "title": "Color vision (Wikipedia)",
         "url": "https://en.wikipedia.org/wiki/Color_vision",
         "supports": "Long-wavelength light excites the long-wavelength cones; colour signals are processed in the visual cortex."
@@ -94,7 +99,7 @@
     "show_reference": false,
     "show_labels": true,
     "line_width": 2,
-    "duration": 60,
+    "duration": 240,
     "theme": "sky",
     "questions": [
       {
@@ -107,15 +112,15 @@
       },
       {
         "q": "Would either theory solve the hard problem?",
-        "a": "Not directly. Both mainly predict which brain activity comes with experience, which is still an 'easy' problem in Chalmers's sense. Why that activity feels like anything stays open, though integrated information theory claims to start from the features of experience itself."
+        "a": "Not directly. Both mainly predict which brain activity comes with experience, which science can test without solving the hard problem. Why that activity feels like anything stays open, though integrated information theory claims to start from the features of experience itself."
       },
       {
         "q": "Are the easy problems really easy?",
-        "a": "No: Chalmers meant it half in jest. They may be as hard as curing cancer, but there is no mystery in principle about how to solve them. A tick in the picture means science knows how to tackle it, not that the work is done."
+        "a": "No: Chalmers meant it half in jest. As Steven Pinker put it, they may be as hard as curing cancer, but there is no mystery in principle about how to solve them. A tick in the picture means science knows how to tackle it, not that the work is done."
       },
       {
         "q": "If the feeling is a trick, who is being tricked?",
-        "a": "That is the main objection to illusionism: critics say an illusion of feeling would itself be a feeling. Illusionists reply that the brain only describes itself as having inner glows, much as a desktop icon stands for scattered data, and that nothing more needs explaining."
+        "a": "That is the main objection to illusionism: critics say an illusion of feeling would itself be a feeling. Illusionists reply that the brain only describes itself as having inner glows, much as a desktop icon stands for scattered data, and that what needs explaining is that self-description, not an inner glow."
       },
       {
         "q": "What does 'conscious experience' mean here?",
@@ -123,11 +128,11 @@
       },
       {
         "q": "How do scientists study consciousness at all?",
-        "a": "Mostly by comparing what the brain does when a person reports seeing something with what it does when the same thing goes unnoticed, for example a picture flashed too briefly. The brain activity that tracks the experience is called the neural correlate of consciousness. Finding correlates is one of the 'easy' problems; it does not by itself explain why they come with experience."
+        "a": "Mostly by comparing what the brain does when a person reports seeing something with what it does when the same thing goes unnoticed, for example a picture flashed too briefly. The brain activity that tracks the experience is called the neural correlate of consciousness. Correlates can be studied without solving the hard problem; finding them does not by itself explain why they come with experience."
       },
       {
         "q": "What was the 2025 test of the two theories?",
-        "a": "From 2019, the founders of the broadcast idea (global workspace theory) and the whole-system idea (integrated information theory) agreed in advance on experiments and on which results would count for or against each. In results first shown in 2023 and published in Nature in April 2025, by the pass marks agreed in advance, two of integrated information theory's three predictions passed and none of the workspace theory's did, yet key claims of both were challenged. Neither side conceded, and many researchers still doubt that integrated information theory can be tested at all."
+        "a": "From 2019, the founders of the broadcast idea (global neuronal workspace theory, of Dehaene and Changeux) and the whole-system idea (integrated information theory) agreed in advance on experiments and on which results would count for or against each. In results first shown in 2023 and published in Nature in April 2025, by the pass marks agreed in advance, two of integrated information theory's three predictions passed and none of the workspace theory's did, yet key claims of both were challenged. Neither side conceded, and many researchers still doubt that integrated information theory can be tested at all."
       },
       {
         "q": "Why would a camera not count as acting as one whole?",
@@ -145,27 +150,59 @@
     "beats": [
       {
         "title": "A tomato, explained",
-        "body": "Look at a ripe tomato, and mostly long-wavelength light reaches your eye. Cells in your eye fire, signals race to the back of your brain, you say: red. Every step can be measured, but where in all of that is the redness you see?"
+        "body": "Look at a ripe tomato: it bounces mostly long waves of light into your eye. Cells in your eye fire, signals race to the back of your brain, you say: red. Every step can be measured, but why does any of it look red to you?"
       },
       {
-        "title": "Easy problems, hard problem",
-        "body": "Science is working out how your brain tells red from green and says the word. In a 1995 paper, philosopher David Chalmers called these easy: hard but doable. The hard problem is why all that work feels like anything: that's consciousness."
+        "title": "Three kinds of cone",
+        "body": "Your eye has three kinds of cone cell, tuned to short, medium or long waves. Light from a tomato stirs the long-wave cones more than the medium-wave ones. Other eye cells compare the two: more long than medium is the first hint of red."
+      },
+      {
+        "title": "The back of the brain",
+        "body": "The signals travel to the visual cortex, at the back of your head. After a stroke there, some people see only grey, though their eyes work fine. So we know a place colour vision needs, but not why colour looks like anything."
+      },
+      {
+        "title": "Easy problems",
+        "body": "In 1995, philosopher David Chalmers split the puzzle in two. The easy problems, he said, are jobs like telling colours apart and naming them. They're not simple, but we know how to answer them: show how the parts work."
+      },
+      {
+        "title": "The hard problem",
+        "body": "The hard problem is why all that work feels like something from the inside. If the steps could run with nothing felt, explaining them leaves feeling out. That inner something, what seeing red is like for you, is consciousness."
       },
       {
         "title": "Mary's room",
-        "body": "In a 1982 thought experiment, Mary grows up in a black-and-white room. There she learns every physical fact about colour, then steps out and sees red. If seeing red teaches her a new fact, the physical facts left something out."
+        "body": "Back in 1982, philosopher Frank Jackson imagined a story about this puzzle. Mary, a brilliant scientist, has always lived in a black-and-white room. From grey books and screens, she learns every physical fact about seeing colour."
       },
       {
-        "title": "Two theories, one test",
-        "body": "One idea: you're aware of what your brain broadcasts widely, like news. Another: awareness is a whole doing more than its parts, as camera pixels don't. In 2025, scans both rivals agreed on favoured the second, but proved neither."
+        "title": "Mary steps out",
+        "body": "She can explain every step your eye and brain take when you see a tomato. One day the door opens, and she sees a red rose for the first time. Jackson said she learns something new: what seeing red is like."
+      },
+      {
+        "title": "What Mary shows",
+        "body": "She knew every physical fact already, so a new fact must be something more. Many philosophers reply that she gains a skill, or meets old facts in a new way. Jackson himself later changed his mind, but the story still divides people."
+      },
+      {
+        "title": "Catching it in the brain",
+        "body": "While philosophers argue, scientists flash a picture almost too fast to see. Same picture, same eyes, but only sometimes do people say they saw it. Brain activity that goes with seeing it is called a correlate of consciousness."
+      },
+      {
+        "title": "The broadcast idea",
+        "body": "One leading theory says you're aware of whatever your brain broadcasts widely. Like news on every channel, it reaches memory, speech and planning at once. It places its hub at the front of the brain, so it predicts a burst there."
+      },
+      {
+        "title": "The whole-system idea",
+        "body": "A rival theory says consciousness is how much a system acts as one whole. Camera pixels never affect each other, so by this theory a camera feels nothing. The theory looks for it at the back of the brain, where parts are richly linked."
+      },
+      {
+        "title": "A test agreed in advance",
+        "body": "In a rare move, both sides agreed in advance what brain recordings should show. Labs then recorded the brains of over 250 people; the results came out in 2025. The whole-system idea passed more checks, but neither says why anything is felt."
       },
       {
         "title": "A trick, or everywhere?",
-        "body": "One way out of the puzzle: felt red is a trick, the brain's sketch of itself. Others say all matter has a glimmer of feeling, which brains gather, not make. Both are minority views, and no test can yet tell them apart."
+        "body": "Some say redness is a trick: a simple icon standing for the brain's busy work. Others think all matter has a faint glimmer of feeling, and brains gather it up. Both are minority views; the most common is that feeling is real and physical."
       },
       {
         "title": "Why it matters",
-        "body": "It's no idle puzzle: the answer bears on whether a machine could ever feel. If broadcast is enough, a program could; by the second, today's chips may not. Science is mapping what brains do; why it feels like something is still open."
+        "body": "Which theory is right matters for whether a machine could ever feel. If broadcast is enough, a program could; if wholeness, only richly linked chips. Science is tracing each step from tomato to word; why it's felt is still open."
       }
     ]
   },
@@ -199,7 +236,7 @@
       "pass": true
     },
     {
-      "name": "Each subtitle stays up at least 4.4 s (minimum 2.5)",
+      "name": "Each subtitle stays up at least 4.3 s (minimum 2.5)",
       "pass": true
     },
     {
@@ -239,7 +276,7 @@
       "pass": true
     },
     {
-      "name": "Labels stay inside the picture and clear of each other at every stage size (10 sizes, 5560 moments)",
+      "name": "Labels stay inside the picture and clear of each other at every stage size (10 sizes, 12120 moments)",
       "pass": true
     },
     {
@@ -251,7 +288,7 @@
   "provenance": {
     "sources_retrieved": true,
     "retrieved_by": "coordinator",
-    "intro_note": "Made in a coding session at the owner's request, from their interests beyond the tree (the nature of consciousness): an AI coding agent built the picture, bold flat colour on a light stage, and wrote the guide from sources retrieved in that session. AI reviewers checked it in three rounds: the accuracy review passed (8) and the blind-viewer test passed (8), but in the last round the visual review (7) found the rose drawn over Mary's head and labels on drawings, and the first-time reader (7) could not say why the second theory doubts machines. Those and their other notes were changed after the last round and not reviewed again, so this draft awaits review before publishing."
+    "intro_note": "Made in a coding session at the owner's request, rebuilt longer after their feedback (it skipped details; the 2025 line was confusing; more on Mary's room), from their interests beyond the tree (the nature of consciousness): an AI coding agent drew the pictures, bold flat colour on a light stage, and wrote the guide from sources retrieved in that session. AI reviewers checked it in three rounds, now including a separate review of the narration read on its own: the accuracy review passed (8), and in the last round the first-time reader (8), the narration review (8) and the blind-viewer test (8) passed, but the visual review (7) found chapter 9's unseen tomato drawn dimmer and with a different flash, against 'same picture'. That and its other notes were changed after the last round and not reviewed again, so this draft awaits review before publishing."
   },
   "revisions": [
     {
@@ -260,24 +297,29 @@
       "frames": [],
       "checks": [],
       "physics_review": {
-        "pass": false,
-        "score": 7,
-        "summary": "Mostly accurate and hedged; the main idea overstated what science has explained, and Mary's room dropped 'physical' and the standard replies."
+        "pass": true,
+        "score": 8,
+        "summary": "Facts check against the sources; wording overstated a few points and two pictures could mislead."
       },
       "visual_review": {
         "pass": false,
         "score": 6,
-        "summary": "Calm flat pictures; Mary's room did not show its story and chapter 2 had too many label words."
+        "summary": "Calm flat pictures; labels sat on the brain stem and two named the wrong part; chapter 9 lacked the seen-unseen contrast."
       },
       "learner_review": {
         "pass": false,
         "score": 7,
-        "summary": "The opening and Mary carried; the second half asserted where it should explain."
+        "summary": "Followed the arc; the test seemed to tackle the hard problem and the trick view had no comparison."
       },
       "blind_review": {
         "pass": false,
-        "score": 6,
-        "summary": "Chapters 2 and 6 lost their contrast in the late stills."
+        "score": 7,
+        "summary": "Ten of fourteen stills carried alone; chapter 9 showed only the unseen case."
+      },
+      "narration_review": {
+        "pass": false,
+        "score": 7,
+        "summary": "Mostly coherent read aloud; the 2025 line was jargon, the trick line garbled, and pronouns pointed back wrongly at chapter joins."
       }
     },
     {
@@ -285,25 +327,25 @@
       "accepted": false,
       "frames": [],
       "checks": [],
-      "physics_review": {
-        "pass": true,
-        "score": 8,
-        "summary": "Facts check out against the sources; remaining points were wording."
-      },
       "visual_review": {
         "pass": false,
         "score": 7,
-        "summary": "Most objects read; labels far from what they name, and Mary never steps out."
+        "summary": "Most labels fixed; some still under the brain stem, and the unseen screen was blank."
       },
       "learner_review": {
         "pass": false,
         "score": 7,
-        "summary": "Lost the why in chapters 4 to 6: 'wiring' unintroduced and the trick undefined."
+        "summary": "Could retell it; chapter 13 set the trick view against the physical view, though it is physical too."
       },
       "blind_review": {
-        "pass": false,
-        "score": 7,
-        "summary": "Chapters 1 and 2 carried; 3 to 6 partly."
+        "pass": true,
+        "score": 8,
+        "summary": "Ten of fourteen stills carried alone; no picture misled."
+      },
+      "narration_review": {
+        "pass": true,
+        "score": 8,
+        "summary": "The script hangs together read aloud; a few lines still jarred."
       }
     },
     {
@@ -314,17 +356,22 @@
       "visual_review": {
         "pass": false,
         "score": 7,
-        "summary": "Calm and readable; the rose overlapped Mary's head and two labels sat on drawings."
+        "summary": "Calm and readable; chapter 9 drew the unseen tomato dimmer and alternated short and long flashes, against 'same picture'."
       },
       "learner_review": {
-        "pass": false,
-        "score": 7,
-        "summary": "A calm story I could retell, except why the second theory doubts machines, and a line implying a third camp."
+        "pass": true,
+        "score": 8,
+        "summary": "A coherent story I could retell from start to finish; the rest is wording."
       },
       "blind_review": {
         "pass": true,
         "score": 8,
-        "summary": "Four of six stills carried their idea fully; nothing blocking."
+        "summary": "Eleven of fourteen stills carried alone."
+      },
+      "narration_review": {
+        "pass": true,
+        "score": 8,
+        "summary": "Holds together read aloud as one script; terms defined, nothing refers to another guide."
       }
     },
     {
@@ -344,7 +391,7 @@
         "show_reference": false,
         "show_labels": true,
         "line_width": 2,
-        "duration": 60,
+        "duration": 240,
         "questions": [
           {
             "q": "Isn't redness just a pattern of brain activity?",
@@ -356,15 +403,15 @@
           },
           {
             "q": "Would either theory solve the hard problem?",
-            "a": "Not directly. Both mainly predict which brain activity comes with experience, which is still an 'easy' problem in Chalmers's sense. Why that activity feels like anything stays open, though integrated information theory claims to start from the features of experience itself."
+            "a": "Not directly. Both mainly predict which brain activity comes with experience, which science can test without solving the hard problem. Why that activity feels like anything stays open, though integrated information theory claims to start from the features of experience itself."
           },
           {
             "q": "Are the easy problems really easy?",
-            "a": "No: Chalmers meant it half in jest. They may be as hard as curing cancer, but there is no mystery in principle about how to solve them. A tick in the picture means science knows how to tackle it, not that the work is done."
+            "a": "No: Chalmers meant it half in jest. As Steven Pinker put it, they may be as hard as curing cancer, but there is no mystery in principle about how to solve them. A tick in the picture means science knows how to tackle it, not that the work is done."
           },
           {
             "q": "If the feeling is a trick, who is being tricked?",
-            "a": "That is the main objection to illusionism: critics say an illusion of feeling would itself be a feeling. Illusionists reply that the brain only describes itself as having inner glows, much as a desktop icon stands for scattered data, and that nothing more needs explaining."
+            "a": "That is the main objection to illusionism: critics say an illusion of feeling would itself be a feeling. Illusionists reply that the brain only describes itself as having inner glows, much as a desktop icon stands for scattered data, and that what needs explaining is that self-description, not an inner glow."
           },
           {
             "q": "What does 'conscious experience' mean here?",
@@ -372,11 +419,11 @@
           },
           {
             "q": "How do scientists study consciousness at all?",
-            "a": "Mostly by comparing what the brain does when a person reports seeing something with what it does when the same thing goes unnoticed, for example a picture flashed too briefly. The brain activity that tracks the experience is called the neural correlate of consciousness. Finding correlates is one of the 'easy' problems; it does not by itself explain why they come with experience."
+            "a": "Mostly by comparing what the brain does when a person reports seeing something with what it does when the same thing goes unnoticed, for example a picture flashed too briefly. The brain activity that tracks the experience is called the neural correlate of consciousness. Correlates can be studied without solving the hard problem; finding them does not by itself explain why they come with experience."
           },
           {
             "q": "What was the 2025 test of the two theories?",
-            "a": "From 2019, the founders of the broadcast idea (global workspace theory) and the whole-system idea (integrated information theory) agreed in advance on experiments and on which results would count for or against each. In results first shown in 2023 and published in Nature in April 2025, by the pass marks agreed in advance, two of integrated information theory's three predictions passed and none of the workspace theory's did, yet key claims of both were challenged. Neither side conceded, and many researchers still doubt that integrated information theory can be tested at all."
+            "a": "From 2019, the founders of the broadcast idea (global neuronal workspace theory, of Dehaene and Changeux) and the whole-system idea (integrated information theory) agreed in advance on experiments and on which results would count for or against each. In results first shown in 2023 and published in Nature in April 2025, by the pass marks agreed in advance, two of integrated information theory's three predictions passed and none of the workspace theory's did, yet key claims of both were challenged. Neither side conceded, and many researchers still doubt that integrated information theory can be tested at all."
           },
           {
             "q": "Why would a camera not count as acting as one whole?",
@@ -394,27 +441,59 @@
         "beats": [
           {
             "title": "A tomato, explained",
-            "body": "Look at a ripe tomato, and mostly long-wavelength light reaches your eye. Cells in your eye fire, signals race to the back of your brain, you say: red. Every step can be measured, but where in all of that is the redness you see?"
+            "body": "Look at a ripe tomato: it bounces mostly long waves of light into your eye. Cells in your eye fire, signals race to the back of your brain, you say: red. Every step can be measured, but why does any of it look red to you?"
           },
           {
-            "title": "Easy problems, hard problem",
-            "body": "Science is working out how your brain tells red from green and says the word. In a 1995 paper, philosopher David Chalmers called these easy: hard but doable. The hard problem is why all that work feels like anything: that's consciousness."
+            "title": "Three kinds of cone",
+            "body": "Your eye has three kinds of cone cell, tuned to short, medium or long waves. Light from a tomato stirs the long-wave cones more than the medium-wave ones. Other eye cells compare the two: more long than medium is the first hint of red."
+          },
+          {
+            "title": "The back of the brain",
+            "body": "The signals travel to the visual cortex, at the back of your head. After a stroke there, some people see only grey, though their eyes work fine. So we know a place colour vision needs, but not why colour looks like anything."
+          },
+          {
+            "title": "Easy problems",
+            "body": "In 1995, philosopher David Chalmers split the puzzle in two. The easy problems, he said, are jobs like telling colours apart and naming them. They're not simple, but we know how to answer them: show how the parts work."
+          },
+          {
+            "title": "The hard problem",
+            "body": "The hard problem is why all that work feels like something from the inside. If the steps could run with nothing felt, explaining them leaves feeling out. That inner something, what seeing red is like for you, is consciousness."
           },
           {
             "title": "Mary's room",
-            "body": "In a 1982 thought experiment, Mary grows up in a black-and-white room. There she learns every physical fact about colour, then steps out and sees red. If seeing red teaches her a new fact, the physical facts left something out."
+            "body": "Back in 1982, philosopher Frank Jackson imagined a story about this puzzle. Mary, a brilliant scientist, has always lived in a black-and-white room. From grey books and screens, she learns every physical fact about seeing colour."
           },
           {
-            "title": "Two theories, one test",
-            "body": "One idea: you're aware of what your brain broadcasts widely, like news. Another: awareness is a whole doing more than its parts, as camera pixels don't. In 2025, scans both rivals agreed on favoured the second, but proved neither."
+            "title": "Mary steps out",
+            "body": "She can explain every step your eye and brain take when you see a tomato. One day the door opens, and she sees a red rose for the first time. Jackson said she learns something new: what seeing red is like."
+          },
+          {
+            "title": "What Mary shows",
+            "body": "She knew every physical fact already, so a new fact must be something more. Many philosophers reply that she gains a skill, or meets old facts in a new way. Jackson himself later changed his mind, but the story still divides people."
+          },
+          {
+            "title": "Catching it in the brain",
+            "body": "While philosophers argue, scientists flash a picture almost too fast to see. Same picture, same eyes, but only sometimes do people say they saw it. Brain activity that goes with seeing it is called a correlate of consciousness."
+          },
+          {
+            "title": "The broadcast idea",
+            "body": "One leading theory says you're aware of whatever your brain broadcasts widely. Like news on every channel, it reaches memory, speech and planning at once. It places its hub at the front of the brain, so it predicts a burst there."
+          },
+          {
+            "title": "The whole-system idea",
+            "body": "A rival theory says consciousness is how much a system acts as one whole. Camera pixels never affect each other, so by this theory a camera feels nothing. The theory looks for it at the back of the brain, where parts are richly linked."
+          },
+          {
+            "title": "A test agreed in advance",
+            "body": "In a rare move, both sides agreed in advance what brain recordings should show. Labs then recorded the brains of over 250 people; the results came out in 2025. The whole-system idea passed more checks, but neither says why anything is felt."
           },
           {
             "title": "A trick, or everywhere?",
-            "body": "One way out of the puzzle: felt red is a trick, the brain's sketch of itself. Others say all matter has a glimmer of feeling, which brains gather, not make. Both are minority views, and no test can yet tell them apart."
+            "body": "Some say redness is a trick: a simple icon standing for the brain's busy work. Others think all matter has a faint glimmer of feeling, and brains gather it up. Both are minority views; the most common is that feeling is real and physical."
           },
           {
             "title": "Why it matters",
-            "body": "It's no idle puzzle: the answer bears on whether a machine could ever feel. If broadcast is enough, a program could; by the second, today's chips may not. Science is mapping what brains do; why it feels like something is still open."
+            "body": "Which theory is right matters for whether a machine could ever feel. If broadcast is enough, a program could; if wholeness, only richly linked chips. Science is tracing each step from tomato to word; why it's felt is still open."
           }
         ]
       },
@@ -448,7 +527,7 @@
           "pass": true
         },
         {
-          "name": "Each subtitle stays up at least 4.4 s (minimum 2.5)",
+          "name": "Each subtitle stays up at least 4.3 s (minimum 2.5)",
           "pass": true
         },
         {
@@ -488,7 +567,7 @@
           "pass": true
         },
         {
-          "name": "Labels stay inside the picture and clear of each other at every stage size (10 sizes, 5560 moments)",
+          "name": "Labels stay inside the picture and clear of each other at every stage size (10 sizes, 12120 moments)",
           "pass": true
         },
         {
@@ -508,7 +587,23 @@
         "drafts/20261130T041726-mind/revision-4-8.png",
         "drafts/20261130T041726-mind/revision-4-9.png",
         "drafts/20261130T041726-mind/revision-4-10.png",
-        "drafts/20261130T041726-mind/revision-4-11.png"
+        "drafts/20261130T041726-mind/revision-4-11.png",
+        "drafts/20261130T041726-mind/revision-4-12.png",
+        "drafts/20261130T041726-mind/revision-4-13.png",
+        "drafts/20261130T041726-mind/revision-4-14.png",
+        "drafts/20261130T041726-mind/revision-4-15.png",
+        "drafts/20261130T041726-mind/revision-4-16.png",
+        "drafts/20261130T041726-mind/revision-4-17.png",
+        "drafts/20261130T041726-mind/revision-4-18.png",
+        "drafts/20261130T041726-mind/revision-4-19.png",
+        "drafts/20261130T041726-mind/revision-4-20.png",
+        "drafts/20261130T041726-mind/revision-4-21.png",
+        "drafts/20261130T041726-mind/revision-4-22.png",
+        "drafts/20261130T041726-mind/revision-4-23.png",
+        "drafts/20261130T041726-mind/revision-4-24.png",
+        "drafts/20261130T041726-mind/revision-4-25.png",
+        "drafts/20261130T041726-mind/revision-4-26.png",
+        "drafts/20261130T041726-mind/revision-4-27.png"
       ],
       "note": "Changed after the last review round, not reviewed again."
     }

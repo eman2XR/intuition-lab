@@ -901,18 +901,21 @@
     // wavelength below which a probing wave's energy would make a black hole larger than itself; Hawking's temperature
     // for a black hole of mass M (kg); and the fractional difference between gravity's speed and light's that a delay of
     // dt seconds over D megaparsecs allows (GW170817: gamma rays 1.74 s after the waves, from at least 26 Mpc).
-    qgK: { hbar: 1.054571817e-34, h: 6.62607015e-34, G: 6.6743e-11, c: 299792458, kB: 1.380649e-23, sun: 1.989e30, protonD: 1.68e-15, cmb: 2.725, mpc: 3.0857e22 },
+    qgK: { hbar: 1.054571817e-34, h: 6.62607015e-34, G: 6.6743e-11, c: 299792458, kB: 1.380649e-23, sun: 1.989e30, protonD: 1.68e-15, cmb: 2.725, mpc: 3.0857e22, e: 1.602176634e-19, me: 9.1093837e-31, ke: 8.9875517923e9 },
     qgPlanck() { const K = this.qgK; return Math.sqrt(K.hbar * K.G / K.c ** 3); },
     qgProbeLimit() { const K = this.qgK; return Math.sqrt(2 * K.G * K.h / K.c ** 3); },
     qgHawkingK(M) { const K = this.qgK; return K.hbar * K.c ** 3 / (8 * Math.PI * K.G * M * K.kB); },
+    // How many times stronger two electrons' electric push is than their gravitational pull (it does not depend on distance).
+    qgForceRatio() { const K = this.qgK; return K.ke * K.e ** 2 / (K.G * K.me ** 2); },
     qgSpeedBound(dt, D) { const K = this.qgK; return K.c * dt / (D * K.mpc); },
     qgChecks() {
       const near = (a, b, e) => Math.abs(a - b) <= e, lp = this.qgPlanck();
       return Object.entries({
         'The Planck length is about 1.616 × 10⁻³⁵ m': near(lp / 1.616255e-35, 1, .001),
-        'It is about a hundred billion billion times smaller than a proton': lp / this.qgK.protonD > 3e-21 && lp / this.qgK.protonD < 3e-20,
-        'A wave short enough to see detail near 3.5 Planck lengths carries energy enough to make a black hole that size': near(this.qgProbeLimit() / lp, Math.sqrt(4 * Math.PI), .01),
+        'It is about a hundred billion billion times smaller than a proton': lp / this.qgK.protonD > .7e-20 && lp / this.qgK.protonD < 1.4e-20,
+        'A wave short enough to see detail near 3.5 Planck lengths carries energy enough to make a black hole that size': (() => { const K = this.qgK, L = this.qgProbeLimit(), rs = 2 * K.G * (K.h * K.c / L) / K.c ** 4; return near(rs / L, 1, .001) && near(L / lp, 3.545, .01); })(),
         'A black hole of the Sun\'s mass would glow at about 60 billionths of a degree, far colder than the sky': near(this.qgHawkingK(this.qgK.sun) / 6.17e-8, 1, .02) && this.qgHawkingK(this.qgK.sun) < this.qgK.cmb,
+        'Between two electrons the electric push beats gravity by a 43-digit factor (about 4.2 × 10⁴²)': this.qgForceRatio() >= 1e42 && this.qgForceRatio() < 1e43 && near(this.qgForceRatio() / 4.17e42, 1, .01),
         'Gravitational waves travel at light\'s speed to within a few parts in a thousand million million': near(this.qgSpeedBound(1.74, 26) / 6.5e-16, 1, .03) && Math.abs(this.qgSpeedBound(1.74 - 10, 26)) < 4e-15,
       }).map(([name, pass]) => ({ name, pass }));
     },
