@@ -9,8 +9,8 @@ import sys
 from datetime import date
 from pathlib import Path
 from . import ROOT
-from .daily import apply_archive
-from .inbox import KINDS, OWNER, REPO
+from .daily import GUIDE_RE, apply_archive, is_draft
+from .inbox import KINDS, OWNER, REPO, comment
 
 
 def request_from_event(event):
@@ -43,6 +43,12 @@ def main(event_path, root=ROOT):
     request = request_from_event(json.loads(Path(event_path).read_text()))
     if request is None or not still_open(request['number']):
         print('Nothing to apply: not an open archive or restore request from the owner.', flush=True)
+        return 0
+    match = GUIDE_RE.search(request['body'])
+    if request['kind'] == 'feature' and match and is_draft(root, match.group(1)):
+        comment(request['number'], 'Received. This guide is in your learning track, so featuring it means publishing it to '
+                'the main page; the next session round does that and closes this issue.')
+        print('A learning-track guide to publish: left open for the session round.', flush=True)
         return 0
     notes = apply_archive([request], root, date.today().isoformat())
     print(' '.join(notes) or 'The request was answered without a change.', flush=True)

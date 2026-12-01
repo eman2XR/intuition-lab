@@ -310,6 +310,14 @@ def set_featured(root, guide_id, now=None):
 CURATION=('archive','unarchive','feature')
 
 
+def is_draft(root, guide_id):
+    """Whether this id names a guide in the owner's learning track (web/drafts/index.json)."""
+    try:
+        return any(e.get('id')==guide_id for e in json.loads((Path(root)/'web'/'drafts'/'index.json').read_text()))
+    except (OSError,ValueError):
+        return False
+
+
 def apply_archive(requests, root, day):
     """Apply the owner's archive, restore and feature requests that name a published guide, replying on each issue. A
     request with no id or an unknown id is answered and closed; a transient publication failure leaves the issue open so
@@ -322,6 +330,10 @@ def apply_archive(requests, root, day):
         if not guide_id:
             inbox.comment(request['number'],'Intuition Lab found no guide id in this request, so nothing changed. Add a line like "guide: <id>".')
             inbox.close(request['number'])
+            continue
+        # Featuring a guide from the owner's learning track (a draft) means publishing it, which a session round does
+        # with that draft's publish script; the request stays open until then.
+        if kind=='feature' and is_draft(root,guide_id):
             continue
         try:
             if kind=='feature':

@@ -588,8 +588,10 @@ function updateTalk(){
  // that a workflow applies within a few minutes; issues from anyone else are ignored.
  const link=$('archive'), real=current?.id&&current.provider!=='fixture'&&current.provider!=='draft'&&entries.some(e=>e.id===current.id), archived=entries.some(e=>e.id===current?.id&&e.archived);
  link.hidden=$('archive-sep').hidden=!real;
- const feature=$('feature');feature.hidden=$('feature-sep').hidden=!real||archived;
+ // On a guide from the learning track, Feature asks for it to be published to the main page.
+ const feature=$('feature'), inTrack=!!requestedDraft&&drafts.some(d=>d.id===current?.id);feature.hidden=$('feature-sep').hidden=!(real&&!archived)&&!inTrack;
  if(real&&!archived)feature.href=issueURL('council:feature',`Feature: ${title}`.slice(0,120),`guide: ${guide}\n\nMove this guide to the top of the home page.`);
+ else if(inTrack)feature.href=issueURL('council:feature',`Feature: ${title}`.slice(0,120),`guide: ${guide}\n\nPublish this guide from my learning track to the main page.`);
  if(real){
   link.textContent=archived?'Restore':'Archive';
   link.href=issueURL(archived?'council:unarchive':'council:archive',`${archived?'Restore':'Archive'}: ${title}`.slice(0,120),
@@ -607,7 +609,6 @@ function requestFor(item){
  return el('span',{className:'state wait',textContent:'Later'});
 }
 // Drafts sit with the investigations: in the slot whose model they use, else in the chapter of their topic.
-const DRAFTS_NOTE='Made by hand, outside the daily run. The lab’s reviewers have not checked them, so they are not published.';
 function draftFor(item,used){const d=drafts.find(x=>!used.has(x.id)&&x.kind===item.model);if(d)used.add(d.id);return d;}
 // The investigations open for tomorrow's run, as the daily run sees them: one picture per guide, so a question whose
 // picture a guide or draft already uses is dropped; ready ones in retry order, and a count of those still waiting for
@@ -617,11 +618,12 @@ function openItems(){
  const used=new Set(), pictured=i=>entries.some(e=>e.topic===i.model), open=curriculum.chapters.flatMap(c=>c.items).filter(i=>!doneItem(i)&&!pictured(i)&&!draftFor(i,used));
  return {ready:retryOrder(open.filter(i=>i.ready&&!triedItem(i))),later:open.filter(i=>!i.ready)};
 }
-// Every other reviewed investigation in one grid, newest first, then the drafts on a shelf of their own.
+// Every other reviewed investigation in one grid, newest first. Drafts live apart, in the owner's learning track.
 function gallery(lead){
  const grid=el('div',{className:'thumbs'},...entries.filter(e=>e!==lead&&!e.archived).sort(newestFirst).map(cardFor));
- const shelf=drafts.length?[el('section',{className:'drafts-shelf'},el('h3',{className:'chapter-title'},'Drafts',el('span',{textContent:`${drafts.length} to review`})),
-  el('p',{className:'drafts-note',textContent:DRAFTS_NOTE}),el('div',{className:'thumbs'},...[...drafts].sort(newestFirst).map(cardFor)))]:[];
+ const shelf=[];
+ $('track-wrap').hidden=!drafts.length;put('track-count',drafts.length?`${drafts.length} guide${drafts.length>1?'s':''}`:'');
+ $('track').replaceChildren(...[...drafts].sort(newestFirst).map(cardFor));
  // Archived investigations are kept and still open by direct link, but sit in a closed section off the main grid.
  const gone=entries.filter(e=>e.archived).sort(newestFirst);
  const archived=gone.length?[el('details',{className:'archived-shelf'},
