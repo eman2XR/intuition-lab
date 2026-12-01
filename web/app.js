@@ -29,6 +29,8 @@ function safeURL(url){try{const u=new URL(url);return ['http:','https:'].include
 function topicOf(data){return TOPICS[data?.scene?.kind]||TOPICS[data?.kind]||TOPICS[data?.topic]||TOPICS['light-bending'];}
 function day(iso,opts={month:'short',day:'numeric'}){const d=new Date(iso);return isNaN(d)?'':d.toLocaleDateString(undefined,opts);}
 
+// The owner's devices: the ones where a GitHub token is saved in Settings. Only they see the learning track.
+const ownerDevice=(()=>{try{return !!localStorage.getItem('council-github-token');}catch{return false;}})();
 const watched=(()=>{try{return new Set(JSON.parse(localStorage.getItem('council-watched')||'[]'));}catch{return new Set();}})();
 function markWatched(id){if(!id||watched.has(id))return;watched.add(id);try{localStorage.setItem('council-watched',JSON.stringify([...watched]));}catch{}renderCards();
  // With the GitHub token saved in Talk, the lab also hears about it, for the learning tree.
@@ -182,7 +184,7 @@ function renderCards(){
   // Related first: investigations from the same chapter of the curriculum, else from the same topic, then the rest.
   const here=entries.find(e=>e.id===current?.id)||current, chapterOf=e=>String(e?.curriculum||'').split('.')[0];
   const near=e=>here?(chapterOf(here)&&chapterOf(e)===chapterOf(here)?2:0)+(topicOf(e)===topicOf(here)?1:0):0;
-  const others=[...entries,...drafts].filter(e=>e.id!==current?.id&&!e.archived).sort((a,b)=>near(b)-near(a)).slice(0,4);
+  const others=[...entries,...(ownerDevice?drafts:[])].filter(e=>e.id!==current?.id&&!e.archived).sort((a,b)=>near(b)-near(a)).slice(0,4);
   $('more-list').replaceChildren(...others.map(cardFor));
   $('more').hidden=!others.length;
  }
@@ -589,7 +591,7 @@ function updateTalk(){
  const link=$('archive'), real=current?.id&&current.provider!=='fixture'&&current.provider!=='draft'&&entries.some(e=>e.id===current.id), archived=entries.some(e=>e.id===current?.id&&e.archived);
  link.hidden=$('archive-sep').hidden=!real;
  // On a guide from the learning track, Feature asks for it to be published to the main page.
- const feature=$('feature'), inTrack=!!requestedDraft&&drafts.some(d=>d.id===current?.id);feature.hidden=$('feature-sep').hidden=!(real&&!archived)&&!inTrack;
+ const feature=$('feature'), inTrack=ownerDevice&&!!requestedDraft&&drafts.some(d=>d.id===current?.id);feature.hidden=$('feature-sep').hidden=!(real&&!archived)&&!inTrack;
  if(real&&!archived)feature.href=issueURL('council:feature',`Feature: ${title}`.slice(0,120),`guide: ${guide}\n\nMove this guide to the top of the home page.`);
  else if(inTrack)feature.href=issueURL('council:feature',`Feature: ${title}`.slice(0,120),`guide: ${guide}\n\nPublish this guide from my learning track to the main page.`);
  if(real){
@@ -622,7 +624,7 @@ function openItems(){
 function gallery(lead){
  const grid=el('div',{className:'thumbs'},...entries.filter(e=>e!==lead&&!e.archived).sort(newestFirst).map(cardFor));
  const shelf=[];
- $('track-wrap').hidden=!drafts.length;put('track-count',drafts.length?`${drafts.length} guide${drafts.length>1?'s':''}`:'');
+ $('track-wrap').hidden=!ownerDevice||!drafts.length;put('track-count',drafts.length?`${drafts.length} guide${drafts.length>1?'s':''}`:'');
  $('track').replaceChildren(...[...drafts].sort(newestFirst).map(cardFor));
  // Archived investigations are kept and still open by direct link, but sit in a closed section off the main grid.
  const gone=entries.filter(e=>e.archived).sort(newestFirst);
