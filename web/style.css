@@ -326,6 +326,9 @@ img.thumb{object-fit:cover;display:block}
 #record{max-height:360px;overflow:auto;font-size:11px;background:var(--paper);border-radius:6px;padding:14px;margin-top:10px;max-width:calc(100vw - 64px)}
 
 
+/* Learning track (?view=track): only the drafts section of the home page. */
+body[data-view=track] .lab-caption,body[data-view=track] .hero,body[data-view=track] .behind,body[data-view=track] #more,body[data-view=track] .readbar,body[data-view=track] #featured,body[data-view=track] #home>.section-head,body[data-view=track] #gallery{display:none}
+body[data-view=track] .top{border-bottom:none}
 /* Learning tree (?view=tree, web/tree.js) */
 body:not([data-view=tree]) #tree{display:none}
 body[data-view=tree] .lab-caption,body[data-view=tree] #home,body[data-view=tree] .hero,body[data-view=tree] .behind,body[data-view=tree] #more,body[data-view=tree] .readbar{display:none}

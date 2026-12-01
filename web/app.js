@@ -13,7 +13,7 @@ const REPO='eman2XR/intuition-lab', OWNER=REPO.split('/')[0];
 const EXAMPLES=['example','capture'];
 const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const params=new URLSearchParams(location.search), requestedGuide=params.get('guide'), requestedDraft=params.get('draft'), requestedAt=parseFloat(params.get('at'));
-const VIEW=requestedGuide||requestedDraft?'article':params.get('view')==='tree'?'tree':'home';
+const VIEW=requestedGuide||requestedDraft?'article':params.get('view')==='tree'?'tree':params.get('view')==='track'?'track':'home';
 let current=null, entries=[], drafts=[], example=null;
 const records=new Map(), loading=new Map(), thumbs=new Set();
 document.body.dataset.view=VIEW;
@@ -173,7 +173,11 @@ function renderCards(){
   VIEW==='home'&&[!!curriculum,[...picks.keys()],attempts.map(a=>[a.question,a.status,a.topic]),document.body.dataset.paused]]);
  if(key===cardsKey)return;cardsKey=key;
  thumbs.forEach(c=>visible.unobserve(c));thumbs.clear();
- if(VIEW==='home'){
+ if(VIEW==='track'){
+  // The owner's learning track, a page of its own: the drafts, newest first.
+  $('track-wrap').hidden=false;put('track-count',drafts.length?`${drafts.length} guide${drafts.length>1?'s':''}`:'Nothing here yet');
+  $('track').replaceChildren(...[...drafts].sort(newestFirst).map(cardFor));
+ }else if(VIEW==='home'){
   // The newest published investigation leads; every other one follows in a single grid.
   const leadCard=lead?card(lead,records.get(lead.id)):example?card({id:'example',title:example.scene.title.replace(/\n/g,' ')},example):null;
   $('featured').replaceChildren(...(leadCard?[el('p',{className:'lab-latest',textContent:featuredLead(lead)?'Featured':'Latest from the lab'}),leadCard]:[]));
@@ -624,8 +628,6 @@ function openItems(){
 function gallery(lead){
  const grid=el('div',{className:'thumbs'},...entries.filter(e=>e!==lead&&!e.archived).sort(newestFirst).map(cardFor));
  const shelf=[];
- $('track-wrap').hidden=!ownerDevice||!drafts.length;put('track-count',drafts.length?`${drafts.length} guide${drafts.length>1?'s':''}`:'');
- $('track').replaceChildren(...[...drafts].sort(newestFirst).map(cardFor));
  // Archived investigations are kept and still open by direct link, but sit in a closed section off the main grid.
  const gone=entries.filter(e=>e.archived).sort(newestFirst);
  const archived=gone.length?[el('details',{className:'archived-shelf'},
@@ -751,6 +753,9 @@ async function notifySetup(){
 
 /* Start, once everything above is declared. Guide pages need no curriculum or GitHub issues; the learning tree draws
    itself (tree.js). */
+// The learning track's link shows only on the owner's devices; elsewhere its page sends you home.
+if(ownerDevice)$('track-open').hidden=false;
+if(VIEW==='track'){if(ownerDevice)$('track-open').setAttribute('aria-current','page');else location.replace('./');}
 if(VIEW==='tree'){$('tree-open')?.setAttribute('aria-current','page');window.CouncilTree?.show();}
 else{
  requestAnimationFrame(thumbLoop);addEventListener('resize',()=>paintThumbs(true));
