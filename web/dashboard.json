@@ -49,8 +49,8 @@
     "requires": "Awake Mac, logged-in user, VPN, and available CLI quota"
   },
   "checked": {
-    "at": "2026-12-02T00:40:46.462318+00:00",
-    "outcome": "Published The particles that never come alone (quarks and confinement), after three review rounds."
+    "at": "2026-12-02T19:27:39.447885+00:00",
+    "outcome": "Added A machine that learns from its mistakes to the learning track (four of five reviews passed)."
   },
   "delivery": "Static status snapshot. Deployment and refresh can take several minutes.",
   "attempts": [
