@@ -937,6 +937,30 @@
     quarkCoupling(r) { const Q = this.quarkK.hbarc / r, L = .21; return 12 * Math.PI / (27 * Math.log(Q * Q / (L * L))); },
     quarkTensionTonnes() { const K = this.quarkK; return K.sigma / K.hbarc * K.GeVfmN / K.g / 1000; },
     quarkMassShare() { const K = this.quarkK; return (2 * K.up + K.down) / K.proton; },
+    learnData() { const pts = []; for (let k = 0; k < 28; k++) { const s1 = Math.sin(k * 12.9898 + 1.3) * 43758.5453, s2 = Math.sin(k * 78.233 + 4.1) * 43758.5453;
+        const x = .06 + .88 * (s1 - Math.floor(s1)), y = .06 + .88 * (s2 - Math.floor(s2)), m = x * .8 + y * 1.25 - 1; pts.push({ x, y, junk: Math.abs(m) < .07 ? k % 2 === 0 : m > 0 }); } return pts; },
+    learnScore(w1, w2, p) { return 5 * (w1 * p.x + w2 * p.y - 1); },
+    learnProb(w1, w2, p) { return 1 / (1 + Math.exp(-this.learnScore(w1, w2, p))); },
+    learnError(w1, w2) { const d = this.learnData(); let e = 0; for (const p of d) { const q = Math.min(1 - 1e-9, Math.max(1e-9, this.learnProb(w1, w2, p))); e -= p.junk ? Math.log(q) : Math.log(1 - q); } return e / d.length; },
+    learnGrad(w1, w2) { const d = this.learnData(); let g1 = 0, g2 = 0; for (const p of d) { const r = this.learnProb(w1, w2, p) - (p.junk ? 1 : 0); g1 += 5 * r * p.x; g2 += 5 * r * p.y; } return [g1 / d.length, g2 / d.length]; },
+    learnPath(w1, w2, rate, steps) { const out = [[w1, w2]]; for (let i = 0; i < steps; i++) { const [g1, g2] = this.learnGrad(w1, w2); w1 -= rate * g1; w2 -= rate * g2; out.push([w1, w2]); } return out; },
+    learnRight(w1, w2) { const d = this.learnData(); return d.filter(p => (this.learnScore(w1, w2, p) > 0) === p.junk).length / d.length; },
+    learnValley(x, rate, steps) { const out = [x]; for (let i = 0; i < steps; i++) { x -= rate * 2 * x; out.push(x); } return out; },
+
+    learnChecks() {
+      const path = this.learnPath(2.2, .2, .5, 40), end = path.at(-1), h = 1e-5, g = this.learnGrad(1, 1.2), v = (r, n) => this.learnValley(1, r, n);
+      let down = true; for (let i = 1; i < path.length; i++) if (this.learnError(...path[i]) > this.learnError(...path[i - 1]) + 1e-12) down = false;
+      let best = [Infinity, 0, 0]; for (let a = 0; a <= 2.6; a += .02) for (let b = 0; b <= 2.6; b += .02) { const e = this.learnError(a, b); if (e < best[0]) best = [e, a, b]; }
+      return Object.entries({
+        'The slope worked out by formula matches the slope found by nudging each knob a little': Math.abs(g[0] - (this.learnError(1 + h, 1.2) - this.learnError(1 - h, 1.2)) / (2 * h)) < 1e-6 && Math.abs(g[1] - (this.learnError(1, 1.2 + h) - this.learnError(1, 1.2 - h)) / (2 * h)) < 1e-6,
+        'Every downhill step at a step size of 0.5 lowers the error': down,
+        'Forty steps take the sorter from about 68% right to about 93% right, two borderline emails still misread': Math.abs(this.learnRight(2.2, .2) - 19 / 28) < 1e-9 && Math.abs(this.learnRight(...end) - 26 / 28) < 1e-9,
+        'The walk ends at the bottom of the valley found by searching the whole map': Math.hypot(end[0] - best[1], end[1] - best[2]) < .06 && this.learnError(...end) - best[0] < 1e-3,
+        'In a bowl, a step a little under twice the ideal size bounces from side to side, a tiny one creeps, a middling one settles': v(.95, 3)[1] < 0 && v(.95, 3)[2] > 0 && Math.abs(v(.95, 24).at(-1)) > .05 && v(.01, 24).at(-1) > .6 && Math.abs(v(.3, 24).at(-1)) < 1e-3,
+        'A step of exactly twice the ideal size, as drawn, bounces from wall to wall for ever': v(1, 24).every((x, i) => Math.abs(x - (i % 2 ? -1 : 1)) < 1e-12),
+        'A step more than twice the ideal size makes each bounce bigger, so learning blows up': Math.abs(v(1.1, 10).at(-1)) > 1,
+      }).map(([name, pass]) => ({ name, pass }));
+    },
     quarkChecks() {
       const near = (a, b, e) => Math.abs(a - b) <= e;
       return Object.entries({
@@ -1139,7 +1163,7 @@
     },
     checkSets() {
       return {'gravity-clocks':this.clockChecks,'spacetime':this.spacetimeChecks,'interference':this.waveChecks,
-        'two-slit-particles':this.waveChecks,'seasons':this.seasonChecks,'standing-waves':this.ropeChecks,'tunneling':this.tunnelChecks,'wave-packet':this.packetChecks,'quantum-well':this.wellChecks,'falling-time':this.fallChecks,'diffraction':this.gapChecks,'twin-trip':this.spacetimeChecks,'spacetime-paths':this.pathChecks,'light-clock':this.lightClockChecks,'river':this.riverChecks,'fall-views':this.viewsChecks,'tides':this.tidesChecks,'lift':this.liftChecks,'moon-tides':this.moonChecks,'attention':this.attentionChecks,'speed-limit':this.limitChecks,'birthdays':this.birthdayChecks,'sky-colour':this.skyChecks,'night-sky':this.nightChecks,'simultaneity':this.simulChecks,'eratosthenes':this.earthChecks,'monty-hall':this.montyChecks,'simpson':this.simpsonChecks,'doppler':this.dopplerChecks,'radio':this.radioChecks,'moon-phases':this.phaseChecks,'expansion':this.expansionChecks,'arrow-of-time':this.arrowChecks,'flame':this.flameChecks,'holography':this.holoChecks,'qft':this.qftChecks,'atoms':this.atomChecks,'nuclear':this.nucChecks,'mind':this.mindChecks,'quarks':this.quarkChecks,'quantum-gravity':this.qgChecks,
+        'two-slit-particles':this.waveChecks,'seasons':this.seasonChecks,'standing-waves':this.ropeChecks,'tunneling':this.tunnelChecks,'wave-packet':this.packetChecks,'quantum-well':this.wellChecks,'falling-time':this.fallChecks,'diffraction':this.gapChecks,'twin-trip':this.spacetimeChecks,'spacetime-paths':this.pathChecks,'light-clock':this.lightClockChecks,'river':this.riverChecks,'fall-views':this.viewsChecks,'tides':this.tidesChecks,'lift':this.liftChecks,'moon-tides':this.moonChecks,'attention':this.attentionChecks,'speed-limit':this.limitChecks,'birthdays':this.birthdayChecks,'sky-colour':this.skyChecks,'night-sky':this.nightChecks,'simultaneity':this.simulChecks,'eratosthenes':this.earthChecks,'monty-hall':this.montyChecks,'simpson':this.simpsonChecks,'doppler':this.dopplerChecks,'radio':this.radioChecks,'moon-phases':this.phaseChecks,'expansion':this.expansionChecks,'arrow-of-time':this.arrowChecks,'flame':this.flameChecks,'holography':this.holoChecks,'qft':this.qftChecks,'atoms':this.atomChecks,'nuclear':this.nucChecks,'mind':this.mindChecks,'quarks':this.quarkChecks,'learn':this.learnChecks,'quantum-gravity':this.qgChecks,
         /* AGENT-ENGINES: checkSets. kind->checks entries for agent-built engines are spliced in above this line. */};
     },
     checksFor(kind) { return this.checkSets()[kind]?.call(this) || this.checks(); },

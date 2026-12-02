@@ -4432,6 +4432,148 @@ function drawQuantumGravity(ctx,w,h,spec,st){
  const P=(x,z)=>{const r=Math.hypot(x,z), d=-1.4/Math.sqrt(r*r+.5), s=1/(z+4);return [cx+x*s*w*.5,hy+(.9-d)*s*h*.5-(.9)*h*.05];};
  for(let i=-6;i<=6;i++){ctx.beginPath();for(let k=0;k<=40;k++){const z=-2+k*.2, p=P(i*.6,z);k?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]);}ctx.stroke();ctx.beginPath();for(let k=0;k<=40;k++){const x=-4+k*.2, p=P(x,-2+(i+6)*.6);k?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]);}ctx.stroke();}
 }
+// Learning from mistakes (kind learn): a dark stage with glowing light. Emails as glowing dots on a plane of two clues,
+// junk amber diamonds and real mail teal circles, split by a bright line set by two knobs (the weights); misread mail
+// ringed red and an error bar; the map of error over both knobs, a valley glowing where the error is low; a ball
+// stepping downhill on it while the line swings into place (Physics.learnPath); a valley cross-section with a ball
+// bouncing, one crawling and one settling (Physics.learnValley); layers of units with a pulse forward and blame flowing
+// back; digit cards it practised on and new ones it is tested on; and a rugged landscape of many valleys.
+const LN={bg0:'#0c1222',bg1:'#18203a',junk:'#ffa64d',mail:'#45d6c8',line:'#f1ecff',grid:'rgba(170,180,230,.13)',ink:'rgba(226,230,255,.8)',bad:'#ff5470',ball:'#ffe08a',low:[34,20,84],high:[200,190,244]};
+function lnGlow(ctx,x,y,r,col,a=1){if(a<=0)return;ctx.save();ctx.globalAlpha=a;ctx.globalCompositeOperation='lighter';const g=ctx.createRadialGradient(x,y,0,x,y,r*3);g.addColorStop(0,col+'aa');g.addColorStop(.4,col+'40');g.addColorStop(1,col+'00');ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,r*3,0,TAU);ctx.fill();ctx.restore();
+ ctx.save();ctx.globalAlpha=a;ctx.fillStyle=col;ctx.beginPath();ctx.arc(x,y,r,0,TAU);ctx.fill();ctx.restore();}
+function lnDot(ctx,x,y,r,junk,a=1){if(a<=0)return;if(!junk){lnGlow(ctx,x,y,r,LN.mail,a);return;}
+ ctx.save();ctx.globalAlpha=a;ctx.globalCompositeOperation='lighter';const g=ctx.createRadialGradient(x,y,0,x,y,r*3);g.addColorStop(0,LN.junk+'aa');g.addColorStop(1,LN.junk+'00');ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,r*3,0,TAU);ctx.fill();ctx.restore();
+ ctx.save();ctx.globalAlpha=a;ctx.fillStyle=LN.junk;ctx.beginPath();ctx.moveTo(x,y-r*1.25);ctx.lineTo(x+r*1.25,y);ctx.lineTo(x,y+r*1.25);ctx.lineTo(x-r*1.25,y);ctx.closePath();ctx.fill();ctx.restore();}
+// The plane of the two clues: a faint frame and grid; returns the map from clue values (0 to 1) to the stage.
+function lnPlane(ctx,X,Y,S,a=1){ctx.save();ctx.globalAlpha=a;ctx.strokeStyle=LN.grid;ctx.lineWidth=1;for(let k=1;k<5;k++){ctx.beginPath();ctx.moveTo(X+S*k/5,Y);ctx.lineTo(X+S*k/5,Y+S);ctx.moveTo(X,Y+S*k/5);ctx.lineTo(X+S,Y+S*k/5);ctx.stroke();}
+ ctx.strokeStyle='rgba(200,205,240,.45)';ctx.lineWidth=1.4;ctx.beginPath();ctx.moveTo(X,Y);ctx.lineTo(X,Y+S);ctx.lineTo(X+S,Y+S);ctx.stroke();ctx.restore();return p=>[X+p.x*S,Y+S-p.y*S];}
+// The sorting line w1·x + w2·y = 1 inside the plane, with the junk side tinted.
+function lnLine(ctx,X,Y,S,w1,w2,a=1){if(a<=0)return;const P=(x,y)=>[X+x*S,Y+S-y*S];let A,B;
+ if(Math.abs(w2)>1e-6){A=[-2,(1+2*w1)/w2];B=[3,(1-3*w1)/w2];}else{A=[1/w1,-2];B=[1/w1,3];}
+ const n=Math.hypot(w1,w2)||1, nx=w1/n*4, ny=w2/n*4;ctx.save();ctx.beginPath();ctx.rect(X,Y,S,S);ctx.clip();ctx.globalAlpha=a*.16;ctx.fillStyle=LN.junk;ctx.beginPath();
+ for(const [x,y] of [A,B,[B[0]+nx,B[1]+ny],[A[0]+nx,A[1]+ny]]){const [px,py]=P(x,y);ctx.lineTo(px,py);}ctx.closePath();ctx.fill();
+ ctx.globalAlpha=a;ctx.strokeStyle=LN.line;ctx.shadowColor='rgba(230,220,255,.9)';ctx.shadowBlur=12;ctx.lineWidth=2.6;ctx.beginPath();ctx.moveTo(...P(...A));ctx.lineTo(...P(...B));ctx.stroke();ctx.restore();}
+// The error over both knobs, computed once into a small buffer: a dark field brightening into a glowing valley.
+let lnMapBuffer=null;
+function lnMap(ctx,X,Y,S,a=1){if(a<=0)return;const n=160, top=2.6;if(!lnMapBuffer){lnMapBuffer=document.createElement('canvas');lnMapBuffer.width=lnMapBuffer.height=n;const g=lnMapBuffer.getContext('2d'), img=g.createImageData(n,n);
+  const lo=Math.log(Physics.learnError(.54,1.61)), hi=Math.log(2.2);
+  for(let j=0;j<n;j++)for(let i=0;i<n;i++){const e=Physics.learnError((i+.5)/n*top,(1-(j+.5)/n)*top), v=clamp((Math.log(e)-lo)/(hi-lo)), f=Math.pow(1-v,2.2), band=Math.abs(((v*9)%1)-.5)<.05?.18:0, o=(j*n+i)*4;
+   for(let c=0;c<3;c++)img.data[o+c]=Math.round(LN.high[c]+(LN.low[c]-LN.high[c])*Math.min(1,f+band));img.data[o+3]=255;}
+  g.putImageData(img,0,0);}
+ ctx.save();ctx.globalAlpha=a;ctx.imageSmoothingEnabled=true;ctx.drawImage(lnMapBuffer,X,Y,S,S);ctx.strokeStyle='rgba(200,205,240,.45)';ctx.lineWidth=1.4;ctx.strokeRect(X,Y,S,S);ctx.restore();return (w1,w2)=>[X+w1/top*S,Y+S-w2/top*S];}
+function lnArrow(ctx,x0,y0,x1,y1,col,lw=2.4,a=1){if(a<=0)return;const an=Math.atan2(y1-y0,x1-x0);ctx.save();ctx.globalAlpha=a;ctx.strokeStyle=col;ctx.fillStyle=col;ctx.lineWidth=lw;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(x0,y0);ctx.lineTo(x1,y1);ctx.stroke();
+ ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x1-Math.cos(an-.45)*10,y1-Math.sin(an-.45)*10);ctx.lineTo(x1-Math.cos(an+.45)*10,y1-Math.sin(an+.45)*10);ctx.closePath();ctx.fill();ctx.restore();}
+function lnKnob(ctx,x,y,r,turn,a=1){if(a<=0)return;ctx.save();ctx.globalAlpha=a;ctx.fillStyle='#232c4a';ctx.strokeStyle='rgba(210,215,250,.6)';ctx.lineWidth=2;ctx.beginPath();ctx.arc(x,y,r,0,TAU);ctx.fill();ctx.stroke();
+ const an=-Math.PI*.75+turn*Math.PI*1.5;ctx.strokeStyle=LN.ball;ctx.lineWidth=3;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+Math.cos(an)*r*.8,y+Math.sin(an)*r*.8);ctx.stroke();ctx.restore();}
+const lnPX=(w,small)=>small?w*.06:(w-Math.min(w*.36,w*.36)-w*.16)/2;
+let lnPathCache=null;const lnPath=()=>lnPathCache||(lnPathCache=Physics.learnPath(2.2,.2,.5,40));
+function drawLearn(ctx,w,h,spec,st){
+ const still=!!st.live&&!st.touched&&st.since!==undefined;
+ if(still||st.live){const c=st.chapters?.at(-1);st={...st,live:false,stage:(st.chapters?.length||9)-1,since:c?c.end-c.start:14};}
+ const small=w<520, labels=st.labels, size=small?11:13;
+ const preview=st.since===undefined, last=(st.chapters?.length||9)-1, stage=preview?0:Math.min(st.stage,last), since=preview?4:Math.max(0,st.since);
+ const ch=st.chapters?.[stage], at=i=>ch?.lines?.[i]?ch.lines[i].start-ch.start:1+4.5*i, t=since;
+ const bg=ctx.createLinearGradient(0,0,0,h);bg.addColorStop(0,LN.bg1);bg.addColorStop(1,LN.bg0);ctx.fillStyle=bg;ctx.fillRect(0,0,w,h);
+ const words=[], half=s=>{ctx.font=`700 ${size}px ${FONT}`;return ctx.measureText(s).width/2+8;},
+  tag=(s,x,y)=>{if(!labels||!s)return;const hw=half(s);pill(ctx,s,clamp(x,hw,w-hw),clamp(y,size+12,h-size-4),{align:'center',size,weight:700,color:'rgba(30,36,60,.92)'});};
+ const data=Physics.learnData(), path=lnPath(), cy=h*.5;
+ const S=small?Math.min(w*.42,h*.5):Math.min(h*.66,w*.36), LX=small?w*.05:w*.12, RX=small?w*.53:w*.88-S, PY=cy-S/2;
+ const dots=(X,Y,S2,a=1,w1=null,w2=null,ring=0)=>{const P=p=>[X+p.x*S2,Y+S2-p.y*S2], r=Math.max(3,S2*.018);for(const p of data){const [x,y]=P(p);lnDot(ctx,x,y,r,p.junk,a);
+  if(ring>0&&w1!==null&&(Physics.learnScore(w1,w2,p)>0)!==p.junk){ctx.save();ctx.globalAlpha=ring*(.65+.35*Math.sin(t*5));ctx.strokeStyle=LN.bad;ctx.lineWidth=2.2;ctx.beginPath();ctx.arc(x,y,r*3.2,0,TAU);ctx.stroke();ctx.restore();}}};
+ const pic=['loop','unit','error','map','descend','rate','layers','test','open'][stage]||'open';
+ // The poster: the error map, a glowing valley, and a ball's trail of steps running down into it.
+ if(preview){const s=Math.min(w,h)*.8, X=(w-s)/2, Y=(h-s)/2, M=lnMap(ctx,X,Y,s);ctx.save();ctx.strokeStyle='rgba(255,176,32,.95)';ctx.lineWidth=2.6;ctx.setLineDash([2,7]);ctx.lineCap='round';ctx.beginPath();path.forEach(([a,b],i)=>{const [x,y]=M(a,b);i?ctx.lineTo(x,y):ctx.moveTo(x,y);});ctx.stroke();ctx.restore();
+  const [bx,by]=M(...path[14]);lnGlow(ctx,bx,by,s*.03,LN.ball);return;}
+ if(pic==='loop'){
+  // The whole story in fast forward: a sorting line swings from a bad guess into place, again and again (first and
+  // second lines), then rests while the loop's three steps are named (third).
+  const X=lnPX(w,small), go=smooth((t-at(0)-.6)/Math.max(3,at(2)-at(0)-1)), k=Math.round(go*40), [w1,w2]=path[clamp(k||0,0,40)];
+  lnPlane(ctx,X,PY,S);
+  lnLine(ctx,X,PY,S,w1,w2);dots(X,PY,S);
+  if(t>at(1)-.2&&t<at(2))words.push(['learned from examples',X+S/2,PY-20]);if(t>=at(2))words.push(['guess, measure, nudge',X+S/2,PY-20]);
+ }
+ else if(pic==='unit'){
+  // Emails appear as dots (first line), placed by two clues, the axes named (second); two knobs turn and the line
+  // swings with them, junk on its tinted side (third).
+  const X=lnPX(w,small), a1=smooth((t-at(0)-.2)/1), a2=smooth((t-at(1)-.2)/.8), a3=smooth((t-at(2)-.2)/.8), turn=a3*Math.sin((t-at(2))*1.1)*.35;
+  const w1=1+turn*1.2, w2=1.25-turn*.5;lnPlane(ctx,X,PY,S,a1);if(a3>0)lnLine(ctx,X,PY,S,w1,w2,a3);dots(X,PY,S,a1);
+  if(a2>0){words.push(['links',X+S/2,PY+S+20]);words.push(['exclamation marks',X+half('exclamation marks')-8,PY-20]);}
+  if(a3>0){const kx=small?w*.8:X+S+w*.1, r=Math.min(30,S*.11);lnKnob(ctx,kx,cy-r*1.8,r,.5+turn,a3);lnKnob(ctx,kx,cy+r*1.8,r,.5-turn*.6,a3);if(a3>.5){words.push(['knob 1',kx,cy-r*3.3]);words.push(['knob 2',kx,cy+r*3.4]);}}
+  if(a1>.5&&a2<.5){words.push(['junk',X+S*.82,PY+S*.14]);words.push(['real mail',X+S*.2,PY+S*.88]);}
+ }
+ else if(pic==='error'){
+  // The first guess, a badly placed line (first line); the mail it sorts wrongly ringed red (second); an error bar (third).
+  const X=lnPX(w,small), [w1,w2]=path[0], r2=smooth((t-at(1)-.2)/.8), r3=smooth((t-at(2)-.2)/1);
+  lnPlane(ctx,X,PY,S);lnLine(ctx,X,PY,S,w1,w2);dots(X,PY,S,1,w1,w2,r2);
+  {const kx=small?w*.8:X+S+w*.1, r=Math.min(30,S*.11), spin=smooth((t-at(0)-.2)/1.2);lnKnob(ctx,kx,cy-r*1.8,r,.5+spin*.42);lnKnob(ctx,kx,cy+r*1.8,r,.5-spin*.4);if(t<at(1)){words.push(['knob 1',kx,cy-r*3.3]);words.push(['knob 2',kx,cy+r*3.4]);}}
+  if(r3>0){const bx=X, bw=S, by=PY+S+28, v=Physics.learnError(w1,w2)/Physics.learnError(.2,.3);ctx.save();ctx.globalAlpha=r3;ctx.fillStyle='rgba(255,255,255,.08)';ctx.fillRect(bx,by-5,bw,10);ctx.fillStyle=LN.bad;ctx.fillRect(bx,by-5,bw*clamp(v)*r3,10);ctx.restore();if(r3>.5)words.push(['error',bx+bw*clamp(v)*.5,by+22]);}
+  if(t>at(0)+.4&&r2<.5)words.push(['a first, random guess',X+S/2,PY-20]);if(r2>.5){const bad=data.filter(p=>(Physics.learnScore(w1,w2,p)>0)!==p.junk).sort((a,b)=>b.y-a.y)[0];words.push(['wrong side',X+bad.x*S,PY+S-bad.y*S-34]);}
+ }
+ else if(pic==='map'){
+  // The plane stays small on the left with its line; on the right a map of both knobs, the current setting marked
+  // (first line); the error fills it in as brightness, a valley glowing (second); its lowest point marked (third).
+  const a2=smooth((t-at(1)-.2)/1.4), a3=smooth((t-at(2)-.2)/.8), [w1,w2]=path[0];
+  lnPlane(ctx,LX,PY,S);lnLine(ctx,LX,PY,S,w1,w2);dots(LX,PY,S);
+  ctx.save();ctx.strokeStyle='rgba(200,205,240,.45)';ctx.lineWidth=1.4;ctx.strokeRect(RX,PY,S,S);ctx.restore();const M=lnMap(ctx,RX,PY,S,a2)||((a,b)=>[RX+a/2.6*S,PY+S-b/2.6*S]);
+  const [mx,my]=M(w1,w2);lnGlow(ctx,mx,my,6,LN.ball);words.push(['knob 1',RX+S/2,PY+S+20]);words.push(['knob 2',RX+S/2,PY-20]);
+  if(t>at(0)+.4&&a2<.5)words.push(['current knobs',mx-S*.1,my-26]);if(a2>.5&&a3<.5){const [vx,vy]=M(.54,1.61);words.push(['dark: low error',vx+S*.1,vy+34]);}
+  if(a3>0){const [vx,vy]=M(.54,1.61);ctx.save();ctx.globalAlpha=a3;ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.beginPath();ctx.arc(vx,vy,12,0,TAU);ctx.stroke();ctx.restore();if(a3>.5){const hw=half('lowest error');words.push(['lowest error',clamp(vx,RX+hw+6,RX+S-hw-6),vy-26]);}}
+ }
+ else if(pic==='descend'){
+  // The ball walks down the map step by step, an arrow showing the downhill slope (all three lines); on the left the
+  // sorting line swings into place with it.
+  const go=clamp((t-at(0)-.4)/(Math.max(6,at(2)+3-at(0)))), k=Math.min(40,Math.floor(go*40)), [w1,w2]=path[k];
+  lnPlane(ctx,LX,PY,S);lnLine(ctx,LX,PY,S,w1,w2);dots(LX,PY,S);const M=lnMap(ctx,RX,PY,S);
+  ctx.save();ctx.strokeStyle='rgba(255,176,32,.95)';ctx.lineWidth=2.4;ctx.setLineDash([2,6]);ctx.lineCap='round';ctx.beginPath();for(let i=0;i<=k;i++){const [x,y]=M(...path[i]);i?ctx.lineTo(x,y):ctx.moveTo(x,y);}ctx.stroke();ctx.restore();
+  const [bx,by]=M(w1,w2), [g1,g2]=Physics.learnGrad(w1,w2), gl=Math.hypot(g1,g2);if(gl>.02&&t>at(1)-.2)lnArrow(ctx,bx,by,bx-g1/gl*S*.14,by+g2/gl*S*.14,'#ffffff',2.4);lnGlow(ctx,bx,by,7,LN.ball);
+  if(t<at(1))words.push(['a step downhill',RX+S/2,PY-20]);else if(t<at(2))words.push(['step against the gradient',RX+S/2,PY-20]);else words.push(['the line swings into place',LX+S/2,PY-20]);
+ }
+ else if(pic==='rate'){
+  // A valley seen side on: a ball taking big steps leaps across and back (first line); one taking tiny steps creeps
+  // (second); one with a middling step settles at the bottom (third) (Physics.learnValley).
+  const vx=w/2, vw=w*(small?.42:.34), vy=h*.78, vh=h*.56, V=x=>[vx+x*vw,vy-x*x*vh];
+  ctx.save();ctx.strokeStyle='rgba(214,196,255,.85)';ctx.lineWidth=2.6;ctx.shadowColor='rgba(214,196,255,.6)';ctx.shadowBlur=10;ctx.beginPath();for(let i=0;i<=80;i++){const [x,y]=V(-1+i/40);i?ctx.lineTo(x,y):ctx.moveTo(x,y);}ctx.stroke();ctx.restore();
+  const phase=t<at(1)?0:t<at(2)?1:2;
+  const ball=(rate,x0,t0,col,lab,on)=>{const tt=t-t0;if(tt<0)return;const seq=Physics.learnValley(x0,rate,24), f=Math.min(23.999,tt/0.55), i=Math.floor(f), u=smooth(f-i), x=seq[i]+(seq[i+1]-seq[i])*u, a=on?1:.4;
+   if(rate>.6){for(let k=0;k<=Math.min(i,3);k++){const [lx,ly]=V(seq[k]);ctx.save();ctx.globalAlpha=a*.8;ctx.fillStyle=col;ctx.beginPath();ctx.arc(lx,ly-3,3.5,0,TAU);ctx.fill();ctx.restore();}
+    ctx.save();ctx.globalAlpha=a*.35;ctx.strokeStyle=col;ctx.lineWidth=1.6;ctx.setLineDash([3,5]);ctx.beginPath();for(let q=0;q<=40;q++){const f2=q/40, xx=seq[0]+(seq[1]-seq[0])*f2, [qx,qy]=V(xx);ctx.lineTo(qx,qy-8-Math.sin(f2*Math.PI)*vh*.95);}ctx.stroke();ctx.restore();}
+   const [px,py]=V(x), hop=rate>.6?Math.sin(u*Math.PI)*vh*.95:0;lnGlow(ctx,px,py-8-hop,7,col,a);if(lab&&(on||phase===2))words.push([lab,rate>.6?w/2:clamp(px,w*.15,w*.85),rate>.6?h*.12:py-hop-40]);};
+  ball(1,-.92,at(0)+.3,LN.junk,'too big: bounces',phase===0);
+  ball(.01,.7,at(1),LN.mail,'too small: crawls',phase===1);
+  ball(.3,-.92,at(2),LN.ball,'about right: settles',phase===2);
+ }
+ else if(pic==='layers'){
+  // Layers of units joined by many faint links; a pulse runs forward (first line); then blame runs backward, lighting
+  // each link in turn (second and third).
+  const L=[3,5,5,4,2], lx=i=>w*(.18+.64*i/(L.length-1)), ly=(i,j)=>cy+(j-(L[i]-1)/2)*Math.min(h*.13,52), fw=((t-at(0)-.3)/2.4)%1.2, back=clamp((t-at(2)-.2)/2.6);
+  for(let i=0;i<L.length-1;i++)for(let a=0;a<L[i];a++)for(let b=0;b<L[i+1];b++){const band=L.length-2-i, prog=back*(L.length-1), fwd=t<at(2)?clamp(1-Math.abs(fw*(L.length-1)-i-.5)*1.6):0, bk=t>=at(2)?clamp(1-Math.abs((1-back)*(L.length-1)-i-.5)*1.6):0, s=Math.abs(Math.sin(i*7.1+a*3.3+b*1.7));
+   const lit=t>=at(2)?(band<Math.floor(prog)?.95-.18*band:band===Math.floor(prog)?clamp(prog-band)*(.95-.18*band):0):0;ctx.save();ctx.globalAlpha=Math.min(1,.12+.6*fwd+lit*(.5+.5*s));ctx.strokeStyle=lit>0?LN.junk:LN.mail;ctx.lineWidth=1+1.6*fwd+lit*2.4*s;ctx.beginPath();ctx.moveTo(lx(i),ly(i,a));ctx.lineTo(lx(i+1),ly(i+1,b));ctx.stroke();ctx.restore();}
+  for(let i=0;i<L.length;i++)for(let j=0;j<L[i];j++)lnGlow(ctx,lx(i),ly(i,j),7,'#cfc4ff',.95);
+  if(t>at(0)+.4&&t<at(1))words.push(['layers of sorters',w/2,h*.1]);else if(t>=at(1)&&t<at(2))words.push(['GPT-3: 175 billion knobs',w/2,h*.1]);else if(t>=at(2))words.push(['blame flows back',w/2,h*.1]);
+  if(t>=at(2)){const ox=lx(L.length-1), oy=ly(L.length-1,1);ctx.save();ctx.strokeStyle=LN.bad;ctx.lineWidth=2.4;ctx.beginPath();ctx.arc(ox,oy,15,0,TAU);ctx.stroke();ctx.restore();words.push(['the mistake',ox,oy+40]);}
+ }
+ else if(pic==='test'){
+  // Digit cards it practised on (first line); new cards it never saw (second); ticks appear on the new ones (third).
+  const card=(x,y,s,d,rot,a,mark)=>{if(a<=0)return;ctx.save();ctx.globalAlpha=a;ctx.translate(x,y);ctx.fillStyle='#1d2645';ctx.strokeStyle='rgba(210,215,250,.5)';ctx.lineWidth=1.4;ctx.fillRect(-s/2,-s/2,s,s);ctx.strokeRect(-s/2,-s/2,s,s);
+   ctx.rotate(rot);ctx.fillStyle='#f1ecff';ctx.font=`600 ${Math.round(s*.64)}px 'Bradley Hand','Noteworthy','Segoe Print','Comic Sans MS',cursive`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(String(d),0,s*.03);ctx.restore();
+   if(mark==='miss'){ctx.save();ctx.globalAlpha=a;ctx.strokeStyle=LN.bad;ctx.lineWidth=2.6;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(x+s*.2,y+s*.2);ctx.lineTo(x+s*.4,y+s*.4);ctx.moveTo(x+s*.4,y+s*.2);ctx.lineTo(x+s*.2,y+s*.4);ctx.stroke();ctx.restore();}
+   else if(mark){ctx.save();ctx.globalAlpha=a;ctx.strokeStyle=LN.mail;ctx.lineWidth=2.6;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(x+s*.18,y+s*.3);ctx.lineTo(x+s*.27,y+s*.39);ctx.lineTo(x+s*.43,y+s*.2);ctx.stroke();ctx.restore();}};
+  const s=Math.min(w*.07,h*.13), gap=s*1.25, a2=smooth((t-at(1)-.2)/.8), a3=smooth((t-at(2)-.2)/1.2), D1=[3,7,1,9,4,0,2,8], D2=[5,1,6,3,8,2,9,7];
+  const grid=(x0,ds,a,mk,miss=-1)=>ds.forEach((d,k)=>card(x0+(k%4)*gap,cy-gap*.5+Math.floor(k/4)*gap,s,d,Math.sin(k*2.3+d)*.12,a,mk&&mk>k/8?(k===miss?'miss':true):false));
+  const x1=w*.27-gap*1.5, x2=w*.73-gap*1.5;grid(x1,D1,1,t>at(0)+.6?1:0);grid(x2,D2,a2,a3,6);
+  words.push(['examples it practised on',w*.27,cy-gap*1.4]);if(a2>.5)words.push(['new ones, never seen',w*.73,cy-gap*1.4]);if(a3>.5)words.push(['over 99% right',w*.73,cy+gap*1.5]);
+ }
+ else{
+  // A rugged landscape with many valleys; several balls roll down into different ones (first line); a question
+  // glows over it (second); the three steps return (third).
+  const gx0=w*.08, gw=w*.84, gy=cy+h*.24, gh=h*.4, F=x=>.55+.22*Math.sin(x*7.3)+.13*Math.sin(x*17.1+1)+.08*Math.sin(x*31.7+2)-.25*Math.cos(x*2.1), P=x=>[gx0+x*gw,gy-F(x)*gh];
+  ctx.save();ctx.strokeStyle='rgba(214,196,255,.85)';ctx.lineWidth=2.4;ctx.shadowColor='rgba(214,196,255,.6)';ctx.shadowBlur=10;ctx.beginPath();for(let i=0;i<=200;i++){const [x,y]=P(i/200);i?ctx.lineTo(x,y):ctx.moveTo(x,y);}ctx.stroke();ctx.restore();
+  const roll=smooth((t-at(0)-.3)/2.6);[.03,.2,.37,.57,.77,.95].forEach((x0,k)=>{let x=x0;for(let s=0;s<500*roll;s++){const d=(F(x+1e-3)-F(x-1e-3))/2e-3;x-=.0012*d;}const [px,py]=P(x);lnGlow(ctx,px,py-8,6,LN.ball);});
+  const q=smooth((t-at(1)-.2)/1);
+  const ly0=gy-gh*1.15-30;if(t>at(0)+.4&&q<.5)words.push(['many knobs, many valleys',w/2,ly0]);const both=t>=at(2)+.2, side=both&&!small;if(q>.5)words.push(['why it generalises: open',side?w*.3:w/2,ly0]);if(both)words.push(['guess, measure, nudge',side?w*.7:w/2,side?ly0:ly0-34]);
+ }
+ for(const [s,x,y] of words)tag(s,x,y);
+}
 // Quarks and confinement (kind quarks): flat line art on a light stage, quarks as inked discs in bold red, green and
 // blue. Two protons colliding into a shower; electrons scattering off hard bits inside a proton; the proton and
 // neutron and their charges; colour charge mixing to white; light ignoring light while gluons grab each other; field
@@ -6350,6 +6492,12 @@ const ENGINES={
   measure:null,scale:'',
   disclosure:'Nucleons are drawn as shaded balls, protons red with a plus and neutrons grey; a real nucleus has no hard parts, and its protons and neutrons are spread out as waves. The nuclei are drawn with far fewer nucleons than uranium’s 236, and at sizes that can be seen. The tonne of coal is drawn at its real size beside the hand, a heap about two and a half metres across and eighty centimetres high, some twenty-eight palm widths; a magnified circle shows the pellet on the fingertip. A flat picture shows only about six of the up to twelve neighbours a nucleon touches. Barely held does not mean falling apart: uranium still holds each particle by about 7.6 MeV, and uranium-238 lasts billions of years; it means that a small nudge, the roughly 6 MeV a captured neutron brings, is enough to split uranium-235. The red dashed lines show the electric push one proton feels from every other proton; the gold links show the strong force’s grip, which reaches only to touching neighbours (about two to two and a half femtometres), while the push reaches across the whole nucleus. The split is drawn as two equal halves; uranium-235 usually splits unequally, and it releases about 200 MeV, about 168 MeV of it as the halves’ motion, driven apart by their electric push. The balance exaggerates the tilt: the pieces weigh about a thousandth less (0.09%). No particles are destroyed: the Hiroshima bomb, about 15 kilotons, came from less than a kilogram of uranium splitting, and its pieces ended about 0.7 g lighter, a little less than a paperclip. The chain shows two neutrons per split for clarity (the average is about 2.4); a real bomb doubles about eighty times in about a microsecond. A reactor is kept at one more split each by control rods, which can keep up because some neutrons come out a little late. The curve is how tightly each particle is held, from the semi-empirical mass formula without its odd-even term (helium is its measured value), highest near iron; its upper part is stretched so the gentle fall can be seen: iron holds about 8.8 MeV per particle, uranium about 7.6. Uranium is thought to be forged by rapid neutron capture in neutron star collisions and perhaps rare exploding stars; which made most of it is still being worked out.',
   try:'',aria:'A tiny dark uranium pellet on a small hand’s fingertip, magnified in a circle, beside a heap of coal many times wider that grows, then flames on the coal; the view dives into the pellet to a nucleus of red and grey balls. One proton glows, red dashed lines running to every other proton; gold links join only touching neighbours; the nucleus grows larger and jitters. A grey neutron drifts in and joins; the nucleus wobbles, stretches into two lumps, gold links across the neck fade, and the halves fly apart with red arrows, a warm glow and two neutrons. A balance with the uranium nucleus on one pan and the two halves on the other; the halves’ pan rises, a warm glow rises from the pieces, and a paperclip appears on a small pan. A branching chain of splits doubling from left to right; then a single chain with grey control rods taking the spare neutrons. A curve of how tightly each particle is held, rising to iron and falling, with arrows climbing from both ends; two bright dead stars spiral together and burst; last, the pellet glowing warm, a small disc of night sky with two merging stars beside it.'},
+ 'learn':{draw:drawLearn,demo:false,a:['Unused','',''],b:['Unused','',''],
+  fa:a=>'',fb:b=>'',
+  // The modelled effect for the render checks: how far the error falls in a learning walk of up to forty steps.
+  effect:a=>Physics.learnError(2.2,.2)-Physics.learnError(...Physics.learnPath(2.2,.2,.5,Math.round(clamp(a)*40)).at(-1)),
+  disclosure:'The emails are 28 made-up examples placed by two clues; real spam filters weigh hundreds of clues. The sorter is a single unit, a logistic neuron, whose two weights are the knobs; it calls an email junk when the weighted sum of its clues passes a fixed threshold. The error is the average cross-entropy (log loss) over the examples, the usual measure for this kind of sorter, and the map shows it for every pair of weights, darker where it is lower; for one unit it has a single valley, while real networks have far more complicated landscapes. The ball follows plain gradient descent with a fixed step size of 0.5, worked out exactly; two borderline emails stay on the wrong side, as real data often does. The side view is a perfect bowl: a step bigger than the ideal size overshoots and bounces, one of twice the ideal size (drawn) bounces from wall to wall for ever, and a bigger one bounces ever wider. GPT-3 has 175 billion parameters. Backpropagation, popularised in 1986 by Rumelhart, Hinton and Williams, computes every slope with the chain rule. The test figure is for the MNIST handwritten digits, 60,000 for practice and 10,000 for the test, on which the best networks err on well under one in a hundred.',
+  try:'',aria:'A dark stage. Glowing dots, amber diamonds for junk mail and teal circles for real mail, on a square plane, with a bright line swinging into place between them. Two dials turn and the line turns with them. A badly placed line, misread mail ringed red, and a red error bar. Beside the plane, a map of both dials, pale where the error is high and darkest in a valley where it is low. A golden ball steps down the map, leaving a dotted trail, while the line swings into place. A valley seen side on, with a ball leaping back and forth, one creeping and one settling. Layers of glowing units joined by links, a pulse running forward and an amber glow running back. Digit cards practised on and new ones ticked. A rugged landscape of many valleys with balls rolling into them.'},
  'quarks':{draw:drawQuarks,demo:false,a:['Unused','',''],b:['Unused','',''],
   fa:a=>'',fb:b=>'',
   // The modelled effect for the render checks: the energy (GeV) stored in the gluon tube between two quarks a

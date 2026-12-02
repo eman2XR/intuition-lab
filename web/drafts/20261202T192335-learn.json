@@ -1,0 +1,722 @@
+{
+  "id": "20261202T192335-learn",
+  "status": "draft",
+  "question": "A machine that learns from its mistakes",
+  "title": "A machine that learns from its mistakes",
+  "topic": "learn",
+  "created": "2026-12-02T19:23:35.588742+00:00",
+  "research": {
+    "claim": "A neural network learns by gradient descent: its error on labelled examples is a function of its weights, and repeatedly changing every weight a little against the gradient lowers the error. The step size (learning rate) must be neither too large (overshoot and oscillation) nor too small (slow progress). Backpropagation (Rumelhart, Hinton and Williams, 1986) computes the gradient for every weight in one backward pass. Generalisation is measured on a held-out test set; networks reach error rates below 1% on the 10,000 MNIST test digits. GPT-3 has 175 billion parameters.",
+    "explanation": "The guide's sorter is a logistic unit p = 1/(1+exp(-5(w1 x + w2 y - 1))) over 28 fixed examples; the error is the mean log loss; plain gradient descent from (2.2, 0.2) with step 0.5 lowers the error at every step and ends after 40 steps at about (0.55, 1.60), the valley's bottom, sorting 26 of 28 correctly. On a bowl f = x^2 a step size r multiplies the distance from the bottom by (1 - 2r): r = 0.95 bounces, r = 0.01 creeps, r = 0.3 settles, r = 1.1 blows up.",
+    "assumptions": [
+      "The emails are 28 made-up examples placed by two clues.",
+      "The sorter is a single logistic unit with two weights and a fixed threshold.",
+      "The network picture is a small diagram of layers, not a real model."
+    ],
+    "prediction": "Each gradient step at a small enough rate lowers the training error; a trained network scores well on examples it has never seen.",
+    "falsifier": "A network whose error on held-out examples stays near chance after training, while its training error falls, has memorised rather than learned.",
+    "limitations": [
+      "Stochastic and adaptive optimisers are mentioned only in the questions.",
+      "Why gradient descent finds good solutions in huge networks is not explained, as it is still open.",
+      "The guide does not cover how the network's layers build features."
+    ],
+    "misconceptions": [
+      "Programmers write the rules a neural network follows.",
+      "Learning means storing the examples.",
+      "A bigger step always learns faster."
+    ],
+    "questions": [],
+    "sources": [
+      {
+        "title": "Gradient descent (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Gradient_descent",
+        "supports": "Stepping against the gradient to reduce a function; attributed to Cauchy in 1847."
+      },
+      {
+        "title": "Learning rate (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Learning_rate",
+        "supports": "Too high a learning rate jumps over minima and oscillates; too low takes too long or gets stuck."
+      },
+      {
+        "title": "Backpropagation (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Backpropagation",
+        "supports": "Computes the gradient of the loss for every weight by the chain rule, working backwards; Rumelhart, Hinton and Williams, Nature 1986."
+      },
+      {
+        "title": "Artificial neuron (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Artificial_neuron",
+        "supports": "A unit forms a weighted sum of its inputs and passes it through an activation function."
+      },
+      {
+        "title": "Perceptron (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Perceptron",
+        "supports": "Frank Rosenblatt's perceptron, 1957, a linear classifier that learns its weights."
+      },
+      {
+        "title": "Loss function (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Loss_function",
+        "supports": "A loss maps a prediction and the right answer to a number measuring how wrong it is."
+      },
+      {
+        "title": "Stochastic gradient descent (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Stochastic_gradient_descent",
+        "supports": "Replaces the full gradient by an estimate from a randomly selected subset of the data."
+      },
+      {
+        "title": "Overfitting (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Overfitting",
+        "supports": "A model that memorises training data instead of learning to generalise from a trend."
+      },
+      {
+        "title": "Training, validation, and test data sets (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Training,_validation,_and_test_data_sets",
+        "supports": "A test set held out from training measures how well a model generalises."
+      },
+      {
+        "title": "MNIST database (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/MNIST_database",
+        "supports": "60,000 training and 10,000 test images of handwritten digits; classifiers with about 0.17% error."
+      },
+      {
+        "title": "GPT-3 (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/GPT-3",
+        "supports": "GPT-3 has 175 billion parameters."
+      },
+      {
+        "title": "Neural network (machine learning) (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Neural_network_(machine_learning)",
+        "supports": "Networks of units in layers whose weights are adjusted by training."
+      },
+      {
+        "title": "Large language model (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Large_language_model",
+        "supports": "Language models are trained to predict the next word of text."
+      }
+    ],
+    "sources_retrieved": true
+  },
+  "scene": {
+    "title": "A machine that learns from its mistakes",
+    "subtitle": "No one writes the rules a neural network follows. It guesses, measures how wrong it was, and turns each of its knobs a little in the direction that makes it less wrong, again and again.",
+    "why": "The error of a network is a landscape over all its weights; the gradient points uphill, so stepping against it, again and again, carries the weights toward fewer mistakes.",
+    "opening": "A machine that learns from its mistakes",
+    "takeaway": "A network learns by guessing, measuring its error and turning every knob a little downhill. Repeated over vast numbers of examples, it learns to sort, read and talk.",
+    "mass": 1,
+    "distance": 1,
+    "controls": "none",
+    "accent": "violet",
+    "kind": "learn",
+    "show_reference": false,
+    "show_labels": true,
+    "line_width": 2,
+    "duration": 140,
+    "theme": "lilac",
+    "questions": [
+      {
+        "q": "What is a knob, really?",
+        "a": "A weight: a number the sorter multiplies a clue by before adding the clues up. If the total passes a threshold, the email is called junk. Changing a weight tilts the line that separates junk from real mail. A large network has the same kind of numbers, billions of them, joining its units."
+      },
+      {
+        "q": "What does the error number measure?",
+        "a": "For each example the sorter gives a confidence that it is junk. The error, here the usual log loss, is small when it is confident and right and large when it is confident and wrong; the guide averages it over all the examples."
+      },
+      {
+        "q": "How does it find the slope for billions of knobs?",
+        "a": "With backpropagation, popularised in 1986 by Rumelhart, Hinton and Williams. Using the chain rule of calculus, it starts from the mistake at the output and works backwards through the layers, so one backward pass gives the slope for every weight."
+      },
+      {
+        "q": "Can it get stuck in a small valley?",
+        "a": "Not this sorter: for a single unit the error map has just one valley. Big networks have many, and the step size matters there too; they are usually trained on a few randomly chosen examples at a time (stochastic gradient descent), whose slightly noisy steps help. Exactly why training huge networks works so well is still being studied."
+      },
+      {
+        "q": "Where do the right answers come from?",
+        "a": "From labelled examples: emails people have marked as junk, or photos tagged as cats. For language models the answer comes free: the next word of real text, which the model learns to predict."
+      },
+      {
+        "q": "Who came up with this?",
+        "a": "Augustin-Louis Cauchy described walking downhill along the gradient in 1847. Frank Rosenblatt proposed the perceptron, an early learning sorter, in 1957. In the 1980s backpropagation made it practical to train networks with hidden layers; networks with many layers took until the 2010s."
+      },
+      {
+        "q": "How do we know it isn't memorising?",
+        "a": "By keeping some examples aside and never training on them. The MNIST collection has 60,000 handwritten digits for training and 10,000 for testing; the best networks misread fewer than one in a hundred of the test digits. A network that only memorised would do badly on them."
+      }
+    ],
+    "beats": [
+      {
+        "title": "Nobody wrote the rules",
+        "body": "Your phone finds the cats in your photos, yet no one told it what a whisker is. It learned its rules from examples instead, one mistake at a time. In short: it guesses, measures how wrong it was, and nudges itself to do better."
+      },
+      {
+        "title": "Two clues and two knobs",
+        "body": "To see how, take a small job: sorting emails into junk and real mail. Picture each email as a dot, placed by two clues: links and exclamation marks. Each clue is multiplied by a knob, or weight; the knobs set a dividing line."
+      },
+      {
+        "title": "Measuring a mistake",
+        "body": "At first the knobs are set at random, so the line falls in the wrong place. We already know which emails are junk, so we can see every one it gets wrong. Score each email by how confidently wrong it is; the average is the error."
+      },
+      {
+        "title": "A map of error",
+        "body": "Each knob is one direction on a map, so every setting is one spot on it. Shade each spot by its error: low spots form a valley; the best is its bottom. With two knobs we can draw it; real networks have billions, too many to draw."
+      },
+      {
+        "title": "Walking downhill",
+        "body": "So the sorter feels the slope underfoot, like a hiker in fog, and steps down. That slope, the gradient, points uphill, so it turns each knob the other way. Step, feel the slope again, step again, and the line swings into place."
+      },
+      {
+        "title": "How big a step",
+        "body": "The size of each step matters: too big, and it leaps across the valley and back. Too small, and it creeps so slowly that it barely moves. That step size, the learning rate, is still often picked by trial and error."
+      },
+      {
+        "title": "Billions of knobs",
+        "body": "A real network stacks many such sorters in layers, each with its own knobs. The language model GPT-3, for one, has 175 billion knobs. Training works back from the mistake, telling each knob its share of the blame."
+      },
+      {
+        "title": "Learning, or memorising?",
+        "body": "The obvious worry: maybe it just memorises the examples it was shown. So we test it on examples it never saw, like an exam with fresh questions. On a standard test of 10,000 new handwritten digits, top networks miss under 1%."
+      },
+      {
+        "title": "What we still don't know",
+        "body": "The same loop of guessing, measuring and stepping downhill trains chatbots too. Big maps have many valleys; why the one it finds suits new examples is open. In short: a network learns by nudging its knobs downhill, toward fewer errors."
+      }
+    ]
+  },
+  "checks": [
+    {
+      "name": "The slope worked out by formula matches the slope found by nudging each knob a little",
+      "pass": true
+    },
+    {
+      "name": "Every downhill step at a step size of 0.5 lowers the error",
+      "pass": true
+    },
+    {
+      "name": "Forty steps take the sorter from about 68% right to about 93% right, two borderline emails still misread",
+      "pass": true
+    },
+    {
+      "name": "The walk ends at the bottom of the valley found by searching the whole map",
+      "pass": true
+    },
+    {
+      "name": "In a bowl, a step a little under twice the ideal size bounces from side to side, a tiny one creeps, a middling one settles",
+      "pass": true
+    },
+    {
+      "name": "A step more than twice the ideal size makes each bounce bigger, so learning blows up",
+      "pass": true
+    },
+    {
+      "name": "Subtitles read at most 14.0 characters per second (limit 15)",
+      "pass": true
+    },
+    {
+      "name": "Each chapter has at most 3 subtitle sentences (most: 3)",
+      "pass": true
+    },
+    {
+      "name": "Each subtitle stays up at least 4.0 s (minimum 2.5)",
+      "pass": true
+    },
+    {
+      "name": "Every subtitle is at most 80 characters (longest: 80)",
+      "pass": true
+    },
+    {
+      "name": "Zero-mass control removes the modeled effect",
+      "pass": true
+    },
+    {
+      "name": "Mass control updates the rendered model",
+      "pass": true
+    },
+    {
+      "name": "No-mass step shows zero and restores the chosen mass afterward",
+      "pass": true
+    },
+    {
+      "name": "Seeking reproduces identical canvas pixels",
+      "pass": true
+    },
+    {
+      "name": "At most 12 words of labels on the stage at once (most: 11)",
+      "pass": true
+    },
+    {
+      "name": "Every stage label is at most 5 words (longest: 5)",
+      "pass": true
+    },
+    {
+      "name": "Mobile page fits viewport",
+      "pass": true
+    },
+    {
+      "name": "The end card hint is plain text",
+      "pass": true
+    },
+    {
+      "name": "Labels stay inside the picture and clear of each other at every stage size (10 sizes, 7930 moments)",
+      "pass": true
+    },
+    {
+      "name": "Renderer has no JavaScript errors",
+      "pass": true
+    }
+  ],
+  "provider": "reviewed-agents",
+  "provenance": {
+    "sources_retrieved": true,
+    "retrieved_by": "coordinator",
+    "intro_note": "Made in a coding session for the daily round of 2 December 2026, as a guide beyond the learning tree in the artificial intelligence theme, and kept in the owner's learning track. The sources are Wikipedia pages retrieved in the session. The engine, model checks and guide were written by hand and passed the render and layout checks. Over three review rounds, the accuracy review (9), blind-viewer review (8) and narration review (8) passed in round 3 and the beginner review (8) in round 2; the visual review gave 8 in round 3 but did not pass, because the summary line under the title said the gradient points downhill. That line was corrected afterwards and not reviewed again."
+  },
+  "revisions": [
+    {
+      "number": 1,
+      "accepted": false,
+      "frames": [],
+      "checks": [],
+      "physics_review": {
+        "pass": false,
+        "score": 8,
+        "summary": "The narration is accurate and well judged on the core ideas: weights, log loss, a single convex valley for one logistic unit, stepping against the gradient, overshooting, backpropagation (1986), GPT-3's 175 billion parameters, MNIST's 60,000/10,000 split with error under 1% (about 0.17% at best), Cauchy 1847 and Rosenblatt 1957. The physics.js model checks out: all six checks pass, the analytic gradient matches finite differences, the walk goes from 19/28 to 26/28 correct and ends at about (0.546, 1.598), and the bowl multiplier (1-2r) behaves as stated. One sentence in the disclosure gets the overshoot threshold wrong and must be fixed; the other items are small overstatements or missing precision.",
+        "changes": [
+          "Disclosure, bowl sentence: replace 'The side view is a perfect bowl, where any step over twice the ideal size overshoots and bounces.' with 'The side view is a perfect bowl: a step bigger than the ideal size overshoots and bounces, and one over twice the ideal size bounces ever wider.' (In f = x^2 the ideal rate is 0.5. Any rate above 0.5 already overshoots; above 1.0 it diverges. The current wording conflicts with the 0.95 bounce shown in the picture and in the checks.)",
+          "Question 'Who came up with this?': replace 'Backpropagation made it practical for networks with many layers in the 1980s.' with 'In the 1980s backpropagation made it practical to train networks with hidden layers; networks with many layers took until the 2010s.' Deep networks only became practical around 2006 to 2012, with GPUs, better starting weights and big data.",
+          "Same answer: 'Frank Rosenblatt built the perceptron, an early learning sorter, in 1957.' should read 'Frank Rosenblatt proposed the perceptron, an early learning sorter, in 1957.' In 1957 he described it and simulated it on an IBM 704. The Mark I machine was built after that.",
+          "Question 'Can it get stuck in a small valley?': begin with what is true for this guide's sorter, then the general case: 'Not this sorter: for a single unit the error map has just one valley. Big networks have many, but poor ones seem rarer than once feared, and the slightly noisy steps of training on a few random examples at a time help.' Keep the final sentence, that why it works so well is still being studied.",
+          "Chapter 2, last sentence: weights both tilt and shift the line, because the threshold is fixed. Suggested replacement: 'The sorter draws a line between them, and two knobs, called weights, swing it.' Alternatively, define the term in narration, as the owner prefers: 'Each clue is multiplied by a knob, called a weight; the knobs set the line.'",
+          "Chapter 3: the model averages the error. Suggested replacement: 'Average how wrong it is on each, and you get one number: the error.'",
+          "Chapter 5, optional precision: the gradient points uphill and the step goes the other way. Suggested replacement: 'At each spot, the slope, called the gradient, points uphill, so turn each knob the other way.' (77 characters)",
+          "Chapter 7: name the term the guide relies on. Replace 'To find all their slopes at once, it passes the blame back, layer by layer.' with 'Their slopes come from passing the blame back, layer by layer: backpropagation.' (79 characters)",
+          "Takeaway: 'that is enough to sort, read and talk' overstates the case, since architecture, huge data and later tuning matter too. Suggested replacement: 'Repeated over vast numbers of examples, the same loop trains networks that sort, read and talk.'",
+          "Chapter 9, optional: make the open question precise, since finding valleys and generalising are separate puzzles: 'Why it finds valleys that also work on new examples is still an open question.' (79 characters)",
+          "Research notes: the explanation's claim that the walk 'ends at about (0.54, 1.61)' should be '(0.55, 1.60)' to match the model (0.546, 1.598)."
+        ],
+        "blocking_issues": [
+          "Disclosure states that 'any step over twice the ideal size overshoots and bounces'. That is wrong: overshoot and bouncing start just above the ideal size, and above twice the ideal size the bounces grow without limit. It also contradicts the picture and the model's own check, where the 0.95 step, which is under twice the ideal, bounces. Use the replacement wording in changes."
+        ]
+      },
+      "visual_review": {
+        "pass": false,
+        "score": 7,
+        "summary": "The dark stage with soft glows is consistent and calm. Emails, the sorting line, the wrong-side rings, the error bar, the side-on valley and the layered network all read as themselves, and most labels are short and legible. A few pictures do not show what their subtitle says: the backward pass lights every connection at once instead of layer by layer, the too-big ball floats off the valley curve, and the error map's light colour for low error works against the idea of a valley. Other faults: the scatter plot jumps between centred and left-shifted from one chapter to the next, the knobs vanish just as chapter 3 says they are set at random, and the phone view was captured only for the last chapter.",
+        "changes": [
+          "Chapter 1: the picture shows the finished email sorter and then swings its line to a wrong slant (0:03 to 0:06) while the subtitle talks about cats in photos. Hold the line still in its sorted position, or fade the dots in from nothing. Replace the label 'no rules written in', which names nothing on screen, with no label or with 'learned from examples' placed above the line's right end.",
+          "Chapters 1 to 3: keep the scatter plot at one position. It is centred (left edge x=428) in chapters 1 and 3 but shifted to x=248 in chapter 2. Either keep it at x=248 from chapter 2 through chapter 3 with the knobs on the right, or centre it everywhere and put the knobs under it.",
+          "Chapter 3: keep the two knobs visible (at xâ878) and turn their pointers to new random angles in time with 'At first the knobs are set at random', so the viewer sees the knobs cause the bad line. Move the 'wrong side' label from the top centre to beside the ringed cluster, for example just right of the ring at (782,407) or above the ring at (505,181).",
+          "Chapter 2: the y-axis label 'exclamation marks' sits centred above the plot and reads as a title. Rotate it 90 degrees and run it along the left axis (xâ228, yâ290), or left-align it at the top of the y-axis (xâ248).",
+          "Chapters 4 and 5, error map: the ramp makes low error bright, so the valley reads as a glowing hill. Invert it (dark violet at the minimum, lighter toward high error), or at least move 'bright: low error' from the bottom right (945,412) into the bright region near (790,300). Put 'knob 2' along the left edge of the map, rotated, rather than above it, to match the 'knob 1' axis label below.",
+          "Chapter 4: the yellow ball at the map's bottom right (1032,451) appears before it is explained. Either fade it in only with the 'best setting' line, or label it 'today's knobs' (2 words) and draw a faint dashed link to the current tilted line on the left plot.",
+          "Chapter 5: the white arrow at the ball points down toward the minimum but is labelled 'the slope: the gradient'. Strictly the gradient points uphill and the step goes the other way. Label the arrow 'downhill step', or draw a faint arrow uphill labelled 'gradient' with the step arrow opposite it. Put the label next to the arrow tip (about 770,210) rather than centred above the panel.",
+          "Chapter 6: in frame 11 the orange too-big ball hangs about 45 px above the curve at the bottom (660,405 against curve yâ450). Draw its leaps as short arcs that land on the curve on alternate sides, with a fading dotted trail, so it clearly bounces across. Place 'too big: bounces' next to the orange ball, not centred at the top. Keep all three balls visible at the end of the chapter (the orange one vanishes in frame 12), dimming the two that are not being discussed.",
+          "Chapter 7: at 92% every edge glows orange at once, so the picture does not show 'passes the blame back, layer by layer'. Light one band of edges at a time, moving right to left (output to layer 4, then 4 to 3, then 3 to 2, then 2 to inputs), each band about 0.8 s, with the earlier bands fading to a dim orange. Mark the mistake with a red ring on one output node and put 'the mistake' to the right of that node (about x=1060) rather than below it.",
+          "Chapter 8: the digits are set in a typeset serif face, not handwriting. Use a hand-drawn stroke style (rounded strokes, slight wobble, a little variation in slant). Move the ticks inside the cards' bottom-right corners so they stop crossing the card borders. Give one of the eight new cards a red cross, to show 'over 99 in 100' rather than a perfect score, and put a matching short label 'new examples' above the right grid, mirroring 'examples it practised on'.",
+          "Chapter 9: the '?' glyph floats on its own above the label. Drop it, or set it inside the label, or place it over one of the two deepest valleys. Let one ball roll down into a valley while the line 'nudge downhill' is spoken, so something moves. Use one ball colour, or explain the yellow and teal balls. The curve and balls fill only the top half of the phone stage (yâ190 to 320 of about 480), so centre the curve vertically there.",
+          "Phone: capture and check chapters 4 and 5 (two panels side by side) and chapter 8 (two four-card grids) at phone width. These are the layouts most likely to overflow or shrink the labels. Stack the panels vertically if the map would be narrower than about 160 px.",
+          "Timing: the scene's duration says 140 s but the player shows 2:59. Check that each chapter's animation keyframes are tied to the real chapter lengths, so motions land on their subtitle lines."
+        ],
+        "blocking_issues": [
+          "Chapter 7: the backward pass lights every connection at once, so the picture does not show the subtitle 'passes the blame back, layer by layer'. Replace it with a right-to-left sweep, one layer at a time.",
+          "Chapter 6: the too-big ball floats off the valley curve instead of visibly leaping across it and landing on the far side.",
+          "Chapters 2 and 3: the plot jumps position between chapters, and the knobs disappear exactly when the subtitle says they are set at random.",
+          "Phone views of the two-panel chapters (4 and 5) and the digit grids (chapter 8) were not captured, so the phone layout is unverified."
+        ]
+      },
+      "learner_review": {
+        "pass": false,
+        "score": 7,
+        "summary": "As a newcomer I could follow most of the steps: the junk-mail sorter, the error, the downhill walk on a bright valley, the bouncing and creeping step sizes and the held-out test all come across, and the pictures are calm and readable. In my own words: a weight is a number saying how much one clue counts. The error is one number for how wrong the sorter is over all the emails. The map shows the error for every pair of weights, and its valley is where the error is lowest. The gradient says which way each weight makes the error worse, so you step the other way. Too big a step overshoots and too small a step crawls. A big network gets all its slopes by passing blame backwards layer by layer. And we know it learned, not memorised, because it scores well on examples it never saw. What is missing is the key why: chapter 4 has us map every setting and see where the bottom is, so a beginner asks why we don't just pick the bottom, and nothing says that with billions of weights no map can be drawn and you can only feel the slope where you stand. Two words are also used without a real definition: a weight is never explained as how much a clue counts, and 'passes the blame back' is never explained.",
+        "changes": [
+          "Chapter 2: define a weight by what it does, not just as a knob. Replace the third line with: 'The sorter adds the clues up, each times a knob, called a weight.' (65) and put this at the start of chapter 3: 'If the total is high, it calls the email junk; the knobs tilt the line.' (71). Keep each chapter at three sentences, for example by folding 'To see how, take a small job' into the clue line. A tighter alternative is a single line: 'Each knob is a weight: how much one clue counts toward calling it junk.' (71)",
+          "Chapter 4: replace 'The best setting of the knobs sits at the bottom of that valley.' with 'With two knobs we can draw this map, but with billions we never could.' (70), so chapter 5 answers why we walk rather than look.",
+          "Chapter 5: replace 'Learning is walking down into that valley, one small step at a time.' with 'So it feels the slope where it stands, like a hiker in fog, and steps down.' (75). This gives the familiar comparison and the reason for local steps.",
+          "Chapter 5: the gradient strictly points uphill, but the arrow labelled 'the slope: the gradient' points downhill. Either relabel the arrow 'steepest way down' or change the line to 'The slope, called the gradient, says which way each knob makes the error worse.' (79), followed by 'Turn each knob the other way, a little, and the error falls.' (60).",
+          "Chapter 7: 'passes the blame back' is a metaphor with no mechanism and backpropagation is never named. Replace the third line with 'Working back from the mistake, it tells each knob how much it was to blame.' (75), or with 'This trick, backpropagation, gives every knob its slope in one backward pass.' (77).",
+          "Chapter 9: 'trains the chatbots you talk to' raises the obvious question of where a chatbot's right answers come from. Consider replacing the first line, or adding to it, with 'For a chatbot, the right answer is simply the next word of real text.' (69), keeping the open question and the closing sentence.",
+          "Chapter 8: switching from emails to handwritten digits comes without warning. A few words such as 'On a standard test of 10,000 new handwritten digits...' would show it is a recognised benchmark and a measured result.",
+          "Chapter 3: say how one email can be 'how wrong'. Optionally: 'Being sure and wrong costs a lot; unsure and wrong costs a little.' (68), if a sentence can be freed up.",
+          "Pictures: in mid-2 the right half of the stage is empty before the knobs appear. Showing the dials as soon as the plot shifts left would remove the blank gap."
+        ],
+        "blocking_issues": [
+          "Chapter 4 to 5 has a gap in the logic. The map of every setting already shows the bottom of the valley, so walking downhill looks pointless. The narration must say that a real network has too many knobs to map, so it can only feel the local slope and step.",
+          "The narration never defines a weight: 'two knobs, called weights, tilt it' does not say that a weight is how much a clue counts in the sorter's sum. This is a basic term the whole guide rests on."
+        ]
+      },
+      "blind_review": {
+        "pass": true,
+        "score": 8,
+        "summary": "Without subtitles the pictures carry most of the guide. A sorting line between two kinds of dots, misplaced points ringed with an error bar, an error map over two knobs with a gold dot walking down to the lowest point, a network with blame flowing back, and digits tested on new examples all read close to the intended meaning (chapters 3, 4, 5, 8 and 9 yes; 1, 2, 6 and 7 partly). The weak spots are chapter 2, where nothing says the dots are emails or which side is junk, chapter 6, where the second ball's meaning is unclear in the still, and chapter 7, where the lit links show no direction, so 'flows back' and the scale of 'billions of knobs' do not come through.",
+        "changes": [
+          "Chapter 2: show the dots as emails, for example a small envelope glyph on a few points or a 'junk' tag on the tinted side, so the two axes read as clues about email rather than abstract measurements.",
+          "Chapter 2: make the knob-to-line link visible in the still, for example by matching the needle colours to the line or drawing a faint tick on the line where each knob acts, so it is clear the two dials set the tilt and position.",
+          "Chapter 6: label or style the second ball on the right (for example 'too small: crawls' with a short faint trail of tiny steps) so a viewer of the late still can tell it is a slow learner rather than a stray point.",
+          "Chapter 7: give the blame a visible direction, for example a brightness gradient from bright near the output to dimmer toward the input, or small arrowheads or pulses pointing left on the links, so 'flows back' is seen rather than read.",
+          "Chapter 7: hint at scale in the late frame (for example a faint suggestion of many more layers or units fading off the edges), because the 'billions of knobs' idea is missing at this point.",
+          "Chapter 1: add a faint ghost of an earlier, wrong line position so the still shows the line has swung into place; on its own the still looks like a finished split, and the 'learned, not written' idea is carried only by the label.",
+          "Chapter 5: the downhill-slope arrow mentioned in the intent is not visible in the late still; keep it on screen or drop it from the intent."
+        ],
+        "blocking_issues": []
+      },
+      "narration_review": {
+        "pass": true,
+        "score": 8,
+        "summary": "Read aloud on its own, the script hangs together. It opens on a real puzzle (cats found with no rules written), states the main idea in the first chapter and again at the end, and builds clearly from one sorter to the error, the map, walking downhill, step size, many layers, testing and what is still open. Every line is 80 characters or less and every chapter has three sentences. A few lines need the picture or jar by ear: the pronoun in chapter 2, the map in chapter 4 (nothing says what its directions are), 'it passes the blame back' in chapter 7, and handwritten digits arriving out of nowhere in chapter 8 while the script has been about emails.",
+        "changes": [
+          "Ch2 line 2: 'Plot each email by two clues: how many links, and how many exclamation marks.' -> 'Picture each email as a dot, placed by two clues: links and exclamation marks.' (by ear, 'plot' assumes a chart the listener cannot see)",
+          "Ch2 line 3: 'The sorter draws a line between them, and two knobs, called weights, tilt it.' -> 'A line splits junk from real mail, and two knobs, called weights, tilt it.' ('between them' is unclear: the clues or the emails?)",
+          "Ch4 line 1: 'Now try every setting of the two knobs, and mark each one on a map.' -> 'Each knob is one direction on a map, so every setting is one spot on it.' (says what the map is, so the valley makes sense with eyes closed)",
+          "Ch7 line 3: 'To find all their slopes at once, it passes the blame back, layer by layer.' -> 'Training finds every slope at once by passing the error back, layer by layer.' ('it' could mean GPT-3, and 'blame' is a metaphor that was never set up; 'error' was defined in chapter 3)",
+          "Ch8 line 3: 'On 10,000 new handwritten digits, the best networks get over 99 in 100 right.' -> 'In a classic test of 10,000 new handwritten digits, the best get over 99 in 100.' (the digits come out of nowhere after emails; 'a classic test' tells the listener this is a measured example)",
+          "Ch9 line 1: 'The same loop, guess, measure, nudge downhill, trains the chatbots you talk to.' -> 'The same loop of guessing, measuring and stepping downhill trains chatbots too.' (a list set off only by commas is hard to follow aloud)",
+          "Ch9 line 2: 'Why it finds good valleys among billions of knobs is still an open question.' -> 'Why the walk finds good valleys among so many knobs is still an open question.' ('it' is unclear, and 'valleys among knobs' mixes the map with the knobs)"
+        ],
+        "blocking_issues": []
+      }
+    },
+    {
+      "number": 2,
+      "accepted": false,
+      "frames": [],
+      "checks": [],
+      "physics_review": {
+        "pass": false,
+        "score": 8,
+        "summary": "The narration, takeaway, questions, disclosure and research notes are now accurate. The weight, averaged log loss, convex single-valley map, gradient pointing uphill, learning-rate behaviour, backpropagation ('popularised in 1986'), GPT-3's 175 billion parameters, the MNIST figures and the Cauchy and Rosenblatt history all match the sources, and the open question is kept apart from what is established. The physics.js model checks out when I re-run it: 19/28 right before training, 26/28 after, the walk ends at (0.546, 1.598), error falls from 0.887 to 0.314, and the bowl step factor (1 - 2r) correctly gives settling, creeping, bouncing and blow-up. One leftover contradicts the round-2 picture: the aria description still says the map is dark where the error is high.",
+        "changes": [
+          "scene.js 'learn' aria: replace 'a map of both dials, dark where the error is high and glowing in a valley where it is low' with 'a map of both dials, pale where the error is high and darkest in a valley where it is low', to match the picture and the disclosure ('darker where it is lower').",
+          "Optional, chapter 7: 'has 175 billion of them' can be heard as 175 billion sorters when the voice reads it without the label. Suggested: 'The language model GPT-3, for one, has 175 billion knobs.' (52 characters).",
+          "Optional, chapter 9 label: 'why it works: still open' overstates what is open, because how the walk works is established and only why it generalises is open. Suggested label: 'why it generalises: open' (3 words).",
+          "Optional, history question: say 'networks with many layers took until the late 2000s and 2010s', since deep pretraining (2006) came before the 2012 breakthroughs; or keep it as is, since it is roughly right."
+        ],
+        "blocking_issues": [
+          "The aria description in the scene.js 'learn' entry says the error map is 'dark where the error is high and glowing in a valley where it is low'. That is the reverse of the drawn map (dark means low error, labelled 'dark: low error') and of the disclosure. A screen-reader user would be told the wrong reading of the map. Fix the wording as given in changes."
+        ]
+      },
+      "visual_review": {
+        "pass": false,
+        "score": 7,
+        "summary": "Most pictures now read well: the emails as glowing dots, the sorting line, the knobs, the error bar with ringed mistakes, the dark-valley error map with its dotted descent, the layered network with the ringed mistake, and the handwritten digit cards with one red miss all match their subtitles, stay calm and fit the dark glowing stage on desktop and phone. The learning-rate chapter still undercuts its own point, because the too-big ball settles at the bottom beside the about-right ball and its landing marks are almost invisible. There are smaller problems too: an unexplained dashed line in chapter 1, an off-centre plane in chapters 1 to 3, and a label that hangs off the map on the phone.",
+        "changes": [
+          "Chapter 6 (rate): set the too-big ball's rate so it keeps bouncing between the walls for the whole chapter (in drawLearn's 'rate' branch, ball(.95,...) -> a rate at or just above the bounce threshold, about 1.0, so successive landings stay at about the same height). It should never sit at the bottom next to the about-right ball, as it does in frame-12 and phone-6.png.",
+          "Chapter 6: make the too-big ball's landing marks readable. Raise the radius from 2.2 to about 3.5 px and globalAlpha from a*.5 to about .8, and draw a faint dotted arc (alpha .35) from each landing to the next so the leap across reads as a jump and not a ball floating above the curve (frame-11: the ball hangs about 40 px above the valley floor with nothing linking it to its marks).",
+          "Chapter 6: once the about-right ball has settled, dim the too-big ball to about .4 and keep it high on the far wall, so the last frame contrasts bouncing, crawling and settled.",
+          "Chapter 1: remove the dashed preview of the first random line (the setLineDash([5,6]) stroke of path[0] in the 'loop' branch). It is unlabelled, crosses the dots and only makes sense in chapter 3. If it stays, it needs a label, which would break the one-thing rule.",
+          "Chapters 1 to 3 on desktop: centre the plane horizontally (X about (w-S)/2, near 430 to 810 at 1240 px wide) instead of leaving the right half empty, or put the knobs about 80 px right of the plane's edge (now about 848 against an edge at 631) so plane and knobs read as one group. Then slide the plane left to its chapter 4 slot over about 0.8 s, not with a jump.",
+          "Phone, chapters 1 to 3 (phone-1 to phone-3): the plane takes only the left 40% of the width at y 325 to 650 and leaves big empty bands above and below. Centre the plane and the knobs as a group and grow the plane to about 55% of the width.",
+          "Phone chapter 4 (phone-4.png): the 'lowest error' pill overhangs the map's left edge by about 10 px. Clamp label x to at least map X plus half the label width plus 6 px, or put the label below the ring.",
+          "Chapter 9: the balls sit still for the whole chapter. Let them roll down from scattered starting points into their valleys over the first 2 to 3 s of the first subtitle (one gentle motion, then rest), so the picture shows the walk the narration describes. Move the top label down to about 70 px above the curve's highest peak so it sits by the landscape and not at the stage's top edge.",
+          "Chapter 7 (desktop frame-14): the blame sweep is finished and every edge is the same orange by 92%. Keep the edges nearest the mistake a little brighter (alpha falling about 15% per layer going back) so the end frame still shows where the blame came from."
+        ],
+        "blocking_issues": [
+          "Chapter 6: the 'too big: bounces' ball settles at the valley bottom beside the 'about right' ball (frame-12, phone-6.png), so the picture shows a too-big step working fine, against the subtitle 'you leap across the valley and back'. Keep it bouncing for the whole chapter, with visible landing marks."
+        ]
+      },
+      "learner_review": {
+        "pass": true,
+        "score": 8,
+        "summary": "As a first-time learner I can follow the why at every step: knobs set a line, the error is one averaged number, every setting of the knobs is a spot on a map, the slope underfoot points the way down, the step size decides whether you bounce or creep, blame flows back through the layers, and a held-out test shows the network learned rather than memorised. The pictures match the words: the map is dark where the error is low, the ball's trail runs into the valley, the bounce leaves landing marks, the mistake is ringed and the handwritten digits show one miss. Three gaps remain. Chapter 2 never says how multiplying clues gives a line (the weighted clues are added up and checked against a threshold). Chapter 9's open question is too compressed to land. The aria description says the opposite of what the map shows.",
+        "changes": [
+          "Chapter 2: say how the weights make a line, since the step from 'multiplied by a knob' to 'the knobs set the line' does not follow. Suggested: 'To see how, picture emails as dots, placed by links and exclamation marks.' / 'Each clue is multiplied by a knob, called a weight, and the two are added.' / 'Above a set total, it says junk; so the knobs decide where the line falls.'",
+          "Chapter 3: 'how wrong it is on each' is vague, because an email is either sorted right or wrong. Suggested third sentence: 'Score each email by how confidently wrong it is; the average is the error.'",
+          "Chapter 6: the narration switches from 'it' to 'you'. Keep 'it' throughout: 'The size of each step matters: too big, and it leaps across the valley and back.' / 'Too small, and it creeps so slowly that it barely moves.'",
+          "Chapter 8: 'the best miss under 1%' leaves 'best what?' unanswered. Suggested: 'On a standard test of 10,000 new digits, the best networks miss under 1%.'",
+          "Chapter 9: unpack the open question so that it follows from the many-valleys picture. Suggested second sentence: 'Big maps have many valleys; why the one it finds suits new examples is open.'",
+          "Aria (scene.js, 'learn' entry): it says the map is 'dark where the error is high and glowing in a valley where it is low', but the picture and the disclosure have it dark where the error is low. Fix it to match, e.g. 'a map of both dials, pale where the error is high and dark in a valley where it is low'.",
+          "Aria: it ends with 'a glowing question mark', but none is visible in frames 17-18 (only balls resting in several valleys). Either draw one or remove it from the description.",
+          "Optional, chapter 5: one clause on how the slope is felt without the map (it is worked out from the examples right where the knobs are now). Chapter 7 covers this indirectly, so it is not required."
+        ],
+        "blocking_issues": []
+      },
+      "blind_review": {
+        "pass": false,
+        "score": 7,
+        "summary": "Without any captions I read chapters 1-5 and 8 as intended. They show a sorter line nudged into place between two kinds of email, two clue axes with two knobs, wrong-side emails ringed and totted into an error bar, an error map over both knobs with its lowest point marked, a gold ball walking downhill while the line swings into place, and practised versus unseen digits at over 99%. Chapters 6, 7 and 9 only partly carry their idea in their late stills. Each shows one surviving label and dimmed or uniform marks whose meaning depends on labels shown earlier.",
+        "changes": [
+          "Chapter 6: in the late frame, keep a short label on each comparison ball (for example 'too big: bounces' by the amber ball and 'too small: crawls' by the teal ball), or keep them less dimmed. Make the amber ball's alternating landing dots larger and brighter so the back-and-forth bounce can be seen. Alone, the still reads as one ball settling plus two unexplained coloured dots.",
+          "Chapter 7: make the backward flow visible in a single frame. Light the links in a gradient, brightest near 'the mistake' and fading toward the inputs, or freeze the late frame mid-sweep with only the right-hand bands lit. At the moment every link is the same amber, so 'blame flows back' has no direction. Consider keeping a small 'layers of sorters' cue so the many-layers idea survives.",
+          "Chapter 8: label the right-hand group (for example 'new ones it never saw') so the practised-versus-unseen contrast does not have to be guessed from position alone.",
+          "Chapter 9: keep a cue that the question is still open (for example 'why it works: still open') beside or in place of 'guess, measure, nudge'. Alone, the still reads only as 'a bumpy landscape with balls in different dips' and repeats chapter 1's label, so the open-question point is lost.",
+          "Chapter 2 (minor): add a faint visual link between the knobs and the line (for example a thin tether or a matching colour) so it is clearer that turning the dials tilts the line."
+        ],
+        "blocking_issues": []
+      },
+      "narration_review": {
+        "pass": false,
+        "score": 7,
+        "summary": "By ear, the script is coherent. It opens on a real puzzle, states the main idea in chapter 1 and restates it at the end, and goes in a clear order from clues to error to map to slope to step size to scale to testing to what is still open. Every term is defined, and it never refers to another guide. A few lines still lean on the picture or have unclear referents: 'the line' is never introduced, 'it' in chapter 5 has no clear subject, 'billions' comes before it is set up, and 'the best' in chapter 8 is clipped.",
+        "changes": [
+          "Ch1 line 2: 'Nobody wrote its rules: it learned them from examples, one mistake at a time.' -> 'It learned its rules from examples instead, one mistake at a time.' (avoids 'no one' ... 'Nobody' twice in a row)",
+          "Ch2 line 3: 'Each clue is multiplied by a knob, called a weight; the knobs set the line.' -> 'Each clue is multiplied by a knob, or weight; the knobs set a dividing line.' (a listener has not heard of any line yet)",
+          "Ch3 line 1: 'At first the knobs are set at random, so the line falls in the wrong place.' -> 'At first the knobs are set at random, so the line splits the dots wrongly.' (optional; ties the line to the sorting)",
+          "Ch4 line 3: 'With two knobs we can draw this map, but with billions we never could.' -> 'With two knobs we can draw it; real networks have billions, too many to draw.' (billions has not been set up yet)",
+          "Ch5 line 1: 'So instead it feels the slope underfoot, like a hiker in fog, and steps down.' -> 'So the sorter feels the slope underfoot, like a hiker in fog, and steps down.' (the last clear 'it' was the phone in chapter 1)",
+          "Ch6 lines 1-2: change 'you leap' to 'it leaps' and 'you creep so slowly that you barely move' to 'it creeps so slowly that it barely moves' -> 'The size of each step matters: too big, and it leaps across the valley and back.' / 'Too small, and it creeps so slowly that it barely moves.' (keeps one subject; the script has been about 'it', not 'you')",
+          "Ch8 line 3: 'In a standard test of 10,000 new handwritten digits, the best miss under 1%.' -> 'On a standard test of 10,000 handwritten digits, top networks miss under 1%.' ('the best' has no noun when heard aloud; the line before already says the examples are unseen)"
+        ],
+        "blocking_issues": [
+          "Chapter 2 ends with 'the knobs set the line', and chapter 3 builds on 'the line', but the narration never says there is a line dividing junk from real mail. That only makes sense with the picture. Introduce it as a dividing line (see the chapter 2 change)."
+        ]
+      }
+    },
+    {
+      "number": 3,
+      "accepted": false,
+      "frames": [],
+      "checks": [],
+      "physics_review": {
+        "pass": true,
+        "score": 9,
+        "summary": "Every claim checks out against standard machine learning and the retrieved sources: the weights as knobs, log loss, the single convex valley for one logistic unit, the gradient pointing uphill, learning-rate overshoot, backpropagation popularised in 1986, GPT-3's 175 billion parameters, MNIST's 60,000/10,000 split with best errors well under 1%, Cauchy 1847 and Rosenblatt 1957. The established and the open are kept apart, and the open question (why the valley found generalises) is stated correctly. The physics.js model is sound: the analytic gradient matches finite differences, every step at rate 0.5 lowers the error, it goes from 19/28 to 26/28 right, it ends at the grid minimum, and the bowl factor (1-2r) is right; only small wording and check refinements remain.",
+        "changes": [
+          "Chapter 3, last sentence: log loss also penalises correct but hesitant answers, so 'how confidently wrong' slightly undersells it. Optional replacement (66 chars): 'Score each email by how far its confidence is from the truth; the average is the error.' is too long, so use: 'Score each email by how far off its confidence is; average them all.' (68 chars)",
+          "Question 'Can it get stuck in a small valley?': soften 'whose slightly noisy steps help' to 'whose slightly noisy steps are thought to help', since that benefit is widely believed but not fully established.",
+          "physics.js learnChecks: the bowl picture draws rate 1 (exactly twice the ideal step, bouncing wall to wall for ever, as the disclosure says), but the checks test 0.95 ('a little under twice'). Add a check that learnValley(1, 1, 24) alternates between -1 and +1 exactly, so the drawn case is itself verified.",
+          "Chapter 1: 'It learned its rules from examples' is fine, but a precise variant is 'Its rules were learned from examples instead, one mistake at a time.' (69 chars), since the phone's model is usually trained elsewhere. Optional.",
+          "Question 'Who came up with this?': 'networks with many layers took until the 2010s' is acceptable; 'became practical around 2010' would be slightly more exact, since deep nets were trained from about 2006 and took off in 2012. Optional."
+        ],
+        "blocking_issues": []
+      },
+      "visual_review": {
+        "pass": false,
+        "score": 8,
+        "summary": "The pictures are calm, consistent and read as themselves: emails as glowing dots, the dividing line, two knob dials, a shrinking error bar, a shaded error map with its dark valley, a ball and dotted trail walking downhill, a side-on bowl with three named balls, a layered network with blame glowing back from the mistake, digit cards, and a rugged landscape. Labels are short and legible, and each chapter has one thing moving. One blocking problem is visible on the page: the summary line under the title says 'the gradient points downhill, so stepping against it', which contradicts chapter 5 ('the gradient points uphill') and is wrong. Below that, layout polish is uneven: chapters 1 to 3 sit off-centre, the phone pictures are small, and the last chapter's two labels float away from what they name.",
+        "changes": [
+          "Chapters 1-3 (desktop): the plane and knobs sit left of centre, with the right third of the stage empty (plane x 297-680, knobs at x 805 on a 1240-wide stage). Centre the plane-plus-knobs group, for example by shifting it right about 130 px, so it doesn't jump when the map arrives in chapter 4. Or start the plane at its chapter-4 position (x 148-531) and put the knobs where the map will appear.",
+          "Chapter 2 (frame-3): the 'real mail' label sits on top of the bottom-left cluster of teal dots (x 340-406, y 436). Move it below the plot's lower-left corner or to the right of the cluster (around x 370, y 455) so it clears every dot. Also nudge the teal dot that overlaps an orange diamond at about (440, 265) a few pixels apart so neither hides the other.",
+          "Chapter 3: the 'wrong side' pill touches the top of the red ring at (374, 181). Raise it 8-10 px or move it to the left of the rings.",
+          "Chapters 4-5: the error bar disappears once the map appears, so the drop in error is never seen while the ball walks downhill. Keep a thin error bar under the email plot (y about 510) and shrink it in step with the ball in chapter 5.",
+          "Chapter 4: the knob dials vanish when the map appears. Either fade them out over about 1 s as the map's 'knob 1'/'knob 2' axis labels fade in, or keep small dials beside each axis label so the link between knob and map direction is shown, not just told.",
+          "Chapter 9 (desktop): 'why it generalises: open' (x 290-455, y 133) and 'guess, measure, nudge' (x 790-948) float high above the curve, away from what they name. Put 'guess, measure, nudge' just above the deepest ball (about x 768, y 345) and 'why it generalises: open' above the left pair of valleys (about x 285, y 285), each within about 40 px of its ball.",
+          "Chapter 9 (phone): the two labels stack at the top (y about 75 and 110) with nothing nearby. Put them beside the balls as above, or keep only one, so each label sits by its subject.",
+          "Phone, all chapters: the picture fills only the top half of the stage, and about 160 px of dark space sits empty below it (phone-1 to phone-5 and phone-8). Scale the plane and map up about 25% and centre them vertically. In chapter 1 the plane is about 170 px wide; let it use the full width minus about 24 px margins.",
+          "Phone chapter 8: the digit cards are about 28 px, which makes the 9 with its red cross hard to read. Enlarge the cards to about 40 px, or stack the two groups vertically so each can be wider.",
+          "Chapter 6: the too-big ball fades to a dim brown while the small one crawls (mid-6). That's good for one-at-a-time, but by the chapter's end all three should be at full brightness with their labels, as in frame-12. Confirm this also holds on phone, where the bouncing ball is dim (phone-6)."
+        ],
+        "blocking_issues": [
+          "The page's summary line (the 'why' field, shown under the title on the guide page, see mobile-overview.png) says 'the gradient points downhill, so stepping against it'. That is wrong and contradicts chapter 5. Change it to 'the gradient points uphill, so stepping against it, again and again, carries the weights toward fewer mistakes.'"
+        ]
+      },
+      "blind_review": {
+        "pass": true,
+        "score": 8,
+        "summary": "Before reading the intent I read the stills like this: 1 a sorter's line splitting two kinds of dots by guess, measure, nudge; 2 two clues on the axes (links, exclamation marks, so probably spam) and two knobs that set the line; 3 a bad line with the wrong-side points ringed and an error bar; 4 an error map over the two knobs with the lowest point ringed and the current setting far off; 5 the setting walked downhill along a dotted trail while the line swung into place; 6 step size, where too big bounces, too small crawls and about right settles; 7 a layered network with blame flowing back from a wrong output; 8 tested on unseen digits, over 99% right with one miss; 9 a bumpy landscape with balls in different valleys, generalisation an open question. Chapters 3 to 8 carried their meaning on their own, and 1 and 2 mostly did; chapter 9 got there only partly, because its two floating labels are unclear and the 'guess, measure, nudge' label seems to name one particular ball.",
+        "changes": [
+          "Chapter 9: put 'guess, measure, nudge' above the centre of the whole landscape (or as a caption under it) so it doesn't sit over one ball and read as naming that valley.",
+          "Chapter 9: say 'open' more plainly, for example 'why these valleys work: unknown' or 'why it works on new cases: open', and place it so it covers all the balls, not just the two on the left.",
+          "Chapter 9: make it plainer that the balls landed in different valleys, for example with a faint start mark or a short trail into each valley.",
+          "Chapter 2: name the tinted side (a small 'junk' label or an envelope icon on the tinted half) so the dots read as emails and the tint as the junk side, not just a shaded region.",
+          "Chapter 2: show how the knobs drive the line, for example by tinting each knob's pointer to match the angle or offset it controls, or by a faint link between knob and line, so 'two weights set the line' reads from the still.",
+          "Chapter 6: make the too-big ball's dashed arc and the right-hand landing mark a little brighter or larger; the landing on the right wall nearly disappears.",
+          "Chapter 7: the late still doesn't convey the 'billions of knobs' scale; keep a small count label (or a hint that the network goes on past the frame) visible into the late part of the chapter.",
+          "Chapter 1: the still reads as a sorted plot, but nothing shows the line was learned rather than written; a faint ghost of an earlier, worse line position would show the nudging."
+        ],
+        "blocking_issues": []
+      },
+      "narration_review": {
+        "pass": true,
+        "score": 8,
+        "summary": "Read with eyes closed, the script holds together from start to finish: it opens on a real puzzle, gives the main idea in one sentence in chapter 1 and again at the end, and builds clearly from one small sorter to an error map, gradient descent, the step size, layers and blame, and testing on new examples. Every chapter leads into the next and nothing refers to another guide or relies on the picture. What is left are small listening snags: 'network' is used before it is named, and two lines are slightly garden-path by ear.",
+        "changes": [
+          "Ch1 line 2: name the subject so 'network' is known before chapter 4. Replace 'It learned its rules from examples instead, one mistake at a time.' with 'Its neural network learned the rules from examples, one mistake at a time.'",
+          "Ch2 line 3: say what the line divides. Replace 'Each clue is multiplied by a knob, or weight; the knobs set a dividing line.' with 'Each clue gets a knob, or weight; the knobs set the line between junk and real.'",
+          "Ch3 line 3: an email is not 'confident', the sorter is. Replace 'Score each email by how confidently wrong it is; the average is the error.' with 'Score each guess by how confidently wrong it is; the average is the error.'",
+          "Ch4 line 1: ease the jump from scoring to the map. Replace 'Each knob is one direction on a map, so every setting is one spot on it.' with 'Now make a map: each knob is one direction, so every setting is one spot.'",
+          "Ch5 line 1 (optional): spell out why it must feel its way. Replace 'So the sorter feels the slope underfoot, like a hiker in fog, and steps down.' with 'It can't see the map, so it feels the slope underfoot, like a hiker in fog.'",
+          "Ch6 line 2: 'creeps so slowly that it barely moves' says the same thing twice. Replace it with 'Too small, and it creeps so slowly it may never reach the bottom.'",
+          "Ch9 line 2: 'why the one it finds suits new examples is open' is hard to follow by ear. Replace it with 'Big maps have many valleys; why the one found works on new data is still open.'"
+        ],
+        "blocking_issues": []
+      }
+    },
+    {
+      "number": 4,
+      "accepted": false,
+      "scene": {
+        "title": "A machine that learns from its mistakes",
+        "subtitle": "No one writes the rules a neural network follows. It guesses, measures how wrong it was, and turns each of its knobs a little in the direction that makes it less wrong, again and again.",
+        "why": "The error of a network is a landscape over all its weights; the gradient points uphill, so stepping against it, again and again, carries the weights toward fewer mistakes.",
+        "opening": "A machine that learns from its mistakes",
+        "takeaway": "A network learns by guessing, measuring its error and turning every knob a little downhill. Repeated over vast numbers of examples, it learns to sort, read and talk.",
+        "mass": 1,
+        "distance": 1,
+        "controls": "none",
+        "accent": "violet",
+        "kind": "learn",
+        "show_reference": false,
+        "show_labels": true,
+        "line_width": 2,
+        "duration": 140,
+        "questions": [
+          {
+            "q": "What is a knob, really?",
+            "a": "A weight: a number the sorter multiplies a clue by before adding the clues up. If the total passes a threshold, the email is called junk. Changing a weight tilts the line that separates junk from real mail. A large network has the same kind of numbers, billions of them, joining its units."
+          },
+          {
+            "q": "What does the error number measure?",
+            "a": "For each example the sorter gives a confidence that it is junk. The error, here the usual log loss, is small when it is confident and right and large when it is confident and wrong; the guide averages it over all the examples."
+          },
+          {
+            "q": "How does it find the slope for billions of knobs?",
+            "a": "With backpropagation, popularised in 1986 by Rumelhart, Hinton and Williams. Using the chain rule of calculus, it starts from the mistake at the output and works backwards through the layers, so one backward pass gives the slope for every weight."
+          },
+          {
+            "q": "Can it get stuck in a small valley?",
+            "a": "Not this sorter: for a single unit the error map has just one valley. Big networks have many, and the step size matters there too; they are usually trained on a few randomly chosen examples at a time (stochastic gradient descent), whose slightly noisy steps help. Exactly why training huge networks works so well is still being studied."
+          },
+          {
+            "q": "Where do the right answers come from?",
+            "a": "From labelled examples: emails people have marked as junk, or photos tagged as cats. For language models the answer comes free: the next word of real text, which the model learns to predict."
+          },
+          {
+            "q": "Who came up with this?",
+            "a": "Augustin-Louis Cauchy described walking downhill along the gradient in 1847. Frank Rosenblatt proposed the perceptron, an early learning sorter, in 1957. In the 1980s backpropagation made it practical to train networks with hidden layers; networks with many layers took until the 2010s."
+          },
+          {
+            "q": "How do we know it isn't memorising?",
+            "a": "By keeping some examples aside and never training on them. The MNIST collection has 60,000 handwritten digits for training and 10,000 for testing; the best networks misread fewer than one in a hundred of the test digits. A network that only memorised would do badly on them."
+          }
+        ],
+        "beats": [
+          {
+            "title": "Nobody wrote the rules",
+            "body": "Your phone finds the cats in your photos, yet no one told it what a whisker is. It learned its rules from examples instead, one mistake at a time. In short: it guesses, measures how wrong it was, and nudges itself to do better."
+          },
+          {
+            "title": "Two clues and two knobs",
+            "body": "To see how, take a small job: sorting emails into junk and real mail. Picture each email as a dot, placed by two clues: links and exclamation marks. Each clue is multiplied by a knob, or weight; the knobs set a dividing line."
+          },
+          {
+            "title": "Measuring a mistake",
+            "body": "At first the knobs are set at random, so the line falls in the wrong place. We already know which emails are junk, so we can see every one it gets wrong. Score each email by how confidently wrong it is; the average is the error."
+          },
+          {
+            "title": "A map of error",
+            "body": "Each knob is one direction on a map, so every setting is one spot on it. Shade each spot by its error: low spots form a valley; the best is its bottom. With two knobs we can draw it; real networks have billions, too many to draw."
+          },
+          {
+            "title": "Walking downhill",
+            "body": "So the sorter feels the slope underfoot, like a hiker in fog, and steps down. That slope, the gradient, points uphill, so it turns each knob the other way. Step, feel the slope again, step again, and the line swings into place."
+          },
+          {
+            "title": "How big a step",
+            "body": "The size of each step matters: too big, and it leaps across the valley and back. Too small, and it creeps so slowly that it barely moves. That step size, the learning rate, is still often picked by trial and error."
+          },
+          {
+            "title": "Billions of knobs",
+            "body": "A real network stacks many such sorters in layers, each with its own knobs. The language model GPT-3, for one, has 175 billion knobs. Training works back from the mistake, telling each knob its share of the blame."
+          },
+          {
+            "title": "Learning, or memorising?",
+            "body": "The obvious worry: maybe it just memorises the examples it was shown. So we test it on examples it never saw, like an exam with fresh questions. On a standard test of 10,000 new handwritten digits, top networks miss under 1%."
+          },
+          {
+            "title": "What we still don't know",
+            "body": "The same loop of guessing, measuring and stepping downhill trains chatbots too. Big maps have many valleys; why the one it finds suits new examples is open. In short: a network learns by nudging its knobs downhill, toward fewer errors."
+          }
+        ]
+      },
+      "checks": [
+        {
+          "name": "The slope worked out by formula matches the slope found by nudging each knob a little",
+          "pass": true
+        },
+        {
+          "name": "Every downhill step at a step size of 0.5 lowers the error",
+          "pass": true
+        },
+        {
+          "name": "Forty steps take the sorter from about 68% right to about 93% right, two borderline emails still misread",
+          "pass": true
+        },
+        {
+          "name": "The walk ends at the bottom of the valley found by searching the whole map",
+          "pass": true
+        },
+        {
+          "name": "In a bowl, a step a little under twice the ideal size bounces from side to side, a tiny one creeps, a middling one settles",
+          "pass": true
+        },
+        {
+          "name": "A step more than twice the ideal size makes each bounce bigger, so learning blows up",
+          "pass": true
+        },
+        {
+          "name": "Subtitles read at most 14.0 characters per second (limit 15)",
+          "pass": true
+        },
+        {
+          "name": "Each chapter has at most 3 subtitle sentences (most: 3)",
+          "pass": true
+        },
+        {
+          "name": "Each subtitle stays up at least 4.0 s (minimum 2.5)",
+          "pass": true
+        },
+        {
+          "name": "Every subtitle is at most 80 characters (longest: 80)",
+          "pass": true
+        },
+        {
+          "name": "Zero-mass control removes the modeled effect",
+          "pass": true
+        },
+        {
+          "name": "Mass control updates the rendered model",
+          "pass": true
+        },
+        {
+          "name": "No-mass step shows zero and restores the chosen mass afterward",
+          "pass": true
+        },
+        {
+          "name": "Seeking reproduces identical canvas pixels",
+          "pass": true
+        },
+        {
+          "name": "At most 12 words of labels on the stage at once (most: 11)",
+          "pass": true
+        },
+        {
+          "name": "Every stage label is at most 5 words (longest: 5)",
+          "pass": true
+        },
+        {
+          "name": "Mobile page fits viewport",
+          "pass": true
+        },
+        {
+          "name": "The end card hint is plain text",
+          "pass": true
+        },
+        {
+          "name": "Labels stay inside the picture and clear of each other at every stage size (10 sizes, 7930 moments)",
+          "pass": true
+        },
+        {
+          "name": "Renderer has no JavaScript errors",
+          "pass": true
+        }
+      ],
+      "frames": [
+        "drafts/20261202T192335-learn/revision-4-0.png",
+        "drafts/20261202T192335-learn/revision-4-1.png",
+        "drafts/20261202T192335-learn/revision-4-2.png",
+        "drafts/20261202T192335-learn/revision-4-3.png",
+        "drafts/20261202T192335-learn/revision-4-4.png",
+        "drafts/20261202T192335-learn/revision-4-5.png",
+        "drafts/20261202T192335-learn/revision-4-6.png",
+        "drafts/20261202T192335-learn/revision-4-7.png",
+        "drafts/20261202T192335-learn/revision-4-8.png",
+        "drafts/20261202T192335-learn/revision-4-9.png",
+        "drafts/20261202T192335-learn/revision-4-10.png",
+        "drafts/20261202T192335-learn/revision-4-11.png",
+        "drafts/20261202T192335-learn/revision-4-12.png",
+        "drafts/20261202T192335-learn/revision-4-13.png",
+        "drafts/20261202T192335-learn/revision-4-14.png",
+        "drafts/20261202T192335-learn/revision-4-15.png",
+        "drafts/20261202T192335-learn/revision-4-16.png",
+        "drafts/20261202T192335-learn/revision-4-17.png"
+      ],
+      "note": "After the last review round, only the summary line under the title was corrected (the gradient points uphill, not downhill), as the round 3 visual review asked; not reviewed again."
+    }
+  ]
+}

@@ -42,5 +42,14 @@
     "review_status": "passed",
     "poster": "drafts/20261202T003812-quarks/poster.jpg",
     "curriculum": "11.3"
+  },
+  {
+    "id": "20261202T192335-learn",
+    "title": "A machine that learns from its mistakes",
+    "created": "2026-12-02T19:23:35.588742+00:00",
+    "kind": "learn",
+    "review_status": "needs_changes",
+    "curriculum": "13.1",
+    "poster": "drafts/20261202T192335-learn/poster.jpg"
   }
 ]

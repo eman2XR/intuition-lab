@@ -241,6 +241,17 @@
           "model": "mind"
         }
       ]
+    },
+    {
+      "title": "How machines learn",
+      "engine": "a dark stage with glowing light",
+      "items": [
+        {
+          "id": "13.1",
+          "question": "A machine that learns from its mistakes",
+          "model": "learn"
+        }
+      ]
     }
   ]
 }
