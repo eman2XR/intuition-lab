@@ -1,935 +1,937 @@
 {
-  "title": "Learning tree",
-  "goal": "Toward new models of fundamental reality: quantum gravity, emergent spacetime and the nature of physical laws.",
-  "note": "A first assessment from a conversation in which the owner was interviewed about physics. Leaves change when understanding is shown, in Talk or in feedback, not just when a guide is watched.",
-  "assessed": "2026-11-28",
-  "crown": [
-    "Quantum foundations",
-    "Quantum gravity",
-    "Emergent spacetime",
-    "Theoretical cosmology"
-  ],
-  "branches": [
+ "title": "Learning tree",
+ "goal": "Toward new models of fundamental reality: quantum gravity, emergent spacetime and the nature of physical laws.",
+ "note": "A first assessment from a conversation in which the owner was interviewed about physics. Leaves change when understanding is shown, in Talk or in feedback, not just when a guide is watched.",
+ "assessed": "2026-11-28",
+ "crown": [
+  "Quantum foundations",
+  "Quantum gravity",
+  "Emergent spacetime",
+  "Theoretical cosmology"
+ ],
+ "branches": [
+  {
+   "id": "math",
+   "title": "Mathematical foundations",
+   "short": "Maths",
+   "place": "roots",
+   "nodes": [
     {
-      "id": "math",
-      "title": "Mathematical foundations",
-      "short": "Maths",
-      "place": "roots",
-      "nodes": [
-        {
-          "id": "algebra",
-          "title": "Algebra and functions",
-          "level": "new",
-          "guides": []
-        },
-        {
-          "id": "graphs",
-          "title": "Graphs and rates of change",
-          "level": "new",
-          "guides": []
-        },
-        {
-          "id": "probability",
-          "title": "Probability and statistics",
-          "level": "new",
-          "guides": [
-            "20261118T190258-monty-hall",
-            "20261101T071812-shared-birthdays"
-          ],
-          "bigger": "Probability is how physics speaks about the very small: in quantum mechanics, chance isn’t ignorance but the rules themselves.",
-          "hook": "Every bet is a gamble, yet the casino always wins"
-        },
-        {
-          "id": "calculus",
-          "title": "Calculus",
-          "level": "new",
-          "guides": []
-        },
-        {
-          "id": "linear-algebra",
-          "title": "Linear algebra",
-          "level": "new",
-          "guides": []
-        },
-        {
-          "id": "diff-eq",
-          "title": "Differential equations",
-          "level": "new",
-          "guides": []
-        },
-        {
-          "id": "spacetime-geometry",
-          "title": "Geometry of spacetime",
-          "level": "new",
-          "guides": []
-        }
-      ]
+     "id": "algebra",
+     "title": "Algebra and functions",
+     "level": "new",
+     "guides": []
     },
     {
-      "id": "classical",
-      "title": "Classical mechanics",
-      "short": "Motion",
-      "nodes": [
-        {
-          "id": "inertia",
-          "title": "Inertia",
-          "level": "good",
-          "guides": []
-        },
-        {
-          "id": "force",
-          "title": "Force and acceleration",
-          "level": "partial",
-          "guides": []
-        },
-        {
-          "id": "combining-motion",
-          "title": "Combining motion and forces",
-          "level": "partial",
-          "guides": []
-        },
-        {
-          "id": "momentum",
-          "title": "Momentum and conservation laws",
-          "level": "new",
-          "guides": [],
-          "bigger": "Momentum is conserved because the laws are the same everywhere in space; that idea of symmetry runs through all of modern physics.",
-          "hook": "A rocket in empty space has nothing to push against, and goes anyway"
-        },
-        {
-          "id": "energy",
-          "title": "Potential and kinetic energy",
-          "level": "new",
-          "guides": [],
-          "bigger": "Energy is conserved because the laws of physics don’t change with time: one of the deepest links between symmetry and nature.",
-          "hook": "Follow the energy of a ball after it rolls to a stop"
-        },
-        {
-          "id": "orbits",
-          "title": "Orbital mechanics",
-          "level": "new",
-          "guides": []
-        }
-      ]
+     "id": "graphs",
+     "title": "Graphs and rates of change",
+     "level": "new",
+     "guides": []
     },
     {
-      "id": "matter",
-      "title": "Matter and particle physics",
-      "short": "Matter",
-      "nodes": [
-        {
-          "id": "atoms",
-          "title": "Atomic structure",
-          "level": "gap",
-          "guides": [],
-          "bigger": "The answer, quantum rules that keep electrons from crowding together, is why matter has a size and a shape at all: the first step toward asking what matter really is.",
-          "hook": "The wall you can’t walk through, though it’s almost all empty space"
-        },
-        {
-          "id": "charge",
-          "title": "Electric charge",
-          "level": "partial",
-          "guides": [],
-          "bigger": "Charge is never created or destroyed and comes in fixed amounts; why it is quantised is one of the clues unified theories try to explain.",
-          "hook": "Charge comes in fixed amounts, and nobody is sure why"
-        },
-        {
-          "id": "nucleons",
-          "title": "Electrons, protons and neutrons",
-          "level": "partial",
-          "guides": [],
-          "bigger": "It takes a new force, far stronger than the electric one, and the discovery that protons aren’t fundamental at all.",
-          "hook": "What holds a nucleus together, when every proton in it pushes the others away?"
-        },
-        {
-          "id": "quarks",
-          "title": "Quarks and elementary particles",
-          "level": "new",
-          "guides": [],
-          "bigger": "The pull between quarks grows as they move apart, so they can never be freed: a hint that particles are better thought of as features of fields.",
-          "hook": "The particles no one has ever seen on their own"
-        },
-        {
-          "id": "nuclear-forces",
-          "title": "Strong and weak nuclear forces",
-          "level": "new",
-          "guides": [],
-          "bigger": "Because the weak force is weak, it slows fusion to a trickle: the strengths of the forces decide what kind of universe can exist.",
-          "hook": "The Sun shines for ten billion years because one of nature’s forces is weak"
-        },
-        {
-          "id": "standard-model",
-          "title": "Standard Model",
-          "level": "new",
-          "guides": [],
-          "bigger": "The Standard Model matches almost every experiment ever done, yet leaves gravity, dark matter and these patterns unexplained.",
-          "hook": "Nature makes three copies of every matter particle, and no one knows why"
-        },
-        {
-          "id": "qft",
-          "title": "Quantum field theory",
-          "level": "new",
-          "guides": [
-            "20261129T062025-qft"
-          ],
-          "bigger": "Particles are ripples in fields that fill all of space: the language of the Standard Model, and where any theory of quantum gravity has to start.",
-          "hook": "What is a particle, really?"
-        }
-      ]
+     "id": "probability",
+     "title": "Probability and statistics",
+     "level": "new",
+     "guides": [
+      "20261118T190258-monty-hall",
+      "20261101T071812-shared-birthdays"
+     ],
+     "bigger": "Probability is how physics speaks about the very small: in quantum mechanics, chance isn’t ignorance but the rules themselves.",
+     "hook": "Every bet is a gamble, yet the casino always wins"
     },
     {
-      "id": "em",
-      "title": "Electromagnetism",
-      "short": "Light & fields",
-      "nodes": [
-        {
-          "id": "fields",
-          "title": "Physical meaning of fields",
-          "level": "partial",
-          "guides": [
-            "20261129T062025-qft"
-          ],
-          "bigger": "Fields carry energy and momentum, so they are physical things; modern physics describes everything, matter included, as fields.",
-          "hook": "Is a field real, or just a way of keeping score?"
-        },
-        {
-          "id": "em-interactions",
-          "title": "Electric and magnetic interactions",
-          "level": "partial",
-          "guides": [],
-          "bigger": "Electricity and magnetism are one force seen from different points of view: the first great unification, the pattern physics has followed ever since.",
-          "hook": "Magnetism is electricity, seen on the move"
-        },
-        {
-          "id": "colour",
-          "title": "Wavelength and colour",
-          "level": "good",
-          "guides": [
-            "20261101T071813-sky-colour"
-          ]
-        },
-        {
-          "id": "photon-energy",
-          "title": "Frequency and photon energy",
-          "level": "gap",
-          "guides": [
-            "20261129T062025-qft"
-          ],
-          "bigger": "Light comes in lumps whose energy is set by its frequency: Einstein’s photon, the first crack in classical physics.",
-          "hook": "A dim ultraviolet lamp can burn your skin; the brightest red lamp can’t"
-        },
-        {
-          "id": "em-waves",
-          "title": "How electromagnetic waves work",
-          "level": "gap",
-          "guides": [
-            "20261129T062025-qft"
-          ],
-          "bigger": "Light is a ripple of electric and magnetic fields that keeps itself going; asking what it waves in led straight to relativity.",
-          "hook": "Light crosses empty space with nothing there to wave"
-        },
-        {
-          "id": "field-signals",
-          "title": "Information travelling through fields",
-          "level": "partial",
-          "guides": [],
-          "bigger": "Changes in a field spread at the speed of light, which is why electromagnetism and relativity fit together so closely.",
-          "hook": "Wiggle a magnet, and time how long a compass across the room takes to notice"
-        },
-        {
-          "id": "em-sources",
-          "title": "Electromagnetic radiation and its sources",
-          "level": "new",
-          "guides": [],
-          "bigger": "Classical physics couldn’t explain the colours of glowing things; fixing that gave birth to quantum theory.",
-          "hook": "A stove glows red, the Sun glows white, and classical physics got both wrong"
-        }
-      ]
+     "id": "calculus",
+     "title": "Calculus",
+     "level": "new",
+     "guides": []
     },
     {
-      "id": "thermo",
-      "title": "Thermodynamics",
-      "short": "Heat",
-      "nodes": [
-        {
-          "id": "heat",
-          "title": "Temperature and heat, microscopically",
-          "level": "gap",
-          "guides": [],
-          "bigger": "Temperature is atoms jiggling; the same thinking gives black holes a temperature and ties heat to information.",
-          "hook": "Zoom into a cup of tea until temperature stops making sense"
-        },
-        {
-          "id": "entropy",
-          "title": "Statistical foundations of entropy",
-          "level": "gap",
-          "guides": [
-            "20261125T192306-arrow-of-time"
-          ]
-        },
-        {
-          "id": "second-law",
-          "title": "Second law of thermodynamics",
-          "level": "partial",
-          "guides": [
-            "20261125T192306-arrow-of-time"
-          ]
-        },
-        {
-          "id": "complexity",
-          "title": "Entropy and the emergence of complexity",
-          "level": "partial",
-          "guides": []
-        },
-        {
-          "id": "collapse-entropy",
-          "title": "Gravitational collapse and entropy",
-          "level": "partial",
-          "guides": []
-        },
-        {
-          "id": "stat-mech",
-          "title": "Statistical mechanics",
-          "level": "new",
-          "guides": [],
-          "bigger": "Statistical mechanics turns chaos into precise laws, a template for the idea that space and time themselves may emerge from something deeper.",
-          "hook": "A trillion trillion molecules move at random, and water still boils at the same temperature every time"
-        },
-        {
-          "id": "bh-thermo",
-          "title": "Black hole thermodynamics",
-          "level": "new",
-          "guides": [
-            "20261127T192316-holography"
-          ]
-        }
-      ]
+     "id": "linear-algebra",
+     "title": "Linear algebra",
+     "level": "new",
+     "guides": []
     },
     {
-      "id": "sr",
-      "title": "Special relativity",
-      "short": "Relativity",
-      "nodes": [
-        {
-          "id": "light-speed",
-          "title": "Constant speed of light",
-          "level": "good",
-          "guides": []
-        },
-        {
-          "id": "time-dilation",
-          "title": "Time dilation",
-          "level": "good",
-          "guides": [
-            "20261115T201917-light-clock"
-          ]
-        },
-        {
-          "id": "twins",
-          "title": "Twin paradox",
-          "level": "good",
-          "guides": [
-            "20261101T170217-twin-paths"
-          ]
-        },
-        {
-          "id": "simultaneity",
-          "title": "Relativity of simultaneity",
-          "level": "partial",
-          "guides": [
-            "20261114T182923-simultaneity"
-          ]
-        },
-        {
-          "id": "length-contraction",
-          "title": "Length contraction",
-          "level": "new",
-          "guides": []
-        },
-        {
-          "id": "intervals",
-          "title": "Spacetime intervals",
-          "level": "new",
-          "guides": [
-            "20261101T170217-twin-paths"
-          ]
-        },
-        {
-          "id": "mass-energy",
-          "title": "Mass-energy equivalence",
-          "level": "new",
-          "guides": [
-            "20261129T062025-qft"
-          ],
-          "bigger": "Mass is a form of energy; most of your own mass is the energy of quarks and gluons moving inside your protons.",
-          "hook": "Most of your mass is energy, not stuff"
-        }
-      ]
+     "id": "diff-eq",
+     "title": "Differential equations",
+     "level": "new",
+     "guides": []
     },
     {
-      "id": "qm",
-      "title": "Quantum mechanics",
-      "short": "Quantum",
-      "nodes": [
-        {
-          "id": "duality",
-          "title": "Wave-particle duality",
-          "level": "partial",
-          "guides": [
-            "20261116T192404-two-slit-particles",
-            "20261129T062025-qft"
-          ]
-        },
-        {
-          "id": "double-slit",
-          "title": "Double-slit experiment",
-          "level": "partial",
-          "guides": [
-            "20261116T192404-two-slit-particles"
-          ]
-        },
-        {
-          "id": "superposition",
-          "title": "Quantum superposition",
-          "level": "partial",
-          "guides": [],
-          "bigger": "Superposition is what quantum computers use, and what the argument about measurement is all about.",
-          "hook": "Can a particle be in two places at once?"
-        },
-        {
-          "id": "measurement",
-          "title": "Wave function collapse and measurement",
-          "level": "partial",
-          "guides": []
-        },
-        {
-          "id": "entanglement",
-          "title": "Quantum entanglement",
-          "level": "good",
-          "guides": []
-        },
-        {
-          "id": "no-signalling",
-          "title": "Why entanglement can’t send signals",
-          "level": "good",
-          "guides": []
-        },
-        {
-          "id": "uncertainty",
-          "title": "Heisenberg uncertainty principle",
-          "level": "partial",
-          "guides": [
-            "20261027T163007-b6176074"
-          ]
-        },
-        {
-          "id": "amplitudes",
-          "title": "Quantum probability amplitudes",
-          "level": "new",
-          "guides": [],
-          "bigger": "Quantum chances add like waves, not like counts: the heart of quantum mechanics and of the fields underneath every particle.",
-          "hook": "What if giving something a second way to happen made it less likely?"
-        },
-        {
-          "id": "bell",
-          "title": "Bell’s theorem",
-          "level": "new",
-          "guides": []
-        },
-        {
-          "id": "decoherence",
-          "title": "Decoherence",
-          "level": "new",
-          "guides": []
-        },
-        {
-          "id": "interpretations",
-          "title": "Interpretations of quantum mechanics",
-          "level": "new",
-          "guides": []
-        }
-      ]
-    },
-    {
-      "id": "gr",
-      "title": "General relativity",
-      "short": "Gravity",
-      "nodes": [
-        {
-          "id": "curvature",
-          "title": "Spacetime curvature",
-          "level": "partial",
-          "guides": [
-            "20261101T170216-curvature"
-          ]
-        },
-        {
-          "id": "geodesics",
-          "title": "Geodesics",
-          "level": "partial",
-          "guides": [
-            "20261101T170218-who-is-falling"
-          ]
-        },
-        {
-          "id": "grav-time",
-          "title": "Gravitational time dilation",
-          "level": "good",
-          "guides": [
-            "20261027T041411-61589ffe"
-          ]
-        },
-        {
-          "id": "lensing",
-          "title": "Gravitational lensing",
-          "level": "good",
-          "guides": [
-            "20261027T154449-550db489"
-          ]
-        },
-        {
-          "id": "horizons",
-          "title": "Event horizons",
-          "level": "partial",
-          "guides": [
-            "20261101T170214-river-black-hole",
-            "20261127T192316-holography"
-          ]
-        },
-        {
-          "id": "equivalence",
-          "title": "Equivalence principle",
-          "level": "new",
-          "guides": [
-            "20261101T170219-falling-lift",
-            "20261101T170218-who-is-falling"
-          ]
-        },
-        {
-          "id": "grav-waves",
-          "title": "Gravitational waves",
-          "level": "new",
-          "guides": []
-        },
-        {
-          "id": "matter-curvature",
-          "title": "How matter and energy curve spacetime",
-          "level": "new",
-          "guides": [],
-          "bigger": "Einstein’s equation, and the exact place where gravity and quantum physics refuse to fit together.",
-          "hook": "Matter tells space how to curve; space tells matter how to move"
-        }
-      ]
-    },
-    {
-      "id": "cosmo",
-      "title": "Cosmology and astrophysics",
-      "short": "Cosmos",
-      "nodes": [
-        {
-          "id": "expansion",
-          "title": "Expansion of the universe",
-          "level": "good",
-          "guides": [
-            "20261124T084818-expansion"
-          ]
-        },
-        {
-          "id": "no-centre",
-          "title": "No centre to the expansion",
-          "level": "good",
-          "guides": [
-            "20261124T084818-expansion"
-          ]
-        },
-        {
-          "id": "lookback",
-          "title": "Light travel time and looking into the past",
-          "level": "good",
-          "guides": [
-            "20261101T172324-12e71822"
-          ]
-        },
-        {
-          "id": "redshift",
-          "title": "Cosmological redshift",
-          "level": "partial",
-          "guides": [
-            "20261124T084818-expansion"
-          ]
-        },
-        {
-          "id": "cmb",
-          "title": "Cosmic microwave background",
-          "level": "partial",
-          "guides": [
-            "20261124T084818-expansion"
-          ]
-        },
-        {
-          "id": "early-entropy",
-          "title": "Early universe entropy",
-          "level": "partial",
-          "guides": []
-        },
-        {
-          "id": "black-holes",
-          "title": "Black holes",
-          "level": "partial",
-          "guides": [
-            "20261101T170214-river-black-hole",
-            "20261127T192316-holography"
-          ]
-        },
-        {
-          "id": "bound-systems",
-          "title": "Why bound systems don’t expand with the universe",
-          "level": "gap",
-          "guides": [],
-          "bigger": "Expansion only wins where nothing holds things together, which clears up what ‘space expanding’ really means.",
-          "hook": "The universe is expanding, but the Earth isn’t drifting away from the Sun"
-        },
-        {
-          "id": "stars",
-          "title": "Stellar evolution",
-          "level": "new",
-          "guides": []
-        },
-        {
-          "id": "dark-matter",
-          "title": "Dark matter",
-          "level": "new",
-          "guides": []
-        },
-        {
-          "id": "dark-energy",
-          "title": "Dark energy",
-          "level": "new",
-          "guides": []
-        },
-        {
-          "id": "inflation",
-          "title": "Cosmic inflation",
-          "level": "new",
-          "guides": []
-        },
-        {
-          "id": "cosmo-horizons",
-          "title": "Cosmological horizons",
-          "level": "new",
-          "guides": []
-        },
-        {
-          "id": "structure",
-          "title": "Structure formation",
-          "level": "new",
-          "guides": []
-        },
-        {
-          "id": "fate",
-          "title": "Ultimate fate of the universe",
-          "level": "new",
-          "guides": []
-        }
-      ]
+     "id": "spacetime-geometry",
+     "title": "Geometry of spacetime",
+     "level": "new",
+     "guides": []
     }
-  ],
-  "priorities": [
-    "atoms",
-    "nucleons",
-    "quarks",
-    "fields",
-    "field-signals",
-    "em-interactions",
-    "charge",
-    "nuclear-forces",
-    "em-waves",
-    "em-sources",
-    "photon-energy",
-    "energy",
-    "momentum",
-    "heat",
-    "entropy",
-    "stat-mech",
-    "probability",
-    "amplitudes",
-    "superposition",
-    "double-slit",
-    "qft",
-    "standard-model",
-    "mass-energy",
-    "matter-curvature",
-    "intervals",
-    "bound-systems"
-  ],
-  "mix_every": 3,
-  "picks": [
-    {
-      "guide": "20261129T062025-qft",
-      "concepts": [
-        "qft",
-        "fields",
-        "em-waves",
-        "photon-energy",
-        "duality",
-        "mass-energy"
-      ],
-      "at": "2026-11-29"
-    }
-  ],
-  "watched": [
-    {
-      "guide": "20261127T192316-holography",
-      "at": "2026-11-28",
-      "note": "owner: assume all guides watched"
-    },
-    {
-      "guide": "20261127T013120-flame",
-      "at": "2026-11-28",
-      "note": "owner: assume all guides watched"
-    },
-    {
-      "guide": "20261125T192306-arrow-of-time",
-      "at": "2026-11-28",
-      "note": "owner: assume all guides watched"
-    },
-    {
-      "guide": "20261124T084818-expansion",
-      "at": "2026-11-28",
-      "note": "owner: assume all guides watched"
-    },
-    {
-      "guide": "20261122T084338-doppler",
-      "at": "2026-11-28",
-      "note": "owner: assume all guides watched"
-    },
-    {
-      "guide": "20261120T235402-seasons",
-      "at": "2026-11-28",
-      "note": "owner: assume all guides watched"
-    },
-    {
-      "guide": "20261118T190258-monty-hall",
-      "at": "2026-11-28",
-      "note": "owner: assume all guides watched"
-    },
-    {
-      "guide": "20261117T200743-eratosthenes",
-      "at": "2026-11-28",
-      "note": "owner: assume all guides watched"
-    },
-    {
-      "guide": "20261116T192404-two-slit-particles",
-      "at": "2026-11-28",
-      "note": "owner: assume all guides watched"
-    },
-    {
-      "guide": "20261115T201917-light-clock",
-      "at": "2026-11-28",
-      "note": "owner: assume all guides watched"
-    },
-    {
-      "guide": "20261114T182923-simultaneity",
-      "at": "2026-11-28",
-      "note": "owner: assume all guides watched"
-    },
-    {
-      "guide": "20261101T172324-12e71822",
-      "at": "2026-11-28",
-      "note": "owner: assume all guides watched"
-    },
-    {
-      "guide": "20261101T170219-falling-lift",
-      "at": "2026-11-28",
-      "note": "owner: assume all guides watched"
-    },
-    {
-      "guide": "20261101T170218-who-is-falling",
-      "at": "2026-11-28",
-      "note": "owner: assume all guides watched"
-    },
-    {
-      "guide": "20261101T170217-twin-paths",
-      "at": "2026-11-28",
-      "note": "owner: assume all guides watched"
-    },
-    {
-      "guide": "20261101T170216-curvature",
-      "at": "2026-11-28",
-      "note": "owner: assume all guides watched"
-    },
-    {
-      "guide": "20261101T170215-moon-two-tides",
-      "at": "2026-11-28",
-      "note": "owner: assume all guides watched"
-    },
-    {
-      "guide": "20261101T170214-river-black-hole",
-      "at": "2026-11-28",
-      "note": "owner: assume all guides watched"
-    },
-    {
-      "guide": "20261101T071813-sky-colour",
-      "at": "2026-11-28",
-      "note": "owner: assume all guides watched"
-    },
-    {
-      "guide": "20261101T071812-shared-birthdays",
-      "at": "2026-11-28",
-      "note": "owner: assume all guides watched"
-    },
-    {
-      "guide": "20261029T175059-82fa6e44",
-      "at": "2026-11-28",
-      "note": "owner: assume all guides watched"
-    },
-    {
-      "guide": "20261027T163256-3e5bd32e",
-      "at": "2026-11-28",
-      "note": "owner: assume all guides watched"
-    },
-    {
-      "guide": "20261027T163007-b6176074",
-      "at": "2026-11-28",
-      "note": "owner: assume all guides watched"
-    },
-    {
-      "guide": "20261027T162558-9d749f98",
-      "at": "2026-11-28",
-      "note": "owner: assume all guides watched"
-    },
-    {
-      "guide": "20261027T160931-173edbbc",
-      "at": "2026-11-28",
-      "note": "owner: assume all guides watched"
-    },
-    {
-      "guide": "20261027T160200-e017fbe8",
-      "at": "2026-11-28",
-      "note": "owner: assume all guides watched"
-    },
-    {
-      "guide": "20261027T154449-550db489",
-      "at": "2026-11-28",
-      "note": "owner: assume all guides watched"
-    },
-    {
-      "guide": "20261027T041411-61589ffe",
-      "at": "2026-11-28",
-      "note": "owner: assume all guides watched"
-    },
-    {
-      "guide": "20261129T062025-qft",
-      "at": "2026-11-29"
-    }
-  ],
-  "journal": [],
-  "next": {
-    "kind": "beyond",
-    "theme": "mind",
-    "title": "The nature of consciousness",
-    "hook": "The hard problem of consciousness",
-    "reason": "The last 2 guides all grew the tree; this one goes beyond it, into the nature of consciousness."
+   ]
   },
-  "beyond": [
+  {
+   "id": "classical",
+   "title": "Classical mechanics",
+   "short": "Motion",
+   "nodes": [
     {
-      "id": "mind",
-      "title": "The nature of consciousness",
-      "short": "Mind",
-      "guides": [],
-      "hooks": [
-        "The hard problem of consciousness",
-        "How your brain decides what you notice",
-        "What anaesthesia switches off",
-        "You can’t tickle yourself",
-        "What dreams might be for",
-        "Can consciousness be measured?"
-      ]
+     "id": "inertia",
+     "title": "Inertia",
+     "level": "good",
+     "guides": []
     },
     {
-      "id": "ai",
-      "title": "Artificial intelligence",
-      "short": "AI",
-      "guides": [
-        "20261029T175059-82fa6e44"
-      ],
-      "hooks": [
-        "How a neural network learns from its mistakes",
-        "When chatbots make things up",
-        "From noise to picture: how image generators work",
-        "Meaning as a direction in space",
-        "Bigger models keep getting better. For how long?",
-        "Could an AI be conscious?"
-      ]
+     "id": "force",
+     "title": "Force and acceleration",
+     "level": "partial",
+     "guides": []
     },
     {
-      "id": "curious",
-      "title": "Curiosities",
-      "short": "Curious",
-      "guides": [
-        "20261127T013120-flame",
-        "20261122T084338-doppler",
-        "20261120T235402-seasons",
-        "20261117T200743-eratosthenes",
-        "20261101T170215-moon-two-tides",
-        "20261027T160931-173edbbc",
-        "20261027T160200-e017fbe8",
-        "20261027T163256-3e5bd32e",
-        "20261027T162558-9d749f98"
-      ],
-      "hooks": [
-        "Ice is slippery, and people have argued about the reason since the 1850s",
-        "A falling cat turns over with nothing to push against",
-        "A spinning top that refuses to fall over",
-        "How a curveball curves",
-        "The sea is salty, but the rivers that fill it aren’t",
-        "Onions make you cry as a defence"
-      ]
+     "id": "combining-motion",
+     "title": "Combining motion and forces",
+     "level": "partial",
+     "guides": []
+    },
+    {
+     "id": "momentum",
+     "title": "Momentum and conservation laws",
+     "level": "new",
+     "guides": [],
+     "bigger": "Momentum is conserved because the laws are the same everywhere in space; that idea of symmetry runs through all of modern physics.",
+     "hook": "A rocket in empty space has nothing to push against, and goes anyway"
+    },
+    {
+     "id": "energy",
+     "title": "Potential and kinetic energy",
+     "level": "new",
+     "guides": [],
+     "bigger": "Energy is conserved because the laws of physics don’t change with time: one of the deepest links between symmetry and nature.",
+     "hook": "Follow the energy of a ball after it rolls to a stop"
+    },
+    {
+     "id": "orbits",
+     "title": "Orbital mechanics",
+     "level": "new",
+     "guides": []
     }
-  ],
-  "queue": [
+   ]
+  },
+  {
+   "id": "matter",
+   "title": "Matter and particle physics",
+   "short": "Matter",
+   "nodes": [
     {
-      "kind": "beyond",
-      "theme": "mind",
-      "title": "The nature of consciousness",
-      "hook": "The hard problem of consciousness",
-      "reason": "The last 2 guides all grew the tree; this one goes beyond it, into the nature of consciousness."
+     "id": "atoms",
+     "title": "Atomic structure",
+     "level": "gap",
+     "guides": [],
+     "bigger": "The answer, quantum rules that keep electrons from crowding together, is why matter has a size and a shape at all: the first step toward asking what matter really is.",
+     "hook": "The wall you can’t walk through, though it’s almost all empty space"
     },
     {
-      "kind": "gap",
-      "concept": "atoms",
-      "title": "Atomic structure",
-      "branch": "matter",
-      "reason": "Priority 1 in the owner's learning profile, with no guide yet.",
-      "hook": "The wall you can’t walk through, though it’s almost all empty space",
-      "bigger": "The answer, quantum rules that keep electrons from crowding together, is why matter has a size and a shape at all: the first step toward asking what matter really is."
+     "id": "charge",
+     "title": "Electric charge",
+     "level": "partial",
+     "guides": [],
+     "bigger": "Charge is never created or destroyed and comes in fixed amounts; why it is quantised is one of the clues unified theories try to explain.",
+     "hook": "Charge comes in fixed amounts, and nobody is sure why"
     },
     {
-      "kind": "partial",
-      "concept": "nucleons",
-      "title": "Electrons, protons and neutrons",
-      "branch": "matter",
-      "reason": "Priority 2 in the owner's learning profile, with no guide yet.",
-      "hook": "What holds a nucleus together, when every proton in it pushes the others away?",
-      "bigger": "It takes a new force, far stronger than the electric one, and the discovery that protons aren’t fundamental at all."
+     "id": "nucleons",
+     "title": "Electrons, protons and neutrons",
+     "level": "partial",
+     "guides": [],
+     "bigger": "It takes a new force, far stronger than the electric one, and the discovery that protons aren’t fundamental at all.",
+     "hook": "What holds a nucleus together, when every proton in it pushes the others away?"
     },
     {
-      "kind": "beyond",
-      "theme": "ai",
-      "title": "Artificial intelligence",
-      "hook": "How a neural network learns from its mistakes",
-      "reason": "The last 2 guides all grew the tree; this one goes beyond it, into artificial intelligence."
+     "id": "quarks",
+     "title": "Quarks and elementary particles",
+     "level": "new",
+     "guides": [],
+     "bigger": "The pull between quarks grows as they move apart, so they can never be freed: a hint that particles are better thought of as features of fields.",
+     "hook": "The particles no one has ever seen on their own"
     },
     {
-      "kind": "partial",
-      "concept": "field-signals",
-      "title": "Information travelling through fields",
-      "branch": "em",
-      "reason": "Priority 5 in the owner's learning profile, with no guide yet.",
-      "hook": "Wiggle a magnet, and time how long a compass across the room takes to notice",
-      "bigger": "Changes in a field spread at the speed of light, which is why electromagnetism and relativity fit together so closely."
+     "id": "nuclear-forces",
+     "title": "Strong and weak nuclear forces",
+     "level": "new",
+     "guides": [],
+     "bigger": "Because the weak force is weak, it slows fusion to a trickle: the strengths of the forces decide what kind of universe can exist.",
+     "hook": "The Sun shines for ten billion years because one of nature’s forces is weak"
+    },
+    {
+     "id": "standard-model",
+     "title": "Standard Model",
+     "level": "new",
+     "guides": [],
+     "bigger": "The Standard Model matches almost every experiment ever done, yet leaves gravity, dark matter and these patterns unexplained.",
+     "hook": "Nature makes three copies of every matter particle, and no one knows why"
+    },
+    {
+     "id": "qft",
+     "title": "Quantum field theory",
+     "level": "new",
+     "guides": [
+      "20261129T062025-qft"
+     ],
+     "bigger": "Particles are ripples in fields that fill all of space: the language of the Standard Model, and where any theory of quantum gravity has to start.",
+     "hook": "What is a particle, really?"
     }
-  ],
-  "style": "Tree guides are not textbook lessons: each opens on a real puzzle or surprise, lets the viewer guess before the reveal where it fits, and ends on where the idea leads in the bigger picture: how it connects to other branches and to the long-term questions about matter, space, time and the universe, saying plainly what is established and what is still open. Titles and openings vary: a surprising claim, a what-if, a challenge, a scene or a plain name as often as a question, and rarely a question that starts with Why.",
-  "asks": []
+   ]
+  },
+  {
+   "id": "em",
+   "title": "Electromagnetism",
+   "short": "Light & fields",
+   "nodes": [
+    {
+     "id": "fields",
+     "title": "Physical meaning of fields",
+     "level": "partial",
+     "guides": [
+      "20261129T062025-qft"
+     ],
+     "bigger": "Fields carry energy and momentum, so they are physical things; modern physics describes everything, matter included, as fields.",
+     "hook": "Is a field real, or just a way of keeping score?"
+    },
+    {
+     "id": "em-interactions",
+     "title": "Electric and magnetic interactions",
+     "level": "partial",
+     "guides": [],
+     "bigger": "Electricity and magnetism are one force seen from different points of view: the first great unification, the pattern physics has followed ever since.",
+     "hook": "Magnetism is electricity, seen on the move"
+    },
+    {
+     "id": "colour",
+     "title": "Wavelength and colour",
+     "level": "good",
+     "guides": [
+      "20261101T071813-sky-colour"
+     ]
+    },
+    {
+     "id": "photon-energy",
+     "title": "Frequency and photon energy",
+     "level": "gap",
+     "guides": [
+      "20261129T062025-qft"
+     ],
+     "bigger": "Light comes in lumps whose energy is set by its frequency: Einstein’s photon, the first crack in classical physics.",
+     "hook": "A dim ultraviolet lamp can burn your skin; the brightest red lamp can’t"
+    },
+    {
+     "id": "em-waves",
+     "title": "How electromagnetic waves work",
+     "level": "gap",
+     "guides": [
+      "20261129T062025-qft"
+     ],
+     "bigger": "Light is a ripple of electric and magnetic fields that keeps itself going; asking what it waves in led straight to relativity.",
+     "hook": "Light crosses empty space with nothing there to wave"
+    },
+    {
+     "id": "field-signals",
+     "title": "Information travelling through fields",
+     "level": "partial",
+     "guides": [],
+     "bigger": "Changes in a field spread at the speed of light, which is why electromagnetism and relativity fit together so closely.",
+     "hook": "Wiggle a magnet, and time how long a compass across the room takes to notice"
+    },
+    {
+     "id": "em-sources",
+     "title": "Electromagnetic radiation and its sources",
+     "level": "new",
+     "guides": [],
+     "bigger": "Classical physics couldn’t explain the colours of glowing things; fixing that gave birth to quantum theory.",
+     "hook": "A stove glows red, the Sun glows white, and classical physics got both wrong"
+    }
+   ]
+  },
+  {
+   "id": "thermo",
+   "title": "Thermodynamics",
+   "short": "Heat",
+   "nodes": [
+    {
+     "id": "heat",
+     "title": "Temperature and heat, microscopically",
+     "level": "gap",
+     "guides": [],
+     "bigger": "Temperature is atoms jiggling; the same thinking gives black holes a temperature and ties heat to information.",
+     "hook": "Zoom into a cup of tea until temperature stops making sense"
+    },
+    {
+     "id": "entropy",
+     "title": "Statistical foundations of entropy",
+     "level": "gap",
+     "guides": [
+      "20261125T192306-arrow-of-time"
+     ]
+    },
+    {
+     "id": "second-law",
+     "title": "Second law of thermodynamics",
+     "level": "partial",
+     "guides": [
+      "20261125T192306-arrow-of-time"
+     ]
+    },
+    {
+     "id": "complexity",
+     "title": "Entropy and the emergence of complexity",
+     "level": "partial",
+     "guides": []
+    },
+    {
+     "id": "collapse-entropy",
+     "title": "Gravitational collapse and entropy",
+     "level": "partial",
+     "guides": []
+    },
+    {
+     "id": "stat-mech",
+     "title": "Statistical mechanics",
+     "level": "new",
+     "guides": [],
+     "bigger": "Statistical mechanics turns chaos into precise laws, a template for the idea that space and time themselves may emerge from something deeper.",
+     "hook": "A trillion trillion molecules move at random, and water still boils at the same temperature every time"
+    },
+    {
+     "id": "bh-thermo",
+     "title": "Black hole thermodynamics",
+     "level": "new",
+     "guides": [
+      "20261127T192316-holography"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sr",
+   "title": "Special relativity",
+   "short": "Relativity",
+   "nodes": [
+    {
+     "id": "light-speed",
+     "title": "Constant speed of light",
+     "level": "good",
+     "guides": []
+    },
+    {
+     "id": "time-dilation",
+     "title": "Time dilation",
+     "level": "good",
+     "guides": [
+      "20261115T201917-light-clock"
+     ]
+    },
+    {
+     "id": "twins",
+     "title": "Twin paradox",
+     "level": "good",
+     "guides": [
+      "20261101T170217-twin-paths"
+     ]
+    },
+    {
+     "id": "simultaneity",
+     "title": "Relativity of simultaneity",
+     "level": "partial",
+     "guides": [
+      "20261114T182923-simultaneity"
+     ]
+    },
+    {
+     "id": "length-contraction",
+     "title": "Length contraction",
+     "level": "new",
+     "guides": []
+    },
+    {
+     "id": "intervals",
+     "title": "Spacetime intervals",
+     "level": "new",
+     "guides": [
+      "20261101T170217-twin-paths"
+     ]
+    },
+    {
+     "id": "mass-energy",
+     "title": "Mass-energy equivalence",
+     "level": "new",
+     "guides": [
+      "20261129T062025-qft"
+     ],
+     "bigger": "Mass is a form of energy; most of your own mass is the energy of quarks and gluons moving inside your protons.",
+     "hook": "Most of your mass is energy, not stuff"
+    }
+   ]
+  },
+  {
+   "id": "qm",
+   "title": "Quantum mechanics",
+   "short": "Quantum",
+   "nodes": [
+    {
+     "id": "duality",
+     "title": "Wave-particle duality",
+     "level": "partial",
+     "guides": [
+      "20261116T192404-two-slit-particles",
+      "20261129T062025-qft"
+     ]
+    },
+    {
+     "id": "double-slit",
+     "title": "Double-slit experiment",
+     "level": "partial",
+     "guides": [
+      "20261116T192404-two-slit-particles"
+     ]
+    },
+    {
+     "id": "superposition",
+     "title": "Quantum superposition",
+     "level": "partial",
+     "guides": [],
+     "bigger": "Superposition is what quantum computers use, and what the argument about measurement is all about.",
+     "hook": "Can a particle be in two places at once?"
+    },
+    {
+     "id": "measurement",
+     "title": "Wave function collapse and measurement",
+     "level": "partial",
+     "guides": []
+    },
+    {
+     "id": "entanglement",
+     "title": "Quantum entanglement",
+     "level": "good",
+     "guides": []
+    },
+    {
+     "id": "no-signalling",
+     "title": "Why entanglement can’t send signals",
+     "level": "good",
+     "guides": []
+    },
+    {
+     "id": "uncertainty",
+     "title": "Heisenberg uncertainty principle",
+     "level": "partial",
+     "guides": [
+      "20261027T163007-b6176074"
+     ]
+    },
+    {
+     "id": "amplitudes",
+     "title": "Quantum probability amplitudes",
+     "level": "new",
+     "guides": [],
+     "bigger": "Quantum chances add like waves, not like counts: the heart of quantum mechanics and of the fields underneath every particle.",
+     "hook": "What if giving something a second way to happen made it less likely?"
+    },
+    {
+     "id": "bell",
+     "title": "Bell’s theorem",
+     "level": "new",
+     "guides": []
+    },
+    {
+     "id": "decoherence",
+     "title": "Decoherence",
+     "level": "new",
+     "guides": []
+    },
+    {
+     "id": "interpretations",
+     "title": "Interpretations of quantum mechanics",
+     "level": "new",
+     "guides": []
+    }
+   ]
+  },
+  {
+   "id": "gr",
+   "title": "General relativity",
+   "short": "Gravity",
+   "nodes": [
+    {
+     "id": "curvature",
+     "title": "Spacetime curvature",
+     "level": "partial",
+     "guides": [
+      "20261101T170216-curvature"
+     ]
+    },
+    {
+     "id": "geodesics",
+     "title": "Geodesics",
+     "level": "partial",
+     "guides": [
+      "20261101T170218-who-is-falling"
+     ]
+    },
+    {
+     "id": "grav-time",
+     "title": "Gravitational time dilation",
+     "level": "good",
+     "guides": [
+      "20261027T041411-61589ffe"
+     ]
+    },
+    {
+     "id": "lensing",
+     "title": "Gravitational lensing",
+     "level": "good",
+     "guides": [
+      "20261027T154449-550db489"
+     ]
+    },
+    {
+     "id": "horizons",
+     "title": "Event horizons",
+     "level": "partial",
+     "guides": [
+      "20261101T170214-river-black-hole",
+      "20261127T192316-holography"
+     ]
+    },
+    {
+     "id": "equivalence",
+     "title": "Equivalence principle",
+     "level": "new",
+     "guides": [
+      "20261101T170219-falling-lift",
+      "20261101T170218-who-is-falling"
+     ]
+    },
+    {
+     "id": "grav-waves",
+     "title": "Gravitational waves",
+     "level": "new",
+     "guides": []
+    },
+    {
+     "id": "matter-curvature",
+     "title": "How matter and energy curve spacetime",
+     "level": "new",
+     "guides": [],
+     "bigger": "Einstein’s equation, and the exact place where gravity and quantum physics refuse to fit together.",
+     "hook": "Matter tells space how to curve; space tells matter how to move"
+    }
+   ]
+  },
+  {
+   "id": "cosmo",
+   "title": "Cosmology and astrophysics",
+   "short": "Cosmos",
+   "nodes": [
+    {
+     "id": "expansion",
+     "title": "Expansion of the universe",
+     "level": "good",
+     "guides": [
+      "20261124T084818-expansion"
+     ]
+    },
+    {
+     "id": "no-centre",
+     "title": "No centre to the expansion",
+     "level": "good",
+     "guides": [
+      "20261124T084818-expansion"
+     ]
+    },
+    {
+     "id": "lookback",
+     "title": "Light travel time and looking into the past",
+     "level": "good",
+     "guides": [
+      "20261101T172324-12e71822"
+     ]
+    },
+    {
+     "id": "redshift",
+     "title": "Cosmological redshift",
+     "level": "partial",
+     "guides": [
+      "20261124T084818-expansion"
+     ]
+    },
+    {
+     "id": "cmb",
+     "title": "Cosmic microwave background",
+     "level": "partial",
+     "guides": [
+      "20261124T084818-expansion"
+     ]
+    },
+    {
+     "id": "early-entropy",
+     "title": "Early universe entropy",
+     "level": "partial",
+     "guides": []
+    },
+    {
+     "id": "black-holes",
+     "title": "Black holes",
+     "level": "partial",
+     "guides": [
+      "20261101T170214-river-black-hole",
+      "20261127T192316-holography"
+     ]
+    },
+    {
+     "id": "bound-systems",
+     "title": "Why bound systems don’t expand with the universe",
+     "level": "gap",
+     "guides": [],
+     "bigger": "Expansion only wins where nothing holds things together, which clears up what ‘space expanding’ really means.",
+     "hook": "The universe is expanding, but the Earth isn’t drifting away from the Sun"
+    },
+    {
+     "id": "stars",
+     "title": "Stellar evolution",
+     "level": "new",
+     "guides": []
+    },
+    {
+     "id": "dark-matter",
+     "title": "Dark matter",
+     "level": "new",
+     "guides": []
+    },
+    {
+     "id": "dark-energy",
+     "title": "Dark energy",
+     "level": "new",
+     "guides": []
+    },
+    {
+     "id": "inflation",
+     "title": "Cosmic inflation",
+     "level": "new",
+     "guides": []
+    },
+    {
+     "id": "cosmo-horizons",
+     "title": "Cosmological horizons",
+     "level": "new",
+     "guides": []
+    },
+    {
+     "id": "structure",
+     "title": "Structure formation",
+     "level": "new",
+     "guides": []
+    },
+    {
+     "id": "fate",
+     "title": "Ultimate fate of the universe",
+     "level": "new",
+     "guides": []
+    }
+   ]
+  }
+ ],
+ "priorities": [
+  "atoms",
+  "nucleons",
+  "quarks",
+  "fields",
+  "field-signals",
+  "em-interactions",
+  "charge",
+  "nuclear-forces",
+  "em-waves",
+  "em-sources",
+  "photon-energy",
+  "energy",
+  "momentum",
+  "heat",
+  "entropy",
+  "stat-mech",
+  "probability",
+  "amplitudes",
+  "superposition",
+  "double-slit",
+  "qft",
+  "standard-model",
+  "mass-energy",
+  "matter-curvature",
+  "intervals",
+  "bound-systems"
+ ],
+ "mix_every": 3,
+ "picks": [
+  {
+   "guide": "20261129T062025-qft",
+   "concepts": [
+    "qft",
+    "fields",
+    "em-waves",
+    "photon-energy",
+    "duality",
+    "mass-energy"
+   ],
+   "at": "2026-11-29"
+  }
+ ],
+ "watched": [
+  {
+   "guide": "20261127T192316-holography",
+   "at": "2026-11-28",
+   "note": "owner: assume all guides watched"
+  },
+  {
+   "guide": "20261127T013120-flame",
+   "at": "2026-11-28",
+   "note": "owner: assume all guides watched"
+  },
+  {
+   "guide": "20261125T192306-arrow-of-time",
+   "at": "2026-11-28",
+   "note": "owner: assume all guides watched"
+  },
+  {
+   "guide": "20261124T084818-expansion",
+   "at": "2026-11-28",
+   "note": "owner: assume all guides watched"
+  },
+  {
+   "guide": "20261122T084338-doppler",
+   "at": "2026-11-28",
+   "note": "owner: assume all guides watched"
+  },
+  {
+   "guide": "20261120T235402-seasons",
+   "at": "2026-11-28",
+   "note": "owner: assume all guides watched"
+  },
+  {
+   "guide": "20261118T190258-monty-hall",
+   "at": "2026-11-28",
+   "note": "owner: assume all guides watched"
+  },
+  {
+   "guide": "20261117T200743-eratosthenes",
+   "at": "2026-11-28",
+   "note": "owner: assume all guides watched"
+  },
+  {
+   "guide": "20261116T192404-two-slit-particles",
+   "at": "2026-11-28",
+   "note": "owner: assume all guides watched"
+  },
+  {
+   "guide": "20261115T201917-light-clock",
+   "at": "2026-11-28",
+   "note": "owner: assume all guides watched"
+  },
+  {
+   "guide": "20261114T182923-simultaneity",
+   "at": "2026-11-28",
+   "note": "owner: assume all guides watched"
+  },
+  {
+   "guide": "20261101T172324-12e71822",
+   "at": "2026-11-28",
+   "note": "owner: assume all guides watched"
+  },
+  {
+   "guide": "20261101T170219-falling-lift",
+   "at": "2026-11-28",
+   "note": "owner: assume all guides watched"
+  },
+  {
+   "guide": "20261101T170218-who-is-falling",
+   "at": "2026-11-28",
+   "note": "owner: assume all guides watched"
+  },
+  {
+   "guide": "20261101T170217-twin-paths",
+   "at": "2026-11-28",
+   "note": "owner: assume all guides watched"
+  },
+  {
+   "guide": "20261101T170216-curvature",
+   "at": "2026-11-28",
+   "note": "owner: assume all guides watched"
+  },
+  {
+   "guide": "20261101T170215-moon-two-tides",
+   "at": "2026-11-28",
+   "note": "owner: assume all guides watched"
+  },
+  {
+   "guide": "20261101T170214-river-black-hole",
+   "at": "2026-11-28",
+   "note": "owner: assume all guides watched"
+  },
+  {
+   "guide": "20261101T071813-sky-colour",
+   "at": "2026-11-28",
+   "note": "owner: assume all guides watched"
+  },
+  {
+   "guide": "20261101T071812-shared-birthdays",
+   "at": "2026-11-28",
+   "note": "owner: assume all guides watched"
+  },
+  {
+   "guide": "20261029T175059-82fa6e44",
+   "at": "2026-11-28",
+   "note": "owner: assume all guides watched"
+  },
+  {
+   "guide": "20261027T163256-3e5bd32e",
+   "at": "2026-11-28",
+   "note": "owner: assume all guides watched"
+  },
+  {
+   "guide": "20261027T163007-b6176074",
+   "at": "2026-11-28",
+   "note": "owner: assume all guides watched"
+  },
+  {
+   "guide": "20261027T162558-9d749f98",
+   "at": "2026-11-28",
+   "note": "owner: assume all guides watched"
+  },
+  {
+   "guide": "20261027T160931-173edbbc",
+   "at": "2026-11-28",
+   "note": "owner: assume all guides watched"
+  },
+  {
+   "guide": "20261027T160200-e017fbe8",
+   "at": "2026-11-28",
+   "note": "owner: assume all guides watched"
+  },
+  {
+   "guide": "20261027T154449-550db489",
+   "at": "2026-11-28",
+   "note": "owner: assume all guides watched"
+  },
+  {
+   "guide": "20261027T041411-61589ffe",
+   "at": "2026-11-28",
+   "note": "owner: assume all guides watched"
+  },
+  {
+   "guide": "20261129T062025-qft",
+   "at": "2026-11-29"
+  }
+ ],
+ "journal": [],
+ "next": {
+  "kind": "gap",
+  "concept": "atoms",
+  "title": "Atomic structure",
+  "branch": "matter",
+  "reason": "Priority 1 in the owner's learning profile, with no guide yet.",
+  "hook": "The wall you can’t walk through, though it’s almost all empty space",
+  "bigger": "The answer, quantum rules that keep electrons from crowding together, is why matter has a size and a shape at all: the first step toward asking what matter really is."
+ },
+ "beyond": [
+  {
+   "id": "mind",
+   "title": "The nature of consciousness",
+   "short": "Mind",
+   "guides": [],
+   "hooks": [
+    "The hard problem of consciousness",
+    "How your brain decides what you notice",
+    "What anaesthesia switches off",
+    "You can’t tickle yourself",
+    "What dreams might be for",
+    "Can consciousness be measured?"
+   ]
+  },
+  {
+   "id": "ai",
+   "title": "Artificial intelligence",
+   "short": "AI",
+   "guides": [
+    "20261029T175059-82fa6e44"
+   ],
+   "hooks": [
+    "How a neural network learns from its mistakes",
+    "When chatbots make things up",
+    "From noise to picture: how image generators work",
+    "Meaning as a direction in space",
+    "Bigger models keep getting better. For how long?",
+    "Could an AI be conscious?"
+   ]
+  },
+  {
+   "id": "curious",
+   "title": "Curiosities",
+   "short": "Curious",
+   "guides": [
+    "20261127T013120-flame",
+    "20261122T084338-doppler",
+    "20261120T235402-seasons",
+    "20261117T200743-eratosthenes",
+    "20261101T170215-moon-two-tides",
+    "20261027T160931-173edbbc",
+    "20261027T160200-e017fbe8",
+    "20261027T163256-3e5bd32e",
+    "20261027T162558-9d749f98"
+   ],
+   "hooks": [
+    "Ice is slippery, and people have argued about the reason since the 1850s",
+    "A falling cat turns over with nothing to push against",
+    "A spinning top that refuses to fall over",
+    "How a curveball curves",
+    "The sea is salty, but the rivers that fill it aren’t",
+    "Onions make you cry as a defence"
+   ]
+  }
+ ],
+ "queue": [
+  {
+   "kind": "gap",
+   "concept": "atoms",
+   "title": "Atomic structure",
+   "branch": "matter",
+   "reason": "Priority 1 in the owner's learning profile, with no guide yet.",
+   "hook": "The wall you can’t walk through, though it’s almost all empty space",
+   "bigger": "The answer, quantum rules that keep electrons from crowding together, is why matter has a size and a shape at all: the first step toward asking what matter really is."
+  },
+  {
+   "kind": "beyond",
+   "theme": "mind",
+   "title": "The nature of consciousness",
+   "hook": "The hard problem of consciousness",
+   "reason": "The last 2 guides all grew the tree; this one goes beyond it, into the nature of consciousness."
+  },
+  {
+   "kind": "partial",
+   "concept": "nucleons",
+   "title": "Electrons, protons and neutrons",
+   "branch": "matter",
+   "reason": "Priority 2 in the owner's learning profile, with no guide yet.",
+   "hook": "What holds a nucleus together, when every proton in it pushes the others away?",
+   "bigger": "It takes a new force, far stronger than the electric one, and the discovery that protons aren’t fundamental at all."
+  },
+  {
+   "kind": "new",
+   "concept": "quarks",
+   "title": "Quarks and elementary particles",
+   "branch": "matter",
+   "reason": "Priority 3 in the owner's learning profile, with no guide yet.",
+   "hook": "The particles no one has ever seen on their own",
+   "bigger": "The pull between quarks grows as they move apart, so they can never be freed: a hint that particles are better thought of as features of fields."
+  },
+  {
+   "kind": "beyond",
+   "theme": "ai",
+   "title": "Artificial intelligence",
+   "hook": "How a neural network learns from its mistakes",
+   "reason": "The last 2 guides all grew the tree; this one goes beyond it, into artificial intelligence."
+  }
+ ],
+ "style": "Tree guides are not textbook lessons: each opens on a real puzzle or surprise, lets the viewer guess before the reveal where it fits, and ends on where the idea leads in the bigger picture: how it connects to other branches and to the long-term questions about matter, space, time and the universe, saying plainly what is established and what is still open. Titles and openings vary: a surprising claim, a what-if, a challenge, a scene or a plain name as often as a question, and rarely a question that starts with Why.",
+ "asks": []
 }
