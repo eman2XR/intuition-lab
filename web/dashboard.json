@@ -49,8 +49,8 @@
     "requires": "Awake Mac, logged-in user, VPN, and available CLI quota"
   },
   "checked": {
-    "at": "2026-11-30T21:24:09.092810+00:00",
-    "outcome": "Daily round: resumed the atoms draft; four of five reviews passed in three rounds (blind test 7), fixed and kept on the Drafts shelf, nothing published today."
+    "at": "2026-12-02T00:40:46.462318+00:00",
+    "outcome": "Published The particles that never come alone (quarks and confinement), after three review rounds."
   },
   "delivery": "Static status snapshot. Deployment and refresh can take several minutes.",
   "attempts": [
