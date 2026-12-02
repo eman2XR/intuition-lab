@@ -4432,6 +4432,183 @@ function drawQuantumGravity(ctx,w,h,spec,st){
  const P=(x,z)=>{const r=Math.hypot(x,z), d=-1.4/Math.sqrt(r*r+.5), s=1/(z+4);return [cx+x*s*w*.5,hy+(.9-d)*s*h*.5-(.9)*h*.05];};
  for(let i=-6;i<=6;i++){ctx.beginPath();for(let k=0;k<=40;k++){const z=-2+k*.2, p=P(i*.6,z);k?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]);}ctx.stroke();ctx.beginPath();for(let k=0;k<=40;k++){const x=-4+k*.2, p=P(x,-2+(i+6)*.6);k?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]);}ctx.stroke();}
 }
+// Quarks and confinement (kind quarks): flat line art on a light stage, quarks as inked discs in bold red, green and
+// blue. Two protons colliding into a shower; electrons scattering off hard bits inside a proton; the proton and
+// neutron and their charges; colour charge mixing to white; light ignoring light while gluons grab each other; field
+// lines spreading between electric charges but squeezed into a tube between quarks; the tube stretched with a meter
+// of its energy; the tube snapping into a new pair; jets; quarks loose up close beside the strength curve; the
+// proton's mass, a sliver of it quarks; and the early universe's free quarks cooling into protons.
+const QK={ink:'#23303f',red:'#e5484d',green:'#2f9e5b',blue:'#3b6fd8',tube:'rgba(242,170,40,.85)',soft:'rgba(35,48,63,.18)',anti:'#8b5cf6'};
+function qkBall(ctx,x,y,r,fill,a=1,letter=null){if(a<=0)return;ctx.save();ctx.globalAlpha=a;ctx.fillStyle=fill;ctx.strokeStyle=QK.ink;ctx.lineWidth=Math.max(1.5,r*.12);
+ ctx.beginPath();ctx.arc(x,y,r,0,TAU);ctx.fill();ctx.stroke();
+ if(letter){ctx.fillStyle='#fff';ctx.font=`800 ${Math.round(r*1.05)}px ${FONT}`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(letter,x,y+r*.05);}ctx.restore();}
+// A proton or neutron: an inked outline holding three quarks; cols gives each quark's fill, letters their kinds.
+function qkHadron(ctx,x,y,r,cols,letters=null,a=1,jig=0,t=0,body='rgba(255,255,255,.75)'){if(a<=0)return;ctx.save();ctx.globalAlpha=a;ctx.fillStyle=body;ctx.strokeStyle=QK.ink;ctx.lineWidth=2;
+ ctx.beginPath();ctx.arc(x,y,r,0,TAU);ctx.fill();ctx.stroke();ctx.restore();
+ for(let k=0;k<3;k++){const ang=-Math.PI/2+k*TAU/3+jig*Math.sin(t*2.1+k*2), d=r*(.42+jig*.12*Math.sin(t*3.3+k));
+  qkBall(ctx,x+Math.cos(ang)*d,y+Math.sin(ang)*d,r*.22,cols[k],a,letters?letters[k]:null);}}
+// A gluon: a coiled spring between two points.
+function qkSpring(ctx,x0,y0,x1,y1,col,a=1,turns=7,amp=5,ph=0){if(a<=0)return;const L=Math.hypot(x1-x0,y1-y0), ux=(x1-x0)/L, uy=(y1-y0)/L;ctx.save();ctx.globalAlpha=a;ctx.strokeStyle=col;ctx.lineWidth=2;ctx.beginPath();
+ for(let i=0;i<=80;i++){const f=i/80, s=Math.sin(f*turns*TAU+ph)*amp*Math.sin(Math.PI*f);const px=x0+ux*L*f-uy*s, py=y0+uy*L*f+ux*s;i?ctx.lineTo(px,py):ctx.moveTo(px,py);}ctx.stroke();ctx.restore();}
+// The squeezed field between two quarks: a flat band, a little narrower in the middle.
+function qkTube(ctx,x0,x1,y,wd,a=1){if(a<=0||x1<=x0)return;ctx.save();ctx.globalAlpha=a;ctx.fillStyle=QK.tube;ctx.beginPath();ctx.moveTo(x0,y-wd);
+ ctx.quadraticCurveTo((x0+x1)/2,y-wd*.7,x1,y-wd);ctx.lineTo(x1,y+wd);ctx.quadraticCurveTo((x0+x1)/2,y+wd*.7,x0,y+wd);ctx.closePath();ctx.fill();ctx.strokeStyle='rgba(180,110,10,.6)';ctx.lineWidth=1.2;ctx.stroke();ctx.restore();}
+function qkArrow(ctx,x0,y0,x1,y1,col,lw=2.2){const a=Math.atan2(y1-y0,x1-x0);ctx.save();ctx.strokeStyle=col;ctx.fillStyle=col;ctx.lineWidth=lw;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(x0,y0);ctx.lineTo(x1,y1);ctx.stroke();
+ ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x1-Math.cos(a-.45)*9,y1-Math.sin(a-.45)*9);ctx.lineTo(x1-Math.cos(a+.45)*9,y1-Math.sin(a+.45)*9);ctx.closePath();ctx.fill();ctx.restore();}
+const qkRnd=k=>{const s=Math.sin(k*127.1+3.7)*43758.5453;return s-Math.floor(s);};
+function drawQuarks(ctx,w,h,spec,st){
+ const still=!!st.live&&!st.touched&&st.since!==undefined;
+ if(still||st.live){const c=st.chapters?.at(-1);st={...st,live:false,stage:(st.chapters?.length||12)-1,since:c?c.end-c.start:14};}
+ const small=w<520, labels=st.labels, size=small?11:13;
+ const preview=st.since===undefined, last=(st.chapters?.length||12)-1, stage=preview?0:Math.min(st.stage,last), since=preview?4:Math.max(0,st.since);
+ const ch=st.chapters?.[stage], at=i=>ch?.lines?.[i]?ch.lines[i].start-ch.start:1+4.5*i, t=since;
+ const T=themeOf(spec), bg=ctx.createLinearGradient(0,0,0,h);bg.addColorStop(0,T.top);bg.addColorStop(1,T.bottom);ctx.fillStyle=bg;ctx.fillRect(0,0,w,h);
+ const words=[], half=s=>{ctx.font=`700 ${size}px ${FONT}`;return ctx.measureText(s).width/2+8;},
+  tag=(s,x,y,color='rgba(30,40,52,.9)')=>{if(!labels||!s)return;const hw=half(s);pill(ctx,s,clamp(x,hw,w-hw),clamp(y,size+12,h-size-4),{align:'center',size,weight:700,color});};
+ const cx=w/2, cy=h*.48, R=Math.min(w*.3,h*.34), ink=QK.ink, RGB=[QK.red,QK.green,QK.blue], GREY=['#8a94a3','#8a94a3','#8a94a3'], UP='#7d8899', DN='#3f4a5a';
+ const meter=(lab,v,a=1)=>{if(a<=0)return;const mx0=cx-w*.06, mx1=cx+w*.24, my=h-22;ctx.save();ctx.globalAlpha=a;ctx.fillStyle='rgba(35,48,63,.1)';ctx.fillRect(mx0,my-4,mx1-mx0,8);ctx.fillStyle=QK.tube;ctx.fillRect(mx0,my-4,(mx1-mx0)*clamp(v),8);ctx.strokeStyle='rgba(35,48,63,.5)';ctx.lineWidth=1.2;ctx.strokeRect(mx0,my-4,mx1-mx0,8);ctx.restore();if(a>.5)words.push([lab,mx0-half(lab)-4,my]);};
+ const pic=['never','inside','three','colour','glue','tube','stretch','snap','jets','close','mass','open'][stage]||'open';
+ // The poster: a quark and an antiquark held by a glowing tube that is about to snap.
+ if(preview){const r=Math.min(w,h)*.09;qkTube(ctx,cx-w*.22,cx+w*.22,cy,r*.45);qkBall(ctx,cx-w*.22,cy,r,QK.red);qkBall(ctx,cx+w*.22,cy,r,QK.anti);
+  ctx.save();ctx.strokeStyle=QK.ink;ctx.lineWidth=2.4;ctx.beginPath();ctx.moveTo(cx-6,cy-r*.9);ctx.lineTo(cx+4,cy-r*.2);ctx.lineTo(cx-4,cy+r*.2);ctx.lineTo(cx+6,cy+r*.9);ctx.stroke();ctx.restore();return;}
+ if(pic==='never'){
+  // Two protons fly in and collide (first line); a shower of particles bursts out (second); a magnifier searches the
+  // spray and finds no lone quark (third).
+  const r=Math.min(R*.32,w*.07), hit=at(0)+Math.max(2.4,(at(1)-at(0))*.55), u=clamp((t-at(0)-.2)/(hit-at(0)-.2)), burst=smooth((t-hit)/1.6), x1=cx-w*.42*(1-u), x2=cx+w*.42*(1-u);
+  if(burst<.3){qkHadron(ctx,x1,cy,r,[UP,UP,DN],null,1-burst*3);qkHadron(ctx,x2,cy,r,[UP,UP,DN],null,1-burst*3);if(u<.85){qkArrow(ctx,x1+r+8,cy,x1+r+8+w*.05,cy,ink);qkArrow(ctx,x2-r-8,cy,x2-r-8-w*.05,cy,ink);}}
+  if(t>hit-.1){const f=smooth((t-hit+.1)/.4)*(1-smooth((t-hit-.4)/.8));ctx.save();ctx.globalAlpha=f;const g=ctx.createRadialGradient(cx,cy,0,cx,cy,r*3);g.addColorStop(0,'rgba(255,214,120,.95)');g.addColorStop(1,'rgba(255,214,120,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(cx,cy,r*3,0,TAU);ctx.fill();ctx.restore();}
+  const hold=smooth((t-at(2)-.1)/.9);
+  if(burst>0&&hold<1)for(let k=0;k<26;k++){const ang=qkRnd(k)*TAU, d=burst*R*(.6+1.1*qkRnd(k+40));const px=cx+Math.cos(ang)*d, py=cy+Math.sin(ang)*d*.8;
+   ctx.save();ctx.globalAlpha=.85*burst*(1-hold);ctx.strokeStyle=QK.soft;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(px,py);ctx.stroke();ctx.restore();qkBall(ctx,px,py,4+3*qkRnd(k+9),'#c9d1dc',burst*(1-hold));}
+  const look=smooth((t-at(1)-.2)/1)*(1-hold);if(look>0){const ang=t*.7, lx=cx+Math.cos(ang)*R*.8, ly=cy+Math.sin(ang)*R*.5, lr=R*.28;ctx.save();ctx.globalAlpha=look;ctx.strokeStyle=ink;ctx.lineWidth=2;ctx.fillStyle='rgba(255,255,255,.35)';ctx.beginPath();ctx.arc(lx,ly,lr,0,TAU);ctx.fill();ctx.stroke();
+   ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(lx+lr*.7,ly+lr*.7);ctx.lineTo(lx+lr*1.25,ly+lr*1.25);ctx.stroke();ctx.restore();if(look>.5)words.push(['no lone quark',cx,cy+R*1.05]);}
+  if(hold>0){const hr=R*.55, qp=[0,1,2].map(k=>{const ang=-Math.PI/2+k*TAU/3;return [cx+Math.cos(ang)*hr*.42,cy+Math.sin(ang)*hr*.42];});ctx.save();ctx.globalAlpha=hold;ctx.fillStyle='rgba(255,255,255,.75)';ctx.strokeStyle=ink;ctx.lineWidth=2;ctx.beginPath();ctx.arc(cx,cy,hr,0,TAU);ctx.fill();ctx.stroke();ctx.restore();
+   for(let k=0;k<3;k++)qkSpring(ctx,qp[k][0],qp[k][1],qp[(k+1)%3][0],qp[(k+1)%3][1],'#c27a0a',hold,7,4,t*4);qp.forEach(([x,y],k)=>qkBall(ctx,x,y,hr*.22,k===2?DN:UP,hold,k===2?'d':'u'));if(hold>.5)words.push(['glue that grabs itself',cx,cy-hr-18]);}
+  if(t>at(0)+.5&&x2-x1>r*5){words.push(['proton',x1,cy-r-18]);words.push(['proton',x2,cy-r-18]);}if(burst>.5&&look<.5&&hold<.5)words.push(['showers of particles',cx,cy+R*1.05]);
+ }
+ else if(pic==='inside'){
+  // A proton, its inside hidden (first line); electrons stream in from the left; most pass with a small nudge, a few
+  // bounce off sharply where three hidden points then light up (second and third).
+  const r=R*.62, fire=smooth((t-at(1)+.2)/.6), show=smooth((t-at(2)-.4)/1.2), qp=[0,1,2].map(k=>{const ang=-Math.PI/2+k*TAU/3;return [cx+Math.cos(ang)*r*.42,cy+Math.sin(ang)*r*.42];});
+  ctx.save();ctx.fillStyle='rgba(255,255,255,.7)';ctx.strokeStyle=ink;ctx.lineWidth=2;ctx.beginPath();ctx.arc(cx,cy,r,0,TAU);ctx.fill();ctx.stroke();ctx.restore();
+  ctx.save();ctx.globalAlpha=1-show;const g=ctx.createRadialGradient(cx,cy,0,cx,cy,r);g.addColorStop(0,'rgba(150,160,175,.4)');g.addColorStop(1,'rgba(150,160,175,.08)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(cx,cy,r*.98,0,TAU);ctx.fill();ctx.restore();
+  qp.forEach(([x,y])=>qkBall(ctx,x,y,r*.13,'#8a94a3',show));
+  if(fire>0)for(let k=0;k<9;k++){const ph=((t-at(1))*.55+k/9)%1, y0=cy-r*.9+k/8*r*1.8, x=cx-w*.45+ph*w*.9, hard=k===2||k===6, bx=cx-r*.15;
+   let px=x, py=y0;if(hard&&x>bx){const back=(x-bx);px=bx-back*.9;py=y0+(k===2?-1:1)*back*.6;}else if(x>cx-r)py=y0+(y0-cy)*.08*clamp((x-cx+r)/(2*r));
+   if(hard&&x>bx&&show<.5){const hp=qp[k===2?0:2];ctx.save();ctx.globalAlpha=fire*.8*(1-smooth((x-bx)/(w*.1)));ctx.fillStyle='rgba(255,200,90,.9)';ctx.beginPath();ctx.arc(hp[0],hp[1],r*.14,0,TAU);ctx.fill();ctx.restore();}
+   qkBall(ctx,px,py,3.6,'#f2b134',fire*(1-smooth((Math.abs(px-cx)-w*.42)/20)));}
+  if(fire>.5&&show<.5)words.push(['electrons',cx-w*.34,cy-r-18]);if(t>at(0)+.4&&fire<.5)words.push(['a proton',cx,cy-r-18]);if(show>.5)words.push(['hard bits inside',cx,cy-r-18]);
+ }
+ else if(pic==='three'){
+  // A proton made of two ups and a down (first line); the charges over each quark (second); and beside it a neutron,
+  // one up and two downs, adding to zero (third).
+  const r=Math.min(R*.55,w*.17), two=smooth((t-at(2)-.2)/1), px=cx-w*.2*two, nx=cx+w*.22, ch2=smooth((t-at(1)-.2)/.8);
+  qkHadron(ctx,px,cy,r,[UP,UP,DN],['u','u','d']);
+  if(two>0)qkHadron(ctx,nx,cy,r,[UP,DN,DN],['u','d','d'],two);
+  const glyph=(x,y,s,a)=>{if(a<=0)return;ctx.save();ctx.globalAlpha=a;ctx.fillStyle=ink;ctx.font=`700 ${Math.round(Math.max(11,r*.16))}px ${FONT}`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(s,x,y);ctx.restore();};
+  const put3=(x,ls,a)=>[0,1,2].forEach(k=>{const ang=-Math.PI/2+k*TAU/3;glyph(x+Math.cos(ang)*r*.42,cy+Math.sin(ang)*r*.42+r*.36*(k===0?-1:1),ls[k]==='u'?'+⅔':'−⅓',a);});
+  put3(px,['u','u','d'],ch2);put3(nx,['u','d','d'],ch2*two);
+  if(t>at(0)+.4&&ch2<.5)words.push(['up and down quarks',px,cy+r+20]);if(ch2>.5)words.push(['proton: +1',px,cy-r-18]);if(two>.5)words.push(['neutron: 0',nx,cy-r-18]);
+ }
+ else if(pic==='colour'){
+  // Each quark gains a colour (first and second lines); their glows spread and meet, and where all three overlap the
+  // light adds to white (third).
+  const r=R*.62, c1=smooth((t-at(0)-.3)/1), mix=smooth((t-at(2)-.2)/1.4), qpos=[0,1,2].map(k=>{const ang=-Math.PI/2+k*TAU/3;return [cx+Math.cos(ang)*r*.4,cy+Math.sin(ang)*r*.4];});
+  ctx.save();ctx.fillStyle='rgba(255,255,255,.7)';ctx.strokeStyle=ink;ctx.lineWidth=2;ctx.beginPath();ctx.arc(cx,cy,r,0,TAU);ctx.fill();ctx.stroke();ctx.restore();
+  // Inside the proton, a dark ground, so coloured light can be seen adding up: red, green and blue glows overlap into white.
+  if(mix>0){ctx.save();ctx.globalAlpha=mix;ctx.beginPath();ctx.arc(cx,cy,r*.97,0,TAU);ctx.clip();ctx.fillStyle='#16202c';ctx.fillRect(cx-r,cy-r,2*r,2*r);ctx.globalCompositeOperation='lighter';
+   ['rgba(255,60,60,.95)','rgba(60,230,110,.95)','rgba(70,120,255,.95)'].forEach((c,k)=>{const [x,y]=qpos[k], gx=x+(cx-x)*.45, gy=y+(cy-y)*.45;const g=ctx.createRadialGradient(gx,gy,0,gx,gy,r*.62);g.addColorStop(0,c);g.addColorStop(.7,c.replace('.95','.35'));g.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(gx,gy,r*.62,0,TAU);ctx.fill();});
+   ctx.restore();}
+  qpos.forEach(([x,y],k)=>qkBall(ctx,x,y,r*.14,c1>0?RGB[k]:'#8a94a3'));
+  if(t>at(0)+.4&&t<at(1))words.push(['a second charge',cx,cy-r-18]);if(t>=at(1)&&mix<.5)words.push(['red, green, blue',cx,cy-r-18]);if(mix>.5)words.push(['together: no colour',cx,cy-r-18]);
+ }
+ else if(pic==='glue'){
+  // Gluons as springs between the three quarks (first line); two light waves crossing and passing straight through each
+  // other (second); a gluon spring catching on another and pulling it (third).
+  const r=R*.62, s1=smooth((t-at(0)-.2)/1), s2=smooth((t-at(1)-.1)/.8)*(1-smooth((t-at(2)+.3)/.6)), s3=smooth((t-at(2)-.1)/.8), qpos=[0,1,2].map(k=>{const ang=-Math.PI/2+k*TAU/3;return [cx+Math.cos(ang)*r*.45,cy+Math.sin(ang)*r*.45];});
+  if(s2<.99){const a=1-s2;ctx.save();ctx.globalAlpha=a;ctx.strokeStyle=ink;ctx.lineWidth=2;ctx.beginPath();ctx.arc(cx,cy,r,0,TAU);ctx.stroke();ctx.restore();
+   for(let k=0;k<3;k++){const [x0,y0]=qpos[k], [x1,y1]=qpos[(k+1)%3];qkSpring(ctx,x0,y0,x1,y1,'#c27a0a',a*s1,8,5,t*4);}
+   if(s3>0){const [ax,ay]=qpos[0], [bx,by]=qpos[1], mx=(ax+bx)/2, my=(ay+by)/2;qkSpring(ctx,mx,my,cx,cy+r*.05,'#c27a0a',a*s3,5,4,t*4);qkSpring(ctx,cx,cy+r*.05,(qpos[2][0]+ax)/2,(qpos[2][1]+ay)/2,'#c27a0a',a*s3,5,4,-t*4);
+    ctx.save();ctx.globalAlpha=a*s3;ctx.fillStyle='#c27a0a';ctx.beginPath();ctx.arc(cx,cy+r*.05,5,0,TAU);ctx.fill();ctx.restore();}
+   qpos.forEach(([x,y],k)=>qkBall(ctx,x,y,r*.14,RGB[k],a));}
+  if(s2>0){ctx.save();ctx.globalAlpha=s2;ctx.strokeStyle='#d4a017';ctx.lineWidth=2.4;for(const dir of [1,-1]){ctx.beginPath();for(let i=0;i<=120;i++){const f=i/120, x=cx-w*.35+f*w*.7, ph=dir*(f*24-t*6);const y=cy+dir*(f-.5)*h*.35+Math.sin(ph)*8;i?ctx.lineTo(x,y):ctx.moveTo(x,y);}ctx.stroke();}ctx.restore();if(s2>.5)words.push(['light passes through light',cx,cy-h*.3]);}
+  if(s1>.5&&s2<.5&&s3<.5)words.push(['gluons: the glue',cx,cy-r-18]);if(s3>.5&&s2<.5)words.push(['gluons grab gluons',cx,cy-r-18]);
+ }
+ else if(pic==='tube'){
+  // Left: a plus and a minus charge with field lines bowing out and spreading (first line). Right: two quarks with the
+  // gluon field squeezed into a narrow band (second), the same width all along (third).
+  const sp=Math.min(w*.13,R*.6), lx=w*.27, rx=w*.73, s1=smooth((t-at(0)-.2)/1), s2=smooth((t-at(1)-.2)/1);
+  if(s1>0){ctx.save();ctx.globalAlpha=s1;ctx.strokeStyle='rgba(59,111,216,.55)';ctx.lineWidth=1.3;for(let k=-4;k<=4;k++){if(!k)continue;const bulge=k*sp*.28;ctx.beginPath();ctx.moveTo(lx-sp,cy);ctx.bezierCurveTo(lx-sp*.6,cy+bulge*2,lx+sp*.6,cy+bulge*2,lx+sp,cy);ctx.stroke();}
+   ctx.beginPath();ctx.moveTo(lx-sp,cy);ctx.lineTo(lx+sp,cy);ctx.stroke();ctx.restore();qkBall(ctx,lx-sp,cy,12,'#e8a33a',s1,'+');qkBall(ctx,lx+sp,cy,12,'#6b7a90',s1,'−');if(s1>.5)words.push(['spreads out, fades',lx,cy+sp*1.35]);}
+  if(s2>0){qkTube(ctx,rx-sp,rx+sp,cy,8,s2);qkBall(ctx,rx-sp,cy,12,QK.red,s2);qkBall(ctx,rx+sp,cy,12,QK.blue,s2);if(s2>.5)words.push([t>at(2)?'same pull all along':'squeezed into a tube',rx,cy+sp*1.35]);}
+  if(s1>.5)words.push(['electric charges',lx,cy-sp*1.35]);if(s2>.5)words.push(['two quarks',rx,cy-sp*1.35]);
+ }
+ else if(pic==='stretch'){
+  // A quark and an antiquark pulled apart: the tube lengthens at constant width while the energy meter climbs
+  // (Physics.quarkStringGeV) and hands pull at each end.
+  const pull=smooth((t-at(0)-.3)/(Math.max(3,at(2)-at(0)))), sep=w*(.08+.5*pull), x0=cx-sep/2, x1=cx+sep/2, rq=Math.min(14,R*.09);
+  qkTube(ctx,x0,x1,cy,rq*.55);qkBall(ctx,x0,cy,rq,QK.red);qkBall(ctx,x1,cy,rq,QK.anti);
+  for(const s of [-1,1]){const xe=s<0?x0-rq-4:x1+rq+4;qkArrow(ctx,xe,cy,xe+s*w*.06,cy,ink,2.4);}
+  meter('energy stored',Physics.quarkStringGeV(.4+2.2*pull)/Physics.quarkStringGeV(2.6));
+  if(t>at(0)+.4)words.push(['a quark and an antiquark',cx,cy-R*.6]);if(t>at(1)-.2)words.push(['pull: about 15 tonnes',cx,cy+R*.55]);
+ }
+ else if(pic==='snap'){
+  // The stretched tube (first line); it snaps in the middle, a new pair appearing at the break (second); the two halves
+  // drift apart as two particles, each a quark and an antiquark (third).
+  const brk=smooth((t-at(1)-.1)/.6), drift=smooth((t-at(1)-.6)/(at(2)-at(1)+1.2)), rq=Math.min(14,R*.09), half0=w*.29, gap=w*.04+w*.2*drift;
+  const L0=cx-half0-gap*.5, L1=cx-gap/2, Rr0=cx+gap/2, Rr1=cx+half0+gap*.5;
+  if(brk<1)qkTube(ctx,cx-half0,cx+half0,cy,rq*.55*(1-brk*.5),1-brk);
+  if(brk>0){qkTube(ctx,L0,L1-rq,cy,rq*.55,brk);qkTube(ctx,Rr0+rq,Rr1,cy,rq*.55,brk);
+   ctx.save();ctx.globalAlpha=(1-drift)*brk;const g=ctx.createRadialGradient(cx,cy,0,cx,cy,rq*3);g.addColorStop(0,'rgba(255,214,120,.95)');g.addColorStop(1,'rgba(255,214,120,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(cx,cy,rq*3,0,TAU);ctx.fill();ctx.restore();
+   qkBall(ctx,L1,cy,rq,QK.anti,brk);qkBall(ctx,Rr0,cy,rq,QK.red,brk);}
+  qkBall(ctx,brk>0?L0:cx-half0,cy,rq,QK.red);qkBall(ctx,brk>0?Rr1:cx+half0,cy,rq,QK.anti);
+  if(brk>.5&&drift<.5)words.push(['the tube snaps',cx,cy-R*.5]);else if(drift>=.5)words.push(['two pairs',cx,cy-R*.5]);else if(t>at(0)+.4)words.push(['a stretched tube',cx,cy-R*.5]);
+ }
+ else if(pic==='jets'){
+  // A collision point; two narrow sprays of particles fly out in opposite directions, each fanning a little (all three lines).
+  const go=smooth((t-at(0)-.2)/1.6), ang0=-.35;
+  ctx.save();ctx.fillStyle='rgba(255,214,120,.8)';ctx.beginPath();ctx.arc(cx,cy,8,0,TAU);ctx.fill();ctx.restore();
+  for(const s of [0,Math.PI])for(let k=0;k<14;k++){const a=ang0+s+(qkRnd(k+s*10)-.5)*.32, d=go*Math.min(w,h)*(.22+.24*qkRnd(k+30+s));const px=cx+Math.cos(a)*d, py=cy+Math.sin(a)*d;
+   ctx.save();ctx.globalAlpha=.8*go;ctx.strokeStyle=QK.soft;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(px,py);ctx.stroke();ctx.restore();qkBall(ctx,px,py,3.5+2.5*qkRnd(k+60),'#c9d1dc',go);}
+  if(go>.5){const ex=cx+Math.cos(ang0)*Math.min(w,h)*.5;words.push(['a jet',Math.min(w-40,ex),cy+Math.sin(ang0)*Math.min(w,h)*.5-16]);}
+  if(t>at(2)-.1)words.push(['only the sprays',cx,cy+R*.85]);
+ }
+ else if(pic==='close'){
+  // Inside a proton the quarks jiggle loosely (first and third lines); beside it, the strong force's coupling against
+  // distance: weak up close, climbing steeply toward the proton's size (second) (Physics.quarkCoupling).
+  const r=Math.min(R*.6,w*.16), px=w*.28, gx=w*.52, gw=w*.4, gy=cy+R*.55, gh=R*1.05, c2=smooth((t-at(1)-.2)/1.6);
+  qkHadron(ctx,px,cy,r,RGB,null,1,.5,t);
+  if(c2>0){ctx.save();ctx.globalAlpha=c2;ctx.strokeStyle=ink;ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(gx,gy-gh);ctx.lineTo(gx,gy);ctx.lineTo(gx+gw,gy);ctx.stroke();
+   ctx.strokeStyle='#c27a0a';ctx.lineWidth=3;ctx.beginPath();const n=60;for(let i=0;i<=n*c2;i++){const d=.02+.53*i/n, v=Math.tanh(2.5*Physics.quarkCoupling(d)/Physics.quarkCoupling(.55))/Math.tanh(2.5);const x=gx+gw*i/n, y=gy-gh*.9*v;i?ctx.lineTo(x,y):ctx.moveTo(x,y);}ctx.stroke();ctx.restore();
+   if(c2>.5){words.push(['distance',gx+gw*.5,gy+20]);words.push(['how strongly they interact',gx+gw*.5,gy-gh-14]);words.push(['close: weak',gx+gw*.18,gy-gh*.32]);words.push(['far: strong',gx+gw*.82,gy-gh*.72]);}}
+  if(t>at(0)+.4&&c2<.5)words.push(['quarks, loose up close',px,cy-r-18]);
+ }
+ else if(pic==='mass'){
+  // A proton beside a bar for its mass (first line): only a sliver is the quarks' own mass (Physics.quarkMassShare),
+  // the rest fills in, glowing, as the energy of their motion and the gluon field (second and third).
+  const r=Math.min(R*.55,w*.15), px=w*.26, bx=w*.46, bw=w*.44, by=cy-14, bh=28, share=Physics.quarkMassShare(), fill=smooth((t-at(1)-.2)/1.6);
+  {const g=ctx.createRadialGradient(px,cy,0,px,cy,r);g.addColorStop(0,`rgba(242,170,40,${.25+.6*fill})`);g.addColorStop(1,`rgba(242,170,40,${.1+.35*fill})`);ctx.save();ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(px,cy,r,0,TAU);ctx.fill();ctx.restore();
+   ctx.save();ctx.fillStyle=g;ctx.strokeStyle=ink;ctx.lineWidth=2;ctx.beginPath();ctx.arc(px,cy,r,0,TAU);ctx.fill();ctx.stroke();ctx.restore();const qq=[0,1,2].map(k=>{const a0=-Math.PI/2+k*TAU/3;return [px+Math.cos(a0)*r*.42,cy+Math.sin(a0)*r*.42];});
+   if(fill>0)for(let k=0;k<3;k++)qkSpring(ctx,qq[k][0],qq[k][1],qq[(k+1)%3][0],qq[(k+1)%3][1],'#b5650a',fill,7,4,t*4);qq.forEach(([x,y],k)=>qkBall(ctx,x,y,r*.22,RGB[k]));}
+  ctx.save();ctx.strokeStyle=ink;ctx.lineWidth=1.6;ctx.strokeRect(bx,by,bw,bh);ctx.fillStyle=QK.blue;ctx.fillRect(bx,by,Math.max(3,bw*share),bh);ctx.fillStyle=QK.tube;ctx.globalAlpha=fill;ctx.fillRect(bx+Math.max(3,bw*share),by,(bw-Math.max(3,bw*share))*fill,bh);ctx.restore();
+  if(t>at(0)+.4)words.push(['quarks: about 1%',bx+40,by-18]);if(fill>.5)words.push(['energy: the other 99%',bx+bw*.6,by+bh+20]);
+ }
+ else{
+  // The early universe: free quarks darting in a hot glow (first line); it cools and they gather in threes into protons
+  // (second); a proton and its tubes stays, a question glowing over it: proved by experiment, not yet by proof (third).
+  const cool=smooth((t-at(1)+.2)/2.2), endA=smooth((t-at(2)-.2)/1);
+  ctx.save();ctx.globalAlpha=(1-cool)*.9;const g=ctx.createRadialGradient(cx,cy,0,cx,cy,Math.max(w,h)*.6);g.addColorStop(0,'rgba(255,190,110,.75)');g.addColorStop(1,'rgba(255,190,110,.1)');ctx.fillStyle=g;ctx.fillRect(0,0,w,h);ctx.restore();
+  for(let k=0;k<18;k++){const grp=Math.floor(k/3), ang=grp/6*TAU+.4, home=[cx+Math.cos(ang)*R*.95,cy+Math.sin(ang)*R*.6], free=[w*(.12+.76*qkRnd(k)),h*(.15+.65*qkRnd(k+20))];
+   const ja=t*(1.3+qkRnd(k+5))+k, jx=Math.cos(ja)*14*(1-cool), jy=Math.sin(ja*1.3)*14*(1-cool), sub=k%3, sa=-Math.PI/2+sub*TAU/3, tgt=[home[0]+Math.cos(sa)*R*.09,home[1]+Math.sin(sa)*R*.09];
+   const x=free[0]+(tgt[0]-free[0])*cool+jx, y=free[1]+(tgt[1]-free[1])*cool+jy;qkBall(ctx,x,y,6,RGB[sub],1-endA);}
+  if(cool>.9)for(let gI=0;gI<6;gI++){const ang=gI/6*TAU+.4;ctx.save();ctx.globalAlpha=(1-endA)*smooth((cool-.9)/.1);ctx.strokeStyle=ink;ctx.lineWidth=1.4;ctx.beginPath();ctx.arc(cx+Math.cos(ang)*R*.95,cy+Math.sin(ang)*R*.6,R*.17,0,TAU);ctx.stroke();ctx.restore();}
+  if(endA>0){qkHadron(ctx,cx,cy,R*.32,RGB,null,endA,.3,t);ctx.save();ctx.globalAlpha=endA;const qx=cx, qy=cy-R*.55;const g2=ctx.createRadialGradient(qx,qy,0,qx,qy,22);g2.addColorStop(0,'rgba(255,214,120,.85)');g2.addColorStop(1,'rgba(255,214,120,0)');ctx.fillStyle=g2;ctx.beginPath();ctx.arc(qx,qy,22,0,TAU);ctx.fill();
+   ctx.fillStyle=ink;ctx.font=`800 26px ${FONT}`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('?',qx,qy+1);ctx.restore();}
+  if(t>at(0)+.4&&cool<.5)words.push(['just after the Big Bang',cx,h*.1]);else if(cool>=.5&&endA<.5)words.push(['cooling into protons',cx,h*.1]);
+  if(endA>.5)words.push(['seen, not yet proved',cx,cy+R*.62]);
+ }
+ for(const [s,x,y,c] of words)tag(s,x,y,c);
+}
 // The hard problem of consciousness (kind mind): bold, flat colour fields on a light stage. A tomato's light reaching
 // an eye and a brain; the eye's three kinds of cone answering; the visual cortex and a patch that greys colour out; the
 // easy problems ticked off, then the hard one glowing and the brain working in the dark; Mary's grey room, her walk out
@@ -6173,6 +6350,14 @@ const ENGINES={
   measure:null,scale:'',
   disclosure:'Nucleons are drawn as shaded balls, protons red with a plus and neutrons grey; a real nucleus has no hard parts, and its protons and neutrons are spread out as waves. The nuclei are drawn with far fewer nucleons than uranium’s 236, and at sizes that can be seen. The tonne of coal is drawn at its real size beside the hand, a heap about two and a half metres across and eighty centimetres high, some twenty-eight palm widths; a magnified circle shows the pellet on the fingertip. A flat picture shows only about six of the up to twelve neighbours a nucleon touches. Barely held does not mean falling apart: uranium still holds each particle by about 7.6 MeV, and uranium-238 lasts billions of years; it means that a small nudge, the roughly 6 MeV a captured neutron brings, is enough to split uranium-235. The red dashed lines show the electric push one proton feels from every other proton; the gold links show the strong force’s grip, which reaches only to touching neighbours (about two to two and a half femtometres), while the push reaches across the whole nucleus. The split is drawn as two equal halves; uranium-235 usually splits unequally, and it releases about 200 MeV, about 168 MeV of it as the halves’ motion, driven apart by their electric push. The balance exaggerates the tilt: the pieces weigh about a thousandth less (0.09%). No particles are destroyed: the Hiroshima bomb, about 15 kilotons, came from less than a kilogram of uranium splitting, and its pieces ended about 0.7 g lighter, a little less than a paperclip. The chain shows two neutrons per split for clarity (the average is about 2.4); a real bomb doubles about eighty times in about a microsecond. A reactor is kept at one more split each by control rods, which can keep up because some neutrons come out a little late. The curve is how tightly each particle is held, from the semi-empirical mass formula without its odd-even term (helium is its measured value), highest near iron; its upper part is stretched so the gentle fall can be seen: iron holds about 8.8 MeV per particle, uranium about 7.6. Uranium is thought to be forged by rapid neutron capture in neutron star collisions and perhaps rare exploding stars; which made most of it is still being worked out.',
   try:'',aria:'A tiny dark uranium pellet on a small hand’s fingertip, magnified in a circle, beside a heap of coal many times wider that grows, then flames on the coal; the view dives into the pellet to a nucleus of red and grey balls. One proton glows, red dashed lines running to every other proton; gold links join only touching neighbours; the nucleus grows larger and jitters. A grey neutron drifts in and joins; the nucleus wobbles, stretches into two lumps, gold links across the neck fade, and the halves fly apart with red arrows, a warm glow and two neutrons. A balance with the uranium nucleus on one pan and the two halves on the other; the halves’ pan rises, a warm glow rises from the pieces, and a paperclip appears on a small pan. A branching chain of splits doubling from left to right; then a single chain with grey control rods taking the spare neutrons. A curve of how tightly each particle is held, rising to iron and falling, with arrows climbing from both ends; two bright dead stars spiral together and burst; last, the pellet glowing warm, a small disc of night sky with two merging stars beside it.'},
+ 'quarks':{draw:drawQuarks,demo:false,a:['Unused','',''],b:['Unused','',''],
+  fa:a=>'',fb:b=>'',
+  // The modelled effect for the render checks: the energy (GeV) stored in the gluon tube between two quarks a
+  // femtometre apart.
+  effect:a=>clamp(a)*Physics.quarkStringGeV(1),
+  measure:null,scale:'',
+  disclosure:'Quarks are drawn as coloured discs inside a circle; they are not little balls, and a proton has no sharp edge. Up and down quarks are drawn in greys; red, green and blue stand for the three kinds of colour charge, which have nothing to do with visible colour. The scattering picture shows a few electrons bouncing back sharply; the 1968 experiment at the Stanford Linear Accelerator Center measured how often electrons scattered at large angles, far more often than a smooth proton would allow, and the 1990 Nobel Prize recognised it. Gluons are drawn as springs and the gluon field between two quarks as a flat band; the real field is a quantum field, and its narrow flux tube is seen in supercomputer calculations of the theory (lattice QCD). The tube’s pull, about 0.9 billion electronvolts of energy per femtometre (a femtometre is roughly a proton’s radius), comes from its string tension of about 0.18 GeV squared, inferred from the energy levels of particles made of heavy quarks and from lattice calculations, and equals about 150,000 newtons, the weight of some fifteen tonnes, acting only over the size of a proton. The stretched pair is a quark and an antiquark, as in particles made of a heavy quark and its antiquark, where the tube’s tension is best known. When the tube snaps, one new quark and antiquark come from its stored energy and each joins one of the original pair; real string breaking makes many particles, seen as jets. The strength curve shows the strong force’s coupling, which weakens at short distances (asymptotic freedom, found in 1973 by Gross, Wilczek and Politzer, Nobel Prize 2004), worked out from its standard one-loop formula out to about half a femtometre and squashed for display, so its levelling off is a drawing choice (the formula breaks down near one femtometre); the force between them still rises at very short range, as between electric charges, but the coupling that sets how strongly they interact is weak there. The quarks’ own masses (up about 2.2 and down about 4.7 MeV) add to about 1% of the proton’s 938 MeV; the rest is the energy of the moving quarks and the gluon field. The hot glow stands for the quark-gluon plasma above about two trillion degrees, as in the first microseconds after the Big Bang and in collisions of gold or lead nuclei. That quarks are always confined is established by every experiment and by lattice calculations, but has no mathematical proof; the related mass gap question is a Millennium Prize problem.',
+  try:'',aria:'Two protons, each a circle holding three grey dots, fly together and collide in a flash; a shower of small particles bursts out, and a magnifying glass searches the spray. A proton with a hazy inside; small yellow electrons stream in from the left, most passing with a nudge while two bounce back sharply, and three hidden dots inside are revealed. A proton holding two up quarks and a down, marked plus two thirds and minus one third, beside a neutron of one up and two downs. The three quarks turn red, green and blue, and their glows overlap into white at the centre. Coiled springs link the three quarks, then two light waves cross straight through each other, then a spring catches on another spring. On the left, a plus and a minus charge with field lines bowing out; on the right, two quarks joined by a narrow golden band. A quark and an antiquark are pulled apart, the band stretching at the same width while an energy meter climbs. The band snaps in the middle, a new pair appears at the break, and two pairs drift apart. Two narrow sprays of particles fly out in opposite directions from a collision point. A proton with its quarks jiggling loosely, beside a curve rising from low at short distance to high far out. A proton beside a bar for its mass: a thin blue sliver for the quarks, the rest filling with gold. Free quarks dart in a hot glow, then gather in threes into protons; a proton with a glowing question mark above it.'},
  'mind':{draw:drawMind,demo:false,a:['Unused','',''],b:['Unused','',''],
   fa:a=>'',fb:b=>'',
   // The modelled effect for the render checks: how strongly long-wavelength cones answer red light (650 nm), the first

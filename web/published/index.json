@@ -1,5 +1,15 @@
 [
   {
+    "id": "20261202T003812-quarks",
+    "question": "The particles that never come alone",
+    "topic": "quarks",
+    "created": "2026-12-02T00:38:12.269965+00:00",
+    "curriculum": "11.3",
+    "title": "The particles that never come alone",
+    "theme": "mist",
+    "poster": "published/20261202T003812-quarks/poster.jpg"
+  },
+  {
     "id": "20261129T062025-qft",
     "question": "What is a particle, really?",
     "topic": "qft",

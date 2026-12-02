@@ -923,6 +923,31 @@
     // curve around its peak (short 420, medium 534, long 564 nm), the measurable part of seeing red.
     mindCone(nm, peak) { return Math.exp(-(((nm - peak) / 60) ** 2)); },
     mindK: { mary: 1982, hard: 1995, test: { iit: [2, 3], gnwt: [0, 3], year: 2025 } },
+    // Quarks: the charges of up (+2/3) and down (-1/3) quarks, adding to a proton's +1 and a neutron's 0; the energy (GeV)
+    // stored in the gluon tube between a quark and an antiquark r femtometres apart, from the Cornell potential with a
+    // string tension of 0.18 GeV squared and a short-range coupling of 0.3; the pull of that tube (its slope) and the
+    // steady far-off pull in tonnes-force; and the share of a proton's mass that is its three quarks' own mass
+    // (current masses up 2.16, down 4.70 MeV; proton 938.27 MeV).
+    quarkK: { sigma: .18, hbarc: .19733, alpha: .3, up: 2.16, down: 4.70, proton: 938.272, GeVfmN: 1.602176634e5, g: 9.80665 },
+    quarkCharge(list) { return [...list].reduce((s, q) => s + (q === 'u' ? 2 / 3 : q === 'd' ? -1 / 3 : 0), 0); },
+    quarkStringGeV(r) { const K = this.quarkK; return K.sigma / K.hbarc * r - 4 / 3 * K.alpha * K.hbarc / Math.max(r, .02); },
+    quarkPull(r) { const K = this.quarkK; return K.sigma / K.hbarc + 4 / 3 * K.alpha * K.hbarc / Math.max(r, .02) ** 2; },
+    // The strong force's coupling strength at a distance r (fm): one-loop running with three light quarks and a QCD
+    // scale of 0.21 GeV; small up close (asymptotic freedom), climbing steeply toward a femtometre.
+    quarkCoupling(r) { const Q = this.quarkK.hbarc / r, L = .21; return 12 * Math.PI / (27 * Math.log(Q * Q / (L * L))); },
+    quarkTensionTonnes() { const K = this.quarkK; return K.sigma / K.hbarc * K.GeVfmN / K.g / 1000; },
+    quarkMassShare() { const K = this.quarkK; return (2 * K.up + K.down) / K.proton; },
+    quarkChecks() {
+      const near = (a, b, e) => Math.abs(a - b) <= e;
+      return Object.entries({
+        'Two ups and a down add to a proton\'s charge of +1; one up and two downs to a neutron\'s 0': near(this.quarkCharge('uud'), 1, 1e-12) && near(this.quarkCharge('udd'), 0, 1e-12),
+        'The tube\'s steady pull is about 15 tonnes-force (0.18 GeV squared, about 0.9 GeV per femtometre)': this.quarkTensionTonnes() > 14 && this.quarkTensionTonnes() < 16,
+        'Far apart the stored energy grows steadily: each extra femtometre adds the same, about 0.9 GeV': near(this.quarkStringGeV(3) - this.quarkStringGeV(2), this.quarkStringGeV(4) - this.quarkStringGeV(3), .02) && near(this.quarkStringGeV(3) - this.quarkStringGeV(2), .912, .03),
+        'The coupling is weak up close and grows with distance: about 0.2 at a fiftieth of a femtometre, past 1 at half a femtometre': this.quarkCoupling(.02) < .25 && this.quarkCoupling(.5) > 1 && this.quarkCoupling(.1) < this.quarkCoupling(.3),
+        'Far apart the pull settles to the steady tension of the tube': this.quarkPull(2) / this.quarkPull(10) < 1.05,
+        'The three quarks\' own masses make up only about 1% of the proton\'s mass': this.quarkMassShare() > .008 && this.quarkMassShare() < .012,
+      }).map(([name, pass]) => ({ name, pass }));
+    },
     mindChecks() {
       const c = nm => [this.mindCone(nm, 420), this.mindCone(nm, 534), this.mindCone(nm, 564)], r = c(650), g = c(530);
       return Object.entries({
@@ -1114,7 +1139,7 @@
     },
     checkSets() {
       return {'gravity-clocks':this.clockChecks,'spacetime':this.spacetimeChecks,'interference':this.waveChecks,
-        'two-slit-particles':this.waveChecks,'seasons':this.seasonChecks,'standing-waves':this.ropeChecks,'tunneling':this.tunnelChecks,'wave-packet':this.packetChecks,'quantum-well':this.wellChecks,'falling-time':this.fallChecks,'diffraction':this.gapChecks,'twin-trip':this.spacetimeChecks,'spacetime-paths':this.pathChecks,'light-clock':this.lightClockChecks,'river':this.riverChecks,'fall-views':this.viewsChecks,'tides':this.tidesChecks,'lift':this.liftChecks,'moon-tides':this.moonChecks,'attention':this.attentionChecks,'speed-limit':this.limitChecks,'birthdays':this.birthdayChecks,'sky-colour':this.skyChecks,'night-sky':this.nightChecks,'simultaneity':this.simulChecks,'eratosthenes':this.earthChecks,'monty-hall':this.montyChecks,'simpson':this.simpsonChecks,'doppler':this.dopplerChecks,'radio':this.radioChecks,'moon-phases':this.phaseChecks,'expansion':this.expansionChecks,'arrow-of-time':this.arrowChecks,'flame':this.flameChecks,'holography':this.holoChecks,'qft':this.qftChecks,'atoms':this.atomChecks,'nuclear':this.nucChecks,'mind':this.mindChecks,'quantum-gravity':this.qgChecks,
+        'two-slit-particles':this.waveChecks,'seasons':this.seasonChecks,'standing-waves':this.ropeChecks,'tunneling':this.tunnelChecks,'wave-packet':this.packetChecks,'quantum-well':this.wellChecks,'falling-time':this.fallChecks,'diffraction':this.gapChecks,'twin-trip':this.spacetimeChecks,'spacetime-paths':this.pathChecks,'light-clock':this.lightClockChecks,'river':this.riverChecks,'fall-views':this.viewsChecks,'tides':this.tidesChecks,'lift':this.liftChecks,'moon-tides':this.moonChecks,'attention':this.attentionChecks,'speed-limit':this.limitChecks,'birthdays':this.birthdayChecks,'sky-colour':this.skyChecks,'night-sky':this.nightChecks,'simultaneity':this.simulChecks,'eratosthenes':this.earthChecks,'monty-hall':this.montyChecks,'simpson':this.simpsonChecks,'doppler':this.dopplerChecks,'radio':this.radioChecks,'moon-phases':this.phaseChecks,'expansion':this.expansionChecks,'arrow-of-time':this.arrowChecks,'flame':this.flameChecks,'holography':this.holoChecks,'qft':this.qftChecks,'atoms':this.atomChecks,'nuclear':this.nucChecks,'mind':this.mindChecks,'quarks':this.quarkChecks,'quantum-gravity':this.qgChecks,
         /* AGENT-ENGINES: checkSets. kind->checks entries for agent-built engines are spliced in above this line. */};
     },
     checksFor(kind) { return this.checkSets()[kind]?.call(this) || this.checks(); },
