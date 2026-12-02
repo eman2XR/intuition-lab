@@ -33,5 +33,14 @@
     "review_status": "needs_changes",
     "curriculum": "11.1",
     "poster": "drafts/20261129T234147-atoms/poster.jpg"
+  },
+  {
+    "id": "20261202T003812-quarks",
+    "title": "The particles that never come alone",
+    "created": "2026-12-02T00:38:12.269965+00:00",
+    "kind": "quarks",
+    "review_status": "passed",
+    "poster": "drafts/20261202T003812-quarks/poster.jpg",
+    "curriculum": "11.3"
   }
 ]
