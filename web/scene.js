@@ -4574,6 +4574,142 @@ function drawLearn(ctx,w,h,spec,st){
  }
  for(const [s,x,y] of words)tag(s,x,y);
 }
+// Why a quark never comes out alone (kind confine): soft shaded spheres on a warm stage. A proton as a glassy sphere
+// holding three shaded quark balls; two protons colliding into a spray with no lone quark; electrons darting through a
+// proton, a few bouncing back off hidden stones; two magnets whose pull arrows shrink as they part beside two quarks
+// whose arrows stay the same, a weight block for the fifteen tonnes; gluon beads bunching into a glowing string; the
+// string stretched with an energy meter (Physics.quarkStringGeV); the snap into a new quark and antiquark; jets with
+// snap after snap along one spray; the proton's mass, one percent quarks and the rest glue energy; and the open question.
+const CF={ink:'#4a2f3a',quark:'#d9485f',anti:'#4f7fd1',glass:'rgba(255,240,244,.55)',edge:'rgba(120,70,90,.55)',string:'#f2a93b',electron:'#5fb8e8',bead:'#f6c25b',north:'#6b6f7a',south:'#8e939e'};
+// A soft shaded sphere: a lit top-left, a darker rim and a faint shadow on the ground below.
+function cfBall(ctx,x,y,r,col,a=1,shadow=true){if(a<=0||r<=0)return;ctx.save();ctx.globalAlpha=a;
+ if(shadow){ctx.fillStyle='rgba(70,30,45,.12)';ctx.beginPath();ctx.ellipse(x+r*.15,y+r*1.05,r*.85,r*.22,0,0,TAU);ctx.fill();}
+ const g=ctx.createRadialGradient(x-r*.38,y-r*.42,r*.08,x,y,r);g.addColorStop(0,'#ffffff');g.addColorStop(.18,col);g.addColorStop(1,cfShade(col,.55));ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,r,0,TAU);ctx.fill();ctx.restore();}
+const cfShade=(hex,k)=>{const n=parseInt(hex.slice(1),16), c=[n>>16,(n>>8)&255,n&255].map(v=>Math.round(v*k));return `rgb(${c[0]},${c[1]},${c[2]})`;};
+// A proton: a glassy sphere with a soft highlight, drawn behind its quarks.
+function cfGlass(ctx,x,y,r,a=1,glow=0){if(a<=0)return;ctx.save();ctx.globalAlpha=a;const g=ctx.createRadialGradient(x-r*.35,y-r*.4,r*.1,x,y,r);g.addColorStop(0,'rgba(255,255,255,.85)');g.addColorStop(.5,CF.glass);g.addColorStop(1,'rgba(230,180,195,.55)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,r,0,TAU);ctx.fill();
+ if(glow>0){const h=ctx.createRadialGradient(x,y,0,x,y,r);h.addColorStop(0,`rgba(246,190,80,${.75*glow})`);h.addColorStop(1,`rgba(246,190,80,${.25*glow})`);ctx.fillStyle=h;ctx.beginPath();ctx.arc(x,y,r,0,TAU);ctx.fill();}
+ ctx.strokeStyle=CF.edge;ctx.lineWidth=1.6;ctx.beginPath();ctx.arc(x,y,r,0,TAU);ctx.stroke();ctx.restore();}
+// The gluon string: a glowing band between two points, a little thinner in the middle.
+function cfString(ctx,x0,y0,x1,y1,wd,a=1){if(a<=0)return;const L=Math.hypot(x1-x0,y1-y0);if(L<1)return;const ux=(x1-x0)/L, uy=(y1-y0)/L, nx=-uy, ny=ux;ctx.save();ctx.globalAlpha=a;ctx.shadowColor='rgba(246,169,59,.8)';ctx.shadowBlur=12;
+ const g=ctx.createLinearGradient(x0+nx*wd,y0+ny*wd,x0-nx*wd,y0-ny*wd);g.addColorStop(0,'rgba(242,169,59,.55)');g.addColorStop(.5,'#ffd27a');g.addColorStop(1,'rgba(242,169,59,.55)');ctx.fillStyle=g;ctx.beginPath();
+ ctx.moveTo(x0+nx*wd,y0+ny*wd);ctx.quadraticCurveTo((x0+x1)/2+nx*wd*.7,(y0+y1)/2+ny*wd*.7,x1+nx*wd,y1+ny*wd);ctx.lineTo(x1-nx*wd,y1-ny*wd);ctx.quadraticCurveTo((x0+x1)/2-nx*wd*.7,(y0+y1)/2-ny*wd*.7,x0-nx*wd,y0-ny*wd);ctx.closePath();ctx.fill();ctx.restore();}
+function cfArrow(ctx,x0,y0,x1,y1,col,lw=3,a=1){if(a<=0)return;const an=Math.atan2(y1-y0,x1-x0);ctx.save();ctx.globalAlpha=a;ctx.strokeStyle=col;ctx.fillStyle=col;ctx.lineWidth=lw;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(x0,y0);ctx.lineTo(x1,y1);ctx.stroke();
+ ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x1-Math.cos(an-.45)*11,y1-Math.sin(an-.45)*11);ctx.lineTo(x1-Math.cos(an+.45)*11,y1-Math.sin(an+.45)*11);ctx.closePath();ctx.fill();ctx.restore();}
+function cfFlash(ctx,x,y,r,a){if(a<=0)return;ctx.save();ctx.globalAlpha=a;const g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,'rgba(255,236,170,.95)');g.addColorStop(1,'rgba(255,236,170,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,r,0,TAU);ctx.fill();ctx.restore();}
+function cfPair(ctx,x,y,r,an,a=1){const d=r*2.2, ux=Math.cos(an)*d/2, uy=Math.sin(an)*d/2;cfString(ctx,x-ux,y-uy,x+ux,y+uy,Math.max(1.2,r*.3),a*.8);cfBall(ctx,x-ux,y-uy,r,CF.quark,a,false);cfBall(ctx,x+ux,y+uy,r,CF.anti,a,false);}
+const cfRnd=k=>{const s=Math.sin(k*91.7+2.3)*43758.5453;return s-Math.floor(s);};
+// Three quarks inside a proton at (x, y) of radius r, the threesome turning slowly.
+const cfTrio=(x,y,r,t,a=1,spin=.15)=>[0,1,2].map(k=>{const an=-Math.PI/2+k*TAU/3+t*spin;return [x+Math.cos(an)*r*.42,y+Math.sin(an)*r*.42];});
+function drawConfine(ctx,w,h,spec,st){
+ const still=!!st.live&&!st.touched&&st.since!==undefined;
+ if(still||st.live){const c=st.chapters?.at(-1);st={...st,live:false,stage:(st.chapters?.length||9)-1,since:c?c.end-c.start:14};}
+ const small=w<520, labels=st.labels, size=small?11:13;
+ const preview=st.since===undefined, last=(st.chapters?.length||9)-1, stage=preview?0:Math.min(st.stage,last), since=preview?4:Math.max(0,st.since);
+ const ch=st.chapters?.[stage], at=i=>ch?.lines?.[i]?ch.lines[i].start-ch.start:1+4.5*i, t=since;
+ const T=themeOf(spec), bg=ctx.createLinearGradient(0,0,0,h);bg.addColorStop(0,T.top);bg.addColorStop(1,T.bottom);ctx.fillStyle=bg;ctx.fillRect(0,0,w,h);
+ const words=[], half=s=>{ctx.font=`700 ${size}px ${FONT}`;return ctx.measureText(s).width/2+8;},
+  tag=(s,x,y)=>{if(!labels||!s)return;const hw=half(s);pill(ctx,s,clamp(x,hw,w-hw),clamp(y,size+12,h-size-4),{align:'center',size,weight:700,color:'rgba(60,32,44,.92)'});};
+ const cx=w/2, cy=h*.48, R=Math.min(w*.3,h*.36), rq=Math.max(8,Math.min(18,R*.11));
+ const meter=(lab,v)=>{const mx0=cx-w*.18, mx1=cx+w*.18, my=h-26;ctx.save();ctx.fillStyle='rgba(74,47,58,.12)';ctx.fillRect(mx0,my-5,mx1-mx0,10);ctx.fillStyle=CF.string;ctx.fillRect(mx0,my-5,(mx1-mx0)*clamp(v),10);ctx.restore();words.push([lab,cx,my-22]);};
+ const pic=['core','darts','fade','glue','stretch','snap','jets','mass','open'][stage]||'open';
+ // The poster: two quarks held by a glowing string that is cracking in the middle.
+ if(preview){const r=Math.min(w,h)*.1, x0=cx-w*.24, x1=cx+w*.24;cfString(ctx,x0,cy,cx-r*.25,cy,r*.32);cfString(ctx,cx+r*.25,cy,x1,cy,r*.32);cfFlash(ctx,cx,cy,r*1.4,.85);cfBall(ctx,x0,cy,r,CF.quark);cfBall(ctx,x1,cy,r,CF.anti);return;}
+ if(pic==='core'){
+  // A proton with three quarks (first line); two protons fly together and burst into a spray, no quark alone (second);
+  // two quarks held by a string (third).
+  const s2=t>=at(1)-.2, s3=t>=at(2)-.1;
+  if(!s2){const r=R*.75, a=smooth((t-.2)/1);cfGlass(ctx,cx,cy,r,a);cfTrio(cx,cy,r,t).forEach(([x,y])=>cfBall(ctx,x,y,r*.17,CF.quark,a));if(a>.5){words.push(['a proton',cx,cy-r-20]);words.push(['three quarks',cx,cy+r+22]);}}
+  else if(!s3){const tt=t-at(1)+.2, go=clamp(tt/2.2), r=R*.3, x1=cx-w*.36*(1-go), x2=cx+w*.36*(1-go), burst=smooth((tt-2.2)/1.4);
+   if(burst<.3)for(const x of [x1,x2]){cfGlass(ctx,x,cy,r,1-burst*3);cfTrio(x,cy,r,t).forEach(([qx,qy])=>cfBall(ctx,qx,qy,r*.18,CF.quark,1-burst*3,false));}
+   cfFlash(ctx,cx,cy,R*.7,burst*(1-smooth((tt-2.6)/1.2)));
+   for(let k=0;k<12;k++){const an=cfRnd(k)*TAU, d=burst*R*(.5+1.1*cfRnd(k+30));cfPair(ctx,cx+Math.cos(an)*d,cy+Math.sin(an)*d*.75,Math.max(4,rq*.45),an+1.3*cfRnd(k+5),burst);}
+   if(burst>.5)words.push(['never a lone quark',cx,cy+R*1.1]);}
+  else{const a=smooth((t-at(2)+.1)/.8), x0=cx-w*.18, x1=cx+w*.18;cfString(ctx,x0,cy,x1,cy,rq*.55,a);cfBall(ctx,x0,cy,rq*1.3,CF.quark,a);cfBall(ctx,x1,cy,rq*1.3,CF.anti,a);if(a>.5)words.push(['a pull that never fades',cx,cy-R*.5]);}
+ }
+ else if(pic==='darts'){
+  // A proton, its inside hidden (first line); electrons dart in from the left and pass through (second); a few bounce
+  // back hard off three small stones, which then show (third).
+  const r=R*.8, fire=smooth((t-at(1)+.3)/.6), show=smooth((t-at(2)-.3)/1.2), stones=cfTrio(cx,cy,r,0,1,0);
+  cfGlass(ctx,cx,cy,r);ctx.save();ctx.globalAlpha=.55*(1-show);ctx.fillStyle='rgba(225,180,195,.9)';ctx.beginPath();ctx.arc(cx,cy,r*.96,0,TAU);ctx.fill();ctx.restore();
+  stones.forEach(([x,y])=>cfBall(ctx,x,y,r*.12,CF.quark,show,false));
+  if(fire>0)for(let k=0;k<8;k++){if(small&&k%2===0&&k!==2)continue;const hard=t>=at(2)-.2&&(k===1||k===5), sp=hard?.28:.5, ph=((t-at(1))*sp+cfRnd(k+70)*.9+k/8)%1, y0=cy-r*.8+(k+.3*cfRnd(k+90))/7.3*r*1.6, x=cx-w*.42+ph*w*.84, st=stones[k===1?0:2], bx=st[0]-r*.12, dir=k===1?-1:1;
+   let px=x, py=y0, tx=-1, ty=0;if(hard){py=st[1];if(x>bx){const d=x-bx, an=dir*1.1;px=bx+Math.cos(an)*d*.9;py=st[1]+Math.sin(an)*d*.9;tx=-Math.cos(an);ty=-Math.sin(an);if(d<w*.05)cfFlash(ctx,st[0],st[1],r*.32,.9*(1-d/(w*.05)));
+     ctx.save();ctx.globalAlpha=fire*.45;ctx.strokeStyle=CF.electron;ctx.lineWidth=2;ctx.setLineDash([3,4]);ctx.beginPath();ctx.moveTo(cx-w*.42,st[1]);ctx.lineTo(bx,st[1]);ctx.lineTo(px,py);ctx.stroke();ctx.restore();}}
+   const vis=fire*(1-smooth((Math.max(Math.abs(px-cx)-w*.42,Math.abs(py-cy)-h*.44))/20));
+   ctx.save();ctx.globalAlpha=vis*.45;ctx.strokeStyle=CF.electron;ctx.lineWidth=2.4;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(px+tx*16,py+ty*16);ctx.lineTo(px,py);ctx.stroke();ctx.restore();
+   cfBall(ctx,px,py,5,CF.electron,vis,false);}
+  if(t>at(0)+.4&&fire<.5)words.push(['a proton',cx,cy-r-20]);else if(fire>=.5&&show<.5)words.push(['fast electrons',cx-w*.32,cy-r-20]);if(show>.5)words.push(['glancing off small stones',cx,cy+r+24]);
+ }
+ else if(pic==='fade'){
+  // Two magnets drift apart, their pull arrows shrinking (first line); two quarks drift apart on a string, their arrows
+  // the same length all along (second); a weight block for the fifteen tonnes hangs from the string (third).
+  const y1=h*.3, y2=h*.66, go=clamp((t-at(0)-.4)/Math.max(2.5,at(1)-at(0)-.6)), sep=w*(small?.16:.1)+w*(small?.5:.3)*smooth(Math.min(1,go*1.4)), a2=smooth((t-at(1)-.2)/.8), a3=smooth((t-at(2)-.2)/.8);
+  const mg=(x,col,lab)=>{ctx.save();ctx.fillStyle=col;ctx.strokeStyle=cfShade(col,.6);ctx.lineWidth=1.6;const bw=Math.min(64,w*.08), bh=bw*.55;ctx.beginPath();ctx.roundRect?ctx.roundRect(x-bw/2,y1-bh/2,bw,bh,6):ctx.rect(x-bw/2,y1-bh/2,bw,bh);ctx.fill();ctx.stroke();ctx.fillStyle='#fff';ctx.font=`800 ${Math.round(bh*.6)}px ${FONT}`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(lab,x,y1+1);ctx.restore();};
+  const mL=cx-sep/2, mR=cx+sep/2, s0=w*(small?.16:.1), pullM=Math.max(10,w*.07*Math.pow(s0/sep,2));mg(mL,CF.north,'N');mg(mR,CF.south,'S');
+  {const e=Math.min(64,w*.08)/2+6;cfArrow(ctx,mL+e,y1,mL+e+pullM,y1,CF.ink,3);cfArrow(ctx,mR-e,y1,mR-e-pullM,y1,CF.ink,3);}
+  words.push(['magnets: the pull fades',cx,y1-46]);
+  if(a2>0){const qL=cx-sep/2, qR=cx+sep/2;cfString(ctx,qL,y2,qR,y2,rq*.5,a2);cfBall(ctx,qL,y2,rq*1.2,CF.quark,a2);cfBall(ctx,qR,y2,rq*1.2,CF.anti,a2);const pl=w*.05;cfArrow(ctx,qL+rq*1.6,y2,qL+rq*1.6+pl,y2,CF.ink,3,a2);cfArrow(ctx,qR-rq*1.6,y2,qR-rq*1.6-pl,y2,CF.ink,3,a2);
+   if(a2>.5)words.push(['quarks: the pull stays',cx,y2-48]);
+   if(a3>0){const bx=cx, top=y2+rq*.5, by=y2+h*.14, bw=Math.min(90,w*.13);ctx.save();ctx.globalAlpha=a3;ctx.strokeStyle=CF.ink;ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(bx,top);ctx.lineTo(bx,by-bw*.3);ctx.stroke();
+    const g=ctx.createLinearGradient(bx,by-bw*.3,bx,by+bw*.35);g.addColorStop(0,'#8a7a80');g.addColorStop(1,'#4d4146');ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(bx-bw*.38,by-bw*.3);ctx.lineTo(bx+bw*.38,by-bw*.3);ctx.lineTo(bx+bw*.5,by+bw*.35);ctx.lineTo(bx-bw*.5,by+bw*.35);ctx.closePath();ctx.fill();
+    ctx.fillStyle='#fff';ctx.font=`800 ${Math.round(bw*.26)}px ${FONT}`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(`${Math.round(Physics.quarkTensionTonnes())} t`,bx,by+bw*.05);ctx.restore();if(a3>.5)words.push(['about 15 tonnes',bx,by+bw*.35+24]);}}
+ }
+ else if(pic==='glue'){
+  // Two quarks; gluon beads flow between them along wide arcs (first line); the beads stick together and the arcs pull
+  // in to a narrow string (second); the string glows on its own (third).
+  const x0=cx-w*.22, x1=cx+w*.22, bunch=smooth((t-at(1)-.2)/2), s3=smooth((t-at(2)-.2)/1);
+  cfString(ctx,x0,cy,x1,cy,rq*.55,s3);
+  for(let lane=-3;lane<=3;lane++)for(let k=0;k<9;k++){const f=((k/9+t*.12+lane*.05)%1+1)%1, x=x0+(x1-x0)*f, bow=Math.sin(Math.PI*f)*lane*R*.22*(1-bunch);
+   const y=cy+bow+lane*rq*.12*bunch;cfBall(ctx,x,y,Math.max(2.5,rq*.28),CF.bead,(1-s3*.45)*smooth((t-at(0)-.2)/.8),false);}
+  cfBall(ctx,x0,cy,rq*1.3,CF.quark);cfBall(ctx,x1,cy,rq*1.3,CF.anti);
+  if(t>at(0)+.4&&bunch<.5)words.push(['gluons, the glue',cx,cy-R*.6]);else if(bunch>=.5&&s3<.5)words.push(['they stick together',cx,cy-R*.4]);if(s3>.5)words.push(['a narrow string',cx,cy-R*.4]);
+ }
+ else if(pic==='stretch'){
+  // Two quarks pulled apart: the string lengthens at the same width while the energy stored climbs (all three lines).
+  const pull=smooth((t-at(0)-.3)/Math.max(3,at(2)+2-at(0))), sep=w*(.1+(small?.5:.62)*pull), x0=cx-sep/2, x1=cx+sep/2;
+  cfString(ctx,x0,cy,x1,cy,rq*.55);cfBall(ctx,x0,cy,rq*1.3,CF.quark);cfBall(ctx,x1,cy,rq*1.3,CF.anti);
+  cfArrow(ctx,x0-rq*1.7,cy,x0-rq*1.7-w*.05,cy,CF.ink);cfArrow(ctx,x1+rq*1.7,cy,x1+rq*1.7+w*.05,cy,CF.ink);
+  {const v=Physics.quarkStringGeV(.4+2.4*pull)/Physics.quarkStringGeV(2.8), mx0=cx-w*.2, mx1=cx+w*.2, my=cy+R*.62;ctx.save();ctx.fillStyle='rgba(74,47,58,.12)';ctx.fillRect(mx0,my-5,mx1-mx0,10);ctx.fillStyle=CF.string;ctx.fillRect(mx0,my-5,(mx1-mx0)*clamp(v),10);ctx.restore();
+   if(v>.92)cfFlash(ctx,mx1,my,26+6*Math.sin(t*5),.7);words.push(['energy stored',cx,my+26]);}if(t>at(0)+.4)words.push(['pulling apart',cx,cy-R*.5]);
+ }
+ else if(pic==='snap'){
+  // The stretched string (first line); it snaps in a flash and a new quark and antiquark appear at the break (second);
+  // the two pairs drift apart (third).
+  const brk=smooth((t-at(0)-1.6)/.5), drift=smooth((t-at(2)-.2)/1.6), half0=small?w*.24:w*.32, gap=Math.max(rq*5,w*.06)+(small?w*.08:w*.14)*drift;
+  const L0=cx-half0-gap*.4, L1=cx-gap/2, R0=cx+gap/2, R1=cx+half0+gap*.4;
+  if(brk<1)cfString(ctx,cx-half0,cy,cx+half0,cy,rq*.55,1-brk);
+  if(brk>0){cfString(ctx,L0,cy,L1,cy,rq*.55,brk);cfString(ctx,R0,cy,R1,cy,rq*.55,brk);cfFlash(ctx,cx,cy,R*.6,brk*(1-smooth((t-at(0)-2.6)/1.4)));
+   const nw=smooth((t-at(1)-.1)/.8);cfBall(ctx,L1,cy,rq*1.3*nw,CF.anti);cfBall(ctx,R0,cy,rq*1.3*nw,CF.quark);}
+  cfBall(ctx,brk>0?L0:cx-half0,cy,rq*1.3,CF.quark);cfBall(ctx,brk>0?R1:cx+half0,cy,rq*1.3,CF.anti);
+  if(t<at(1))words.push([brk>.5?'snap':'a long string',cx,cy-R*.5]);else if(t<at(2))words.push(['a new quark and antiquark',cx,cy-R*.5]);else words.push(['two pairs, no lone quark',cx,cy-R*.5]);
+ }
+ else if(pic==='jets'){
+  // A collision point; along one direction a quark races off, its string snapping again and again (first and second
+  // lines); two narrow sprays fly out (third).
+  const go=clamp((t-at(0)-.3)/(Math.max(4,at(2)-at(0)))), an=-.3, L=Math.min(w,h)*(small?.42:.5), ux=Math.cos(an), uy=Math.sin(an);
+  cfFlash(ctx,cx,cy,22,.8);
+  for(const s of [1,-1]){const n=Math.floor(go*26);for(let k=0;k<n;k++){const f=.12+.88*cfRnd(k*7+(s>0?3:80))*Math.min(1,(k+1)/26/go||0), d=L*f, spread=(cfRnd(k*3+(s>0?0:50))-.5)*.42*f*L;const px=cx+s*ux*d-uy*spread, py=cy+s*uy*d+ux*spread;cfPair(ctx,px,py,3+1.5*cfRnd(k+7),an+cfRnd(k+11)*3,1);}
+   ctx.save();ctx.globalAlpha=.07;ctx.fillStyle=CF.string;ctx.beginPath();ctx.moveTo(cx,cy);const ca=an+(s>0?0:Math.PI);ctx.lineTo(cx+Math.cos(ca-.2)*L,cy+Math.sin(ca-.2)*L);ctx.lineTo(cx+Math.cos(ca+.2)*L,cy+Math.sin(ca+.2)*L);ctx.closePath();ctx.fill();ctx.restore();
+   const head=L*Math.min(1,go*1.05), hx=cx+s*ux*head, hy=cy+s*uy*head;if(go<.97){cfString(ctx,cx+s*ux*head*.82,cy+s*uy*head*.82,hx,hy,4);cfBall(ctx,hx,hy,rq,s>0?CF.quark:CF.anti);}}
+  if(t>at(0)+.4&&t<at(1))words.push(['a quark knocked out',cx,cy-L*.62]);else if(t>=at(1)&&t<at(2))words.push(['snap after snap',cx,cy-L*.62]);else if(t>=at(2))words.push(['two jets',cx,cy-L*.62]);
+ }
+ else if(pic==='mass'){
+  // A proton beside a bar for its mass: a sliver for the quarks (first line); the rest fills gold as the glue's energy
+  // and the proton glows inside (second and third) (Physics.quarkMassShare).
+  const r=Math.min(R*.65,w*.15), px=w*.28, bx=w*.46, bw=w*.46, by=cy-15, bh=30, share=Physics.quarkMassShare(), fill=smooth((t-at(1)-.2)/1.6);
+  cfGlass(ctx,px,cy,r,1,fill);const tri=cfTrio(px,cy,r,t), m8=[(tri[0][0]+tri[1][0]+tri[2][0])/3,(tri[0][1]+tri[1][1]+tri[2][1])/3];tri.forEach(q=>cfString(ctx,...q,...m8,4,.5+.5*fill));tri.forEach(([x,y])=>cfBall(ctx,x,y,r*.17,CF.quark));
+  ctx.save();ctx.strokeStyle=CF.ink;ctx.lineWidth=1.6;ctx.strokeRect(bx,by,bw,bh);const sl=Math.max(7,bw*share);ctx.fillStyle=CF.quark;ctx.fillRect(bx,by,sl,bh);ctx.strokeStyle=cfShade(CF.quark,.6);ctx.strokeRect(bx,by,sl,bh);ctx.fillStyle=CF.string;ctx.fillRect(bx+sl,by,(bw-sl)*fill,bh);ctx.restore();
+  if(t>at(0)+.4)words.push(['quarks: about 1%',bx+half('quarks: about 1%')-8,by-22]);if(fill>.5)words.push(['energy: the other 99%',bx+bw*.55,by+bh+24]);
+ }
+ else{
+  // A proton held together by its strings, a question over it (first and second lines); the strings glow (third).
+  const r=R*.8, tri=cfTrio(cx,cy,r,t,1,.1), glow=smooth((t-at(2)-.2)/1);cfGlass(ctx,cx,cy,r);
+  const mid=[(tri[0][0]+tri[1][0]+tri[2][0])/3,(tri[0][1]+tri[1][1]+tri[2][1])/3];tri.forEach(p=>cfString(ctx,...p,...mid,4,.6+.4*glow));tri.forEach(([x,y])=>cfBall(ctx,x,y,r*.16,CF.quark));
+  if(t>at(0)+.4)words.push(['locked in, not proved',cx,cy-r-20]);if(t>=at(2))words.push(['the pull never fades',cx,cy+r+24]);
+ }
+ for(const [s,x,y] of words)tag(s,x,y);
+}
 // Quarks and confinement (kind quarks): flat line art on a light stage, quarks as inked discs in bold red, green and
 // blue. Two protons colliding into a shower; electrons scattering off hard bits inside a proton; the proton and
 // neutron and their charges; colour charge mixing to white; light ignoring light while gluons grab each other; field
@@ -6498,6 +6634,13 @@ const ENGINES={
   effect:a=>Physics.learnError(2.2,.2)-Physics.learnError(...Physics.learnPath(2.2,.2,.5,Math.round(clamp(a)*40)).at(-1)),
   disclosure:'The emails are 28 made-up examples placed by two clues; real spam filters weigh hundreds of clues. The sorter is a single unit, a logistic neuron, whose two weights are the knobs; it calls an email junk when the weighted sum of its clues passes a fixed threshold. The error is the average cross-entropy (log loss) over the examples, the usual measure for this kind of sorter, and the map shows it for every pair of weights, darker where it is lower; for one unit it has a single valley, while real networks have far more complicated landscapes. The ball follows plain gradient descent with a fixed step size of 0.5, worked out exactly; two borderline emails stay on the wrong side, as real data often does. The side view is a perfect bowl: a step bigger than the ideal size overshoots and bounces, one of twice the ideal size (drawn) bounces from wall to wall for ever, and a bigger one bounces ever wider. GPT-3 has 175 billion parameters. Backpropagation, popularised in 1986 by Rumelhart, Hinton and Williams, computes every slope with the chain rule. The test figure is for the MNIST handwritten digits, 60,000 for practice and 10,000 for the test, on which the best networks err on well under one in a hundred.',
   try:'',aria:'A dark stage. Glowing dots, amber diamonds for junk mail and teal circles for real mail, on a square plane, with a bright line swinging into place between them. Two dials turn and the line turns with them. A badly placed line, misread mail ringed red, and a red error bar. Beside the plane, a map of both dials, pale where the error is high and darkest in a valley where it is low. A golden ball steps down the map, leaving a dotted trail, while the line swings into place. A valley seen side on, with a ball leaping back and forth, one creeping and one settling. Layers of glowing units joined by links, a pulse running forward and an amber glow running back. Digit cards practised on and new ones ticked. A rugged landscape of many valleys with balls rolling into them.'},
+ 'confine':{draw:drawConfine,demo:false,a:['Unused','',''],b:['Unused','',''],
+  fa:a=>'',fb:b=>'',
+  // The modelled effect for the render checks: the energy (GeV) stored in the gluon string between two quarks a
+  // femtometre apart.
+  effect:a=>clamp(a)*Physics.quarkStringGeV(1),
+  disclosure:'Quarks are drawn as shaded balls inside a glassy sphere; they are not little balls, and a proton has no sharp edge. An antiquark is drawn blue. The scattering picture shows a few electrons bouncing back; the experiments at the Stanford Linear Accelerator Center from 1968 measured how often electrons scattered at large angles, far more often than a smooth proton would allow, and won the 1990 Nobel Prize. The gluon field between quarks is drawn as beads that bunch into a glowing string; the real field is a quantum field, and its narrow flux tube is seen in supercomputer calculations of the theory (lattice QCD). The string pulls the same at any length once the quarks are more than about a femtometre (roughly a proton\u2019s radius) apart, until it breaks; closer in, the pull is stronger. Its pull, about 0.9 billion electronvolts of energy per femtometre (roughly a proton\u2019s radius), comes from a string tension of about 0.18 GeV squared, inferred from the energy levels of particles made of heavy quarks and from lattice calculations, and equals about 150,000 newtons, the weight of some fifteen tonnes, acting only over the size of a proton. The magnets\u2019 arrows shrink with the square of the distance, as between two single poles; two small magnets far apart weaken even faster. When the string snaps, one new quark and antiquark come from its stored energy and each joins one end; real string breaking in a collision makes many particles, seen as jets. The quarks\u2019 own masses (up about 2.2 and down about 4.7 MeV) add to about 1% of the proton\u2019s 938 MeV; the rest is the energy of the moving quarks and the gluon field. That quarks always stay confined is supported by every experiment and by lattice calculations, but has no mathematical proof; the related Yang-Mills mass gap question is a Millennium Prize problem.',
+  try:'',aria:'A warm stage with soft shaded spheres. A glassy proton holding three red balls, the quarks. Two protons fly together, flash and burst into a spray of small balls. Two quarks joined by a glowing gold string. Small blue electrons dart through a proton; a few bounce back where three hidden stones then show. Two magnets drift apart while the arrows between them shrink; below, two quarks drift apart on a string while their arrows stay the same length, and a fifteen-tonne weight hangs from the string. Gold beads flowing between two quarks bunch into a narrow glowing string. The string stretches as the quarks are pulled apart and an energy bar fills. The string snaps in a flash; a new red quark and blue antiquark appear at the break and two pairs drift apart. From a collision point two narrow sprays fly out, a quark racing ahead of each. A glowing proton beside a bar, a thin red sliver for the quarks and the rest gold. A proton held together by three glowing strings.'},
  'quarks':{draw:drawQuarks,demo:false,a:['Unused','',''],b:['Unused','',''],
   fa:a=>'',fb:b=>'',
   // The modelled effect for the render checks: the energy (GeV) stored in the gluon tube between two quarks a

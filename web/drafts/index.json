@@ -51,5 +51,14 @@
     "review_status": "needs_changes",
     "curriculum": "13.1",
     "poster": "drafts/20261202T192335-learn/poster.jpg"
+  },
+  {
+    "id": "20261203T191324-confine",
+    "title": "Why a quark never comes out alone",
+    "created": "2026-12-03T19:13:24.967869+00:00",
+    "kind": "confine",
+    "review_status": "passed",
+    "poster": "drafts/20261203T191324-confine/poster.jpg",
+    "curriculum": "11.4"
   }
 ]

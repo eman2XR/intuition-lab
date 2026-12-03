@@ -1,0 +1,725 @@
+{
+  "id": "20261203T191324-confine",
+  "status": "draft",
+  "question": "Why a quark never comes out alone",
+  "topic": "confine",
+  "created": "2026-12-03T19:13:24.967869+00:00",
+  "research": {
+    "claim": "Protons hold quarks, revealed by deep inelastic electron scattering at SLAC from 1968. The strong force between quarks is carried by gluons, which interact with each other, so beyond about a femtometre the field forms a narrow flux tube whose pull is constant with separation (string tension about 0.18 GeV squared, about 0.9 GeV per femtometre or 15 tonnes-force). Separating quarks stores energy until it is favourable to create a quark-antiquark pair, so only colour-neutral hadrons are seen, in jets. The quarks' rest masses are about 1% of the proton's mass; the rest is QCD binding energy. Confinement has no analytic proof; the related Yang-Mills mass gap is a Millennium Prize problem.",
+    "explanation": "With string tension sigma = 0.18 GeV^2, the energy stored per length is sigma/(hbar c) = 0.18/0.1973 = 0.91 GeV/fm = 1.46e5 N, about 14.9 tonnes-force. The Cornell potential V(r) = -(4/3) alpha_s hbar c / r + sigma r / (hbar c) grows linearly at large r. One-loop running coupling alpha_s(Q) = 12 pi / ((33 - 2 n_f) ln(Q^2/Lambda^2)) with n_f = 3 and Lambda = 0.21 GeV gives about 0.18 at 0.02 fm and above 1 at 0.5 fm. Current quark masses (up 2.16, down 4.7 MeV) give (2*2.16+4.7)/938.27 = 0.96% of the proton's mass.",
+    "assumptions": [
+      "Quarks are drawn as small shaded balls inside a soft sphere; they are not little balls and a proton has no sharp edge.",
+      "The gluon string is drawn as a glowing band; the real field is a quantum field.",
+      "The scattering picture shows a few electrons bouncing back; the real experiment measured how often electrons scattered at large angles."
+    ],
+    "prediction": "No isolated quark or fractional charge is ever detected; high-energy quarks appear as jets; deep inelastic scattering shows point-like constituents; at very high temperature hadrons melt into a quark-gluon plasma.",
+    "falsifier": "A free particle with charge one third or two thirds of the electron's, or a colour-charged particle on its own.",
+    "limitations": [
+      "Sea quarks and gluons inside the proton are mentioned only through the mass share.",
+      "Lattice QCD is described only in words.",
+      "Heavier quarks are only in the questions."
+    ],
+    "misconceptions": [
+      "Quarks are tiny coloured balls.",
+      "Quarks have never been detected, so they may not exist.",
+      "A proton's mass is the sum of its quarks' masses."
+    ],
+    "questions": [],
+    "sources": [
+      {
+        "title": "Quark (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Quark",
+        "supports": "Up-type quarks have charge +2/3 e and down-type -1/3 e; six flavours; quarks are never found in isolation."
+      },
+      {
+        "title": "Deep inelastic scattering (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Deep_inelastic_scattering",
+        "supports": "In 1968 at SLAC electrons were fired at protons and neutrons; the 1990 Nobel Prize to Kendall, Friedman and Taylor."
+      },
+      {
+        "title": "Color confinement (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Color_confinement",
+        "supports": "The gluon field forms a narrow flux tube, the force is constant with separation, a quark-antiquark pair appears rather than extending the tube, jets and hadronization; no analytic proof of confinement."
+      },
+      {
+        "title": "Gluon (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Gluon",
+        "supports": "Gluons mediate the strong force and carry colour charge, so they interact with each other, unlike photons."
+      },
+      {
+        "title": "Color charge (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Color_charge",
+        "supports": "Colour charge comes in three kinds named red, green and blue by analogy; hadrons are colour-neutral."
+      },
+      {
+        "title": "Asymptotic freedom (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Asymptotic_freedom",
+        "supports": "The interaction weakens at short distances; discovered in 1973 by Gross, Wilczek and Politzer, Nobel Prize 2004."
+      },
+      {
+        "title": "Proton (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Proton",
+        "supports": "Two up quarks and one down; the quarks' rest masses are about 1% of the proton's mass, the rest is QCD binding energy."
+      },
+      {
+        "title": "Cornell potential (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Cornell_potential",
+        "supports": "The quarkonium potential with a Coulomb-like term and a linear term whose string tension is about 0.18 GeV squared."
+      },
+      {
+        "title": "Quark-gluon plasma (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Quark%E2%80%93gluon_plasma",
+        "supports": "Matter above about 1.66 trillion K melts into quarks and gluons; relevant to the first hundred microseconds; made by colliding lead and gold nuclei."
+      },
+      {
+        "title": "Strong interaction (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Strong_interaction",
+        "supports": "The strong force confines quarks into protons and neutrons; struck hadrons produce jets."
+      },
+      {
+        "title": "Jet (particle physics) (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Jet_(particle_physics)",
+        "supports": "A jet is a narrow cone of hadrons produced by the hadronization of a quark or gluon."
+      },
+      {
+        "title": "Lattice QCD (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Lattice_QCD",
+        "supports": "Numerical calculations of QCD on a lattice reproduce hadron masses and confinement."
+      },
+      {
+        "title": "Yang-Mills existence and mass gap (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Yang%E2%80%93Mills_existence_and_mass_gap",
+        "supports": "A Millennium Prize problem; the mass gap is still unproven."
+      },
+      {
+        "title": "Down quark (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Down_quark",
+        "supports": "The down quark's mass of about 4.7 MeV."
+      },
+      {
+        "title": "Mass-energy equivalence (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Mass%E2%80%93energy_equivalence",
+        "supports": "Mass and energy are equivalent (E = mc^2); energy can be converted into the mass of new particles."
+      }
+    ],
+    "sources_retrieved": true
+  },
+  "scene": {
+    "title": "Why a quark never comes out alone",
+    "subtitle": "Every proton holds three quarks, yet none has ever been seen on its own. The pull between them never fades with distance, so pulling one out only snaps the glue into new quarks.",
+    "why": "Gluons stick to each other, so the strong force between quarks bunches into a string whose pull does not fade; stretching it stores ever more energy, until it snaps into a new quark and antiquark instead of freeing a quark.",
+    "opening": "Why a quark never comes out alone",
+    "takeaway": "The pull between quarks never fades, so pulling one out only stores energy until the glue snaps into new quarks. That trapped energy of quarks and glue is most of your weight.",
+    "mass": 1,
+    "distance": 1,
+    "controls": "none",
+    "accent": "rose",
+    "kind": "confine",
+    "show_reference": false,
+    "show_labels": true,
+    "line_width": 2,
+    "duration": 150,
+    "theme": "rose",
+    "questions": [
+      {
+        "q": "If no one has seen a quark alone, how do we know quarks are real?",
+        "a": "Three kinds of evidence agree. Electrons fired at protons from 1968 on scattered sharply, as if off small hard points inside, work that won the 1990 Nobel Prize. Colliders see jets, narrow sprays that come out in the directions quarks were knocked. And the scheme behind the quark model predicted new particles before they were found."
+      },
+      {
+        "q": "What is an antiquark?",
+        "a": "Every kind of particle has an opposite twin with the same mass and the opposite charges. An antiquark is a quark's twin. A quark and an antiquark together make particles called mesons, like the two pieces left when the string snaps."
+      },
+      {
+        "q": "Where does fifteen tonnes come from?",
+        "a": "From the string's tension, worked out from the energy levels of particles made of heavy quarks and from supercomputer calculations: about 0.9 billion electronvolts of energy for every femtometre of stretch (a femtometre is roughly a proton's radius). That is about 150,000 newtons, the weight of some fifteen tonnes, though it acts only over the size of a proton."
+      },
+      {
+        "q": "Why would two magnets let go but quarks not?",
+        "a": "A magnet's field spreads out into the space around it, so it thins as you move away. The gluons between quarks pull on each other, so their field stays bunched in a narrow string; since this string keeps the same thickness as it lengthens, unlike a rubber band, its pull stays the same at any length. Very close together the pull between quarks is actually stronger, but past about a femtometre, roughly a proton's radius, it settles to the steady pull of the string."
+      },
+      {
+        "q": "How can energy turn into quarks?",
+        "a": "Mass and energy are two forms of the same thing (E = mc squared). Once the string holds more energy than it would take to make a new quark and antiquark, each tied to a broken end by a short string of its own (about a proton's worth of energy, reached at roughly one to one and a half femtometres), breaking costs less than stretching, so the string snaps and the pair appears."
+      },
+      {
+        "q": "What is the million-dollar problem?",
+        "a": "The Yang-Mills existence and mass gap problem, one of the Clay Institute's Millennium Prize problems. It asks for a mathematical proof about the kind of theory that describes gluons. It is closely related to confinement but not the same question, and it is still unsolved."
+      },
+      {
+        "q": "Can quarks ever roam free?",
+        "a": "Only in a soup. Above about 1.7 trillion degrees, as in the first microseconds after the Big Bang, protons melt into a quark-gluon plasma; colliders make it for an instant by smashing gold or lead nuclei. Even then no single quark can be pulled out and caught alone."
+      }
+    ],
+    "beats": [
+      {
+        "title": "Three inside, none alone",
+        "body": "At the heart of every atom sit protons and neutrons, each made of three quarks. Smash protons together as hard as we can, and no quark ever flies out alone. The reason: their pull never fades, so tugging one out only makes new quarks."
+      },
+      {
+        "title": "Seeing inside",
+        "body": "So how do we know quarks are there at all? In 1968, physicists fired fast electrons into protons, like darts into fruit. Far more electrons than expected glanced off, as if hitting stones inside."
+      },
+      {
+        "title": "A pull that doesn't fade",
+        "body": "Most pulls fade with distance: pull two magnets apart and they soon let go. Past about half a proton's width, the pull between two quarks stops fading. From particle data, that steady pull is about fifteen tonnes, a hanging truck."
+      },
+      {
+        "title": "Glue that sticks to itself",
+        "body": "Quarks are held by the strong force, carried by particles called gluons. Gluons stick to each other, so the pull stays bunched in a narrow string. A magnet's pull spreads out and thins; the bunched string's pull can't thin."
+      },
+      {
+        "title": "Pull harder, pay more",
+        "body": "So pulling a quark from its partner is like stretching that string longer. Each extra bit of stretch adds the same amount of energy to the string. To pull a quark far away, you would need an endless supply of energy."
+      },
+      {
+        "title": "The snap",
+        "body": "Long before you get there, the string snaps. Its stored energy becomes a new quark and its opposite twin, an antiquark. Each broken end grabs one, so you get two pairs, and still no lone quark."
+      },
+      {
+        "title": "What colliders see",
+        "body": "In a collider, a machine that smashes protons, a struck quark snaps strings. Each snap makes new particles, so a narrow spray flies off where the quark went. These sprays, called jets, are as close as we get to seeing a single quark."
+      },
+      {
+        "title": "Most of your weight",
+        "body": "Here's the surprise: the three quarks weigh only about one percent of a proton. The rest is energy, of quarks racing inside and the glue that holds them. Energy has mass, so most of your own weight is this trapped energy."
+      },
+      {
+        "title": "Still open",
+        "body": "Every experiment agrees quarks stay locked in, but no one has proved they must. Proving a closely related idea would win a prize of a million dollars. In short: their pull never fades, so pulling one out only makes new quarks."
+      }
+    ]
+  },
+  "checks": [
+    {
+      "name": "Two ups and a down add to a proton's charge of +1; one up and two downs to a neutron's 0",
+      "pass": true
+    },
+    {
+      "name": "The tube's steady pull is about 15 tonnes-force (0.18 GeV squared, about 0.9 GeV per femtometre)",
+      "pass": true
+    },
+    {
+      "name": "Far apart the stored energy grows steadily: each extra femtometre adds the same, about 0.9 GeV",
+      "pass": true
+    },
+    {
+      "name": "The coupling is weak up close and grows with distance: about 0.2 at a fiftieth of a femtometre, past 1 at half a femtometre",
+      "pass": true
+    },
+    {
+      "name": "Far apart the pull settles to the steady tension of the tube",
+      "pass": true
+    },
+    {
+      "name": "The three quarks' own masses make up only about 1% of the proton's mass",
+      "pass": true
+    },
+    {
+      "name": "Subtitles read at most 14.0 characters per second (limit 15)",
+      "pass": true
+    },
+    {
+      "name": "Each chapter has at most 3 subtitle sentences (most: 3)",
+      "pass": true
+    },
+    {
+      "name": "Each subtitle stays up at least 3.0 s (minimum 2.5)",
+      "pass": true
+    },
+    {
+      "name": "Every subtitle is at most 80 characters (longest: 80)",
+      "pass": true
+    },
+    {
+      "name": "Zero-mass control removes the modeled effect",
+      "pass": true
+    },
+    {
+      "name": "Mass control updates the rendered model",
+      "pass": true
+    },
+    {
+      "name": "No-mass step shows zero and restores the chosen mass afterward",
+      "pass": true
+    },
+    {
+      "name": "Seeking reproduces identical canvas pixels",
+      "pass": true
+    },
+    {
+      "name": "At most 12 words of labels on the stage at once (most: 11)",
+      "pass": true
+    },
+    {
+      "name": "Every stage label is at most 5 words (longest: 5)",
+      "pass": true
+    },
+    {
+      "name": "Mobile page fits viewport",
+      "pass": true
+    },
+    {
+      "name": "The end card hint is plain text",
+      "pass": true
+    },
+    {
+      "name": "Labels stay inside the picture and clear of each other at every stage size (10 sizes, 7800 moments)",
+      "pass": true
+    },
+    {
+      "name": "Renderer has no JavaScript errors",
+      "pass": true
+    }
+  ],
+  "provider": "reviewed-agents",
+  "provenance": {
+    "sources_retrieved": true,
+    "retrieved_by": "coordinator",
+    "intro_note": "Made in a coding session for the daily round of 3 December 2026, after the owner found an earlier, longer guide on quarks confusing and asked for a new one on the topic. The sources are Wikipedia pages retrieved in the session. The engine and guide were written by hand, with the quark model's checks, and passed the render and layout checks and five subagent reviews: the accuracy and beginner reviews in round 2, and the blind-viewer, narration and visual reviews in round 3. It is kept in the owner's learning track until the owner features it."
+  },
+  "revisions": [
+    {
+      "number": 1,
+      "checks": [],
+      "accepted": false,
+      "frames": [
+        "drafts/20261203T191324-confine/revision-1-0.png",
+        "drafts/20261203T191324-confine/revision-1-1.png"
+      ],
+      "physics_review": {
+        "pass": false,
+        "score": 7,
+        "summary": "The chain of reasons is sound and most claims check out against standard physics and the retrieved sources: the 1968 SLAC work and the 1990 Nobel, gluon self-interaction, a flux tube with constant pull beyond about 1 fm, the tension of 0.18 GeV^2 = 0.91 GeV/fm = 1.46e5 N = 14.9 tonnes-force, pair creation, jets, the 0.96% quark mass share, and the unproved status of confinement and the Yang-Mills mass gap. The physics.js numbers are correct: the Cornell potential and pull have the right signs and units, and the one-loop coupling gives 0.18 at 0.02 fm and 1.10 at 0.5 fm. Several lines overstate or would plant a misconception: the proton mass credited to glue alone, an ordinary string's pull said to be the same at any length, a wrong threshold for when the string snaps, and an original quark that turns into an antiquark between chapters 5 and 6.",
+        "changes": [
+          "Chapter 2, line 3: the 1968 electrons mostly glanced off at moderate angles and were not bounced back (that is Rutherford's gold foil). Replace with: 'Far more than expected glanced off sharply, as if hitting small stones inside.'",
+          "Question 'how do we know': replace 'bounced as if off small hard points inside' with 'scattered sharply, as if off small hard points inside'.",
+          "Chapter 3, line 2: 'however far you go' contradicts the snap at about 1.2 fm. Replace with: 'Between two quarks, the pull stays just as strong as they move apart.'",
+          "Chapter 5, line 2: 'Each bit of stretch stores more energy' reads as a pull that rises like a spring's, the opposite of the point. Replace with: 'Each extra bit of stretch adds the same amount of energy to the string.'",
+          "Chapter 5, line 1 (to match the picture fix below): 'So pulling a quark from its partner is like stretching that string longer.'",
+          "Picture, chapter 5 ('stretch'): both ends are drawn red, but in chapter 6 ('snap') the right end is the blue antiquark from the start, so a quark appears to become an antiquark. Draw the chapter 5 pair as quark (red) and antiquark (blue), as in chapter 6 and the poster. A string between two quarks that snaps would leave a diquark, which is not a colour-neutral pair.",
+          "Chapter 8, lines 2 and 3: the other 99% is the energy of the quarks' motion as well as of the gluon field (and the disclosure already says so). Replace with: 'The rest is energy, of quarks racing inside and the glue that holds them.' and 'Energy has mass, so most of your weight is this trapped energy.'",
+          "Takeaway, second sentence: 'That trapped energy of quarks and glue is most of your weight.'",
+          "Label 'glue energy: the other 99%': replace with 'energy: the other 99%'.",
+          "Question 'Why would two magnets let go': replace 'and a string's pull is the same at any length' with 'and since this string keeps the same thickness as it lengthens, unlike a rubber band, its pull stays the same at any length'.",
+          "Question 'How can energy turn into quarks': light quarks' own masses are a few MeV, so 'enough energy to make the mass of a new quark and antiquark' would put the snap almost at once. Replace the second sentence with: 'Once the string holds more energy than it would take to make a new quark and antiquark, each tied to a broken end by a short string of its own (about a proton's worth of energy, reached at roughly one to one and a half femtometres), breaking costs less than stretching, so the string snaps and the pair appears.'",
+          "Disclosure, magnets: an inverse-square fall-off holds for single poles, not for 'two poles far apart' (small magnets far apart weaken as the fourth power). Replace with: 'The magnets' arrows shrink with the square of the distance, as between two single poles; two small magnets far apart weaken even faster.'",
+          "Optional, question 'Can quarks ever roam free': the source gives about 1.66 trillion kelvin. Use 'about 1.7 trillion degrees' or 'nearly two trillion degrees'."
+        ],
+        "blocking_issues": [
+          "Chapter 8 and the takeaway credit the proton's other 99% to glue energy alone; the quarks' own motion energy is a large part of it (the disclosure says so correctly). Use the replacement wording given in changes.",
+          "Chapter 5's 'Each bit of stretch stores more energy' implies a pull that rises with stretch, the misconception the guide exists to correct.",
+          "The picture's original quark (red in chapter 5) becomes a blue antiquark in chapter 6. Draw the stretched pair as quark and antiquark throughout.",
+          "The magnets question says a string's pull is the same at any length, which is false for ordinary strings and rubber bands.",
+          "The snap question gives the wrong threshold (the new quarks' tiny masses rather than the energy of two separate pairs)."
+        ]
+      },
+      "visual_review": {
+        "pass": false,
+        "score": 7,
+        "summary": "The picture set is calm, consistent and mostly pleasant: the shaded red quark spheres, glassy proton, gold gluon beads bunching into a glowing string, the snap into a blue antiquark pair and the 1%/99% mass bar all read as themselves and match their subtitles. Three moments undercut the story, though. The opening collision shows a shower of what look like lone particles just as the line says no quark flies out alone. The 1968 scattering never visibly shows an electron bouncing back. And on the phone the '15 tonnes' label covers the weight, while the magnets end up so close that their tiny arrows contradict 'the pull fades with distance'.",
+        "changes": [
+          "Chapter 1, second line (mid-1): draw every shower fragment as a bound pair or trio, a red and a blue ball 10-14 px apart joined by a short 2 px gold glow string, so nothing in the spray looks alone. Move the 'no quark alone' label from y about 510 to just under the spray (about 40 px below the lowest fragment) so it sits by what it names.",
+          "Chapter 2, third line (frame-4, mid-2, phone-2): make the bounce obvious. Flip the trail on each bounced electron so it points the way it is now moving. Add a short white-gold flash (radius about 12 px, fading over 0.3 s) where it strikes a quark. Slow the two or three bouncing electrons to about half the speed of the ones passing through, so the eye follows them. The electrons now enter in a rigid diagonal staircase; jitter their start times and y-positions so the stream looks natural.",
+          "Chapter 2 (phone-2): one electron is clipped at the left edge (x about 0, y about 700). Start or cull electrons at least 12 px inside the stage. Keep the electrons on a layer behind the quarks, or route them so none passes over a quark ball (one sits on the top quark's rim).",
+          "Chapter 3 on the phone (phone-3): the 'about 15 tonnes' pill covers the '15 t' weight. Drop the side label and keep the '15 t' on the weight, or put the label under the weight, centred, 10 px below its base. The same redundancy exists on desktop, where 'about 15 tonnes' repeats '15 t'; one is enough.",
+          "Chapter 3 on the phone: the magnets sit about 120 px apart in their 'far' state, yet their arrows are tiny, so it looks as if close magnets pull weakly. Scale the magnet gap with the stage width (at least 55% of it at the far end) and make the smallest arrowhead at least 8 px so it does not shrink to a dot. Also make the weight a bit larger (about 1.4x) so it reads as heavy, as a loaded truck would be.",
+          "Chapter 3: the S magnet is the same blue as the antiquark introduced later. Use a neutral slate-grey for the magnet poles, or keep red/blue but with a flatter, unlit fill. Blue then means 'antiquark' alone in the guide.",
+          "Chapter 5 (frame-10, phone-5): the energy bar is full and static while the line says 'an endless supply of energy'. Let the fill reach the end and then keep pushing: a soft pulsing overflow glow at the right end, or a bar that keeps extending past its track. Move the bar up to about 90 px under the string, not near the subtitle band, so the eye links the two. On the phone the pulling arrows reach x of about 25 and 755; stop the separation at about 8% inset from each edge.",
+          "Chapter 6 (frame-11): the instant of the snap is a static gap. Add a brief gold flash at the break point (about 0.4 s) before the new pair grows out of it, so 'energy turns into matter' is seen as one event. In mid-6 the new antiquark and quark touch (gap about 15 px); separate them to at least 30 px before the pairs drift apart.",
+          "Chapter 7 (frame-13, mid-7): the 'snap after snap' label overlaps small fragments and the lead quark's string; anchor it 24 px above the leading quark, clear of every particle, or fade the fragments under the label pill. Label the opposite big blue ball too, or fade it sooner: it flies the other way unexplained. Draw a very faint narrow cone (about 8 to 10 degrees, 6% opacity) along each spray so it reads as a narrow jet, not a loose scatter. The fragments again look like lone balls; join them in pairs as in chapter 1.",
+          "Chapter 8 (frame-15, phone-8): the 1% quark sliver is about 4 px wide and nearly invisible on the phone. Make it at least 6 px with a darker rose outline, and put a small tick plus the 'quarks: about 1%' pill directly above the sliver at its left end, not floating mid-bar. Fade the proton from pink to warm gold in step with the bar filling, so the two are clearly the same story (it already starts to; make it one timed change).",
+          "Chapter 9: the label 'locked in: proved? not yet' reads awkwardly. Use 'locked in, not proved' (four words).",
+          "Chapter 9, second line: the subtitle breaks as 'million- / dollar'. Keep 'million-dollar' together on desktop (a non-breaking hyphen, U+2011, or rebalance the break) so it reads cleanly aloud and on screen.",
+          "Overall: the runtime shows 2:57, longer than the planned roughly two and a half minutes. Check that no chapter holds a still picture well past its last line, especially chapters 8 and 9."
+        ],
+        "blocking_issues": [
+          "Chapter 1 opener shows a shower of seemingly lone particles exactly as the subtitle says no quark ever flies out alone; the picture contradicts the guide's main claim. Draw the fragments as bound pairs or trios.",
+          "Chapter 2 never visibly shows an electron bouncing back; the trails all point the same way and no impact is seen, so 'Some bounced back hard' is not pictured. Make the bounce readable (flipped trails, impact flash, slower bouncers).",
+          "Phone, chapter 3: the 'about 15 tonnes' label overlaps and hides the weight; and the magnets sit so close with tiny arrows that the picture says the opposite of 'pull fades with distance'. Fix the label placement and scale the magnet gap to the phone stage."
+        ]
+      },
+      "learner_review": {
+        "pass": false,
+        "score": 7,
+        "summary": "This version is much easier to follow than the long one. The single chain (three quarks inside, how we know, a pull that doesn't fade, glue sticks to itself, stretching costs energy, the snap, jets, most of your weight, still open) works, and I could explain quarks, the 1968 darts, the snap, jets and the 1% mass afterwards. The one step I can't explain back is the central WHY: chapter 4 says a string that doesn't spread out doesn't weaken, but never says why spreading makes a pull weaken. Chapter 3 also says the pull stays strong however far you go, which the snap in chapter 6 then contradicts. In my own words: a quark is one of three tiny bits inside a proton. We know they are there because electrons bounced back hard, as if off stones. The pull doesn't fade because the glue sticks to itself and stays a narrow string. You can't pull one out because each bit of stretch costs more energy. When you try, the string snaps into a new quark and antiquark. Most of a proton's mass is the glue's energy.",
+        "changes": [
+          "Ch4 (the core why): replace the three sentences with: 'Quarks are held by the strong force, carried by particles called gluons.' / 'Gluons stick to each other, so the pull stays bunched in a narrow string.' / 'A magnet's pull spreads out and thins; a string pulls the same at any length.' This ties back to the magnets and gives the reason, not just the claim.",
+          "Ch3: change 'Between two quarks, the pull stays just as strong however far you go.' to 'Past about a proton's width, the pull between two quarks stops fading.' The current line overclaims and clashes with the snap.",
+          "Ch3: change the fifteen-tonne line so it says how we know: 'Particle data and supercomputers put it near fifteen tonnes, a hanging truck.' Right now I can't tell whether the number was measured, calculated or guessed, and 'Supercomputer models show it' in ch4 sits in the wrong place.",
+          "Ch2: change 'Some bounced back hard, as if they had struck small stones inside.' to 'Some bounced back hard, as if off small stones inside, not soft pulp.' That says why the bounce means hard bits rather than an even blob.",
+          "Ch6: the second sentence repeats 'turns into matter'. Use: 'Long before that, the string snaps.' / 'Its stored energy becomes a new quark and its opposite twin, an antiquark.' / 'Each broken end grabs one, so you get two pairs, and still no lone quark.'",
+          "Ch8: name the familiar fact: 'The rest is the energy of that sticky glue, and energy has mass: E = mc squared.' (80 characters).",
+          "Picture, ch3 to ch6: the pulled pair is two red balls in ch3 to ch5, then in ch6 the outer right ball is suddenly blue, the same colour as the new antiquark. Keep one end blue (an antiquark) from ch3 on, or keep both outer ends red, so the colours mean the same thing throughout. Also, ch1 shows three quarks and ch3 suddenly two, and nothing says why. A short on-picture hint such as 'just two, to see the pull' would help.",
+          "Picture, ch1 mid-frame (0:10): the scattered balls with no proton outline don't read as protons being smashed. Show two protons colliding before the spray.",
+          "Phone view, ch3: the 'about 15 tonnes' label covers the '15 t' weight. Drop the label (the weight already says it) or move it clear.",
+          "The player shows 2:57 but the scene says duration 150. Check that the chapter timing matches the narration."
+        ],
+        "blocking_issues": [
+          "Chapter 4 does not explain WHY a narrow string's pull doesn't weaken. That is the main idea of the guide, and as written it is asserted, not explained. Add the magnet-spreads versus string-stays line (or an equivalent).",
+          "Chapter 3 says the pull stays just as strong 'however far you go'. That is an overclaim (it holds only past about a proton's width, until the string snaps) and it contradicts chapter 6."
+        ]
+      },
+      "blind_review": {
+        "pass": false,
+        "score": 7,
+        "summary": "Chapters 3, 5 and 8 got their idea across from the picture alone, and 1 and 6 nearly did. Chapter 2 doesn't show electrons bouncing back off hard bits; the late still of chapter 4 doesn't show gluons sticking to each other; and chapter 9's late still repeats chapter 1's label, so 'still open, not proved' is gone and it reads as a plain recap.",
+        "changes": [
+          "Ch2: make a few blue electrons visibly bounce back off the red stones, with short trails showing the reversed path, so they don't all look like they sail through left to right.",
+          "Ch4: keep a visible trace of the gluons bunching in the late frame, such as beads drawn toward the string or a faint wide arc collapsing into it, so the string reads as glue that sticks to itself.",
+          "Ch6: mark the blue ball as the new piece, for example by labelling it 'antiquark' or 'new pair' or by placing the new pair at the old snap point, so blue isn't read as just another quark.",
+          "Ch7: make the two sprays clearly opposite and narrower, and either label both or put the label at the collision point, so 'a jet' doesn't seem to name only the upper-right cluster.",
+          "Ch9: keep 'proved? not yet' or a question mark visible late in the chapter, and use a label that differs from chapter 1's 'a pull that never fades', so the still-open status shows.",
+          "Ch1: the late still shows only two quarks on a string; consider keeping a hint of the proton or 'no quark alone' so the chapter's 'three inside, none alone' idea comes through."
+        ],
+        "blocking_issues": [
+          "Ch9 late picture does not convey that confinement is unproved; its main idea comes only from an earlier frame or the subtitles.",
+          "Ch2 late picture does not show electrons bouncing back, so the evidence for hard bits inside is not carried by the picture."
+        ]
+      },
+      "narration_review": {
+        "pass": false,
+        "score": 7,
+        "summary": "Read aloud, the script is clear and mostly flows well. It follows one chain (pull never fades, glue string, stretching costs energy, the string snaps into new pairs, jets, mass, open question), and its comparisons (darts into fruit, magnets, a loaded truck) are concrete. The trouble is the sentence that opens and closes the guide, 'the pull never fades': on its own it doesn't explain why a quark never comes out alone, because the snap that makes new quarks is the real reason, and the recap leaves it out. A few lines also repeat themselves, land with a clip, or lean on words the script never introduced (neutrons, collider).",
+        "changes": [
+          "Ch1 line 1: replace 'At the heart of every atom sit protons, and each holds three tiny bits: quarks.' with 'At the heart of every atom sit protons and neutrons, each made of three quarks.' This sets up the 'most of your weight' claim in chapter 8, which needs neutrons as well as protons.",
+          "Ch1 line 3: replace 'The reason, in short: the pull between quarks never fades as they move apart.' with 'The reason: their pull never fades, so freeing one only makes new ones.'",
+          "Ch3 line 2: replace '...however far you go.' with 'Between two quarks, the pull stays just as strong however far apart they get.' because 'you go' is the wrong subject.",
+          "Ch3 line 3: replace 'Its strength is about fifteen tonnes, as if a loaded truck hung between them.' with 'That pull is about fifteen tonnes, as if a loaded truck hung between them.'",
+          "Ch4 line 3: replace 'Supercomputer models show it: a string that doesn't spread out doesn't weaken.' with 'Supercomputer models confirm it: a pull that cannot spread out never thins.' The double negative and the vague 'show it' are hard to follow by ear, and the new line ties back to the magnet pull that fades.",
+          "Ch6 line 1: replace 'Long before that, the string snaps, and its stored energy turns into matter.' with 'Long before you get there, the string snaps, and its energy turns into matter.' because 'that' has no clear referent when heard.",
+          "Ch6 line 2: replace 'Energy can become matter: here, a new quark and its opposite twin, an antiquark.' with 'That matter is a new quark and its opposite twin, called an antiquark.' The old line repeats the sentence before it.",
+          "Ch7 line 1: replace 'In a collider, a quark knocked hard keeps stretching and snapping its string.' with 'In a collider, where protons smash, a struck quark snaps string after string.' This defines 'collider', which is used here for the first time.",
+          "Ch8 line 3: replace 'So most of your own weight is trapped glue energy.' with 'You are built from these, so most of your own weight is trapped glue energy.' This bridges from one proton to the listener's body.",
+          "Ch9 line 2: replace 'A closely related puzzle is a million-dollar prize problem in mathematics.' with 'Proving a closely related idea would win a million-dollar prize in mathematics.' The old line reads clipped aloud.",
+          "Ch9 line 3: replace 'In short: quarks never come alone because the pull between them never fades.' with 'In short: their pull never fades, so pulling one out only makes new quarks.'"
+        ],
+        "blocking_issues": [
+          "The main idea in chapter 1 and the restatement at the end both give only 'the pull never fades', which does not explain why no quark ever comes out alone. A listener left with that sentence would ask 'then why not just pull harder?'. Both lines must include the snap that makes new quarks, as in the replacements for Ch1 line 3 and Ch9 line 3."
+        ]
+      }
+    },
+    {
+      "number": 2,
+      "checks": [],
+      "accepted": false,
+      "frames": [
+        "drafts/20261203T191324-confine/revision-2-0.png",
+        "drafts/20261203T191324-confine/revision-2-1.png"
+      ],
+      "physics_review": {
+        "pass": true,
+        "score": 8,
+        "summary": "The physics is sound and well hedged: the 1968 SLAC scattering, gluon self-coupling and the flux tube, the constant tension of about 0.9 GeV/fm (about 1.46e5 N, about 14.9 tonnes-force), the snap into a quark and antiquark, jets, the roughly 1% valence-mass share and the Millennium Prize framing are all stated correctly. I checked the physics.js numbers by hand and they come out right: sigma/hbar c = 0.912 GeV/fm, coupling about 0.18 at 0.02 fm and about 1.10 at 0.5 fm, pull ratio between 2 fm and 10 fm about 1.02, mass share 0.96%. The one real imprecision is the distance scale: chapter 3 and the magnets answer say the pull stops fading 'past about a proton's width', which is about 1.7 fm. That is longer than the 1 to 1.5 fm at which the snap answer says the string breaks, and longer than the 'about a femtometre (roughly a proton's radius)' used in the research notes and the fifteen-tonnes answer, so it should be tightened.",
+        "changes": [
+          "Chapter 3, second sentence: replace 'Past about a proton's width, the pull between two quarks stops fading.' with 'Past about half a proton's width, the pull between two quarks stops fading.' The linear term dominates from about 0.3 to 0.5 fm, it is within about 10% of the full tension by 1 fm, and the string breaks at about 1 to 1.5 fm. 'A proton's width' (about 1.7 fm) puts the steady pull beyond the snap point.",
+          "Magnets question answer, last sentence: replace 'but past about a proton's width it settles to the steady pull of the string' with 'but past about a femtometre, roughly a proton's radius, it settles to the steady pull of the string'. This matches the fifteen-tonnes answer and the research notes.",
+          "Disclosure: replace 'once the quarks are more than about a protonâs width apart' with 'once the quarks are more than about a femtometre (roughly a protonâs radius) apart, until it breaks'. 'At any length' needs the breaking caveat, since the string snaps at about 1 to 1.5 fm.",
+          "Chapter 1, first sentence (optional precision): 'At the heart of every atom sit protons and neutrons' is not true of ordinary hydrogen, which has no neutron. Suggested wording: 'At the heart of every atom sit protons, and usually neutrons, each made of three quarks.' (71 characters)",
+          "Chapter 8, last sentence (optional clarity): 'you're built of these' has no clear antecedent and could read as 'built of quarks' or 'built of energy'. Suggested wording: 'Energy has mass, and you're made of protons and neutrons.' plus 'So most of your weight is that energy.' If this pushes the chapter past three sentences, merge it with the previous sentence instead.",
+          "Research notes, explanation: say plainly that 0.18 GeV squared is the quarkonium (Cornell) fit and that lattice values of sqrt(sigma) of about 0.42 to 0.44 GeV agree, so the 'about fifteen tonnes' (roughly 14 to 16 t) range is justified. Optional."
+        ],
+        "blocking_issues": []
+      },
+      "visual_review": {
+        "pass": false,
+        "score": 7,
+        "summary": "Round 2 is clearly better. The opening pairs, the electrons glancing off the stones, the string that bunches out of gluon beads, the energy bar that glows when full, the two pairs after the snap, the jets in faint cones and the 1%/99% bar all read as themselves, and the shaded spheres look consistent and pleasant. Two problems still block. In chapter 3 the magnets and quarks loop every 7 seconds and jump back together, which undercuts 'they soon let go'. On the phone, chapter 6 pushes the outer quarks against the screen edges. Smaller polish issues are listed under changes.",
+        "changes": [
+          "Chapter 3 (drawConfine 'fade', `go=(t-at(0)-.4)%7/7`): drop the modulo so the separation runs once and holds. Let the magnets part to their widest by the end of the first line and stay apart, with their arrows shrunk to a minimum stub (or fading out entirely) so 'let go' is visible. The quark pair can share the separation but should also hold, not reset.",
+          "Chapter 3: make the magnets bigger (bw about min(64, w*.08) instead of min(44, w*.06)) so they hold their own beside the quark spheres; the N/S letters are hard to read on the phone. Tie each magnet's arrow start to the magnet edge (mL + bw/2 + 6) instead of a fixed +30 px, so the arrows don't float loose at phone size.",
+          "Chapter 6, new pair fade-in (frame-11): the new antiquark and quark fade in with alpha while the string ends are already drawn underneath, so a square string cap shows through the half-transparent balls. Either start the new string segments at the ball edge (L1 - rq*1.3 and R0 + rq*1.3) or fade the new balls in by scale (radius 0 to rq*1.3) at full opacity.",
+          "Chapter 6 on the phone (phone-6): the outer quarks touch the screen edges (left at about 12 px, right at about 768 of 780). Cap half0 + gap*.4 at w/2 - rq*2.2 so they stay at least about 20 px inside, or use a smaller half0 (about w*.26) when the stage is small.",
+          "Chapter 2 (frame-4): the upward deflected electron's dotted trail runs straight through the 'glancing off small stones' pill. Send the upward deflection to the upper right, away from the centred label, or move the label to cy + R*1.3 below the proton.",
+          "Chapter 2 on the phone (phone-2): several electrons sit right on top of the quark stones and only one trail shows the glance. Fire fewer electrons (about 4) and keep two trails visibly deflected, so the sharp bounce reads at phone size.",
+          "Chapter 1 (mid-1): 'always in pairs or threes' sits at the very bottom edge, far from the spray, and the spray shows only pairs. Move the label to about cy + R*1.1 and add two or three bound threes so the label is true of what is on screen.",
+          "Chapter 7 on the phone (phone-7): the left jet cone is clipped by the left edge. Scale the cone length L to about 0.42*min(w,h) on small stages, or tilt the jet axis less.",
+          "Chapters 8 and 9: the glue inside the proton is a closed triangle in chapter 8 and a Y in chapter 9. Use the Y in both so the glue looks the same everywhere. Also give the quarks in chapters 8 and 9 the same soft contact shadow they have in chapter 1.",
+          "Chapter 8 (desktop): the proton sits at the far left with a wide empty gap before the bar. Move it about 60 px right, or start the bar about 60 px further left, so the two read as one pair."
+        ],
+        "blocking_issues": [
+          "Chapter 3: the magnets (and the quark pair) reset to close together every 7 seconds, so the picture shows the magnets snapping back together while the subtitle says they soon let go. The separation must run once and hold.",
+          "Chapter 6 on the phone: the outer quark and antiquark touch the screen edges and look cut off."
+        ]
+      },
+      "learner_review": {
+        "pass": true,
+        "score": 8,
+        "summary": "This version is easy to follow. It runs one chain from stones in the fruit to a pull that doesn't fade, then energy piling up, the snap, jets and your weight, and the pictures match each step. Every link reads as a why rather than a bare what. The few wobbles are small word choices: 'glue' is never tied to 'gluons', 'you're built of these' is vague, and the snap needs one hint that energy can become matter.",
+        "changes": [
+          "Chapter 4, first line: tie the word glue to gluons so chapter 8 and the takeaway land. Rewrite: 'Quarks are held by the strong force, carried by gluons, named after glue.' (72 chars)",
+          "Chapter 8, third line: 'these' has nothing clear to point back to. Rewrite: 'Energy has mass, so most of your own weight is this trapped energy.' (66 chars)",
+          "Chapter 6, second line: a beginner asks how energy can become a particle. Rewrite: 'Energy can turn into matter: it becomes a new quark and an antiquark.' (69 chars). Keep 'opposite twin' by changing the third line to: 'Each broken end grabs one twin, so you get two pairs, and no lone quark.' (72 chars)",
+          "Chapter 1, first line: say what a quark is at the first mention. Rewrite: 'Every atom's core holds protons and neutrons, each built of three quarks.' (73 chars)",
+          "Chapter 3, third line: the subject 'it' is loose after 'stops fading'. Rewrite: 'Worked out from particle data, that steady pull is about fifteen tonnes.' (71 chars), and leave the hanging truck to the picture, or keep it if it still fits within 80.",
+          "Chapter 9, second line: 'a closely related idea' is vague. Rewrite: 'Proving the maths behind it, a related puzzle, would win a million dollars.' (75 chars)"
+        ],
+        "blocking_issues": []
+      },
+      "blind_review": {
+        "pass": true,
+        "score": 8,
+        "summary": "Before reading the intent, the stills alone gave me nearly every chapter: a constant pull between a quark and an antiquark, electrons glancing off hard bits inside a proton, magnets whose pull fades next to a quark pull that does not (15 t), the string storing energy as it stretches, the snap into two pairs, two jets, and the 1% versus 99% mass split. The weaker reads are chapter 4, where I saw gluon beads making up the string but not that they stick to each other; chapter 6, where nothing shows which pair is new; and chapter 9, whose label 'locked in, not proved' is cryptic. None of these blocks publication.",
+        "changes": [
+          "Chapter 4: in the late frame, draw the gold beads touching or linked to each other, so 'glue that sticks to itself' shows in the still and not only in the earlier wide arcs.",
+          "Chapter 6: give the newly made inner quark and antiquark a short glow or slightly brighter rim, so a viewer can tell which two came from the snapped string's energy.",
+          "Chapter 2: colour the incoming electrons something other than the antiquark blue (for example grey or teal), so they are not read as antiquarks.",
+          "Chapters 8 and 9: use the same string shape inside the proton in both (the Y that meets in the middle, or the triangle), so the proton does not seem to change structure between chapters.",
+          "Chapter 8: add a faint motion cue to the quarks or the glow (a small jitter or a shimmer along the strings), so 'energy' reads as the energy of the quarks' motion and the glue, not an unnamed fill.",
+          "Chapter 9: reword 'locked in, not proved' to something plainer, such as 'always seen, never proved', so a viewer who sees only the picture understands it is an open question."
+        ],
+        "blocking_issues": []
+      },
+      "narration_review": {
+        "pass": true,
+        "score": 8,
+        "summary": "Heard with eyes closed, the script follows one clear chain: protons hold quarks, the 1968 darts show they are there, the pull stops fading, gluons keep it in a string, stretching costs energy, the string snaps into new pairs, colliders see jets, most of a proton's mass is that energy, and the question is still open. It gives the main idea in chapter 1 and again at the end, refers to no other guide, and a beginner could say why a quark never comes out alone. A few lines are awkward to hear: ones whose subject is unclear or which use a clumsy phrase. None of them blocks publication.",
+        "changes": [
+          "Chapter 2, line 3: replace 'Far more than expected glanced off sharply, as if hitting small stones inside.' with 'Far more electrons than expected glanced off, as if hitting stones inside.' (said aloud, 'far more than expected' has no subject)",
+          "Chapter 3, line 3: replace 'Worked out from particle data, it's about fifteen tonnes, like a hanging truck.' with 'From particle data, that steady pull is about fifteen tonnes, a hanging truck.' (the listener can't tell what 'it' means, and the clauses come in a garbled order)",
+          "Chapter 4, line 3: replace 'A magnet's pull spreads out and thins; the bunched string's pull can't thin.' with 'A magnet's pull spreads out and thins; the narrow string's pull cannot.' ('the bunched string's pull can't thin' is a tongue-twister and repeats 'thin')",
+          "Chapter 7, line 1: replace 'In a collider, where protons smash, a struck quark snaps string after string.' with 'In a collider, a machine that smashes protons, a struck quark snaps strings.' ('where protons smash' sounds like the protons are doing the smashing and doesn't say what a collider is)",
+          "Chapter 8, line 2: replace 'The rest is energy, of quarks racing inside and the glue that holds them.' with 'The rest is the energy of quarks racing inside and of the glue holding them.' (the comma after 'energy' breaks the phrase when read aloud)",
+          "Chapter 8, line 3: replace 'Energy has mass, and you're built of these: most of your weight is that energy.' with 'Energy has mass, so most of your own weight is this trapped energy.' ('these' has no clear antecedent by ear; protons were last named two lines earlier)",
+          "Chapter 9, line 2: replace 'Proving a closely related idea would win a prize of a million dollars.' with 'A proof of a closely related maths problem carries a million-dollar prize.' ('a closely related idea' is vague; saying it is a maths problem tells the listener why a proof is needed)",
+          "Optional, chapter 3, line 2: 'stops fading' sits a little oddly against chapter 1's 'never fades'. If wanted, use 'Past about a proton's width, the pull between two quarks stops weakening.'"
+        ],
+        "blocking_issues": []
+      }
+    },
+    {
+      "number": 3,
+      "checks": [
+        {
+          "name": "Two ups and a down add to a proton's charge of +1; one up and two downs to a neutron's 0",
+          "pass": true
+        },
+        {
+          "name": "The tube's steady pull is about 15 tonnes-force (0.18 GeV squared, about 0.9 GeV per femtometre)",
+          "pass": true
+        },
+        {
+          "name": "Far apart the stored energy grows steadily: each extra femtometre adds the same, about 0.9 GeV",
+          "pass": true
+        },
+        {
+          "name": "The coupling is weak up close and grows with distance: about 0.2 at a fiftieth of a femtometre, past 1 at half a femtometre",
+          "pass": true
+        },
+        {
+          "name": "Far apart the pull settles to the steady tension of the tube",
+          "pass": true
+        },
+        {
+          "name": "The three quarks' own masses make up only about 1% of the proton's mass",
+          "pass": true
+        },
+        {
+          "name": "Subtitles read at most 14.0 characters per second (limit 15)",
+          "pass": true
+        },
+        {
+          "name": "Each chapter has at most 3 subtitle sentences (most: 3)",
+          "pass": true
+        },
+        {
+          "name": "Each subtitle stays up at least 3.0 s (minimum 2.5)",
+          "pass": true
+        },
+        {
+          "name": "Every subtitle is at most 80 characters (longest: 80)",
+          "pass": true
+        },
+        {
+          "name": "Zero-mass control removes the modeled effect",
+          "pass": true
+        },
+        {
+          "name": "Mass control updates the rendered model",
+          "pass": true
+        },
+        {
+          "name": "No-mass step shows zero and restores the chosen mass afterward",
+          "pass": true
+        },
+        {
+          "name": "Seeking reproduces identical canvas pixels",
+          "pass": true
+        },
+        {
+          "name": "At most 12 words of labels on the stage at once (most: 11)",
+          "pass": true
+        },
+        {
+          "name": "Every stage label is at most 5 words (longest: 5)",
+          "pass": true
+        },
+        {
+          "name": "Mobile page fits viewport",
+          "pass": true
+        },
+        {
+          "name": "The end card hint is plain text",
+          "pass": true
+        },
+        {
+          "name": "Labels stay inside the picture and clear of each other at every stage size (10 sizes, 7800 moments)",
+          "pass": true
+        },
+        {
+          "name": "Renderer has no JavaScript errors",
+          "pass": true
+        }
+      ],
+      "accepted": true,
+      "frames": [
+        "drafts/20261203T191324-confine/revision-3-0.png",
+        "drafts/20261203T191324-confine/revision-3-1.png",
+        "drafts/20261203T191324-confine/revision-3-2.png",
+        "drafts/20261203T191324-confine/revision-3-3.png",
+        "drafts/20261203T191324-confine/revision-3-4.png",
+        "drafts/20261203T191324-confine/revision-3-5.png",
+        "drafts/20261203T191324-confine/revision-3-6.png",
+        "drafts/20261203T191324-confine/revision-3-7.png",
+        "drafts/20261203T191324-confine/revision-3-8.png",
+        "drafts/20261203T191324-confine/revision-3-9.png",
+        "drafts/20261203T191324-confine/revision-3-10.png",
+        "drafts/20261203T191324-confine/revision-3-11.png",
+        "drafts/20261203T191324-confine/revision-3-12.png",
+        "drafts/20261203T191324-confine/revision-3-13.png",
+        "drafts/20261203T191324-confine/revision-3-14.png",
+        "drafts/20261203T191324-confine/revision-3-15.png",
+        "drafts/20261203T191324-confine/revision-3-16.png",
+        "drafts/20261203T191324-confine/revision-3-17.png"
+      ],
+      "scene": {
+        "title": "Why a quark never comes out alone",
+        "subtitle": "Every proton holds three quarks, yet none has ever been seen on its own. The pull between them never fades with distance, so pulling one out only snaps the glue into new quarks.",
+        "why": "Gluons stick to each other, so the strong force between quarks bunches into a string whose pull does not fade; stretching it stores ever more energy, until it snaps into a new quark and antiquark instead of freeing a quark.",
+        "opening": "Why a quark never comes out alone",
+        "takeaway": "The pull between quarks never fades, so pulling one out only stores energy until the glue snaps into new quarks. That trapped energy of quarks and glue is most of your weight.",
+        "mass": 1,
+        "distance": 1,
+        "controls": "none",
+        "accent": "rose",
+        "kind": "confine",
+        "show_reference": false,
+        "show_labels": true,
+        "line_width": 2,
+        "duration": 150,
+        "questions": [
+          {
+            "q": "If no one has seen a quark alone, how do we know quarks are real?",
+            "a": "Three kinds of evidence agree. Electrons fired at protons from 1968 on scattered sharply, as if off small hard points inside, work that won the 1990 Nobel Prize. Colliders see jets, narrow sprays that come out in the directions quarks were knocked. And the scheme behind the quark model predicted new particles before they were found."
+          },
+          {
+            "q": "What is an antiquark?",
+            "a": "Every kind of particle has an opposite twin with the same mass and the opposite charges. An antiquark is a quark's twin. A quark and an antiquark together make particles called mesons, like the two pieces left when the string snaps."
+          },
+          {
+            "q": "Where does fifteen tonnes come from?",
+            "a": "From the string's tension, worked out from the energy levels of particles made of heavy quarks and from supercomputer calculations: about 0.9 billion electronvolts of energy for every femtometre of stretch (a femtometre is roughly a proton's radius). That is about 150,000 newtons, the weight of some fifteen tonnes, though it acts only over the size of a proton."
+          },
+          {
+            "q": "Why would two magnets let go but quarks not?",
+            "a": "A magnet's field spreads out into the space around it, so it thins as you move away. The gluons between quarks pull on each other, so their field stays bunched in a narrow string; since this string keeps the same thickness as it lengthens, unlike a rubber band, its pull stays the same at any length. Very close together the pull between quarks is actually stronger, but past about a femtometre, roughly a proton's radius, it settles to the steady pull of the string."
+          },
+          {
+            "q": "How can energy turn into quarks?",
+            "a": "Mass and energy are two forms of the same thing (E = mc squared). Once the string holds more energy than it would take to make a new quark and antiquark, each tied to a broken end by a short string of its own (about a proton's worth of energy, reached at roughly one to one and a half femtometres), breaking costs less than stretching, so the string snaps and the pair appears."
+          },
+          {
+            "q": "What is the million-dollar problem?",
+            "a": "The Yang-Mills existence and mass gap problem, one of the Clay Institute's Millennium Prize problems. It asks for a mathematical proof about the kind of theory that describes gluons. It is closely related to confinement but not the same question, and it is still unsolved."
+          },
+          {
+            "q": "Can quarks ever roam free?",
+            "a": "Only in a soup. Above about 1.7 trillion degrees, as in the first microseconds after the Big Bang, protons melt into a quark-gluon plasma; colliders make it for an instant by smashing gold or lead nuclei. Even then no single quark can be pulled out and caught alone."
+          }
+        ],
+        "beats": [
+          {
+            "title": "Three inside, none alone",
+            "body": "At the heart of every atom sit protons and neutrons, each made of three quarks. Smash protons together as hard as we can, and no quark ever flies out alone. The reason: their pull never fades, so tugging one out only makes new quarks."
+          },
+          {
+            "title": "Seeing inside",
+            "body": "So how do we know quarks are there at all? In 1968, physicists fired fast electrons into protons, like darts into fruit. Far more electrons than expected glanced off, as if hitting stones inside."
+          },
+          {
+            "title": "A pull that doesn't fade",
+            "body": "Most pulls fade with distance: pull two magnets apart and they soon let go. Past about half a proton's width, the pull between two quarks stops fading. From particle data, that steady pull is about fifteen tonnes, a hanging truck."
+          },
+          {
+            "title": "Glue that sticks to itself",
+            "body": "Quarks are held by the strong force, carried by particles called gluons. Gluons stick to each other, so the pull stays bunched in a narrow string. A magnet's pull spreads out and thins; the bunched string's pull can't thin."
+          },
+          {
+            "title": "Pull harder, pay more",
+            "body": "So pulling a quark from its partner is like stretching that string longer. Each extra bit of stretch adds the same amount of energy to the string. To pull a quark far away, you would need an endless supply of energy."
+          },
+          {
+            "title": "The snap",
+            "body": "Long before you get there, the string snaps. Its stored energy becomes a new quark and its opposite twin, an antiquark. Each broken end grabs one, so you get two pairs, and still no lone quark."
+          },
+          {
+            "title": "What colliders see",
+            "body": "In a collider, a machine that smashes protons, a struck quark snaps strings. Each snap makes new particles, so a narrow spray flies off where the quark went. These sprays, called jets, are as close as we get to seeing a single quark."
+          },
+          {
+            "title": "Most of your weight",
+            "body": "Here's the surprise: the three quarks weigh only about one percent of a proton. The rest is energy, of quarks racing inside and the glue that holds them. Energy has mass, so most of your own weight is this trapped energy."
+          },
+          {
+            "title": "Still open",
+            "body": "Every experiment agrees quarks stay locked in, but no one has proved they must. Proving a closely related idea would win a prize of a million dollars. In short: their pull never fades, so pulling one out only makes new quarks."
+          }
+        ]
+      },
+      "visual_review": {
+        "pass": true,
+        "score": 8,
+        "summary": "The pictures tell one calm story that follows the narration: proton and quarks, darts glancing off stones, magnets against a string with a 15 t weight, beads bunching into a string, the stretch filling an energy bar, the snap into two pairs, jets, the 1% bar and the closing Y of glue. The shaded-sphere style holds throughout, labels are short and legible, and nothing is cut off on desktop or phone. What remains is polish: the magnets are weak, two labels collide with drawings, and one label sits far from what it names.",
+        "changes": [
+          "Chapter 3 magnets: the bars are flat grey rectangles with arrows only about 12 px long, so on the phone (phone-3) the pull that fades barely shows. Make the arrows start long (about 60 px) while the magnets are close and shrink to stubs as they part, so the fading can be seen. Give the bars the same soft shading as the spheres (a red N half and a blue S half would echo the quark colours). Move the magnet row down to about 30% of the stage height so it doesn't hug the top on desktop (frame-5 has empty space below it).",
+          "Chapter 2 desktop (frame-4): the dotted path of the electron deflected downward runs straight through the 'glancing off small stones' pill. Shift the pill about 60 px left of centre, or bend that electron's exit path to the right so it misses the label.",
+          "Chapter 2 phone (phone-2): late in the chapter no glance traces are visible and one electron sits on top of a quark at the left. Keep the dotted deflection traces on the phone, as on desktop, and skip electrons whose position overlaps a quark.",
+          "Chapter 4 (frame-7): two gluon beads at the top of the loose cloud touch the 'gluons, the glue' pill. Raise the label about 30 px (to about y=110 on desktop), or clamp the cloud's top edge 20 px below the label.",
+          "Chapter 7 (frame-13): 'a quark knocked out' is centred at the top of the stage, far from the struck quark. Pin it beside the leading red quark (about 20 px above its right side) and let it follow the quark, keeping it inside the stage.",
+          "Opening (mid-1): the scattered quark-antiquark pairs have no glow string between them, unlike every later pair, and 'never a lone quark' floats well below them. Draw a short faint string in each pair to match chapter 6, and lift the label to just below the lowest pair.",
+          "Chapters 7 (jets): the cones are very faint (frame-14, phone-7). Raise their fill opacity a little (about +0.05) so the 'narrow spray' shape reads at phone size."
+        ],
+        "blocking_issues": []
+      },
+      "blind_review": {
+        "pass": true,
+        "score": 8,
+        "summary": "Before reading the intent, I read seven of the nine late stills as intended: the electron scattering off hard bits inside the proton (2), the magnet pull fading while the quark pull stays at 15 tonnes (3), pulling apart storing energy (5), the two jets (7), the 1% versus 99% mass bar (8) and the closing 'locked in, not proved' proton (9). Chapters 1, 4 and 6 came through only partly. The still for chapter 1 shows only the bound pair, not 'three inside, none alone'. The beads in chapter 4 are not recognisable as gluons without the earlier label. Chapter 6 shows the result of the snap, two pairs, but nothing of the snap itself. In chapter 5 the full energy bar suggests a limit, which works against 'without end'.",
+        "changes": [
+          "Chapter 5: let the energy bar visibly run past its track or keep growing off its end, so a full, capped bar does not suggest a limit and the picture reads as 'ever more energy, without end'.",
+          "Chapter 3: make the magnet arrows visibly shrunk next to the quark arrows, for example tiny stubs against full-length arrows, or a faint ghost of their original length, so the contrast reads at a glance.",
+          "Chapter 6: keep a faint trace of the break in the late frame, such as a small spark or glow between the two pairs where the string snapped, so the still shows that the new pair came from the string.",
+          "Chapter 4: keep a small 'gluons' label on the beads late in the chapter, or make the beads clearly the same objects that flowed in the earlier arcs, so a blind viewer knows the string is made of glue.",
+          "Chapter 1: if the late frame is meant to carry 'three inside, none alone', hold a faint proton outline or a small lone-quark-blocked hint beside the pair. Otherwise accept that this idea rests on the earlier frames.",
+          "Chapter 7: show a faint collision flash or two incoming tracks at the centre, so 'two jets' reads as coming from one collision, not as an arbitrary scatter."
+        ],
+        "blocking_issues": []
+      },
+      "narration_review": {
+        "pass": true,
+        "score": 8,
+        "summary": "Heard with eyes closed, the script is coherent. It states the main idea in chapter 1 and again at the end, and builds one chain from the 1968 evidence through the steady pull, the self-sticking glue, the stretch, the snap and jets, to the bigger picture of your own weight, keeping what is proven separate from what is open. Each line is within 80 characters and each chapter has three sentences. A few lines are still clipped or awkward to say aloud (the 'hanging truck' tag, the nested aside about the collider, the comma in chapter 8, the vague prize line), and none of them blocks publishing.",
+        "changes": [
+          "Ch2 line 3: 'glanced off' sounds like a slight graze, the opposite of the point. Replace with: 'Far more electrons than expected bounced off sharply, as if hitting stones inside.'",
+          "Ch3 line 3: 'From particle data' and 'a hanging truck' are clipped when spoken. Replace with: 'Worked out from particle data, that steady pull equals a truck's weight, fifteen tonnes.'",
+          "Ch4 line 3: 'thins ... can't thin' repeats the same word. Replace with: 'A magnet's pull spreads out and thins; the string's pull stays the same all along.'",
+          "Ch7 line 1: the aside nested inside the sentence makes it hard to follow by ear. Replace with: 'Colliders are machines that smash protons; a struck quark snaps string after string.'",
+          "Ch8 line 1: 'weigh only about one percent of a proton' leaves the comparison unfinished. Replace with: 'Here's the surprise: the three quarks make up only one percent of a proton's weight.'",
+          "Ch8 line 2: the comma after 'energy' makes the line stall. Replace with: 'The rest is the energy of quarks racing inside and of the glue that holds them.'",
+          "Ch9 line 2: it is unclear who would give the prize. Replace with: 'A million-dollar maths prize awaits whoever proves a closely related idea.'",
+          "Ch2 to Ch3 bridge (optional): chapter 3 moves from 'stones inside' to magnets with no link. If wanted, change ch3 line 1 to: 'Yet those stones never escape, though most pulls fade: magnets soon let go.'"
+        ],
+        "blocking_issues": []
+      }
+    }
+  ]
+}
