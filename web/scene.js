@@ -287,7 +287,7 @@ const PARTICLES_TOUCH={hint:'tap the second slit to cover or uncover it.',
  release(w,h,spec,st,x,y,hd,moved){return moved?null:{mass:st.target>.5?0:1};}};
 // The double-slit bench as plain state in bench coordinates: x along the beam (laser at 0, barrier at XB, screen at
 // XS), y across (the slits sit side by side), z up; panels are 2 across and 2 high. drawParticles projects it, and
-// other renderers (the visionOS app runs this file in JavaScriptCore) read it through CouncilBench. `small` is the
+// other renderers (the visionOS app runs this file in JavaScriptCore) read it through IntuitionBench. `small` is the
 // phone layout, which draws a slightly shorter wavelength.
 function particlesBench(spec,st,small=false){
  const preview=st.since===undefined, live=!!st.live, CLEAR=5, SENSE=6, WHY=7;
@@ -2640,7 +2640,7 @@ const SEASONS_TOUCH={hint:'drag Earth round and watch Paris’s daylight, then s
   // The axis is drawn as (sin t, cos t times cos view) from Earth's centre, so the pointer gives the tilt t back.
   if(hd?.kind==='tilt'){const t=Math.atan2(x-g.ex,Math.max(1e-6,(g.ey-y)/Math.cos(g.view)))*180/Math.PI;return {mass:clamp(t/Physics.seasonTilt)};}
   const f=(Math.atan2(-(y-g.cy)/g.ry,(x-g.cx)/g.rx)+TAU)%TAU;return {distance:1+1.5*f/TAU};}};
-// The seasons picture's moment as plain values, shared by drawSeasons and by other renderers through CouncilBench:
+// The seasons picture's moment as plain values, shared by drawSeasons and by other renderers through IntuitionBench:
 // the stage and its clock, Earth's place on its orbit (f = 0 at the December solstice), the axis tilt, and for the
 // noon chapters how far the noon Sun has gone from its June height to its December one.
 function seasonsPlan(spec,st){
@@ -5077,7 +5077,7 @@ function drawHolographyGL(ctx,w,h,spec,st){
  // The stage: space, drawn by the WebGL tracer (web/blackhole.js) where it can run: a starfield, and black holes whose
  // light paths are traced through curved space, finished with bloom, grade and grain. Elsewhere, the 2D drawing.
  const space=holes=>{
-  if(window.CouncilGL?.blackHoles(ctx,w,h,{t,holes}))return;
+  if(window.IntuitionGL?.blackHoles(ctx,w,h,{t,holes}))return;
   const g=ctx.createRadialGradient(w/2,h/2,0,w/2,h/2,Math.max(w,h)*.7);g.addColorStop(0,'#141c33');g.addColorStop(1,'#05070d');ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
   for(let k=0;k<120;k++){ctx.fillStyle=`rgba(255,255,255,${.15+.5*hash(k*2.3)})`;ctx.beginPath();ctx.arc(w*hash(k*1.7),h*hash(k*3.1),.4+.9*hash(k*5.3),0,TAU);ctx.fill();}
   for(const q of holes)holoHoleGL(ctx,q.x,q.y,q.R*.62,t,{bits:q.bits||0,spin:q.spin||0,glow:1.4,seed:q.seed||5,dot:q.dot});
@@ -5919,7 +5919,7 @@ function drawAttention(ctx,w,h,spec,st){
 // when clicked; a note sent from the page flies in as a paper plane to the notes board by the door. On a phone the
 // view moves to where the work is. lab: {t, still, mode: closed|resting|working|done, phase: choose|research|record|
 // design|write|render|review|revise|publish, since, question, rejected, reviews: [beginner, visual, accuracy, blind]
-// each 0 or 1, wall, outcome, notes: [{status}], events: {arrive, note, poke: {who, at}}}. CouncilLab.hit maps a point
+// each 0 or 1, wall, outcome, notes: [{status}], events: {arrive, note, poke: {who, at}}}. IntuitionLab.hit maps a point
 // on the canvas to what is drawn there; who: 0 researcher, 1 writer, 2 scientist, 3 visual reviewer, 4 accuracy
 // reviewer, 5 cat, 6 designer, 7 beginner reviewer, 8 blind viewer.
 const LAB_SPOTS={choose:[[806,120]],research:[[350,90]],record:[[496,96]],design:[[660,84]],write:[[806,120]],revise:[[806,120]],
@@ -6641,11 +6641,11 @@ function filmFrame(w,h){
 }
 // With a flowing live narration on, the voice can hold a film at a section's end until it has told that section, and the
 // subtitle shown is the phrase the voice is on.
-const flowing=()=>!!(spec?.narration?.live&&spec.narration.flow&&SOUND.on&&window.CouncilTalk?.hasKey());
-const narrationHeld=()=>flowing()&&!!window.CouncilTalk?.narrationHold?.();
+const flowing=()=>!!(spec?.narration?.live&&spec.narration.flow&&SOUND.on&&window.IntuitionTalk?.hasKey());
+const narrationHeld=()=>flowing()&&!!window.IntuitionTalk?.narrationHold?.();
 function draw(ctx,w,h,spec,state){if(spec.film){filmFrame(w,h);return;}FILM.video?.closest('.stage')?.classList.remove('has-film');engineOf(spec).draw(ctx,w,h,spec,{...state,dark:!!themeOf(spec).dark});}
-window.CouncilDraw={draw,accent:spec=>ACCENT[spec.accent]||ACCENT.mint,disclosure:spec=>engineOf(spec).disclosure||'',theme:themeOf,themes:()=>Object.keys(THEMES),darkReady:kind=>DARK_READY.has(kind)};
-window.CouncilLab={draw:drawLab,hit:labHit,view:()=>labXf};
+window.IntuitionDraw={draw,accent:spec=>ACCENT[spec.accent]||ACCENT.mint,disclosure:spec=>engineOf(spec).disclosure||'',theme:themeOf,themes:()=>Object.keys(THEMES),darkReady:kind=>DARK_READY.has(kind)};
+window.IntuitionLab={draw:drawLab,hit:labHit,view:()=>labXf};
 // Subtitle pacing: comfortable reading speed, a minimum time on screen, and a pause between sentences.
 // A film read aloud live (spec.narration.live) also leaves each line time to be spoken at the voice's pace.
 const READING={cps:14,minimum:2.8,pause:.9,lead:.8,tail:.8,voice:12,
@@ -6754,7 +6754,7 @@ const TONE={want:null};
 const CLIPS={want:new Map()};
 function soundClip(name,gain,at=0){CLIPS.want.set(name,[gain,at]);}
 function soundTone(freq,gain,type='square'){TONE.want=[freq,gain,type];}
-window.CouncilBench={kinds:()=>Object.keys(BENCHES),timeline:spec=>timelineOf(spec),land:()=>ERA_LAND,
+window.IntuitionBench={kinds:()=>Object.keys(BENCHES),timeline:spec=>timelineOf(spec),land:()=>ERA_LAND,
  call:(kind,name,...args)=>BENCHES[kind]&&typeof BENCHES[kind][name]==='function'?BENCHES[kind][name](...args):null,
  state:(kind,spec,st)=>BENCHES[kind]?BENCHES[kind].state(spec,st):null,dots:(kind,spec,st,count)=>BENCHES[kind]?BENCHES[kind].dots(spec,st,count):[]};
 
@@ -6773,7 +6773,7 @@ const fmt=s=>`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`;
 // Sound: plucked strings sound at the moments an engine plucks one (playback crossing a pluck, or the viewer moving a
 // control), and a siren sounds a steady tone while its picture asks for one. Nothing sounds before the viewer presses
 // play.
-const SOUND={ctx:null,out:null,buffers:new Map(),queue:[],on:(()=>{try{if(!localStorage.getItem('council-voiceover-default')){localStorage.setItem('council-voiceover-default','1');localStorage.removeItem('council-sound');}return localStorage.getItem('council-sound')!=='off';}catch{return true;}})()};
+const SOUND={ctx:null,out:null,buffers:new Map(),queue:[],on:(()=>{try{if(!localStorage.getItem('intuition-voiceover-default')){localStorage.setItem('intuition-voiceover-default','1');localStorage.removeItem('intuition-sound');}return localStorage.getItem('intuition-sound')!=='off';}catch{return true;}})()};
 const sounds=e=>!!(e&&(e.plucks||e.tone));
 function audioStart(){
  // iPhones send web audio through the ringer, so a phone on silent heard nothing; a page that asks for playback is
@@ -6800,7 +6800,7 @@ function soundPluck(freq,gain=1){SOUND.queue.push([freq,gain]);}
 // a device that keeps a Gemini key, unless the sound is off.
 function voiceover(){
  const on=spec?.narration?.live&&SOUND.on;
- window.CouncilTalk?.narrate?.(on?{id:spec.film?.video||'guide:'+(spec.title||spec.opening||''),voice:spec.narration.voice,flow:!!spec.narration.flow,
+ window.IntuitionTalk?.narrate?.(on?{id:spec.film?.video||'guide:'+(spec.title||spec.opening||''),voice:spec.narration.voice,flow:!!spec.narration.flow,
   lines:timeline.chapters.flatMap((c,ci)=>c.lines.map(l=>({...l,chapter:ci,chapterEnd:c.end})))}:null,time,mode==='playing'&&started);
 }
 // A steady tone (a siren) fades out a moment after frames stop asking for it (a pause, another guide, a hidden tab).
@@ -6889,7 +6889,7 @@ function captions(){
   {
    // Show the latest sentence that has started; it stays up through the pause that follows.
    const lines=timeline.chapters[stage].lines;line=(lines.filter(l=>l.start<=time).at(-1)||lines[0]).text;
-   const said=flowing()&&mode==='playing'?window.CouncilTalk?.narrationLine?.():null;if(said!=null){const all=timeline.chapters.flatMap(c=>c.lines);if(all[said]&&lines.includes(all[said]))line=all[said].text;}
+   const said=flowing()&&mode==='playing'?window.IntuitionTalk?.narrationLine?.():null;if(said!=null){const all=timeline.chapters.flatMap(c=>c.lines);if(all[said]&&lines.includes(all[said]))line=all[said].text;}
   }
  }
  $('beat-title').textContent=chapter;
@@ -6934,7 +6934,7 @@ function configure(){
  ws?.toggleAttribute('data-direct',direct());
  $('mass').closest('.control').hidden=!['both','first'].includes(controls);
  $('distance').closest('.control').hidden=!['both','second'].includes(controls);
- document.documentElement.style.setProperty('--accent',CouncilDraw.accent(spec));
+ document.documentElement.style.setProperty('--accent',IntuitionDraw.accent(spec));
  document.querySelector('.workspace')?.setAttribute('data-kind',spec.kind||'light-bending');
  $('mass-label').textContent=e.a[0];$('mass-hint').textContent=e.a[1];
  $('distance-label').textContent=e.b[0];$('distance-hint').textContent=e.b[1];
@@ -6944,7 +6944,7 @@ function configure(){
 }
 function load(scene){
  exploreOpen=null;SOUND.queue.length=0;
- if(scene&&!scene.narration&&SOUND.on&&window.CouncilTalk?.hasKey?.())scene={...scene,narration:{live:true,flow:true,voice:'Algenib',auto:true}};
+ if(scene&&!scene.narration&&SOUND.on&&window.IntuitionTalk?.hasKey?.())scene={...scene,narration:{live:true,flow:true,voice:'Algenib',auto:true}};
  // Before playback the stage shows the opening frame of chapter 1.
  spec=scene;buildTimeline();
  $('ticks').replaceChildren(...timeline.chapters.slice(1).map((c,i)=>{const tick=document.createElement('button');tick.type='button';tick.dataset.beat=String(i+1);tick.style.left=`calc(12px + (100% - 24px) * ${c.start/timeline.total})`;tick.title=`Chapter ${i+2}: ${spec.beats[i+1].title}`;tick.setAttribute('aria-label',tick.title);tick.onclick=e=>{e.stopPropagation();chapter(i+1);};return tick;}));mass=scene.mass;distance=scene.distance;time=0;mode='live';started=false;ended=false;captionKey='';
@@ -7013,18 +7013,18 @@ function input(id,value){
  explore();paint();
 }
 
-window.CouncilScene={load,seek,play,pause,toggle,chapter,render:t=>{time=t;paint();},labels:()=>lastLabels.slice(),
+window.IntuitionScene={load,seek,play,pause,toggle,chapter,render:t=>{time=t;paint();},labels:()=>lastLabels.slice(),
  getState:()=>({time,mass,distance,stage,mode,ended,started}),
  sound:()=>({on:SOUND.on,state:SOUND.ctx?.state||null,plucked:GUITAR.plucked.slice(),rope:{rate:ROPE.rate,size:+ROPE.size.toFixed(2)}}),
  timeline:()=>timeline&&JSON.parse(JSON.stringify(timeline)),endHint:()=>spec?endHint():'',on:fn=>listeners.add(fn),
  checks:()=>Physics.checksFor(spec?.kind)};
 // The size of the modelled effect at the current controls, for render checks: the readout's number unless the engine
 // measures it itself (attention's readout is a share, which is not zero when focus is off).
-window.CouncilScene.effect=()=>{const e=engineOf(spec);return e.effect?e.effect(target(),distance):parseFloat($('bend-value').textContent);};
+window.IntuitionScene.effect=()=>{const e=engineOf(spec);return e.effect?e.effect(target(),distance):parseFloat($('bend-value').textContent);};
 $('play').onclick=toggle;$('poster').onclick=play;
 $('reset').onclick=()=>{started=false;play();};
-$('sound').onclick=()=>{SOUND.on=!SOUND.on;try{localStorage.setItem('council-sound',SOUND.on?'on':'off');}catch{}audioStart();soundButton();paint();};
-function soundButton(){const b=$('sound');b.hidden=!sounds(engineOf(spec))&&!spec?.film?.narrated&&!(spec?.narration?.live&&window.CouncilTalk?.hasKey());b.setAttribute('aria-pressed',String(SOUND.on));b.setAttribute('aria-label',SOUND.on?'Mute the sound':'Turn the sound on');}
+$('sound').onclick=()=>{SOUND.on=!SOUND.on;try{localStorage.setItem('intuition-sound',SOUND.on?'on':'off');}catch{}audioStart();soundButton();paint();};
+function soundButton(){const b=$('sound');b.hidden=!sounds(engineOf(spec))&&!spec?.film?.narrated&&!(spec?.narration?.live&&window.IntuitionTalk?.hasKey());b.setAttribute('aria-pressed',String(SOUND.on));b.setAttribute('aria-label',SOUND.on?'Mute the sound':'Turn the sound on');}
 $('explore').onclick=()=>{exploreOpen=!document.querySelector('.workspace').classList.contains('exploring');pause();paint();};
 // Scrubbing: click or drag anywhere on the bar; playback continues if it was playing.
 function scrubTo(clientX){

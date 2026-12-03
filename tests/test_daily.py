@@ -119,7 +119,7 @@ class DailyTests(unittest.TestCase):
             self.assertEqual((target/'record.json').read_bytes(),before)
 
     def test_schedule_preserves_paths_with_spaces_and_sets_limits(self):
-        with tempfile.TemporaryDirectory(prefix='Council test ') as tmp:
+        with tempfile.TemporaryDirectory(prefix='Intuition Lab test ') as tmp:
             path=write_schedule(9,2,'claude',Path(tmp))
             config=plistlib.loads(path.read_bytes())
             self.assertEqual(config['WorkingDirectory'],tmp)
@@ -137,7 +137,7 @@ class DailyTests(unittest.TestCase):
 
     def test_crashed_attempt_consumes_slot_and_is_marked_interrupted(self):
         with tempfile.TemporaryDirectory() as tmp:
-            root=Path(tmp);folder=root/'.council-state';folder.mkdir()
+            root=Path(tmp);folder=root/'.lab-state';folder.mkdir()
             ledger=[{'day':datetime.now().astimezone().date().isoformat(),'status':'running'}]
             (folder/'history.json').write_text(json.dumps(ledger))
             with patch('lab.daily.run') as runner:
@@ -165,7 +165,7 @@ class DailyTests(unittest.TestCase):
             self.assertEqual(pushed.call_args_list[0].args,(root,[state['id']]))
             live.assert_called_once_with(state['id'])
             notify.assert_called_once_with(state['scene']['title'],state['scene']['subtitle'],
-                                           f'https://eman2xr.github.io/intuition-lab/?guide={state["id"]}',root/'.council-state')
+                                           f'https://eman2xr.github.io/intuition-lab/?guide={state["id"]}',root/'.lab-state')
 
     def test_waiting_for_the_site_is_bounded_and_never_raises(self):
         class Page:
@@ -194,7 +194,7 @@ class DailyTests(unittest.TestCase):
                  patch('lab.daily.publish'),patch('lab.push.notify') as notify:
                 daily(FixtureProvider,push=True,root=root)
             notify.assert_called_once_with('Today’s run stopped early','claude worker exceeded its 300s time limit.',
-                                           'https://eman2xr.github.io/intuition-lab/',root/'.council-state')
+                                           'https://eman2xr.github.io/intuition-lab/',root/'.lab-state')
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp);curriculum(root,[])
             with patch('lab.daily.inbox.fetch',return_value=[]),patch('lab.daily.publish') as pushed,patch('lab.push.notify') as notify:
@@ -222,11 +222,11 @@ class DailyTests(unittest.TestCase):
 class PauseTests(unittest.TestCase):
     def test_pause_flag_starts_nothing_and_uses_no_slot(self):
         with tempfile.TemporaryDirectory() as tmp:
-            root=Path(tmp);(root/'.council-state').mkdir();(root/'.council-state'/'paused').write_text('owner')
+            root=Path(tmp);(root/'.lab-state').mkdir();(root/'.lab-state'/'paused').write_text('owner')
             with patch('lab.daily.run') as runner:
                 self.assertEqual(daily(FixtureProvider,root=root),[])
             runner.assert_not_called()
-            self.assertFalse((root/'.council-state'/'history.json').exists())
+            self.assertFalse((root/'.lab-state'/'history.json').exists())
 
 
 def checkouts(tmp):
@@ -344,10 +344,10 @@ class WorkerSyncTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             git,origin,worker,push_from_me=checkouts(tmp)
             (worker/'web').mkdir();(worker/'web'/'dashboard.json').write_text('{}')
-            git(worker,'add','.');git(worker,'commit','-qm','Update Council investigation dashboard')
+            git(worker,'add','.');git(worker,'commit','-qm','Update Intuition Lab dashboard')
             push_from_me('lab/new.py','x=1\n','new code')
             self.assertEqual(entry_point().update(worker),'updated, unpushed publication replayed on top')
-            self.assertEqual(git(worker,'log','-2','--format=%s'),'Update Council investigation dashboard\nnew code')
+            self.assertEqual(git(worker,'log','-2','--format=%s'),'Update Intuition Lab dashboard\nnew code')
             (worker/'notes.txt').write_text('x');git(worker,'add','.');git(worker,'commit','-qm','something else')
             push_from_me('lab/newer.py','y=1\n','newer code')
             self.assertEqual(entry_point().update(worker),'unpushed commits outside the publication, not updated')
@@ -387,13 +387,13 @@ class DailyCycleTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp);curriculum(root,self.ITEMS)
             self.assertEqual(self.cycle(root,'2026-11-02',lambda q:'needs_review'),'A?')
-            ledger=(root/'.council-state'/'history.json').read_bytes()
+            ledger=(root/'.lab-state'/'history.json').read_bytes()
             with daily_lock(root):
                 with self.assertRaises(RuntimeError):self.cycle(root,'2026-11-03',lambda q:'needs_review')
-            self.assertEqual((root/'.council-state'/'history.json').read_bytes(),ledger)
+            self.assertEqual((root/'.lab-state'/'history.json').read_bytes(),ledger)
             self.assertIsNone(self.cycle(root,'2026-11-02',lambda q:'needs_review'))
             self.assertEqual(self.cycle(root,'2026-11-03',lambda q:'needs_review'),'B?')
-            self.assertEqual([a['day'] for a in json.loads((root/'.council-state'/'history.json').read_text())],['2026-11-02','2026-11-03'])
+            self.assertEqual([a['day'] for a in json.loads((root/'.lab-state'/'history.json').read_text())],['2026-11-02','2026-11-03'])
 
     def test_retry_rule_over_several_days(self):
         # A and C always stop early, B reaches review. Untried questions come first; then retries, the latest early
@@ -404,12 +404,12 @@ class DailyCycleTests(unittest.TestCase):
             ran=[self.cycle(root,f'2026-11-{day:02d}',status) for day in range(2,10)]
             self.assertEqual(ran,['A?','B?','C?','C?','C?','A?','A?',None])
             # A crash left an attempt running; the next cycle counts it as an early stop, and it is retried.
-            ledger=json.loads((root/'.council-state'/'history.json').read_text())
+            ledger=json.loads((root/'.lab-state'/'history.json').read_text())
             ledger.append({'day':'2026-11-09','question':'D?','topic':'gravity-clocks','status':'running'})
-            (root/'.council-state'/'history.json').write_text(json.dumps(ledger))
+            (root/'.lab-state'/'history.json').write_text(json.dumps(ledger))
             curriculum(root,self.ITEMS+[{'id':'1.4','question':'D?','model':'gravity-clocks'}])
             self.assertEqual(self.cycle(root,'2026-11-10',status),'D?')
-            self.assertEqual(json.loads((root/'.council-state'/'history.json').read_text())[-2]['status'],'interrupted')
+            self.assertEqual(json.loads((root/'.lab-state'/'history.json').read_text())[-2]['status'],'interrupted')
 
 
 @patch('lab.daily.READY',READY)
@@ -571,17 +571,17 @@ class ArchiveTests(unittest.TestCase):
 class ArchiveIssueTests(unittest.TestCase):
     def event(self, **issue):
         base={'number':7,'state':'open','user':{'login':'eman2XR'},'title':'Archive: X','body':'guide: run-1',
-              'labels':[{'name':'council:archive'}]}
+              'labels':[{'name':'lab:archive'}]}
         return {'issue':{**base,**issue},'sender':{'login':'eman2XR'}}
 
     def test_only_the_owners_open_archive_or_restore_request_is_read(self):
         from lab.archive_issue import request_from_event
         self.assertEqual(request_from_event(self.event())['kind'],'archive')
-        self.assertEqual(request_from_event(self.event(labels=[{'name':'council:unarchive'}]))['kind'],'unarchive')
+        self.assertEqual(request_from_event(self.event(labels=[{'name':'lab:unarchive'}]))['kind'],'unarchive')
         self.assertIsNone(request_from_event(self.event(user={'login':'someone'})))
         self.assertIsNone(request_from_event({**self.event(),'sender':{'login':'someone'}}))
         self.assertIsNone(request_from_event(self.event(state='closed')))
-        self.assertIsNone(request_from_event(self.event(labels=[{'name':'council:question'}])))
+        self.assertIsNone(request_from_event(self.event(labels=[{'name':'lab:question'}])))
 
     def test_the_action_applies_a_request_once(self):
         from lab import archive_issue
@@ -626,7 +626,7 @@ class FeatureTests(unittest.TestCase):
         from lab.daily import apply_archive
         from lab.archive_issue import request_from_event
         event={'issue':{'number':8,'state':'open','user':{'login':'eman2XR'},'title':'Feature: X','body':'guide: run-1',
-                        'labels':[{'name':'council:feature'}]},'sender':{'login':'eman2XR'}}
+                        'labels':[{'name':'lab:feature'}]},'sender':{'login':'eman2XR'}}
         request=request_from_event(event)
         self.assertEqual(request['kind'],'feature')
         with patch('lab.daily.set_featured') as feature,patch('lab.daily.inbox.comment') as comment,patch('lab.daily.inbox.close') as close:

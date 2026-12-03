@@ -40,7 +40,7 @@ class SourceTests(unittest.TestCase):
 
     def test_fallback_is_on_unless_turned_off(self):
         with patch.dict(os.environ,{},clear=True):self.assertTrue(sources.enabled())
-        with patch.dict(os.environ,{'COUNCIL_COORDINATOR_FETCH':'0'}):self.assertFalse(sources.enabled())
+        with patch.dict(os.environ,{'LAB_COORDINATOR_FETCH':'0'}):self.assertFalse(sources.enabled())
 
     @patch('lab.sources.resolve',lambda host:['93.184.216.34'])
     def test_only_public_https_hosts_are_fetched_even_after_redirects(self):

@@ -1,13 +1,13 @@
 // Talk: a live voice conversation with the lab's editors through the Gemini Live API. The browser talks to Gemini
 // directly; the Gemini key (and an optional GitHub token for sending conversations) stays on this device. The model is
 // told what is on screen, and every conversation is kept in this browser as it grows and then sent to the lab as a
-// GitHub issue labelled council:talk, which the daily round reads as questions and feedback on the guide.
+// GitHub issue labelled lab:talk, which the daily round reads as questions and feedback on the guide.
 (()=>{
 const HOST='generativelanguage.googleapis.com';
 const SOCKET=`wss://${HOST}/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent`;
 const REPO='eman2XR/intuition-lab';
-const KEYS={gemini:'council-gemini-key',github:'council-github-token',model:'council-gemini-model',narrator:'council-narrator-model',voice:'council-narrator-voice',outbox:'council-talks'};
-const MARK='<!-- council-talk -->';
+const KEYS={gemini:'intuition-gemini-key',github:'intuition-github-token',model:'intuition-gemini-model',narrator:'intuition-narrator-model',voice:'intuition-narrator-voice',outbox:'intuition-talks'};
+const MARK='<!-- intuition-talk -->';
 const RULES=`You are one of the editors of Intuition Lab, a small website of short animated guides that explain physics and other science to curious adults, mostly beginners. You are talking with a reader live, by voice, about the guide they are watching.
 - Answer in plain spoken English, briefly (two or three sentences), unless they ask for more.
 - Start from things people can see, feel or measure. Say what any technical word means the first time you use it.
@@ -68,12 +68,12 @@ function issueLink(talk){
  const {title,head,json}=issueOf(talk);let t={...talk},body=head+json(t);
  while(body.length>5500&&t.turns.length>2){t={...t,turns:t.turns.slice(1),trimmed:(t.trimmed||0)+1};body=head+json(t);}
  if(body.length>5500)body=body.slice(0,5490)+'\n```';
- return `https://github.com/${REPO}/issues/new?${new URLSearchParams({title,body,labels:'council:talk'})}`;
+ return `https://github.com/${REPO}/issues/new?${new URLSearchParams({title,body,labels:'lab:talk'})}`;
 }
 async function post(talk){
  const token=get(KEYS.github);if(!token)return false;
  const {title,head,json}=issueOf(talk);
- try{const r=await fetch(`https://api.github.com/repos/${REPO}/issues`,{method:'POST',headers:{Authorization:`Bearer ${token}`,Accept:'application/vnd.github+json'},body:JSON.stringify({title,body:head+json(talk),labels:['council:talk']})});
+ try{const r=await fetch(`https://api.github.com/repos/${REPO}/issues`,{method:'POST',headers:{Authorization:`Bearer ${token}`,Accept:'application/vnd.github+json'},body:JSON.stringify({title,body:head+json(talk),labels:['lab:talk']})});
   if(!r.ok)return false;drop(talk.talkId);return true;}catch{return false;}
 }
 // Sends waiting conversations when this device has a token.
@@ -211,7 +211,7 @@ async function connect(key,instruction,on){
     const all=new Float32Array(count);let at=0;for(const c of chunks){all.set(c,at);at+=c.length;}chunks=[];count=0;
     if(!muted)send({realtimeInput:{audio:{data:base64(toPcm16(all,cap.sampleRate)),mimeType:'audio/pcm;rate=16000'}}});};
    // An audio worklet where it works; otherwise the older script processor, which every browser still runs.
-   try{await cap.audioWorklet.addModule('pcm-capture.js');const node=new AudioWorkletNode(cap,'council-capture');node.port.onmessage=e=>take(e.data);src.connect(node);}
+   try{await cap.audioWorklet.addModule('pcm-capture.js');const node=new AudioWorkletNode(cap,'intuition-capture');node.port.onmessage=e=>take(e.data);src.connect(node);}
    catch{const sp=cap.createScriptProcessor(4096,1,1),quiet=cap.createGain();quiet.gain.value=0;sp.onaudioprocess=e=>take(new Float32Array(e.inputBuffer.getChannelData(0)));src.connect(sp);sp.connect(quiet);quiet.connect(cap.destination);}
    on.status('Listening');
   }catch(err){
@@ -459,7 +459,7 @@ function openSettings(){
  const sheet=document.createElement('div');sheet.className='voice-sheet settings-sheet';sheet.setAttribute('role','dialog');sheet.setAttribute('aria-label','Settings');
  const tail=v=>v?`Saved, ending ${esc(v.slice(-4))}`:'Not set';
  const render=()=>{
-  const g=get(KEYS.gemini), h=get(KEYS.github), m=get(KEYS.model), w=waiting().length, sound=(()=>{try{return localStorage.getItem('council-sound')!=='off';}catch{return true;}})();
+  const g=get(KEYS.gemini), h=get(KEYS.github), m=get(KEYS.model), w=waiting().length, sound=(()=>{try{return localStorage.getItem('intuition-sound')!=='off';}catch{return true;}})();
   sheet.innerHTML=`<div class="voice-head"><div><p class="voice-title">Settings</p><p class="voice-about">Saved in this browser only. Each phone, browser and Home Screen app keeps its own.</p></div><button type="button" class="pill voice-close settings-done">Done</button></div>
   <div class="settings-body">
    <form class="voice-keys" data-k="gemini" autocomplete="off"><label>Gemini API key <small>${tail(g)}</small><input name="v" type="password" autocomplete="off" placeholder="${g?'Paste a new key to replace it':'Paste your key'}"></label>
@@ -482,10 +482,10 @@ function openSettings(){
   sheet.querySelectorAll('[data-clear]').forEach(b=>b.onclick=()=>{put(KEYS[b.dataset.clear],'');if(b.dataset.clear==='gemini'){put(KEYS.model,'');put(KEYS.narrator,'');}render();note('Removed.');});
   sheet.querySelectorAll('[data-act]').forEach(b=>b.onclick=async()=>{const a=b.dataset.act;
    if(a==='model'){note('Looking…');put(KEYS.narrator,'');try{const model=await findModel(get(KEYS.gemini));put(KEYS.model,model);render();note(`Voice model: ${model}.`);}catch(err){note(err.message);}}
-   if(a==='sound'){try{localStorage.setItem('council-sound',localStorage.getItem('council-sound')==='off'?'on':'off');}catch{}render();note('Applies from the next guide you open.');}
+   if(a==='sound'){try{localStorage.setItem('intuition-sound',localStorage.getItem('intuition-sound')==='off'?'on':'off');}catch{}render();note('Applies from the next guide you open.');}
    if(a==='send'){note('Sending…');await flush();render();note(waiting().length?'Some could not be sent; check the token.':'Sent.');}
    if(a==='drop'){saveOutbox([]);render();note('Discarded.');}
-   if(a==='watched'){try{localStorage.removeItem('council-watched');}catch{}render();note('Cleared. Reload to see it on the cards.');}
+   if(a==='watched'){try{localStorage.removeItem('intuition-watched');}catch{}render();note('Cleared. Reload to see it on the cards.');}
    if(a==='link'){const p=new URLSearchParams();if(get(KEYS.gemini))p.set('gemini',get(KEYS.gemini));if(get(KEYS.github))p.set('github',get(KEYS.github));
     const url=`${location.origin}${location.pathname}#${p.toString()}`;try{await navigator.clipboard.writeText(url);note('Copied. Open it once in the other browser, then delete it from wherever you pasted it.');}catch{note(url);}}
   });
@@ -496,5 +496,5 @@ function openSettings(){
 // A link to #settings opens it, on load or later.
 const settingsHash=()=>{if(location.hash==='#settings'){history.replaceState(null,'',location.pathname+location.search);setTimeout(openSettings,0);}};
 settingsHash();addEventListener('hashchange',settingsHash);
-window.CouncilTalk={open,setContext(fn){contextFn=fn;},flush,waiting,issueLink,hasKey:()=>!!get(KEYS.gemini),settings:openSettings,narrate,narrationLog:()=>N?.log||[],narrationLine:()=>N?.line?.()??null,narrationHold:()=>!!N?.held?.()};
+window.IntuitionTalk={open,setContext(fn){contextFn=fn;},flush,waiting,issueLink,hasKey:()=>!!get(KEYS.gemini),settings:openSettings,narrate,narrationLog:()=>N?.log||[],narrationLine:()=>N?.line?.()??null,narrationHold:()=>!!N?.held?.()};
 })();

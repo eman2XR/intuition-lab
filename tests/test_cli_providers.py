@@ -32,7 +32,7 @@ class CLIAdapterTests(unittest.TestCase):
                 self.assertEqual(provider.generate('reviewer','test',REVIEW_SCHEMA,[image]),REVIEW)
             self.assertEqual(provider.calls,1)
             self.assertEqual(provider.usage[0]['turns'][0]['output_tokens'],22)
-            self.assertEqual(list((Path(tmp)/'.council-runtime').iterdir()),[])
+            self.assertEqual(list((Path(tmp)/'.lab-runtime').iterdir()),[])
 
     def test_claude_native_image_input_and_structured_output(self):
         with tempfile.TemporaryDirectory() as tmp, patch('lab.cli_providers.ROOT',Path(tmp)):

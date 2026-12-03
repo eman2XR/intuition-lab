@@ -6,4 +6,4 @@ class Capture extends AudioWorkletProcessor {
     return true;
   }
 }
-registerProcessor('council-capture', Capture);
+registerProcessor('intuition-capture', Capture);

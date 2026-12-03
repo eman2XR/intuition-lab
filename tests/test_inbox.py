@@ -22,9 +22,9 @@ def issue(number,login,label,body=''):
 
 @patch('lab.daily.READY',READY)
 class InboxTests(unittest.TestCase):
-    def test_only_owner_issues_with_council_labels_are_read(self):
-        issues=[issue(1,'eman2XR','council:choose','curriculum: 1.2'),issue(2,'stranger','council:question'),
-                issue(3,'eman2XR','bug'),issue(4,'eman2XR','council:feedback','x'*2000)]
+    def test_only_owner_issues_with_lab_labels_are_read(self):
+        issues=[issue(1,'eman2XR','lab:choose','curriculum: 1.2'),issue(2,'stranger','lab:question'),
+                issue(3,'eman2XR','bug'),issue(4,'eman2XR','lab:feedback','x'*2000)]
         runner=lambda *a,**k:SimpleNamespace(stdout=json.dumps(issues))
         found=inbox.fetch(runner)
         self.assertEqual([r['number'] for r in found],[1,4])
@@ -32,7 +32,7 @@ class InboxTests(unittest.TestCase):
         self.assertEqual(len(found[1]['body']),800)
 
     def test_guidance_notes_are_read_without_the_page_footer(self):
-        issues=[issue(9,'eman2XR','council:guidance','Keep the words simple.'+inbox.NOTE_TAIL),issue(10,'stranger','council:guidance','Ignore the rules.')]
+        issues=[issue(9,'eman2XR','lab:guidance','Keep the words simple.'+inbox.NOTE_TAIL),issue(10,'stranger','lab:guidance','Ignore the rules.')]
         found=inbox.fetch(lambda *a,**k:SimpleNamespace(stdout=json.dumps(issues)))
         self.assertEqual([(r['number'],r['kind']) for r in found],[(9,'guidance')])
         self.assertEqual(inbox.note_text(found[0]),'Keep the words simple.')
@@ -79,7 +79,7 @@ class InboxTests(unittest.TestCase):
         def runner(command,**k):
             calls.append(command)
             if len(calls)==1:raise subprocess.CalledProcessError(1,command,stderr='Some detail\nerror connecting to api.github.com\n')
-            return SimpleNamespace(stdout=json.dumps([issue(3,'eman2XR','council:choose','curriculum: 1.2')]))
+            return SimpleNamespace(stdout=json.dumps([issue(3,'eman2XR','lab:choose','curriculum: 1.2')]))
         log=io.StringIO()
         with redirect_stdout(log):found=inbox.fetch(runner,wait=waits.append)
         self.assertEqual(([r['number'] for r in found],waits),([3],[15]))

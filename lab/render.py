@@ -7,7 +7,7 @@ from urllib.parse import unquote, urlparse
 import mimetypes
 from . import ROOT
 
-ORIGIN = 'http://council.local'
+ORIGIN = 'http://lab.local'
 
 
 def serve_local(route, folder, prefix='/'):
@@ -118,21 +118,21 @@ def capture(scene, directory, research=None, provider='fixture', root=None):
             # Investigations render on their own page; an unknown id opens the player with the example first.
             page.goto(ORIGIN + '/?guide=capture', wait_until='networkidle')
             page.add_style_tag(content='html {scroll-behavior:auto!important}')
-            page.wait_for_function('window.CouncilScene && document.getElementById("beat-title").textContent.length > 0')
+            page.wait_for_function('window.IntuitionScene && document.getElementById("beat-title").textContent.length > 0')
             if research:
                 page.evaluate('(record)=>show(record)', {'id':'capture', 'scene':scene, 'research':research,
                     'provider':provider, 'status':'running', 'checks':[], 'revisions':[]})
             # The page heading as the site shows it: title, then the why line (the subtitle when there is none).
-            page.evaluate('(s)=>{CouncilScene.load(s);const put=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=v||"";};'
+            page.evaluate('(s)=>{IntuitionScene.load(s);const put=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=v||"";};'
                           'put("title",s.title);put("why",s.why||s.subtitle);put("takeaway",s.takeaway);}', scene)
-            checks = page.evaluate('CouncilScene.checks()')
+            checks = page.evaluate('IntuitionScene.checks()')
             # Subtitles are timed from their text; verify the result stays comfortably readable.
-            lines = [line for chapter in page.evaluate('CouncilScene.timeline()')['chapters'] for line in chapter['lines']]
+            lines = [line for chapter in page.evaluate('IntuitionScene.timeline()')['chapters'] for line in chapter['lines']]
             fastest = max(len(l['text']) / (l['end'] - l['start']) for l in lines)
             shortest = min(l['end'] - l['start'] for l in lines)
             checks.append({'name': f'Subtitles read at most {fastest:.1f} characters per second (limit 15)', 'pass': fastest <= 15})
             # One idea per chapter: two or three short sentences, never a paragraph.
-            most_lines = max(len(chapter['lines']) for chapter in page.evaluate('CouncilScene.timeline()')['chapters'])
+            most_lines = max(len(chapter['lines']) for chapter in page.evaluate('IntuitionScene.timeline()')['chapters'])
             checks.append({'name': f'Each chapter has at most 3 subtitle sentences (most: {most_lines})', 'pass': most_lines <= 3})
             checks.append({'name': f'Each subtitle stays up at least {shortest:.1f} s (minimum 2.5)', 'pass': shortest >= 2.5})
             # Subtitles read like film subtitles: short lines, at most about two lines on screen.
@@ -142,18 +142,18 @@ def capture(scene, directory, research=None, provider='fixture', root=None):
                 const slider=document.getElementById('mass'); slider.value='0';
                 slider.dispatchEvent(new Event('input'));
                 // The modelled effect: the readout's number, or the engine's own measure when its readout is not zero-based.
-                const effect=()=>CouncilScene.effect?CouncilScene.effect():parseFloat(document.getElementById('bend-value').textContent);
-                const zero=CouncilScene.getState().mass===0 && effect()===0;
+                const effect=()=>IntuitionScene.effect?IntuitionScene.effect():parseFloat(document.getElementById('bend-value').textContent);
+                const zero=IntuitionScene.getState().mass===0 && effect()===0;
                 slider.value='1'; slider.dispatchEvent(new Event('input'));
                 // Some models respond over time (a shaken rope builds its swing): let the page run for two seconds.
                 await new Promise(r=>setTimeout(r,2000));
-                const full=CouncilScene.getState().mass===1 && effect()>0;
+                const full=IntuitionScene.getState().mass===1 && effect()>0;
                 // The labels on the stage after playback, when the viewer has the controls.
-                const live=CouncilScene.labels?CouncilScene.labels():[];
-                CouncilScene.seek(1,0);
+                const live=IntuitionScene.labels?IntuitionScene.labels():[];
+                IntuitionScene.seek(1,0);
                 const noMass=slider.disabled && slider.value==='0' && document.getElementById('mass-value').dataset.value==='0';
-                CouncilScene.seek(11,1); const first=document.getElementById('universe').toDataURL();
-                CouncilScene.seek(2,0); CouncilScene.seek(11,1);
+                IntuitionScene.seek(11,1); const first=document.getElementById('universe').toDataURL();
+                IntuitionScene.seek(2,0); IntuitionScene.seek(11,1);
                 return {zero,full,live,noMass:noMass && !slider.disabled && slider.value==='1',deterministic:first===document.getElementById('universe').toDataURL()};
             }''')
             checks.extend({'name':name,'pass':value} for name,value in [
@@ -161,16 +161,16 @@ def capture(scene, directory, research=None, provider='fixture', root=None):
                 ('Mass control updates the rendered model',interaction['full']),
                 ('No-mass step shows zero and restores the chosen mass afterward',interaction['noMass']),
                 ('Seeking reproduces identical canvas pixels',interaction['deterministic'])])
-            page.evaluate('(s)=>CouncilScene.load(s)',scene)
+            page.evaluate('(s)=>IntuitionScene.load(s)',scene)
             frames = []
             # An early and a late frame in every chapter, timed from the subtitles, so each frame shows what
             # playback shows while that chapter's sentences are on screen (seeking includes the last chapter's demo).
-            chapters = page.evaluate('CouncilScene.timeline().chapters.map(c=>[c.start,c.end])')
+            chapters = page.evaluate('IntuitionScene.timeline().chapters.map(c=>[c.start,c.end])')
             samples = [(start + (end - start) * f, i) for i, (start, end) in enumerate(chapters) for f in (.3, .92)]
             stage_labels = [interaction['live']]
             for i, (time, beat) in enumerate(samples):
-                page.evaluate('([t,b])=>CouncilScene.seek(t,b)', [time, beat])
-                stage_labels.append(page.evaluate('CouncilScene.labels?CouncilScene.labels():[]'))
+                page.evaluate('([t,b])=>IntuitionScene.seek(t,b)', [time, beat])
+                stage_labels.append(page.evaluate('IntuitionScene.labels?IntuitionScene.labels():[]'))
                 path = directory/f'frame-{i+1}.png'
                 page.locator('.workspace').screenshot(path=str(path))
                 frames.append(path)
@@ -180,7 +180,7 @@ def capture(scene, directory, research=None, provider='fixture', root=None):
             checks.extend(label_checks(stage_labels))
             last = samples[-1]
             page.set_viewport_size({'width':390,'height':844})
-            page.evaluate('([t,b])=>CouncilScene.seek(t,b)', [last[0], last[1]])
+            page.evaluate('([t,b])=>IntuitionScene.seek(t,b)', [last[0], last[1]])
             # A single viewport avoids Chromium full-page compositor tiling artifacts.
             page.set_viewport_size({'width':390,'height':1800})
             path=directory/'mobile.png'
@@ -193,7 +193,7 @@ def capture(scene, directory, research=None, provider='fixture', root=None):
             frames.append(overview)
             checks.append({'name':'Mobile page fits viewport', 'pass': page.evaluate('document.documentElement.scrollWidth <= innerWidth')})
             # The end card is text a viewer reads: it must never show code, such as a readout label left uncalled.
-            hint = page.evaluate('CouncilScene.endHint?CouncilScene.endHint():""')
+            hint = page.evaluate('IntuitionScene.endHint?IntuitionScene.endHint():""')
             checks.append({'name':'The end card hint is plain text', 'pass': not any(s in hint for s in ('=>', 'function', '${', 'undefined'))})
             checks.append(layout_check(scene, (root or ROOT) / 'web'))
             checks.append({'name':'Renderer has no JavaScript errors', 'pass':not errors})
@@ -298,23 +298,23 @@ def gate_probe(scene, root, kind, wait_ms=1000):
             page.goto(ORIGIN + '/', wait_until='load')
             # Drive the engine only if the player loaded; a load-time throw (e.g. an engine IIFE reaching the network)
             # is already recorded in errors/network/fired and fails the gate below without driving.
-            ready = page.evaluate('!!(window.CouncilScene && window.__gate)')
+            ready = page.evaluate('!!(window.IntuitionScene && window.__gate)')
             probe = {'error': None, 'fired': []}
             if ready:
                 probe = page.evaluate('''(scene) => {
                     const g = window.__gate, out = {error: null};
                     g.engine = true;
                     try {
-                      CouncilScene.load(scene);
-                      const chapters = CouncilScene.timeline().chapters;
+                      IntuitionScene.load(scene);
+                      const chapters = IntuitionScene.timeline().chapters;
                       for (let i = 0; i < chapters.length; i++) {
                         const c = chapters[i];
-                        CouncilScene.seek(c.start + (c.end - c.start) * 0.3, i);
-                        CouncilScene.seek(c.start + (c.end - c.start) * 0.92, i);
+                        IntuitionScene.seek(c.start + (c.end - c.start) * 0.3, i);
+                        IntuitionScene.seek(c.start + (c.end - c.start) * 0.92, i);
                       }
-                      if (CouncilScene.effect) CouncilScene.effect();
-                      if (CouncilScene.labels) CouncilScene.labels();
-                      CouncilScene.checks();
+                      if (IntuitionScene.effect) IntuitionScene.effect();
+                      if (IntuitionScene.labels) IntuitionScene.labels();
+                      IntuitionScene.checks();
                     } catch (e) { out.error = String((e && e.message) || e); }
                     finally { g.engine = false; }
                     out.fired = g.fired.slice();
@@ -344,11 +344,11 @@ def poster(scene, path, root=None, size=POSTER_SIZE, scale=2):
             page = browser.new_page(viewport={'width': size[0], 'height': size[1]})
             route_files(page, root / 'web')
             page.goto(ORIGIN + '/?guide=capture', wait_until='networkidle')
-            page.wait_for_function('()=>!!window.CouncilDraw')
+            page.wait_for_function('()=>!!window.IntuitionDraw')
             data = page.evaluate("""([s,w,h,k])=>{const c=document.createElement('canvas');c.width=w*k;c.height=h*k;
-              const x=c.getContext('2d');x.scale(k,k);const th=CouncilDraw.theme(s), g=x.createLinearGradient(0,0,0,h);
+              const x=c.getContext('2d');x.scale(k,k);const th=IntuitionDraw.theme(s), g=x.createLinearGradient(0,0,0,h);
               g.addColorStop(0,th.top);g.addColorStop(1,th.bottom);x.fillStyle=g;x.fillRect(0,0,w,h);
-              CouncilDraw.draw(x,w,h,s,{t:s.duration*.3,stage:2,mass:s.mass,distance:s.distance,labels:false});
+              IntuitionDraw.draw(x,w,h,s,{t:s.duration*.3,stage:2,mass:s.mass,distance:s.distance,labels:false});
               return c.toDataURL('image/jpeg',.88);}""", [scene, size[0], size[1], scale])
         finally:
             browser.close()

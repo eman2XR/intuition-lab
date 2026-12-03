@@ -39,9 +39,9 @@ class TalkTests(unittest.TestCase):
                 return SimpleNamespace(stdout=json.dumps([issue(7, TALK), {'number': 8, 'body': 'unrelated'}]))
             talks = collect(runner, Path(tmp))
             self.assertEqual(len(talks), 1)
-            self.assertIn('council:talk', calls[0])
+            self.assertIn('lab:talk', calls[0])
             self.assertIn('--author', calls[0])
-            saved = json.loads((Path(tmp) / '.council-state' / 'talks' / 'abc-123.json').read_text())
+            saved = json.loads((Path(tmp) / '.lab-state' / 'talks' / 'abc-123.json').read_text())
             self.assertEqual(saved['issue'], 7)
 
 

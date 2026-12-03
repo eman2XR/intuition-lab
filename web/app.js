@@ -30,12 +30,12 @@ function topicOf(data){return TOPICS[data?.scene?.kind]||TOPICS[data?.kind]||TOP
 function day(iso,opts={month:'short',day:'numeric'}){const d=new Date(iso);return isNaN(d)?'':d.toLocaleDateString(undefined,opts);}
 
 // The owner's devices: the ones where a GitHub token is saved in Settings. Only they see the learning track.
-const ownerDevice=(()=>{try{return !!localStorage.getItem('council-github-token');}catch{return false;}})();
-const watched=(()=>{try{return new Set(JSON.parse(localStorage.getItem('council-watched')||'[]'));}catch{return new Set();}})();
-function markWatched(id){if(!id||watched.has(id))return;watched.add(id);try{localStorage.setItem('council-watched',JSON.stringify([...watched]));}catch{}renderCards();
+const ownerDevice=(()=>{try{return !!localStorage.getItem('intuition-github-token');}catch{return false;}})();
+const watched=(()=>{try{return new Set(JSON.parse(localStorage.getItem('intuition-watched')||'[]'));}catch{return new Set();}})();
+function markWatched(id){if(!id||watched.has(id))return;watched.add(id);try{localStorage.setItem('intuition-watched',JSON.stringify([...watched]));}catch{}renderCards();
  // With the GitHub token saved in Talk, the lab also hears about it, for the learning tree.
- if(!EXAMPLES.includes(id))window.CouncilTree?.send([id],{[id]:current?.question||current?.title}).catch(()=>{});}
-CouncilScene.on(type=>{
+ if(!EXAMPLES.includes(id))window.IntuitionTree?.send([id],{[id]:current?.question||current?.title}).catch(()=>{});}
+IntuitionScene.on(type=>{
  if(type==='ended'){markWatched(current?.id);keepMoment();}
 });
 
@@ -54,22 +54,22 @@ function heading(scene){
 
 // The guide page takes its guide's theme: page tint, stage colours, accent and end card.
 function applyTheme(scene){
- const th=CouncilDraw.theme(scene||{}), r=document.documentElement.style;
+ const th=IntuitionDraw.theme(scene||{}), r=document.documentElement.style;
  for(const [k,v] of [['--page',th.page],['--stage-top',th.top],['--stage-bottom',th.bottom],['--theme-accent',th.accent],['--end-card',th.end]])r.setProperty(k,v);
  document.body.dataset.stage=th.dark?'dark':'light';document.body.dataset.page=th.pageDark?'dark':'light';
 }
 // A card shows its guide's stage colours behind the preview.
-function themed(media,entry,record){const th=CouncilDraw.theme(record?.scene||{theme:entry.theme,kind:entry.topic||entry.kind});
+function themed(media,entry,record){const th=IntuitionDraw.theme(record?.scene||{theme:entry.theme,kind:entry.topic||entry.kind});
  media.style.setProperty('--card-top',th.top);media.style.setProperty('--card-bottom',th.bottom);return media;}
 // Before playback the stage shows the same baked poster as the guide's card.
 function stagePoster(data){const img=$('stage-poster');if(!img)return;delete img.dataset.ready;img.classList.add('gone');
  const entry=entries.find(e=>e.id===data.id), src=data.provider==='draft'||data.provider==='fixture'?'':(entry?.poster||(data.id?`published/${data.id}/poster.jpg`:''));
  if(!src){img.removeAttribute('src');return;}
- img.onload=()=>{img.dataset.ready='1';if(!CouncilScene.getState?.().started)img.classList.remove('gone');};img.onerror=()=>{delete img.dataset.ready;img.classList.add('gone');};img.src=src;}
+ img.onload=()=>{img.dataset.ready='1';if(!IntuitionScene.getState?.().started)img.classList.remove('gone');};img.onerror=()=>{delete img.dataset.ready;img.classList.add('gone');};img.src=src;}
 function show(data){
  current=data;if(VIEW==='article')applyTheme(data.scene);const scene=data.scene, fixture=data.provider==='fixture', draft=data.provider==='draft';
  document.body.dataset.draft=draft?'yes':'';delete document.body.dataset.pending;
- if(scene){heading(scene);CouncilScene.load(scene);stagePoster(data);}
+ if(scene){heading(scene);IntuitionScene.load(scene);stagePoster(data);}
  const title=(scene?.title||'').replace(/\n/g,' ');
  put('hero-topic',topicOf(data));put('readbar-title',title);
  if(title)document.title=`${title} · Intuition Lab`;
@@ -81,7 +81,7 @@ function show(data){
  if(data.provenance?.sources_retrieved===false){put('run-banner','Reviewed · sources not retrieved');$('run-banner').dataset.status='unverified';}
  if(draft){put('run-banner','Not reviewed by the lab');$('run-banner').dataset.status='draft';}
  const archived=entries.some(e=>e.id===data.id&&e.archived);
- put('draft-note',draft&&scene?CouncilDraw.disclosure(scene):archived?'Archived — kept here and open by its link, but not shown on the home page.':'');
+ put('draft-note',draft&&scene?IntuitionDraw.disclosure(scene):archived?'Archived — kept here and open by its link, but not shown on the home page.':'');
  renderBehind(data);renderCards();updateTalk();renderPath();
 }
 
@@ -105,13 +105,13 @@ function renderBehind(data){
   const verdict=rev.accepted?(fixture?'Fixture passed':'Passed review'):'Changes requested';
   const notes=[rev.visual_review?.summary,rev.physics_review?.summary,rev.learner_review?.summary].filter(Boolean).join(' ');
   const view=el('button',{type:'button',className:'pill',textContent:'View this draft'});
-  view.onclick=()=>{CouncilScene.load(rev.scene);heading(rev.scene);{const img=$('stage-poster');if(img){delete img.dataset.ready;img.classList.add('gone');}}
+  view.onclick=()=>{IntuitionScene.load(rev.scene);heading(rev.scene);{const img=$('stage-poster');if(img){delete img.dataset.ready;img.classList.add('gone');}}
    put('run-banner',`Draft ${i+1} · ${verdict.toLowerCase()}`);scrollTo({top:0,behavior:reduceMotion?'auto':'smooth'});};
   box.append(el('div',{},el('h4',{textContent:`Draft ${i+1} · ${verdict}`}),el('p',{textContent:notes||'Waiting for review'}),view));
   return box;
  }));
  put('sources-note',data.provenance?.sources_retrieved===false?data.provenance.note:'');
- put('illustration-note',[data.scene?CouncilDraw.disclosure(data.scene):'',data.provenance?.intro_note||''].filter(Boolean).join(' '));
+ put('illustration-note',[data.scene?IntuitionDraw.disclosure(data.scene):'',data.provenance?.intro_note||''].filter(Boolean).join(' '));
  $('sources').replaceChildren(...(r.sources||[]).map(s=>{const url=safeURL(s.url), item=el('div');
   item.append(url?el('a',{href:url,target:'_blank',rel:'noopener noreferrer',textContent:s.title}):el('span',{textContent:s.title}),el('small',{textContent:s.supports}));return item;}));
  put('record',JSON.stringify(data,null,2));
@@ -201,7 +201,7 @@ function paintThumb(canvas,still){
  const ctx=canvas.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
  // Previews hold a still frame and only animate while hovered.
  canvas.clock=still?s.duration*.3:(canvas.clock??s.duration*.3)+.033;
- CouncilDraw.draw(ctx,w,h,s,{t:canvas.clock,stage:2,mass:s.mass,distance:s.distance,labels:false});
+ IntuitionDraw.draw(ctx,w,h,s,{t:canvas.clock,stage:2,mass:s.mass,distance:s.distance,labels:false});
 }
 function paintThumbs(force){
  for(const canvas of thumbs)if(force||canvas.classList.contains('in-view')&&canvas.closest('.card,.thumb-card').matches(':hover'))paintThumb(canvas,force);
@@ -252,12 +252,12 @@ async function loadPublished(){
 /* Links to a moment: ?at=seconds opens a guide paused there, and pausing or scrubbing writes the time back into the
    address without adding history, so a shared link opens the same moment. */
 function openAt(seconds){
- const timeline=CouncilScene.timeline();if(!timeline||!(seconds>=0))return;
- const t=Math.min(seconds,timeline.total);CouncilScene.seek(t,Math.max(0,timeline.chapters.findLastIndex(c=>c.start<=t)));
+ const timeline=IntuitionScene.timeline();if(!timeline||!(seconds>=0))return;
+ const t=Math.min(seconds,timeline.total);IntuitionScene.seek(t,Math.max(0,timeline.chapters.findLastIndex(c=>c.start<=t)));
 }
 function keepMoment(scrubbed){
  if(!current)return;
- const {mode,time}=CouncilScene.getState(), url=new URL(location.href), at=Math.round(time);
+ const {mode,time}=IntuitionScene.getState(), url=new URL(location.href), at=Math.round(time);
  if(mode==='paused'||scrubbed&&mode==='playing'){if(at>0)url.searchParams.set('at',at);else url.searchParams.delete('at');}
  else if(mode==='live')url.searchParams.delete('at');
  if(url.href!==location.href)history.replaceState(history.state,'',url);
@@ -409,18 +409,18 @@ function tryState(label){
  const into=reduceMotion&&state.phase?(PHASE_LEN[state.phase]||10)*600:0;
  labPreview={state,label,start:performance.now()-into,shown:'',question:labNext||'Why does a moving clock tick slowly?'};markStates();drawLabStill();
 }
-// Guidance notes: the owner's GitHub issues labelled council:guidance wait for the next run, which follows them where
+// Guidance notes: the owner's GitHub issues labelled lab:guidance wait for the next run, which follows them where
 // they fit the quality bar, replies on each and closes it. Notes pinned on this page stay in this browser until sent.
 const NOTE_TAIL='\n\nA guidance note from the lab on the home page.';
 // One note to the lab, routed to the label the daily run reads: a question, an idea for what to work on, or feedback.
 function tellURL(kind,text){
- if(kind==='guidance')return issueURL('council:guidance',`Guidance: ${text}`.slice(0,120),text+NOTE_TAIL);
- if(kind==='feedback')return issueURL('council:feedback',`Feedback: ${text}`.slice(0,120),`${text}\n\nSent from the Intuition Lab home page.`);
- return issueURL('council:question',`Question: ${text}`.slice(0,120),`${text}\n\nAsked from the Intuition Lab home page. The next daily run reads it.`);
+ if(kind==='guidance')return issueURL('lab:guidance',`Guidance: ${text}`.slice(0,120),text+NOTE_TAIL);
+ if(kind==='feedback')return issueURL('lab:feedback',`Feedback: ${text}`.slice(0,120),`${text}\n\nSent from the Intuition Lab home page.`);
+ return issueURL('lab:question',`Question: ${text}`.slice(0,120),`${text}\n\nAsked from the Intuition Lab home page. The next daily run reads it.`);
 }
 let guideIssues=[];
-const localNotes=()=>{try{return JSON.parse(localStorage.getItem('council-notes')||'[]');}catch{return [];}};
-const saveNotes=list=>{try{localStorage.setItem('council-notes',JSON.stringify(list.slice(-6)));}catch{}};
+const localNotes=()=>{try{return JSON.parse(localStorage.getItem('intuition-notes')||'[]');}catch{return [];}};
+const saveNotes=list=>{try{localStorage.setItem('intuition-notes',JSON.stringify(list.slice(-6)));}catch{}};
 function noteList(){
  const sent=new Set(guideIssues.map(i=>norm(i.text)));
  // A note pinned in the last few seconds is new: the picture flies it to the board.
@@ -442,18 +442,18 @@ function renderNotes(){
 let issuesRequest=null;
 function ownerIssues(){
  return issuesRequest||=(async()=>{
-  try{const saved=JSON.parse(sessionStorage.getItem('council-issues'));if(Date.now()-saved.at<300000)return saved.list;}catch{}
+  try{const saved=JSON.parse(sessionStorage.getItem('intuition-issues'));if(Date.now()-saved.at<300000)return saved.list;}catch{}
   try{
    const response=await fetch(`https://api.github.com/repos/${REPO}/issues?state=all&creator=${OWNER}&per_page=100`);if(!response.ok)return [];
    const list=(await response.json()).filter(i=>!i.pull_request).map(i=>({labels:(i.labels||[]).map(l=>l.name||l),state:i.state,title:i.title||'',body:(i.body||'').slice(0,2000),url:i.html_url,closed:i.closed_at}));
-   try{sessionStorage.setItem('council-issues',JSON.stringify({at:Date.now(),list}));}catch{}
+   try{sessionStorage.setItem('intuition-issues',JSON.stringify({at:Date.now(),list}));}catch{}
    return list;
   }catch{return [];}
  })();
 }
 async function labelled(label){return (await ownerIssues()).filter(i=>i.labels.includes(label));}
 async function loadNotes(){
- guideIssues=(await labelled('council:guidance')).filter(i=>i.state==='open'||Date.now()-Date.parse(i.closed)<3*86400000).slice(0,10)
+ guideIssues=(await labelled('lab:guidance')).filter(i=>i.state==='open'||Date.now()-Date.parse(i.closed)<3*86400000).slice(0,10)
   .map(i=>({text:(i.body||i.title).split(NOTE_TAIL)[0].trim().slice(0,400),url:i.url,state:i.state}));
  renderNotes();
 }
@@ -482,17 +482,17 @@ const labTip=el('div',{className:'lab-tip',hidden:true});
 function noticeVisitor(){labEvents.arrive=performance.now()/1000+.35;}
 function comeBack(){if(labAway&&performance.now()-labAway>20000)noticeVisitor();labAway=0;}
 function showTip(hit,hold){
- const view=CouncilLab.view?.();if(!view)return;const [name,kind,doing]=agentCard(hit.who,labLast);
+ const view=IntuitionLab.view?.();if(!view)return;const [name,kind,doing]=agentCard(hit.who,labLast);
  labTip.replaceChildren(el('strong',{textContent:name}),el('span',{className:'tip-kind',textContent:` · ${kind}`}),el('br'),el('span',{textContent:doing}));
  labTip.style.left=`${((hit.x0+hit.x1)/2-view.pan)*view.k+view.ox}px`;labTip.style.top=`${hit.y0*view.k+view.oy-6}px`;labTip.hidden=false;
  clearTimeout(showTip.timer);if(hold)showTip.timer=setTimeout(()=>{labTip.hidden=true;},2600);
 }
 function paintLab(now){
- if(!labCanvas||!window.CouncilLab)return;
+ if(!labCanvas||!window.IntuitionLab)return;
  const w=labCanvas.clientWidth, h=labCanvas.clientHeight, dpr=Math.min(2,devicePixelRatio||1);if(!w||!h)return;
  if(labCanvas.width!==Math.round(w*dpr)||labCanvas.height!==Math.round(h*dpr)){labCanvas.width=Math.round(w*dpr);labCanvas.height=Math.round(h*dpr);}
  const ctx=labCanvas.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
- labLast=labModel(now);CouncilLab.draw(ctx,w,h,{...labLast,t:now/1000,still:reduceMotion,events:labEvents});
+ labLast=labModel(now);IntuitionLab.draw(ctx,w,h,{...labLast,t:now/1000,still:reduceMotion,events:labEvents});
 }
 function drawLabStill(){if(reduceMotion)paintLab(performance.now());}
 function startLab(){
@@ -502,7 +502,7 @@ function startLab(){
  const tick=now=>{if(labVisible&&!document.hidden){if(labEvents.arrive===null)noticeVisitor();paintLab(now);}requestAnimationFrame(tick);};
  // Pointing at an agent names them; clicking makes them react; the wall's frames open their guides; the notes board
  // and the door open the note box; the blackboard opens the run's details.
- const at=e=>{const r=labCanvas.getBoundingClientRect();return CouncilLab.hit?.(e.clientX-r.left,e.clientY-r.top);};
+ const at=e=>{const r=labCanvas.getBoundingClientRect();return IntuitionLab.hit?.(e.clientX-r.left,e.clientY-r.top);};
  labCanvas.addEventListener('pointermove',e=>{const hit=at(e);labCanvas.style.cursor=hit&&hit.kind!=='machine'?'pointer':'';if((hit?.kind==='person'||hit?.kind==='machine')&&e.pointerType==='mouse')showTip(hit.kind==='machine'?{...hit,who:'machine'}:hit,false);else if(e.pointerType==='mouse')labTip.hidden=true;});
  labCanvas.addEventListener('pointerleave',()=>{labTip.hidden=true;});
  labCanvas.addEventListener('click',e=>{const hit=at(e);if(!hit)return;
@@ -531,7 +531,7 @@ const THEME_TAG={mind:'Mind',ai:'AI',curious:'Curious'};
 async function loadQueue(){
  try{learning=await (await fetch('learning.json',{cache:'no-store'})).json();}catch{learning=null;}
  renderQueue();
- const asked=(await labelled('council:question')).filter(i=>i.state==='open');
+ const asked=(await labelled('lab:question')).filter(i=>i.state==='open');
  waitingAsks=asked.map(i=>i.title.replace(/^Question:\s*/,'').trim()).filter(Boolean);renderQueue();
 }
 let waitingAsks=[];
@@ -551,7 +551,7 @@ function renderQueue(){
    the whole guide (every chapter's narration, the takeaway, the questions below the player and the note about the
    picture) and which chapter and subtitle are on screen; on the home page, the list of guides. */
 function talkSection(){
- const t=CouncilScene.timeline?.(), st=CouncilScene.getState?.(), beats=current?.scene?.beats||[];
+ const t=IntuitionScene.timeline?.(), st=IntuitionScene.getState?.(), beats=current?.scene?.beats||[];
  if(!t||!st||!beats.length)return null;
  const i=Math.max(0,Math.min(beats.length-1,st.stage??0)), line=t.chapters?.[i]?.lines?.find(l=>st.time>=l.start&&st.time<l.end);
  return {index:i,title:beats[i].title,line:line?.text||'',started:!!st.started,time:st.time};
@@ -566,41 +566,41 @@ function talkContext(){
  const sec=talkSection(), guide=current.id&&current.provider!=='fixture'?current.id:'example', title=(s.title||'').replace(/\n/g,' ');
  const lines=[`The reader is on the guide "${title}" (id ${guide}).`,s.why?`Its opening line: ${s.why}`:'',
   'Its chapters, each a picture with narration:',...(s.beats||[]).map((b,i)=>`${i+1}. ${b.title}: ${b.body.replace(/\s*\|\s*/g,' ')}`),
-  s.takeaway?`Takeaway: ${s.takeaway}`:'',`About the picture: ${CouncilDraw.disclosure(s)}`,
+  s.takeaway?`Takeaway: ${s.takeaway}`:'',`About the picture: ${IntuitionDraw.disclosure(s)}`,
   (s.questions||[]).length?'Questions and answers below the player: '+s.questions.map(q=>`Q: ${q.q} A: ${q.a}`).join(' '):'',
   sec&&sec.started?`On screen now: chapter ${sec.index+1}, "${sec.title}"${sec.line?`, with the subtitle "${sec.line}"`:''}.`:'The reader has not started the guide yet.'];
  return {page:'guide',guide,title,section:sec&&sec.started?{index:sec.index,title:sec.title}:sec?{index:0,title:(s.beats||[])[0]?.title||''}:null,text:lines.filter(Boolean).join('\n')};
 }
-function openTalk(pinned){if(!window.CouncilTalk)return;talkFrom='';CouncilScene.pause?.();CouncilTalk.open({pinned});}
+function openTalk(pinned){if(!window.IntuitionTalk)return;talkFrom='';IntuitionScene.pause?.();IntuitionTalk.open({pinned});}
 // From the lab panel: a conversation about what to investigate, questions for future guides, and feedback on the lab.
 let talkFrom='';
-function openLabTalk(){if(!window.CouncilTalk)return;talkFrom='lab';CouncilTalk.open({pinned:false});}
-if(window.CouncilTalk){CouncilTalk.setContext(talkContext);// Ask a question opens the live voice conversation (on a device without a Gemini key, it asks for one first).
- {const so=$('settings-open');if(so)so.onclick=()=>window.CouncilTalk?.settings();}
- $('ask').addEventListener('click',e=>{e.preventDefault();openTalk(false);});$('talk-chapter').onclick=e=>openTalk(e.currentTarget.dataset.pinned==='1');CouncilTalk.flush();}
+function openLabTalk(){if(!window.IntuitionTalk)return;talkFrom='lab';IntuitionTalk.open({pinned:false});}
+if(window.IntuitionTalk){IntuitionTalk.setContext(talkContext);// Ask a question opens the live voice conversation (on a device without a Gemini key, it asks for one first).
+ {const so=$('settings-open');if(so)so.onclick=()=>window.IntuitionTalk?.settings();}
+ $('ask').addEventListener('click',e=>{e.preventDefault();openTalk(false);});$('talk-chapter').onclick=e=>openTalk(e.currentTarget.dataset.pinned==='1');IntuitionTalk.flush();}
 // Under the captions: 'Ask about chapter N' while the guide plays (on a device with a Gemini key), and a prominent
 // 'Ask a question' on the end card when the investigation is over.
-if(VIEW==='article'){const syncAsk=()=>{const b=$('talk-chapter'), st=CouncilScene.getState?.(), ended=!!document.querySelector('.workspace.ended'), n=(st?.stage??0)+1;
- const on=!!window.CouncilTalk&&!!current?.scene?.beats?.length&&(ended||CouncilTalk.hasKey()&&!!st?.started);
+if(VIEW==='article'){const syncAsk=()=>{const b=$('talk-chapter'), st=IntuitionScene.getState?.(), ended=!!document.querySelector('.workspace.ended'), n=(st?.stage??0)+1;
+ const on=!!window.IntuitionTalk&&!!current?.scene?.beats?.length&&(ended||IntuitionTalk.hasKey()&&!!st?.started);
  b.hidden=!on;b.classList.toggle('strong',ended);b.dataset.pinned=ended?'0':'1';const text=ended?'Ask a question':`Ask about chapter ${n}`;if(on&&b.textContent!==text)b.textContent=text;};setInterval(syncAsk,400);const ws=document.querySelector('.workspace');if(ws)new MutationObserver(syncAsk).observe(ws,{attributes:true,attributeFilter:['class']});}
 
 /* The path: the curriculum, with requests sent as GitHub issues the morning worker reads. */
 let curriculum=null, picks=new Map();
 function updateTalk(){
  const guide=current?.id&&current.provider!=='fixture'?current.id:'example', title=current?.scene?.title?.replace(/\n/g,' ')||'';
- $('ask').href=issueURL('council:question','Question: ',`guide: ${guide}\n\nWhat I'm wondering (one question works best):\n\n`);
- $('feedback').href=issueURL('council:feedback',`Feedback: ${title}`.slice(0,120),`guide: ${guide}\n\nWhat worked:\n\nWhat was confusing:\n\n`);
+ $('ask').href=issueURL('lab:question','Question: ',`guide: ${guide}\n\nWhat I'm wondering (one question works best):\n\n`);
+ $('feedback').href=issueURL('lab:feedback',`Feedback: ${title}`.slice(0,120),`guide: ${guide}\n\nWhat worked:\n\nWhat was confusing:\n\n`);
  // Owner-only curation: Archive hides this guide from the home page (Restore lists it again). It opens a GitHub issue
  // that a workflow applies within a few minutes; issues from anyone else are ignored.
  const link=$('archive'), real=current?.id&&current.provider!=='fixture'&&current.provider!=='draft'&&entries.some(e=>e.id===current.id), archived=entries.some(e=>e.id===current?.id&&e.archived);
  link.hidden=$('archive-sep').hidden=!real;
  // On a guide from the learning track, Feature asks for it to be published to the main page.
  const feature=$('feature'), inTrack=ownerDevice&&!!requestedDraft&&drafts.some(d=>d.id===current?.id);feature.hidden=$('feature-sep').hidden=!(real&&!archived)&&!inTrack;
- if(real&&!archived)feature.href=issueURL('council:feature',`Feature: ${title}`.slice(0,120),`guide: ${guide}\n\nMove this guide to the top of the home page.`);
- else if(inTrack)feature.href=issueURL('council:feature',`Feature: ${title}`.slice(0,120),`guide: ${guide}\n\nPublish this guide from my learning track to the main page.`);
+ if(real&&!archived)feature.href=issueURL('lab:feature',`Feature: ${title}`.slice(0,120),`guide: ${guide}\n\nMove this guide to the top of the home page.`);
+ else if(inTrack)feature.href=issueURL('lab:feature',`Feature: ${title}`.slice(0,120),`guide: ${guide}\n\nPublish this guide from my learning track to the main page.`);
  if(real){
   link.textContent=archived?'Restore':'Archive';
-  link.href=issueURL(archived?'council:unarchive':'council:archive',`${archived?'Restore':'Archive'}: ${title}`.slice(0,120),
+  link.href=issueURL(archived?'lab:unarchive':'lab:archive',`${archived?'Restore':'Archive'}: ${title}`.slice(0,120),
    `guide: ${guide}\n\n${archived?'Show this guide on the home page again.':'Hide this guide from the home page. It stays here and open by its link.'}`);
  }
 }
@@ -611,7 +611,7 @@ function requestFor(item){
  if(picks.has(item.id))return el('a',{className:'state picked',href:picks.get(item.id),target:'_blank',rel:'noopener noreferrer',textContent:'Picked'});
  // Only items whose picture meets the quality bar can be picked; the rest wait for a redesign.
  if(item.ready)return el('a',{className:'state pill pick',target:'_blank',rel:'noopener noreferrer',textContent:'Pick for tomorrow',
-  href:issueURL('council:choose',`Pick next: ${item.id} ${item.question}`.slice(0,120),`curriculum: ${item.id}\n\n${item.question}\n\nPicked on the website. The next morning's run investigates this.`)});
+  href:issueURL('lab:choose',`Pick next: ${item.id} ${item.question}`.slice(0,120),`curriculum: ${item.id}\n\n${item.question}\n\nPicked on the website. The next morning's run investigates this.`)});
  return el('span',{className:'state wait',textContent:'Later'});
 }
 // Drafts sit with the investigations: in the slot whose model they use, else in the chapter of their topic.
@@ -667,7 +667,7 @@ function renderPath(){
 }
 async function loadPath(){
  try{curriculum=await (await fetch('curriculum.json')).json();}catch{return;}
- for(const issue of await labelled('council:choose'))if(issue.state==='open'){const id=/curriculum:\s*([0-9]+\.[0-9]+)/.exec(issue.body)?.[1];if(id&&!picks.has(id))picks.set(id,issue.url);}
+ for(const issue of await labelled('lab:choose'))if(issue.state==='open'){const id=/curriculum:\s*([0-9]+\.[0-9]+)/.exec(issue.body)?.[1];if(id&&!picks.has(id))picks.set(id,issue.url);}
  renderPath();renderCards();
 }
 
@@ -694,7 +694,7 @@ let hiddenAt=0, checking=false;
 async function checkForUpdate(){
  if(!deployed||checking||document.hidden)return;checking=true;
  try{const html=await (await fetch(location.pathname+'?fresh='+Date.now(),{cache:'no-store'})).text(), v=(html.match(/app\.js\?v=([^"&]+)/)||[])[1];
-  const busy=document.querySelector('.voice-sheet')||window.CouncilScene?.getState?.()?.mode==='playing';
+  const busy=document.querySelector('.voice-sheet')||window.IntuitionScene?.getState?.()?.mode==='playing';
   if(v&&v!==liveVersion()&&!busy)location.reload();}catch{}
  checking=false;
 }
@@ -723,8 +723,8 @@ async function sealFor(inboxPublic,data){
 }
 // The sign-up request: a prefilled GitHub issue carrying the sealed subscription; the lab opens it, adds the device,
 // sends a welcome notification and closes the issue.
-const signupURL=sealed=>issueURL('council:push','Notifications for a new device',
- `<!-- council-push -->\nThis asks Intuition Lab to send new-guide notifications to a device. Its details are sealed, so only the lab can read them.\n\n\`\`\`\n${JSON.stringify(sealed)}\n\`\`\``);
+const signupURL=sealed=>issueURL('lab:push','Notifications for a new device',
+ `<!-- intuition-push -->\nThis asks Intuition Lab to send new-guide notifications to a device. Its details are sealed, so only the lab can read them.\n\n\`\`\`\n${JSON.stringify(sealed)}\n\`\`\``);
 async function notifySetup(){
  if(!standalone||!('PushManager' in window)||!(await worker))return;
  const button=$('notify-open'),ready=navigator.serviceWorker.ready;
@@ -756,7 +756,7 @@ async function notifySetup(){
 // The learning track's link shows only on the owner's devices; elsewhere its page sends you home.
 if(ownerDevice)$('track-open').hidden=false;
 if(VIEW==='track'){if(ownerDevice)$('track-open').setAttribute('aria-current','page');else location.replace('./');}
-if(VIEW==='tree'){$('tree-open')?.setAttribute('aria-current','page');window.CouncilTree?.show();}
+if(VIEW==='tree'){$('tree-open')?.setAttribute('aria-current','page');window.IntuitionTree?.show();}
 else{
  requestAnimationFrame(thumbLoop);addEventListener('resize',()=>paintThumbs(true));
  loadPublished();refreshDashboard();setInterval(refreshDashboard,60000);

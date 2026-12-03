@@ -4,12 +4,12 @@ import plistlib
 import sys
 from . import ROOT
 
-LABEL='org.the-council.daily'
+LABEL='org.intuition-lab.daily'
 
 def write_schedule(hour=9, count=1, provider='claude', root=ROOT):
     if not 0<=hour<=23 or count not in (1,2) or provider not in ('claude','codex'):
         raise ValueError('Invalid daily schedule.')
-    folder=root/'.council-state'
+    folder=root/'.lab-state'
     folder.mkdir(exist_ok=True)
     path=folder/f'{LABEL}.plist'
     config={

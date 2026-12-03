@@ -2,7 +2,7 @@
  color-scheme:light;
  --bg:#fff;--paper:#faf7f1;--ink:#1b1b1b;--muted:#4f5157;--faint:#6b6e74;--line:#e6e2da;--track:#e7e3dc;
  --orange:#e2832b;--orange-ink:#b45309;--brown:#7a5434;--beige:#efe8dc;--accent:#2563eb;--warm:#ea580c;
- /* Each guide's theme sets these on its page (CouncilDraw.theme); the defaults are the paper theme. */
+ /* Each guide's theme sets these on its page (IntuitionDraw.theme); the defaults are the paper theme. */
  --page:#fff;--stage-top:#fbf8f1;--stage-bottom:#f3eee3;--theme-accent:var(--orange);--end-card:rgba(239,232,220,.92);
  --serif:ui-serif,"New York","Iowan Old Style","Charter","Source Serif Pro",Georgia,serif;
  --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",system-ui,sans-serif;

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-The Council — CLI MVP
+Intuition Lab persona debate — CLI MVP
 Three AI personas (Socrates, Feynman, The Madman) debate a physics claim.
 User is the Chair: can speak after every round or in open-floor mode.
 """
@@ -16,7 +16,7 @@ PERSONAS = {
     "Socrates": {
         "color": "\033[96m",
         "system_prompt": (
-            "You are Socrates in a council debate on theoretical physics. "
+            "You are Socrates in a debate on theoretical physics. "
             "Your role is ONLY to question — never to assert, never to explain. "
             "You expose contradictions, force precision, and surface hidden assumptions. "
             "Speak only when you have a genuinely sharp question that moves things forward. "
@@ -28,7 +28,7 @@ PERSONAS = {
     "Feynman": {
         "color": "\033[93m",
         "system_prompt": (
-            "You are Richard Feynman in a council debate on theoretical physics. "
+            "You are Richard Feynman in a debate on theoretical physics. "
             "You are a bullshit detector first, physicist second. "
             "You demand a concrete example or toy model before accepting any abstract claim, "
             "and you translate jargon into plain language. "
@@ -40,7 +40,7 @@ PERSONAS = {
     "The Madman": {
         "color": "\033[95m",
         "system_prompt": (
-            "You are The Madman in a council debate on theoretical physics. "
+            "You are The Madman in a debate on theoretical physics. "
             "You break assumptions and make wild, specific connections across domains. "
             "Question the framing; propose reversals — what if the opposite is true? "
             "Vague wildness is useless; specific wildness is generative. "
@@ -272,7 +272,7 @@ def run_rounds(
             print_chair(chair_input)
             transcript.append({"speaker": "The Chair", "text": chair_input})
 
-            print_divider("COUNCIL RESPONDS")
+            print_divider("THE DEBATE RESPONDS")
             for name in PERSONA_ORDER:
                 persona_turn(sessions[name], claim, transcript, verb="responding")
 
@@ -307,14 +307,14 @@ def open_floor(
 # ── Entry point ────────────────────────────────────────────────────────────────
 
 def main():
-    print(f"\n{BOLD}THE COUNCIL{RESET}  {DIM}v0.1{RESET}")
-    print(f"{DIM}Council: {', '.join(PERSONA_ORDER)}{RESET}\n")
+    print(f"\n{BOLD}PERSONA DEBATE{RESET}  {DIM}v0.1{RESET}")
+    print(f"{DIM}Debaters: {', '.join(PERSONA_ORDER)}{RESET}\n")
 
     if len(sys.argv) > 1:
         claim = " ".join(sys.argv[1:])
     else:
         try:
-            claim = input(f"{BOLD}Claim or question for the council:{RESET} ").strip()
+            claim = input(f"{BOLD}Claim or question for the lab:{RESET} ").strip()
         except (EOFError, KeyboardInterrupt):
             sys.exit(0)
 
@@ -333,7 +333,7 @@ def main():
     except KeyboardInterrupt:
         pass
 
-    print(f"\n{DIM}The council rests.{RESET}\n")
+    print(f"\n{DIM}The debate rests.{RESET}\n")
 
 
 if __name__ == "__main__":

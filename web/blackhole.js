@@ -2,7 +2,7 @@
 // curved space around a non-spinning (Schwarzschild) black hole, in high dynamic range, then finished with bloom,
 // tonemapping, a gentle grade, a vignette and film grain. It draws the whole stage (a lensed starfield and up to two
 // black holes) into its own canvas, which the 2D picture copies in; labels and diagrams stay in 2D on top.
-// CouncilGL.blackHoles(ctx, w, h, opts) returns false where WebGL2 is not available, so the engine can fall back.
+// IntuitionGL.blackHoles(ctx, w, h, opts) returns false where WebGL2 is not available, so the engine can fall back.
 (function(){
 'use strict';
 const VS=`#version 300 es
@@ -129,7 +129,7 @@ function init(){
   const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
   const vao=gl.createVertexArray();gl.bindVertexArray(vao);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
   G={canvas,gl,float,scene:prog(SCENE),bright:prog(BRIGHT),blur:prog(BLUR),finish:prog(FINISH),targets:null,key:''};
- }catch(e){console.warn('CouncilGL:',e.message);G=false;}
+ }catch(e){console.warn('IntuitionGL:',e.message);G=false;}
  return G;
 }
 function target(gl,w,h,float){
@@ -162,5 +162,5 @@ function blackHoles(ctx,w,h,{t=0,holes=[],stars=1,bloom=1,exposure=1,grain=.035,
  ctx.drawImage(S.canvas,0,0,w,h);
  return true;
 }
-window.CouncilGL={blackHoles,available:()=>!!init()};
+window.IntuitionGL={blackHoles,available:()=>!!init()};
 })();

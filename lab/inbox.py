@@ -11,9 +11,9 @@ from . import ROOT
 
 OWNER = 'eman2XR'
 REPO = 'eman2XR/intuition-lab'
-KINDS = {'council:choose': 'choose', 'council:question': 'question', 'council:feedback': 'feedback',
-         'council:approve': 'approve', 'council:decline': 'decline', 'council:guidance': 'guidance',
-         'council:archive': 'archive', 'council:unarchive': 'unarchive', 'council:feature': 'feature'}
+KINDS = {'lab:choose': 'choose', 'lab:question': 'question', 'lab:feedback': 'feedback',
+         'lab:approve': 'approve', 'lab:decline': 'decline', 'lab:guidance': 'guidance',
+         'lab:archive': 'archive', 'lab:unarchive': 'unarchive', 'lab:feature': 'feature'}
 # Guidance notes sent from the home page end with this line, which is not part of the note.
 NOTE_TAIL = '\n\nA guidance note from the lab on the home page.'
 
@@ -38,7 +38,7 @@ def reason(error):
 
 
 def fetch(runner=subprocess.run, wait=time.sleep):
-    """Return open owner issues with Council labels; a failing gh is retried once, then the inbox is empty."""
+    """Return open owner issues with lab labels; a failing gh is retried once, then the inbox is empty."""
     for retry in (False, True):
         try:
             result = runner(['gh', 'issue', 'list', '--repo', REPO, '--state', 'open', '--author', OWNER,

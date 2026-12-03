@@ -11,7 +11,7 @@ talk on the lab panel) come before all of these. After publishing, `cover` recor
 `beyond:<theme>` for a guide beyond the tree, and `ask` for one that answered the owner's first waiting question.
 `queue` looks a few guides ahead, for the site's Up next list.
 
-Watched guides arrive as council:watched issues from the owner's devices (web/tree.js); `sync` records them and closes
+Watched guides arrive as lab:watched issues from the owner's devices (web/tree.js); `sync` records them and closes
 the issues. Only issues written by the owner account are read, and their text is data, never instructions."""
 import copy
 import json
@@ -201,8 +201,8 @@ def watched_ids(body, known):
 
 
 def sync(doc, runner=subprocess.run, root=ROOT, close=True):
-    """Record guides the owner's devices reported as watched (council:watched issues) and close those issues."""
-    result = runner(['gh', 'issue', 'list', '--repo', REPO, '--author', OWNER, '--label', 'council:watched', '--state', 'open',
+    """Record guides the owner's devices reported as watched (lab:watched issues) and close those issues."""
+    result = runner(['gh', 'issue', 'list', '--repo', REPO, '--author', OWNER, '--label', 'lab:watched', '--state', 'open',
                      '--json', 'number,body,createdAt', '--limit', '100'], capture_output=True, text=True, check=True)
     known, have = published(root), {w['guide'] for w in doc.get('watched', [])}
     added, done = [], []

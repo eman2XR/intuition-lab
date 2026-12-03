@@ -19,9 +19,9 @@ def timeline(p, scene):
     pg = b.new_page()
     route_files(pg, ROOT / 'web')
     pg.goto(ORIGIN + '/?guide=capture', wait_until='networkidle')
-    pg.wait_for_function('window.CouncilScene')
-    pg.evaluate('(s)=>CouncilScene.load(s)', scene)
-    tl = pg.evaluate('CouncilScene.timeline()')
+    pg.wait_for_function('window.IntuitionScene')
+    pg.evaluate('(s)=>IntuitionScene.load(s)', scene)
+    tl = pg.evaluate('IntuitionScene.timeline()')
     b.close()
     return tl
 

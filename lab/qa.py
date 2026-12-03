@@ -9,7 +9,7 @@ from .render import ORIGIN, launch, route_files
 
 def main():
     parser = argparse.ArgumentParser(description='Capture every page and state for visual QA.')
-    parser.add_argument('--out', default=str(Path(tempfile.gettempdir()) / 'council-qa'))
+    parser.add_argument('--out', default=str(Path(tempfile.gettempdir()) / 'intuition-qa'))
     args = parser.parse_args()
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
@@ -39,15 +39,15 @@ def main():
                     page.goto(ORIGIN + '/web/?guide=' + entry['id'], wait_until='networkidle'); page.wait_for_timeout(500)
                     tag = f'guide{n}'
                     shot(f'{tag}-top'); shot(f'{tag}-full', True); overflow(entry['id'])
-                    page.evaluate('CouncilScene.play()'); page.wait_for_timeout(2500); shot(f'{tag}-play-early')
-                    total = page.evaluate('CouncilScene.timeline().total')
+                    page.evaluate('IntuitionScene.play()'); page.wait_for_timeout(2500); shot(f'{tag}-play-early')
+                    total = page.evaluate('IntuitionScene.timeline().total')
                     box = page.locator('#scrub').bounding_box()
                     for label, frac in (('middle', .55), ('late', .9)):
                         page.mouse.click(box['x'] + box['width'] * frac, box['y'] + box['height'] / 2); page.wait_for_timeout(1800)
                         shot(f'{tag}-play-{label}')
-                    page.evaluate('CouncilScene.pause()')
+                    page.evaluate('IntuitionScene.pause()')
                     page.mouse.click(box['x'] + box['width'] * .999, box['y'] + box['height'] / 2)
-                    page.evaluate('CouncilScene.play()'); page.wait_for_timeout(1500); shot(f'{tag}-end')
+                    page.evaluate('IntuitionScene.play()'); page.wait_for_timeout(1500); shot(f'{tag}-end')
                     if total > 120:
                         problems.append(f'{size} {entry["id"]}: playback is {total:.0f} s long')
                 problems.extend(f'{size}: {e}' for e in errors)

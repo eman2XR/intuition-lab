@@ -8,7 +8,7 @@ from .render import ORIGIN, launch, route_files
 
 def main():
     parser = argparse.ArgumentParser(description='Capture website screenshots for design review.')
-    parser.add_argument('--out', default=str(Path(tempfile.gettempdir()) / 'council-preview'))
+    parser.add_argument('--out', default=str(Path(tempfile.gettempdir()) / 'intuition-preview'))
     parser.add_argument('--guide', default='', help='Optional ?guide= id to open.')
     args = parser.parse_args()
     out = Path(args.out)
@@ -41,7 +41,7 @@ def main():
                     page.evaluate(f'scrollTo(0,{y})'); page.wait_for_timeout(400)
                     page.screenshot(path=str(out / f'{name}-scroll{i+1}.png'))
                 page.evaluate('scrollTo(0,0)')
-                page.evaluate('CouncilScene.play()')
+                page.evaluate('IntuitionScene.play()')
                 page.wait_for_timeout(6000)
                 page.screenshot(path=str(out / f'{name}-playing.png'))
                 print(name, 'errors:', errors or 'none')

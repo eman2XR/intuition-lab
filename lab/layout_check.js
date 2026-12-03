@@ -41,7 +41,7 @@ global.document = {getElementById: () => null, createElement: stubCanvas, queryS
 let src = fs.readFileSync(path.join(web, 'scene.js'), 'utf8');
 const hook = (a, b) => { if (!src.includes(a)) throw new Error('hook not found: ' + a.slice(0, 50)); src = src.replace(a, b); };
 hook('function pill(ctx,value,x,y,opts={}){', 'function pill(ctx,value,x,y,opts={}){__pill(ctx,value,x,y,opts);');
-hook('window.CouncilBench=', 'window.__layout={ENGINES,timelineOf};window.CouncilBench=');
+hook('window.IntuitionBench=', 'window.__layout={ENGINES,timelineOf};window.IntuitionBench=');
 // Sound lives in the page code, which does not run here: a pluck asked for while drawing is dropped.
 if (src.includes('function soundPluck(freq,gain=1){')) hook('function soundPluck(freq,gain=1){', 'function soundPluck(freq,gain=1){return;');
 const pills = [];

@@ -2,13 +2,13 @@
 
 The subtitle lines are spoken by Gemini's text-to-speech model a few sections at a time (one request per batch, so the
 reading flows from line to line and a whole film fits the free tier's few requests a day), cached by text and voice in
-.council-state/narration/. Each batch is cut back into its lines at the longest pauses, and a text model transcribes the
+.lab-state/narration/. Each batch is cut back into its lines at the longest pauses, and a text model transcribes the
 cut clips so a wrong cut, a skipped line or a spoken stage direction is caught before anything is written. Each line's
 spoken length then goes into the scene as `spoken`, so the site's timeline keeps every line on screen at least as long
 as it is spoken (scene.js timelineOf), and the clips are laid at their lines' start times into one narration.wav for
 lab/film.py to put under the picture.
 
-The key is read from GEMINI_API_KEY or .council-state/gemini-key (never from the repository). Gemini returns 16-bit
+The key is read from GEMINI_API_KEY or .lab-state/gemini-key (never from the repository). Gemini returns 16-bit
 mono PCM at 24 kHz."""
 import argparse, array, base64, difflib, hashlib, io, json, os, re, subprocess, sys, tempfile, time, wave
 from pathlib import Path
@@ -19,7 +19,7 @@ from lab.film import timeline  # noqa: E402
 from playwright.sync_api import sync_playwright  # noqa: E402
 
 API = 'https://generativelanguage.googleapis.com/v1beta'
-CACHE = ROOT / '.council-state' / 'narration'
+CACHE = ROOT / '.lab-state' / 'narration'
 RATE = 24000
 # Directions in the layout Gemini's speech models read as notes rather than as text to speak.
 DIRECTION = """# AUDIO PROFILE: the narrator of a calm science documentary
@@ -31,9 +31,9 @@ Pacing: steady and relaxed, with a clear pause after every line.
 
 
 def key():
-    k = os.environ.get('GEMINI_API_KEY') or (ROOT / '.council-state' / 'gemini-key').read_text().strip()
+    k = os.environ.get('GEMINI_API_KEY') or (ROOT / '.lab-state' / 'gemini-key').read_text().strip()
     if not k:
-        raise SystemExit('No Gemini key: set GEMINI_API_KEY or write it to .council-state/gemini-key')
+        raise SystemExit('No Gemini key: set GEMINI_API_KEY or write it to .lab-state/gemini-key')
     return k
 
 

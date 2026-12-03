@@ -2,8 +2,8 @@
    the fields of physics are the boughs (foundations low, the cosmos high), each idea is a leaf, and buds at the crown
    stand for where it all leads. A leaf fills partway when a guide that teaches it has been watched, and all the way
    once the owner has shown they understand it (the daily round records that in learning.json).
-   Watching is remembered on each device (council-watched, kept by app.js); with the GitHub token saved in Talk, a
-   watched guide is also sent as a council:watched issue so the lab can plan around it. */
+   Watching is remembered on each device (intuition-watched, kept by app.js); with the GitHub token saved in Talk, a
+   watched guide is also sent as a lab:watched issue so the lab can plan around it. */
 (()=>{
 'use strict';
 const NS='http://www.w3.org/2000/svg', REPO='eman2XR/intuition-lab';
@@ -14,25 +14,25 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $=id=>document.getElementById(id);
 const read=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d;}catch{return d;}};
 const write=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));}catch{}};
-const token=()=>{try{return localStorage.getItem('council-github-token')||'';}catch{return '';}};
+const token=()=>{try{return localStorage.getItem('intuition-github-token')||'';}catch{return '';}};
 function node(tag,attrs={},parent){const n=document.createElementNS(NS,tag);for(const k in attrs)n.setAttribute(k,attrs[k]);if(parent)parent.appendChild(n);return n;}
 function html(tag,props={},...kids){const n=Object.assign(document.createElement(tag),props);n.append(...kids);return n;}
 
 /* Progress sent to the lab. Each watched guide goes once, as an issue the next round reads (lab tree sync). */
-const SENT='council-watched-sent', MARK='<!-- council-watched -->';
+const SENT='intuition-watched-sent', MARK='<!-- intuition-watched -->';
 async function send(ids,titles={}){
  const sent=new Set(read(SENT,[])), list=[...ids].filter(id=>id&&!sent.has(id)&&!/^(example|capture)$/.test(id));
  if(!list.length||!token())return false;
  const title=list.length===1?`Watched: ${titles[list[0]]||list[0]}`.slice(0,120):`Watched ${list.length} guides`;
  try{
   const r=await fetch(`https://api.github.com/repos/${REPO}/issues`,{method:'POST',headers:{Authorization:`Bearer ${token()}`,Accept:'application/vnd.github+json'},
-   body:JSON.stringify({title,body:`${MARK}\nguides:\n${list.map(id=>`- ${id}`).join('\n')}\n`,labels:['council:watched']})});
+   body:JSON.stringify({title,body:`${MARK}\nguides:\n${list.map(id=>`- ${id}`).join('\n')}\n`,labels:['lab:watched']})});
   if(!r.ok)return false;
   write(SENT,[...sent,...list]);return true;
  }catch{return false;}
 }
 const issueLink=ids=>`https://github.com/${REPO}/issues/new?${new URLSearchParams({title:`Watched ${ids.length} guide${ids.length===1?'':'s'}`,
- body:`${MARK}\nguides:\n${ids.map(id=>`- ${id}`).join('\n')}\n`,labels:'council:watched'})}`;
+ body:`${MARK}\nguides:\n${ids.map(id=>`- ${id}`).join('\n')}\n`,labels:'lab:watched'})}`;
 
 /* Geometry */
 function rng(seed){return ()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return ((t^t>>>14)>>>0)/4294967296;};}
@@ -168,7 +168,7 @@ function render(){
  const wood=node('g',{class:'wood',fill:'url(#tree-bark)'},all);for(const d of lay.wood)node('path',{d},wood);
  const twigs=node('g',{class:'twigs'},all);
  for(const t of lay.twigs)node('path',{d:`M${t[0].map(f1).join(' ')}C${t[1].map(f1).join(' ')} ${t[2].map(f1).join(' ')} ${t[3].map(f1).join(' ')}`,'stroke-width':f1(Math.max(1.1,1.5*lay.k))},twigs);
- const prev=read('council-tree-seen',null), now={}, grow=[];
+ const prev=read('intuition-tree-seen',null), now={}, grow=[];
  const next=doc.next?.concept;
  const leaves=node('g',{class:'leaves'},all);
  const petioles=node('g',{class:'petioles'},leaves);
@@ -200,7 +200,7 @@ function render(){
  for(const b of lay.buds){const g=node('g',{class:'bud',transform:`translate(${f1(b.x)} ${f1(b.y)}) rotate(${f1(b.ang*180/Math.PI+90)}) scale(${f1(b.size)})`,tabindex:0,role:'button','aria-label':`${b.name}: where this leads`},buds);
   node('path',{d:'M0 0C-.38-.28-.34-.78 0-1C.34-.78.38-.28 0 0Z','vector-effect':'non-scaling-stroke'},g);hookBud(g,b.name);}
  placeLabels(all,lay);
- write('council-tree-seen',now);
+ write('intuition-tree-seen',now);
  if(grow.length)animate(grow);
 }
 
@@ -353,7 +353,7 @@ async function show(){
   const [d,idx]=await Promise.all([fetch('learning.json',{cache:'no-store'}).then(r=>r.json()),fetch('published/index.json',{cache:'no-store'}).then(r=>r.ok?r.json():[]).catch(()=>[])]);
   doc=d;for(const e of idx)if(!e.archived)titles[e.id]=e.title||e.question;
  }catch{$('tree-stats').textContent='The learning tree could not be loaded.';return;}
- seen=new Set([...read('council-watched',[]),...(doc.watched||[]).map(w=>w.guide)]);
+ seen=new Set([...read('intuition-watched',[]),...(doc.watched||[]).map(w=>w.guide)]);
  // Guides that are no longer listed do not count.
  for(const b of doc.branches)for(const n of b.nodes)n.guides=n.guides||[];
  text();render();
@@ -362,5 +362,5 @@ async function show(){
  document.addEventListener('keydown',e=>{if(e.key==='Escape')hideTip();});
 }
 
-window.CouncilTree={show,send};
+window.IntuitionTree={show,send};
 })();

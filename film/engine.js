@@ -168,5 +168,5 @@ const EASE={linear:x=>x,inOutSine:x=>-(Math.cos(Math.PI*x)-1)/2,outCubic:x=>1-Ma
 function keys(t,k){if(t<=k[0][0])return k[0][1];for(let i=1;i<k.length;i++){if(t<=k[i][0]){const [t0,v0]=k[i-1],[t1,v1,e='inOutSine']=k[i],x=EASE[e]((t-t0)/(t1-t0));
   return Array.isArray(v0)?v0.map((a,j)=>a+(v1[j]-a)*x):v0+(v1-v0)*x;}}return k[k.length-1][1];}
 const prog=(t,a,b,e='inOutSine')=>EASE[e](Math.max(0,Math.min(1,(t-a)/(b-a))));
-window.CouncilFilm={Engine,Camera,keys,prog,EASE,vec:{sub,add,scale,dot,cross,norm}};
+window.IntuitionFilm={Engine,Camera,keys,prog,EASE,vec:{sub,add,scale,dot,cross,norm}};
 })();

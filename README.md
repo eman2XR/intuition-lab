@@ -12,7 +12,7 @@ The pictures are drawn in code on top of exact models, so the numbers you see ar
 
 ![From "Why is the night sky dark?": only light from within 13.8 billion light-years has had time to reach us](docs/images/night-sky.jpg)
 
-The older persona-debate experiment lives in `council.py`. If you're a coding agent, start with [the handoff](docs/HANDOFF.md) and [CLAUDE.md](CLAUDE.md).
+The older persona-debate experiment lives in `debate.py`. If you're a coding agent, start with [the handoff](docs/HANDOFF.md) and [CLAUDE.md](CLAUDE.md).
 
 ## Run locally
 
@@ -46,7 +46,7 @@ python3 -m lab run --provider codex --rounds 3
 python3 -m lab run --provider claude --rounds 3
 ```
 
-Use `--model` only to override your CLI's configured model. You can also set `COUNCIL_PROVIDER`, `COUNCIL_CODEX_MODEL`, or `COUNCIL_CLAUDE_MODEL`. Choose a model that supports images and structured output; research additionally requires the CLI's web tools.
+Use `--model` only to override your CLI's configured model. You can also set `LAB_PROVIDER`, `LAB_CODEX_MODEL`, or `LAB_CLAUDE_MODEL`. Choose a model that supports images and structured output; research additionally requires the CLI's web tools.
 
 The adapters use `codex exec` with native image attachments and an output schema, or `claude -p` with native image content blocks and `--json-schema`. Wrapper banners are ignored when parsing JSON events. Each role gets a fresh session; continuity comes from the saved research, design brief, scene and reviewer feedback. Workers return data; the coordinator writes scene files. Claude exposes only web tools during research and no built-in tools for the other roles. Codex uses its read-only sandbox and disables nested agents. Existing managed policies remain in effect.
 
@@ -105,7 +105,7 @@ Runs are saved in `web/runs/<id>/record.json` with scenes, frames, source notes,
 - Screen samples support visual review, but do not replace continuous video or temporal-quality review.
 - Source URLs are checked against retrieved notes; source reliability and entailment still depend on model review and human inspection.
 - Codex, Claude Code, the direct OpenAI API, and the offline fixture share `generate(role, prompt, schema, images, research)`. The coordinator is independent of the model provider.
-- There is no video export or voiceover: each guide is an interactive web page with a deterministic `CouncilScene.seek(time, chapter)` capture interface.
+- There is no video export or voiceover: each guide is an interactive web page with a deterministic `IntuitionScene.seek(time, chapter)` capture interface.
 
 ## Daily investigations
 
@@ -121,13 +121,13 @@ Use `--provider codex` for Codex. Without `--publish` an accepted guide is expor
 
 An owner pick from the site goes first. Otherwise the run takes the next curriculum item whose model is marked ready in `lab/topics.py` and not already used by a published guide or draft (one picture per guide), without a model call; the planner is called only when the owner left questions, feedback or guidance notes. A question is done once a guide answers it or an attempt with its model reached review. An attempt that stopped early (an error, a time limit, an interrupted run) is retried, the most recent first, and a question rests after three early stops. When nothing qualifies, the run starts nothing and uses no slot. Failed planning, crashes and rejected investigations consume a daily slot to prevent retry loops.
 
-The coordinator uses an OS file lock and persistent `.council-state/history.json` to prevent overlapping daily jobs and duplicate attempts on repeated triggers. It retains draft records in `web/runs/`. Only live runs that pass all four reviews and every render check enter `web/published/`; fixtures are never published as research. The public record includes sources, assumptions, checks, and every revision with its reviews. Passing automated review is not proof of scientific correctness.
+The coordinator uses an OS file lock and persistent `.lab-state/history.json` to prevent overlapping daily jobs and duplicate attempts on repeated triggers. It retains draft records in `web/runs/`. Only live runs that pass all four reviews and every render check enter `web/published/`; fixtures are never published as research. The public record includes sources, assumptions, checks, and every revision with its reviews. Passing automated review is not proof of scientific correctness.
 
 Export checks everything before writing and moves the finished guide into `web/published/` in one step. Publication commits only the guides this checkout exported, `web/published/index.json`, `web/dashboard.json`, `web/proposals.json` and any build briefs in `web/briefs/`; it refuses when unrelated changes are staged or the index lists guides that are not committed, and pushes `main` with the existing Git credentials. If GitHub moved on during the run, it replays its own publication commits on top once and pushes again; a conflict leaves the publication pending for the next cycle. Nothing is force-pushed. Keep this checkout on `main`.
 
 To publish an accepted run recorded in another checkout (for example a batch snapshot), use `python3 -m lab export --run-dir <run folder> --publish`; it applies the same gates.
 
-To set a published guide aside without deleting it, use `python3 -m lab archive <guide-id>` (and `python3 -m lab unarchive <guide-id>` to bring it back). The guide folder stays in place and keeps working by its link; only the home page changes, moving the guide into a collapsed "Archived" section. The command commits and pushes just `web/published/index.json`, so keep this checkout on `main`. To move a guide to the top of the home page, use `python3 -m lab feature <guide-id>`; featuring guides one after another sets their order, and new guides still arrive on top. Both can be done from the site: each published guide has **Feature** and **Archive** (or **Restore**) buttons under the player. It opens a `council:archive` / `council:unarchive` issue that a GitHub Action applies within a few minutes (only the owner's own requests count); the daily run applies any it misses.
+To set a published guide aside without deleting it, use `python3 -m lab archive <guide-id>` (and `python3 -m lab unarchive <guide-id>` to bring it back). The guide folder stays in place and keeps working by its link; only the home page changes, moving the guide into a collapsed "Archived" section. The command commits and pushes just `web/published/index.json`, so keep this checkout on `main`. To move a guide to the top of the home page, use `python3 -m lab feature <guide-id>`; featuring guides one after another sets their order, and new guides still arrive on top. Both can be done from the site: each published guide has **Feature** and **Archive** (or **Restore**) buttons under the player. It opens a `lab:archive` / `lab:unarchive` issue that a GitHub Action applies within a few minutes (only the owner's own requests count); the daily run applies any it misses.
 
 ### Schedule on macOS
 
@@ -141,8 +141,8 @@ Install the generated configuration (once):
 
 ```sh
 mkdir -p "$HOME/Library/LaunchAgents"
-cp .council-state/org.the-council.daily.plist "$HOME/Library/LaunchAgents/"
-launchctl bootstrap "gui/$(id -u)" "$HOME/Library/LaunchAgents/org.the-council.daily.plist"
+cp .lab-state/org.intuition-lab.daily.plist "$HOME/Library/LaunchAgents/"
+launchctl bootstrap "gui/$(id -u)" "$HOME/Library/LaunchAgents/org.intuition-lab.daily.plist"
 ```
 
 If macOS reports “Operation not permitted”, the checkout is in a protected folder: generate the plist from a checkout outside Desktop and Documents. Git hooks configured via a global `core.hooksPath` inside a protected folder also break background pushes. Do not claim the schedule works until a `launchctl kickstart` smoke test exits successfully.
@@ -151,14 +151,14 @@ The generated file uses absolute paths to this checkout and Python interpreter, 
 
 Before a publishing run, `scripts/run_daily.py` waits up to 20 minutes for GitHub to answer, since the network or VPN may not be up just after the Mac wakes; if it never answers, nothing starts and the day's attempt is unused. It then fast-forwards the checkout to GitHub's `main` (or replays its own unpushed publication on top), never touching local edits. Each line of `daily.log` starts with the local time.
 
-To pause new investigations and the project review without unloading the schedule, create `.council-state/paused` in the worker (`touch .council-state/paused`) and delete it to resume. A paused cycle uses no slot and still records its check-in on the dashboard.
+To pause new investigations and the project review without unloading the schedule, create `.lab-state/paused` in the worker (`touch .lab-state/paused`) and delete it to resume. A paused cycle uses no slot and still records its check-in on the dashboard.
 
 Check or stop the schedule:
 
 ```sh
-launchctl print "gui/$(id -u)/org.the-council.daily"
-tail -n 50 .council-state/daily.log .council-state/daily-error.log
-launchctl bootout "gui/$(id -u)/org.the-council.daily"
+launchctl print "gui/$(id -u)/org.intuition-lab.daily"
+tail -n 50 .lab-state/daily.log .lab-state/daily-error.log
+launchctl bootout "gui/$(id -u)/org.intuition-lab.daily"
 ```
 
 This scheduler and file lock target macOS/Linux; the generated launch agent is macOS-specific. Logs and history are local and ignored by Git.
@@ -175,9 +175,9 @@ The home page features the newest published guide and lists every other one, new
 
 ## Install on iPhone
 
-Open https://eman2xr.github.io/intuition-lab/ in Safari, tap **Share → Add to Home Screen**, and open Intuition Lab from the Home Screen. At the bottom of the page, tap **Notify me of new guides**, allow notifications, then tap **Open GitHub to finish** and **Create** on the GitHub page (signed in as the owner; no token). The issue carries the device's subscription sealed with the lab's inbox key (`web/push.json` holds its public half, `.council-state/push-inbox.json` its private half), so the public issue reveals nothing. The session's rounds run `python3 -m lab push inbox`, which opens each sign-up, adds the device, sends it a welcome notification and closes the issue. Without an inbox key the app falls back to a code to copy, which `python3 -m lab push add '<code>'` adds.
+Open https://eman2xr.github.io/intuition-lab/ in Safari, tap **Share → Add to Home Screen**, and open Intuition Lab from the Home Screen. At the bottom of the page, tap **Notify me of new guides**, allow notifications, then tap **Open GitHub to finish** and **Create** on the GitHub page (signed in as the owner; no token). The issue carries the device's subscription sealed with the lab's inbox key (`web/push.json` holds its public half, `.lab-state/push-inbox.json` its private half), so the public issue reveals nothing. The session's rounds run `python3 -m lab push inbox`, which opens each sign-up, adds the device, sends it a welcome notification and closes the issue. Without an inbox key the app falls back to a code to copy, which `python3 -m lab push add '<code>'` adds.
 
-After that, the daily run notifies you when a reviewed guide is published, as soon as the site serves it (it checks for up to ten minutes), and sends “Today’s run stopped early” when an attempt stops before review. Drafts and days with nothing to do send nothing. There is no server: the worker's `.council-state` holds the key pair (`vapid.json`, created with `python3 -m lab push keys`; its public key is `web/push.json`) and the subscriptions, and `scripts/push.mjs` sends standard Web Push with Node's built-in crypto.
+After that, the daily run notifies you when a reviewed guide is published, as soon as the site serves it (it checks for up to ten minutes), and sends “Today’s run stopped early” when an attempt stops before review. Drafts and days with nothing to do send nothing. There is no server: the worker's `.lab-state` holds the key pair (`vapid.json`, created with `python3 -m lab push keys`; its public key is `web/push.json`) and the subscriptions, and `scripts/push.mjs` sends standard Web Push with Node's built-in crypto.
 
 ## Verify
 

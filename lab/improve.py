@@ -103,7 +103,7 @@ def review(provider, root=ROOT, requests=(), today=None):
 
 def daily_review(factory, root=ROOT, requests=None):
     """At most one review per local day; failures are logged and never block investigations."""
-    ledger = root / '.council-state' / 'improve.json'
+    ledger = root / '.lab-state' / 'improve.json'
     today = datetime.now().astimezone().date()
     state = json.loads(ledger.read_text()) if ledger.exists() else {}
     if state.get('day') == today.isoformat():

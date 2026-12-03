@@ -5,13 +5,13 @@
 <script src="engine.js"></script>
 <script>
 // Driven by lab/film.py: setup() once with the guide's chapter timing and the film's name (film/<name>.js, which
-// registers itself in CouncilFilms with its build function and textures), then frame(t) for each frame.
+// registers itself in IntuitionFilms with its build function and textures), then frame(t) for each frame.
 let engine=null, project=null;
 const load=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>no(new Error('No film script '+src));document.body.append(s);});
 window.setup=async(chapters,w,h,name='holography')=>{
  await load(name+'.js');
- const film=window.CouncilFilms[name];
- engine=new CouncilFilm.Engine(document.getElementById('c'),{width:w,height:h});
+ const film=window.IntuitionFilms[name];
+ engine=new IntuitionFilm.Engine(document.getElementById('c'),{width:w,height:h});
  for(const [key,url,opts] of film.textures||[])await engine.texture(key,url,opts);
  project=film.build(chapters,{aspect:w/h});
  return project.duration;

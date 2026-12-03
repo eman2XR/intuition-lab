@@ -1,6 +1,6 @@
 """Gated, agent-authored feedback revisions of a PUBLISHED guide, for idle publishing mornings.
 
-When nothing new is plannable, the daily run first checks the owner's open `council:feedback` issues. If one names a
+When nothing new is plannable, the daily run first checks the owner's open `lab:feedback` issues. If one names a
 published guide (`guide: <id>`), the coordinator turns that feedback into a REVISED picture engine, as the same bounded
 structured object the engine builder uses, and splices the revised draw function, map entry and Physics model methods
 (plus the kind's checks) in place of the current ones. It keeps the revision only if it passes the same gates as a new
@@ -32,7 +32,7 @@ from .pipeline import review_scene, write_json, approved, design_brief, DESIGNER
 REVISE_PREFIX = be.REVISION_PREFIX
 # The persistent record of feedback issues a revision has already handled (whether it shipped a branch or needs a hand
 # revision), so later idle mornings never re-revise the same feedback even if the issue is left open.
-HANDLED_FILE = '.council-state/feedback-handled.json'
+HANDLED_FILE = '.lab-state/feedback-handled.json'
 # The published guide an issue body names, e.g. "guide: 20261102T170016-a02e7bd6".
 GUIDE_RE = re.compile(r'guide:\s*([A-Za-z0-9][A-Za-z0-9._-]*)')
 
@@ -362,7 +362,7 @@ SNAPSHOT = ('web/scene.js', 'web/physics.js')
 
 
 def revise_feedback(factory, root, day, requests=(), rounds=3, push=False, record=None):
-    """On an idle publishing morning, BEFORE build_engine, turn the oldest unhandled council:feedback issue that names
+    """On an idle publishing morning, BEFORE build_engine, turn the oldest unhandled lab:feedback issue that names
     a published guide into a revision candidate on a feedback-revision/<day>-<id> branch. Returns a dict describing the
     outcome when a feedback issue was handled (so the caller neither builds nor sketches), or None when there is no
     eligible feedback to handle (the caller falls through to build_engine, research_brief then blueprint). Never raises:

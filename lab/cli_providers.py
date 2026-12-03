@@ -107,7 +107,7 @@ class CLIProvider:
                     raise WorkerLimitError('Agent call budget exhausted; investigation remains a draft.')
                 self.calls += 1
                 call = self.calls
-            staging = ROOT / '.council-runtime'
+            staging = ROOT / '.lab-runtime'
             staging.mkdir(exist_ok=True)
             with tempfile.TemporaryDirectory(prefix=f'{self.name}-{call}-', dir=staging) as temp:
                 folder = Path(temp)

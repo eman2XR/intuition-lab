@@ -831,7 +831,7 @@ def collision(root, engine, kind):
 
 def guard_day(root, day):
     """At most one engine-build attempt per calendar day; a crash still consumes the day's attempt."""
-    path = root / '.council-state' / 'engine-build.json'
+    path = root / '.lab-state' / 'engine-build.json'
     if path.exists():
         try:
             if json.loads(path.read_text()).get('day') == day:
@@ -849,13 +849,13 @@ FAILED = ('could-not-generate', 'rolled-back', 'name-collision')
 def build_failures(root):
     """How many builds failed so far for each model."""
     try:
-        return json.loads((root / '.council-state' / 'engine-build.json').read_text()).get('failures', {})
+        return json.loads((root / '.lab-state' / 'engine-build.json').read_text()).get('failures', {})
     except (OSError, ValueError):
         return {}
 
 
 def mark_day(root, day, model, outcome):
-    path = root / '.council-state' / 'engine-build.json'
+    path = root / '.lab-state' / 'engine-build.json'
     path.parent.mkdir(exist_ok=True)
     failures = build_failures(root)
     if outcome in FAILED:
@@ -881,7 +881,7 @@ def candidate_commit(root, branch, message, files, push):
     so the caller can roll back fully."""
     if _git(root, 'rev-parse', '--abbrev-ref', 'HEAD').stdout.strip() != 'main':
         raise RuntimeError('an engine candidate branch can only be cut from main')
-    index = root / '.council-state' / 'engine-candidate.index'
+    index = root / '.lab-state' / 'engine-candidate.index'
     index.parent.mkdir(exist_ok=True)
     if index.exists():
         index.unlink()
@@ -1141,7 +1141,7 @@ def _publish_build(root, state, kind, curriculum_id, snaps):
     if not site_live(state['id']):
         print('The site did not show the new guide within ten minutes; notifying anyway.', flush=True)
     webpush.notify(scene.get('title', 'New guide'), scene.get('subtitle', ''), f'{SITE}?guide={state["id"]}',
-                   root / '.council-state')
+                   root / '.lab-state')
     return state['id']
 
 

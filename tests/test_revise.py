@@ -99,7 +99,7 @@ class RevisionTests(unittest.TestCase):
             self.assertEqual((revisions[0]['branch'], revisions[0]['guide'], revisions[0]['issue']), (branch, GUIDE_ID, 5))
             self.assertIn(branch, comment.call_args[0][1])
             close.assert_called_once_with(5)
-            self.assertIn(5, json.loads((root / '.council-state' / 'feedback-handled.json').read_text()))
+            self.assertIn(5, json.loads((root / '.lab-state' / 'feedback-handled.json').read_text()))
 
     def test_a_broken_revision_rolls_back_byte_identical_and_leaves_the_issue_open(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -119,7 +119,7 @@ class RevisionTests(unittest.TestCase):
             # The issue stays open with a hand-revision note, but is recorded handled so later runs do not retry it.
             self.assertIn('hand revision', comment.call_args[0][1])
             close.assert_not_called()
-            self.assertIn(5, json.loads((root / '.council-state' / 'feedback-handled.json').read_text()))
+            self.assertIn(5, json.loads((root / '.lab-state' / 'feedback-handled.json').read_text()))
 
     def _assert_rejected_clean(self, git, origin, root, before, head, comment, close):
         # The whole site is byte-identical, main unmoved, no review branch anywhere, the issue left open.
@@ -173,7 +173,7 @@ class RevisionTests(unittest.TestCase):
     def test_no_eligible_feedback_falls_through_without_consuming_the_slot(self):
         with tempfile.TemporaryDirectory() as tmp:
             git, origin, root = checkout(tmp)
-            guard = root / '.council-state' / 'engine-build.json'
+            guard = root / '.lab-state' / 'engine-build.json'
             # No feedback at all.
             provider = RevisionProvider()
             self.assertIsNone(revise.revise_feedback(lambda: provider, root, '2026-11-08', requests=[], push=False))

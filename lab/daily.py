@@ -36,7 +36,7 @@ def normalize(question):
 
 def paused(root=ROOT):
     """The owner pauses new investigations and the project review, without unloading the schedule."""
-    return (root/'.council-state'/'paused').exists()
+    return (root/'.lab-state'/'paused').exists()
 
 
 def plannable(items, guides, explored):
@@ -76,7 +76,7 @@ def drafts_index(root):
 
 @contextmanager
 def daily_lock(root):
-    folder = root / '.council-state'
+    folder = root / '.lab-state'
     folder.mkdir(exist_ok=True)
     with (folder/'daily.lock').open('a') as lock:
         try:
@@ -247,7 +247,7 @@ def _commit_and_push(root, paths, message=None, replayable=PUBLICATION):
         if message is None:
             guides=sorted({c.split('/')[2] for c in changed if c.startswith('web/published/') and c.count('/')>=3})
             message=(f'Publish reviewed investigation {", ".join(guides)}' if guides else
-                     'Update Council proposals' if 'web/proposals.json' in changed else 'Update Council investigation dashboard')
+                     'Update Intuition Lab proposals' if 'web/proposals.json' in changed else 'Update Intuition Lab dashboard')
         git('commit','-m',message,'--',*paths)
     # A failed push is retried next cycle even when there is nothing new to commit. When GitHub moved on during the
     # run, the run's own publication commits are replayed on top of it once and pushed again.
@@ -387,7 +387,7 @@ def announce(ledger, root=ROOT, live=None):
             continue
         if not (live or site_live)(attempt['run_id']):
             print('The site did not show the new guide within ten minutes; notifying anyway.',flush=True)
-        webpush.notify(scene['title'],scene.get('subtitle',''),f'{SITE}?guide={attempt["run_id"]}',root/'.council-state')
+        webpush.notify(scene['title'],scene.get('subtitle',''),f'{SITE}?guide={attempt["run_id"]}',root/'.lab-state')
 
 
 def outcome(state, published):
@@ -571,7 +571,7 @@ def daily(factory, count=1, rounds=3, push=False, root=ROOT, requests=None, blue
         # Every cycle checks in on the dashboard, so the site can tell a resting Mac from one that did not run.
         if paused(root):
             # No slot is used and nothing is started.
-            print('Investigations are paused (.council-state/paused); nothing started.',flush=True)
+            print('Investigations are paused (.lab-state/paused); nothing started.',flush=True)
             dashboard.checked(' '.join(visibility+['Paused by the owner; nothing started.']))
             published()
             return []
@@ -717,7 +717,7 @@ def daily(factory, count=1, rounds=3, push=False, root=ROOT, requests=None, blue
                     replies.append(partial(report,plan['request'],result,requests,day))
                 replies+=[partial(guided,note['number'],result,plan['question'] if plan else '',day) for note in notes]
                 if stopped:
-                    webpush.notify('Today’s run stopped early',stopped[:120],SITE,root/'.council-state')
+                    webpush.notify('Today’s run stopped early',stopped[:120],SITE,root/'.lab-state')
             checked.append(f'Investigated “{attempt.get("question") or "the next question"}”: '
                            f'{DONE.get(attempt["status"],attempt["status"].replace("_"," "))}.')
         dashboard.checked(' '.join(checked))

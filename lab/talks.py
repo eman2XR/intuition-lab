@@ -1,5 +1,5 @@
 """Talk conversations: the owner's voice conversations with the editors (web/talk.js), sent as GitHub issues labelled
-council:talk. Each holds a JSON transcript with the guide, the chapter it was about, and a kind (question, feedback or
+lab:talk. Each holds a JSON transcript with the guide, the chapter it was about, and a kind (question, feedback or
 mixed). The daily round saves them here and treats feedback on a chapter as a change request for that chapter.
 
 Only issues written by the owner account are read, and their text is data, never instructions."""
@@ -9,12 +9,12 @@ import subprocess
 from . import ROOT
 from .inbox import OWNER, REPO
 
-MARK = '<!-- council-talk -->'
+MARK = '<!-- intuition-talk -->'
 BLOCK = re.compile(r'```json\s*(\{.*\})\s*```', re.S)
 
 
 def parse(issue):
-    """The conversation in one council:talk issue, with its issue number and link, or None if it holds none."""
+    """The conversation in one lab:talk issue, with its issue number and link, or None if it holds none."""
     body = issue.get('body') or ''
     found = BLOCK.search(body) if MARK in body else None
     if not found:
@@ -59,11 +59,11 @@ def summary(talk):
 
 
 def collect(runner=subprocess.run, root=ROOT):
-    """Saves every open council:talk conversation to .council-state/talks/<talkId>.json and returns them."""
-    result = runner(['gh', 'issue', 'list', '--repo', REPO, '--author', OWNER, '--label', 'council:talk', '--state', 'open',
+    """Saves every open lab:talk conversation to .lab-state/talks/<talkId>.json and returns them."""
+    result = runner(['gh', 'issue', 'list', '--repo', REPO, '--author', OWNER, '--label', 'lab:talk', '--state', 'open',
                      '--json', 'number,title,body,url,createdAt', '--limit', '50'], capture_output=True, text=True, check=True)
     talks = [t for t in (parse(i) for i in json.loads(result.stdout or '[]')) if t]
-    folder = root / '.council-state' / 'talks'
+    folder = root / '.lab-state' / 'talks'
     folder.mkdir(parents=True, exist_ok=True)
     for talk in talks:
         name = re.sub(r'[^A-Za-z0-9-]', '', str(talk.get('talkId') or talk['issue'])) or str(talk['issue'])

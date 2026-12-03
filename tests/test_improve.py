@@ -33,7 +33,7 @@ class ImproveTests(unittest.TestCase):
             root=Path(tmp);(root/'web').mkdir()
             def broken():raise RuntimeError('offline')
             self.assertIsNone(daily_review(broken,root,requests=[]))
-            self.assertEqual(json.loads((root/'.council-state'/'improve.json').read_text())['status'],'failed')
+            self.assertEqual(json.loads((root/'.lab-state'/'improve.json').read_text())['status'],'failed')
 
     def test_a_paused_worker_skips_the_project_review(self):
         from lab.__main__ import main

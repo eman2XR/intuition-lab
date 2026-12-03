@@ -16,7 +16,7 @@ def main():
     parser.add_argument('command',choices=['run','check','daily','schedule','export','push','approve-engine','archive','unarchive','feature','checkin','poster','talks','tree'])
     parser.add_argument('push_args',nargs='*',metavar='push-arg',help="For push: keys | inbox-keys | inbox | add '<code>' | test | announce <guide-id>. For approve-engine: the candidate branch name. For archive/unarchive: a published guide id. For tree: next | ask '<question>' [source] | cover <guide-id> [idea ... | beyond:<theme> | ask] | set <idea> <level> '<evidence>' | sync.")
     parser.add_argument('--run-dir',help='For export: folder of an accepted run, e.g. from a batch snapshot.')
-    parser.add_argument('--provider',choices=['codex','claude','openai','fixture'],default=os.environ.get('COUNCIL_PROVIDER','codex'))
+    parser.add_argument('--provider',choices=['codex','claude','openai','fixture'],default=os.environ.get('LAB_PROVIDER','codex'))
     parser.add_argument('--model',help='Optional CLI model override; required for the direct OpenAI API.')
     parser.add_argument('--rounds',type=int,default=3)
     parser.add_argument('--timeout',type=float,default=300,help='Maximum seconds per CLI worker (default: 300).')
@@ -39,10 +39,10 @@ def main():
             return FixtureProvider()
         if args.provider=='openai':
             return OpenAIProvider(args.model or os.environ.get('OPENAI_MODEL'),max_calls=budget)
-        return CLIProvider(args.provider,args.model or os.environ.get(f'COUNCIL_{args.provider.upper()}_MODEL'),
+        return CLIProvider(args.provider,args.model or os.environ.get(f'LAB_{args.provider.upper()}_MODEL'),
                            max_calls=budget,timeout=args.timeout,minutes=args.minutes)
     if args.command=='push':
-        # Owner-only notifications; keys and subscriptions stay in this checkout's ignored .council-state folder.
+        # Owner-only notifications; keys and subscriptions stay in this checkout's ignored .lab-state folder.
         from . import push
         from .daily import SITE
         action,rest=(args.push_args or [''])[0],args.push_args[1:]
@@ -105,7 +105,7 @@ def main():
         index_path.write_text(json.dumps(index,indent=2)+'\n')
         return
     if args.command=='talks':
-        # The owner's voice conversations (council:talk issues): saved to .council-state/talks and listed for the round.
+        # The owner's voice conversations (lab:talk issues): saved to .lab-state/talks and listed for the round.
         from .talks import collect, summary
         talks=collect()
         print('\n\n'.join(summary(t) for t in talks) if talks else 'No open talk conversations.')

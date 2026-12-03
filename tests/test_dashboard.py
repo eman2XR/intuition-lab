@@ -22,9 +22,9 @@ class DashboardTests(unittest.TestCase):
 
     def test_check_in_keeps_the_snapshot_and_sixty_attempts(self):
         with tempfile.TemporaryDirectory() as tmp:
-            root=Path(tmp);(root/'.council-state').mkdir()
+            root=Path(tmp);(root/'.lab-state').mkdir()
             ledger=[{'day':f'2026-09-{n%30+1:02d}','question':f'Q{n}','status':'failed','error':'private'} for n in range(70)]
-            (root/'.council-state'/'history.json').write_text(json.dumps(ledger))
+            (root/'.lab-state'/'history.json').write_text(json.dumps(ledger))
             publisher=Mock();dashboard=Dashboard(root,publisher)
             dashboard.checked('No question is ready to investigate; nothing started.')
             publisher.assert_not_called()

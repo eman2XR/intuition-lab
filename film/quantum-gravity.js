@@ -6,7 +6,7 @@
 // are returned for the page to lay out over the video.
 (function(){
 'use strict';
-const {Camera,keys,prog}=window.CouncilFilm;
+const {Camera,keys,prog}=window.IntuitionFilm;
 
 // ---------------------------------------------------------------- The sheet: space and time (or a field) as a grid
 const SHEET=`
@@ -313,5 +313,5 @@ function build(chapters,{aspect=16/9}={}){
   return {...cm.uniforms(),...S0,uWell:1,uPlanet:[-2.5,-.72,0,.62],uPlanetA:1,uJit:.3,uJitRamp:1,uJF:2.2,uJit2:.05,uJF2:7};});
  return {shots,captions,look,samples:4,duration:end,posterProject:{shots:[poster],look:()=>({exposure:-.05,bloom:.1,halation:.1,grain:.016,vignette:.34,aberration:.12,contrast:1.05}),samples:8}};
 }
-(window.CouncilFilms||(window.CouncilFilms={}))['quantum-gravity']={build,textures:[]};
+(window.IntuitionFilms||(window.IntuitionFilms={}))['quantum-gravity']={build,textures:[]};
 })();

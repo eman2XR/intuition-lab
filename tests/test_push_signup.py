@@ -43,7 +43,7 @@ class PushSignupTest(unittest.TestCase):
     def test_inbox_adds_the_device_and_closes_the_issue(self):
         sealed = self.sealed()
         issues = [{'number': 7, 'body': f"{push.MARKER}\n```\n{json.dumps(sealed)}\n```"},
-                  {'number': 8, 'body': 'an ordinary issue that mentions council-push but has no marker'},
+                  {'number': 8, 'body': 'an ordinary issue that mentions intuition-push but has no marker'},
                   {'number': 9, 'body': f"{push.MARKER}\n```\n{{\"epk\":\"x\",\"salt\":\"x\",\"iv\":\"x\",\"ct\":\"x\"}}\n```"}]
         calls = []
 

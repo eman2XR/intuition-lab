@@ -96,7 +96,7 @@ class LearningTreeTest(unittest.TestCase):
 
             def runner(cmd, **kw):
                 calls.append(cmd)
-                body = '<!-- council-watched -->\nguides:\n- 20261201T101010-atoms\n- 20261202T101010-old\n- not-a-guide'
+                body = '<!-- intuition-watched -->\nguides:\n- 20261201T101010-atoms\n- 20261202T101010-old\n- not-a-guide'
                 return type('R', (), {'stdout': json.dumps([{'number': 7, 'body': body, 'createdAt': '2026-12-03T10:00:00Z'}]) if 'list' in cmd else ''})()
             added = learning.sync(doc, runner=runner, root=root)
             self.assertEqual(added, [{'guide': '20261201T101010-atoms', 'at': '2026-12-03'}])

@@ -46,22 +46,22 @@ def main():
                     page.wait_for_function('()=>{const i=document.getElementById("stage-poster");return i&&i.complete&&i.naturalWidth>0}')
             if entries:talk_check(browser,url,[e for e in entries if not e.get('archived')][0]['id'])
             page.goto(url,wait_until='networkidle')
-            path=Path(tempfile.gettempdir())/'council-dashboard-desktop.png'
+            path=Path(tempfile.gettempdir())/'intuition-dashboard-desktop.png'
             page.screenshot(path=str(path))
             page.set_viewport_size({'width':390,'height':844})
             assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'), 'Mobile overflow'
-            mobile=path.with_name('council-dashboard-mobile.png');page.screenshot(path=str(mobile))
+            mobile=path.with_name('intuition-dashboard-mobile.png');page.screenshot(path=str(mobile))
             assert not errors, errors
             print(json.dumps({'status':'passed','desktop':str(path),'mobile':str(mobile)}))
             browser.close()
 
 
 # Talk, without the network: a stand-in Gemini socket answers a typed piece of feedback, and the conversation is kept
-# with its chapter, tagged as feedback, and ready to send as a council:talk issue.
+# with its chapter, tagged as feedback, and ready to send as a lab:talk issue.
 FAKE_GEMINI = """
 window.__sent=[];
-localStorage.setItem('council-gemini-key','test');localStorage.setItem('council-gemini-model','test-model');
-localStorage.removeItem('council-github-token');localStorage.removeItem('council-talks');
+localStorage.setItem('intuition-gemini-key','test');localStorage.setItem('intuition-gemini-model','test-model');
+localStorage.removeItem('intuition-github-token');localStorage.removeItem('intuition-talks');
 Object.defineProperty(navigator,'mediaDevices',{value:{getUserMedia:()=>Promise.reject(new Error('no microphone'))}});
 class FakeSocket{constructor(url){this.url=url;this.readyState=0;setTimeout(()=>{this.readyState=1;this.onopen&&this.onopen();},10);}
  reply(m){this.onmessage&&this.onmessage({data:JSON.stringify(m)});}
@@ -80,8 +80,8 @@ def talk_check(browser, url, guide):
     page.on('pageerror', lambda e: errors.append(str(e)))
     page.add_init_script(FAKE_GEMINI)
     page.goto(url+'?guide='+guide, wait_until='networkidle')
-    page.wait_for_function('()=>window.CouncilScene&&CouncilScene.timeline()')
-    page.evaluate('()=>{const c=CouncilScene.timeline().chapters[1];CouncilScene.seek(c.start+.5,1);}')
+    page.wait_for_function('()=>window.IntuitionScene&&IntuitionScene.timeline()')
+    page.evaluate('()=>{const c=IntuitionScene.timeline().chapters[1];IntuitionScene.seek(c.start+.5,1);}')
     page.wait_for_function('()=>!document.getElementById("talk-chapter").hidden&&document.getElementById("talk-chapter").dataset.pinned==="1"')
     page.click('#talk-chapter')
     page.wait_for_function('()=>document.querySelector(".voice-status")?.textContent==="Type your question"')
@@ -90,10 +90,10 @@ def talk_check(browser, url, guide):
     page.wait_for_selector('.voice-line.editor')
     page.click('.voice-end')
     page.wait_for_selector('.voice-send')
-    state = page.evaluate('()=>({href:document.querySelector(".voice-send").href,talks:JSON.parse(localStorage.getItem("council-talks")),setup:__sent[0].setup})')
+    state = page.evaluate('()=>({href:document.querySelector(".voice-send").href,talks:JSON.parse(localStorage.getItem("intuition-talks")),setup:__sent[0].setup})')
     talk = state['talks'][-1]
     title = page.evaluate('()=>current.scene.beats[1].title')
-    assert 'council%3Atalk' in state['href'], 'Talk does not offer a council:talk issue'
+    assert 'lab%3Atalk' in state['href'], 'Talk does not offer a lab:talk issue'
     assert talk['kind'] == 'feedback' and talk['section']['index'] == 1 and talk['pinned'], f'Talk kept the wrong kind or chapter: {talk}'
     assert [t['who'] for t in talk['turns']] == ['you', 'editor'], 'Talk transcript is incomplete'
     assert title in state['setup']['systemInstruction']['parts'][0]['text'], 'Talk did not tell the model about the chapter on screen'
@@ -104,9 +104,9 @@ def talk_check(browser, url, guide):
     page.fill('.voice-token input', 'test-token')
     page.click('.voice-token button')
     page.wait_for_selector('.voice-sheet', state='detached')
-    assert posted and posted[0]['labels'] == ['council:talk'] and '<!-- council-talk -->' in posted[0]['body'], 'Token did not send the conversation'
-    assert page.evaluate('()=>JSON.parse(localStorage.getItem("council-talks")||"[]").length') == 0, 'Sent conversation left in the outbox'
-    page.evaluate('()=>localStorage.removeItem("council-github-token")')
+    assert posted and posted[0]['labels'] == ['lab:talk'] and '<!-- intuition-talk -->' in posted[0]['body'], 'Token did not send the conversation'
+    assert page.evaluate('()=>JSON.parse(localStorage.getItem("intuition-talks")||"[]").length') == 0, 'Sent conversation left in the outbox'
+    page.evaluate('()=>localStorage.removeItem("intuition-github-token")')
     # Settings, from the foot of the page: shows the saved key, copies a setup link, and closes.
     page.click('#settings-open')
     page.wait_for_selector('.settings-sheet')

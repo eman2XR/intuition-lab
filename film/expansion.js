@@ -2,7 +2,7 @@
 // guide's own timeline (so the video lines up with the subtitles and the live narration). Rendered with film/engine.js.
 (function(){
 'use strict';
-const {Camera,keys,prog}=window.CouncilFilm;
+const {Camera,keys,prog}=window.IntuitionFilm;
 // ---------------------------------------------------------------- Shared: spectra, galaxies, warm light
 const EXP=`
 float g3(float l,float m,float a,float b){float d=(l-m)/(l<m?a:b);return exp(-.5*d*d);}
@@ -557,5 +557,5 @@ function build(chapters,{aspect=16/9}={}){
  const look=t=>({exposure:-.25,bloom:flat(t)?.03:.05,halation:flat(t)?.015:.06,grain:.016,vignette:.34,aberration:.12,saturation:1,contrast:1.05});
  return {shots,captions,look,samples:4,duration:C[C.length-1].end,posterProject:{shots:[poster],look:()=>({exposure:-.2,bloom:.05,halation:.08,grain:.016,vignette:.34,aberration:.12,contrast:1.05}),samples:8}};
 }
-(window.CouncilFilms||(window.CouncilFilms={})).expansion={build,textures:[]};
+(window.IntuitionFilms||(window.IntuitionFilms={})).expansion={build,textures:[]};
 })();

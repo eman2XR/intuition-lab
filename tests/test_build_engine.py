@@ -14,7 +14,7 @@ from helpers import GOOD_ENGINE, BROKEN_ENGINE, EngineProvider, on_day
 REPO = Path(__file__).resolve().parents[1]
 # The files the installer splices into; copied into every test checkout.
 FILES = ('web/scene.js', 'web/physics.js', 'web/app.js', 'lab/topics.py')
-# The extra site files the real browser gate needs to open ?guide=capture and find CouncilScene.
+# The extra site files the real browser gate needs to open ?guide=capture and find IntuitionScene.
 BROWSER_FILES = ('web/index.html', 'web/style.css', 'web/example.json')
 
 
@@ -50,7 +50,7 @@ def git_checkout(tmp, items, full=False):
     """An engine checkout that is a git repo on main with a bare origin, so candidate branches can be cut and pushed.
     Returns (git, origin, root)."""
     root = engine_root(tmp, items, full)
-    (root / '.gitignore').write_text('.council-state/\nweb/runs/\n')
+    (root / '.gitignore').write_text('.lab-state/\nweb/runs/\n')
     (root / 'web' / 'proposals.json').write_text('{"proposals": []}\n')
     hooks = Path(tmp) / 'hooks'
     hooks.mkdir()

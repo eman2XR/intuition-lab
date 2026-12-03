@@ -3,9 +3,9 @@
 # edits to the main checkout cannot change the page while frames are captured. Nothing is
 # published here; accepted runs are exported afterwards, and drafts stay private.
 set -u
-SNAP="$HOME/Projects/council-overnight"
+SNAP="$HOME/Projects/intuition-overnight"
 PY=/Library/Frameworks/Python.framework/Versions/3.13/bin/python3
-rsync -a --delete --exclude .git --exclude web/runs --exclude .council-state --exclude __pycache__ "$(cd "$(dirname "$0")/.." && pwd)/" "$SNAP/"
+rsync -a --delete --exclude .git --exclude web/runs --exclude .lab-state --exclude __pycache__ "$(cd "$(dirname "$0")/.." && pwd)/" "$SNAP/"
 cd "$SNAP" || exit 1
 LOG="$SNAP/overnight.log"
 echo "Started $(date)" > "$LOG"

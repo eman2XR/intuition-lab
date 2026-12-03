@@ -13,9 +13,9 @@ __pycache__/
 !.env.example
 web/runs/
 web/latest.json
-.council-runtime/
-.council-state/
-.council-state
+.lab-runtime/
+.lab-state/
+.lab-state
 _site/
 *.tmp
 .claude/

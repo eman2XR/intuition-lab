@@ -10,7 +10,7 @@ from pathlib import Path
 from urllib.parse import urlparse
 from . import ROOT
 
-STATE = ROOT / '.council-state'
+STATE = ROOT / '.lab-state'
 SCRIPT = ROOT / 'scripts' / 'push.mjs'
 
 
@@ -84,7 +84,7 @@ def notify(title, body, url, state_dir=STATE, endpoint=None):
 
 REPO = 'eman2XR/intuition-lab'
 OWNER = 'eman2XR'
-MARKER = '<!-- council-push -->'
+MARKER = '<!-- intuition-push -->'
 
 
 def inbox_keys(state_dir=STATE):
@@ -117,7 +117,7 @@ def unseal(sealed, state_dir=STATE):
 def inbox(site, runner=subprocess.run, state_dir=STATE):
     """Open the owner's sign-up issues: add each device, send it a welcome notification, then comment and close the
     issue. Returns one line per issue."""
-    listed = runner(['gh', 'issue', 'list', '-R', REPO, '--author', OWNER, '--state', 'open', '--search', 'council-push in:body',
+    listed = runner(['gh', 'issue', 'list', '-R', REPO, '--author', OWNER, '--state', 'open', '--search', 'intuition-push in:body',
                      '--limit', '50', '--json', 'number,body'], text=True, capture_output=True, timeout=60)
     if listed.returncode:
         raise RuntimeError((listed.stderr or listed.stdout).strip()[:200] or 'gh issue list failed')

@@ -13,7 +13,7 @@ class Dashboard:
 
     def attempts(self):
         """Recent attempts, enough for the site to apply the daily run's retry rule."""
-        history=self.root/'.council-state'/'history.json'
+        history=self.root/'.lab-state'/'history.json'
         if not history.exists():
             return None
         return [{k:item[k] for k in ('day','question','topic','status','run_id') if k in item}
