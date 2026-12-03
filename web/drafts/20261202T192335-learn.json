@@ -160,7 +160,7 @@
       },
       {
         "title": "Walking downhill",
-        "body": "So the sorter feels the slope underfoot, like a hiker in fog, and steps down. That slope, the gradient, points uphill, so it turns each knob the other way. Step, feel the slope again, step again, and the line swings into place."
+        "body": "So the sorter feels the slope underfoot, like a hiker in fog, and steps down. That slope, the gradient, points uphill, so it turns each knob the other way. This walk downhill is called gradient descent, and the line swings into place."
       },
       {
         "title": "How big a step",
@@ -266,7 +266,7 @@
   "provenance": {
     "sources_retrieved": true,
     "retrieved_by": "coordinator",
-    "intro_note": "Made in a coding session for the daily round of 2 December 2026, as a guide beyond the learning tree in the artificial intelligence theme, and kept in the owner's learning track. The sources are Wikipedia pages retrieved in the session. The engine, model checks and guide were written by hand and passed the render and layout checks. Over three review rounds, the accuracy review (9), blind-viewer review (8) and narration review (8) passed in round 3 and the beginner review (8) in round 2; the visual review gave 8 in round 3 but did not pass, because the summary line under the title said the gradient points downhill. That line was corrected afterwards and not reviewed again."
+    "intro_note": "Made in a coding session for the daily round of 2 December 2026, as a guide beyond the learning tree in the artificial intelligence theme, and kept in the owner's learning track. The sources are Wikipedia pages retrieved in the session. The engine, model checks and guide were written by hand and passed the render and layout checks. Over three review rounds, the accuracy review (9), blind-viewer review (8) and narration review (8) passed in round 3 and the beginner review (8) in round 2; the visual review gave 8 in round 3 but did not pass, because the summary line under the title said the gradient points downhill. That line was corrected afterwards and not reviewed again. On 2026-12-03, after the owner asked in a voice talk why the guide never names gradient descent, chapter 5 now names it; the accuracy (9) and narration (8) reviews passed that revision."
   },
   "revisions": [
     {
@@ -717,6 +717,203 @@
         "drafts/20261202T192335-learn/revision-4-17.png"
       ],
       "note": "After the last review round, only the summary line under the title was corrected (the gradient points uphill, not downhill), as the round 3 visual review asked; not reviewed again."
+    },
+    {
+      "number": 5,
+      "accepted": false,
+      "scene": {
+        "title": "A machine that learns from its mistakes",
+        "subtitle": "No one writes the rules a neural network follows. It guesses, measures how wrong it was, and turns each of its knobs a little in the direction that makes it less wrong, again and again.",
+        "why": "The error of a network is a landscape over all its weights; the gradient points uphill, so stepping against it, again and again, carries the weights toward fewer mistakes.",
+        "opening": "A machine that learns from its mistakes",
+        "takeaway": "A network learns by guessing, measuring its error and turning every knob a little downhill. Repeated over vast numbers of examples, it learns to sort, read and talk.",
+        "mass": 1,
+        "distance": 1,
+        "controls": "none",
+        "accent": "violet",
+        "kind": "learn",
+        "show_reference": false,
+        "show_labels": true,
+        "line_width": 2,
+        "duration": 140,
+        "questions": [
+          {
+            "q": "What is a knob, really?",
+            "a": "A weight: a number the sorter multiplies a clue by before adding the clues up. If the total passes a threshold, the email is called junk. Changing a weight tilts the line that separates junk from real mail. A large network has the same kind of numbers, billions of them, joining its units."
+          },
+          {
+            "q": "What does the error number measure?",
+            "a": "For each example the sorter gives a confidence that it is junk. The error, here the usual log loss, is small when it is confident and right and large when it is confident and wrong; the guide averages it over all the examples."
+          },
+          {
+            "q": "How does it find the slope for billions of knobs?",
+            "a": "With backpropagation, popularised in 1986 by Rumelhart, Hinton and Williams. Using the chain rule of calculus, it starts from the mistake at the output and works backwards through the layers, so one backward pass gives the slope for every weight."
+          },
+          {
+            "q": "Can it get stuck in a small valley?",
+            "a": "Not this sorter: for a single unit the error map has just one valley. Big networks have many, and the step size matters there too; they are usually trained on a few randomly chosen examples at a time (stochastic gradient descent), whose slightly noisy steps help. Exactly why training huge networks works so well is still being studied."
+          },
+          {
+            "q": "Where do the right answers come from?",
+            "a": "From labelled examples: emails people have marked as junk, or photos tagged as cats. For language models the answer comes free: the next word of real text, which the model learns to predict."
+          },
+          {
+            "q": "Who came up with this?",
+            "a": "Augustin-Louis Cauchy described walking downhill along the gradient in 1847. Frank Rosenblatt proposed the perceptron, an early learning sorter, in 1957. In the 1980s backpropagation made it practical to train networks with hidden layers; networks with many layers took until the 2010s."
+          },
+          {
+            "q": "How do we know it isn't memorising?",
+            "a": "By keeping some examples aside and never training on them. The MNIST collection has 60,000 handwritten digits for training and 10,000 for testing; the best networks misread fewer than one in a hundred of the test digits. A network that only memorised would do badly on them."
+          }
+        ],
+        "beats": [
+          {
+            "title": "Nobody wrote the rules",
+            "body": "Your phone finds the cats in your photos, yet no one told it what a whisker is. It learned its rules from examples instead, one mistake at a time. In short: it guesses, measures how wrong it was, and nudges itself to do better."
+          },
+          {
+            "title": "Two clues and two knobs",
+            "body": "To see how, take a small job: sorting emails into junk and real mail. Picture each email as a dot, placed by two clues: links and exclamation marks. Each clue is multiplied by a knob, or weight; the knobs set a dividing line."
+          },
+          {
+            "title": "Measuring a mistake",
+            "body": "At first the knobs are set at random, so the line falls in the wrong place. We already know which emails are junk, so we can see every one it gets wrong. Score each email by how confidently wrong it is; the average is the error."
+          },
+          {
+            "title": "A map of error",
+            "body": "Each knob is one direction on a map, so every setting is one spot on it. Shade each spot by its error: low spots form a valley; the best is its bottom. With two knobs we can draw it; real networks have billions, too many to draw."
+          },
+          {
+            "title": "Walking downhill",
+            "body": "So the sorter feels the slope underfoot, like a hiker in fog, and steps down. That slope, the gradient, points uphill, so it turns each knob the other way. This walk downhill is called gradient descent, and the line swings into place."
+          },
+          {
+            "title": "How big a step",
+            "body": "The size of each step matters: too big, and it leaps across the valley and back. Too small, and it creeps so slowly that it barely moves. That step size, the learning rate, is still often picked by trial and error."
+          },
+          {
+            "title": "Billions of knobs",
+            "body": "A real network stacks many such sorters in layers, each with its own knobs. The language model GPT-3, for one, has 175 billion knobs. Training works back from the mistake, telling each knob its share of the blame."
+          },
+          {
+            "title": "Learning, or memorising?",
+            "body": "The obvious worry: maybe it just memorises the examples it was shown. So we test it on examples it never saw, like an exam with fresh questions. On a standard test of 10,000 new handwritten digits, top networks miss under 1%."
+          },
+          {
+            "title": "What we still don't know",
+            "body": "The same loop of guessing, measuring and stepping downhill trains chatbots too. Big maps have many valleys; why the one it finds suits new examples is open. In short: a network learns by nudging its knobs downhill, toward fewer errors."
+          }
+        ]
+      },
+      "checks": [
+        {
+          "name": "The slope worked out by formula matches the slope found by nudging each knob a little",
+          "pass": true
+        },
+        {
+          "name": "Every downhill step at a step size of 0.5 lowers the error",
+          "pass": true
+        },
+        {
+          "name": "Forty steps take the sorter from about 68% right to about 93% right, two borderline emails still misread",
+          "pass": true
+        },
+        {
+          "name": "The walk ends at the bottom of the valley found by searching the whole map",
+          "pass": true
+        },
+        {
+          "name": "In a bowl, a step a little under twice the ideal size bounces from side to side, a tiny one creeps, a middling one settles",
+          "pass": true
+        },
+        {
+          "name": "A step more than twice the ideal size makes each bounce bigger, so learning blows up",
+          "pass": true
+        },
+        {
+          "name": "Subtitles read at most 14.0 characters per second (limit 15)",
+          "pass": true
+        },
+        {
+          "name": "Each chapter has at most 3 subtitle sentences (most: 3)",
+          "pass": true
+        },
+        {
+          "name": "Each subtitle stays up at least 4.0 s (minimum 2.5)",
+          "pass": true
+        },
+        {
+          "name": "Every subtitle is at most 80 characters (longest: 80)",
+          "pass": true
+        },
+        {
+          "name": "Zero-mass control removes the modeled effect",
+          "pass": true
+        },
+        {
+          "name": "Mass control updates the rendered model",
+          "pass": true
+        },
+        {
+          "name": "No-mass step shows zero and restores the chosen mass afterward",
+          "pass": true
+        },
+        {
+          "name": "Seeking reproduces identical canvas pixels",
+          "pass": true
+        },
+        {
+          "name": "At most 12 words of labels on the stage at once (most: 11)",
+          "pass": true
+        },
+        {
+          "name": "Every stage label is at most 5 words (longest: 5)",
+          "pass": true
+        },
+        {
+          "name": "Mobile page fits viewport",
+          "pass": true
+        },
+        {
+          "name": "The end card hint is plain text",
+          "pass": true
+        },
+        {
+          "name": "Labels stay inside the picture and clear of each other at every stage size (10 sizes, 7930 moments)",
+          "pass": true
+        },
+        {
+          "name": "Renderer has no JavaScript errors",
+          "pass": true
+        }
+      ],
+      "frames": [],
+      "note": "Owner feedback (talk #49): the guide now names gradient descent in chapter 5. Re-reviewed for accuracy and narration.",
+      "physics_review": {
+        "pass": true,
+        "score": 9,
+        "summary": "The science is right and fairly stated. Weights as multipliers with a fixed threshold, mean log loss, a single convex valley for one logistic unit, the gradient pointing uphill so that steps go against it, the named gradient descent, overshoot with too large a learning rate, backpropagation as the chain rule worked backwards (popularised in 1986), GPT-3's 175 billion parameters, the MNIST 60,000/10,000 split with errors under 1%, Cauchy 1847 and Rosenblatt 1957 all match standard machine learning and the retrieved sources, and generalisation is correctly kept as open. I re-ran the physics.js model: all seven learnChecks pass, the walk ends at (0.546, 1.598) with the error falling from 0.887 to 0.314, and accuracy goes from 19/28 (68%) to 26/28 (93%), as the checks and disclosure say; only small wording refinements remain.",
+        "changes": [
+          "Chapter 4, third sentence: 'real networks have billions' overstates it, since many useful networks are far smaller. Replace with: 'With two knobs we can draw it; big networks have billions, too many to draw.'",
+          "Chapter 7, third sentence: name the method the questions and disclosure already name. Replace with: 'Backpropagation works back from the mistake, giving each knob its share of blame.' (79 characters)",
+          "Chapter 5, optional precision: the gradient is the direction of steepest climb, not just any uphill direction. Could read: 'That slope, the gradient, points the steepest way up, so it turns each knob the other way.' If that is too long, keep the current line; it is not wrong.",
+          "Question 'Who came up with this?': backpropagation-style gradient computation predates 1986 (Linnainmaa 1970, Werbos 1974). The 'popularised' wording in the backpropagation answer already covers this; keep 'popularised' and do not change it to 'invented' anywhere.",
+          "Chapter 9: 'Big maps have many valleys' is an acceptable simplification. If there is room, 'Big maps have countless valleys, many about as low' would be closer to current understanding, but this is not required."
+        ],
+        "blocking_issues": []
+      },
+      "narration_review": {
+        "pass": true,
+        "score": 8,
+        "summary": "Heard on its own, the script holds together and follows a clear arc. It opens on a real puzzle (no one taught the phone what a whisker is), works through one concrete sorter from knobs to error to a map of error to walking downhill, and gives the main idea in one sentence at the start and again at the end. The new chapter 5 line names gradient descent naturally and follows from the hiker image. What remains is polish: backpropagation is described but never named, and two lines read a little clipped aloud.",
+        "changes": [
+          "Chapter 7, line 3: 'Training works back from the mistake, telling each knob its share of the blame.' -> 'Backpropagation traces each mistake back, giving every knob its share of blame.' (the guide claims to cover backpropagation, but the script never says the word; this names it and keeps the fact)",
+          "Chapter 9, line 2: 'Big maps have many valleys; why the one it finds suits new examples is open.' -> 'Big maps have many valleys; no one knows yet why the one it finds works so well.' (the original has a long subject clause and ends abruptly on 'is open', which is hard to follow by ear)",
+          "Chapter 5, line 3 (optional): 'This walk downhill is called gradient descent, and the line swings into place.' -> 'This walk downhill is called gradient descent; step by step, the line settles.' (separates the name from the result so the line reads as one idea; 'swings into place' sounds tied to the picture)",
+          "Chapter 2, line 3 (optional): 'Each clue is multiplied by a knob, or weight; the knobs set a dividing line.' -> 'Each clue is multiplied by a knob, or weight; the knobs set a line between them.' (only if the line does not need to say what the dividing line divides; the original is acceptable)"
+        ],
+        "blocking_issues": []
+      }
     }
   ]
 }
