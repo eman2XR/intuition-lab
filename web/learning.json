@@ -2,7 +2,7 @@
  "title": "Learning tree",
  "goal": "Toward new models of fundamental reality: quantum gravity, emergent spacetime and the nature of physical laws.",
  "note": "A first assessment from a conversation in which the owner was interviewed about physics. Leaves change when understanding is shown, in Talk or in feedback, not just when a guide is watched.",
- "assessed": "2026-11-28",
+ "assessed": "2026-12-04",
  "crown": [
   "Quantum foundations",
   "Quantum gravity",
@@ -152,7 +152,7 @@
     {
      "id": "nuclear-forces",
      "title": "Strong and weak nuclear forces",
-     "level": "new",
+     "level": "gap",
      "guides": [],
      "bigger": "Because the weak force is weak, it slows fusion to a trickle: the strengths of the forces decide what kind of universe can exist.",
      "hook": "The Sun shines for ten billion years because one of nature’s forces is weak"
@@ -823,15 +823,19 @@
    "at": "2026-11-29"
   }
  ],
- "journal": [],
+ "journal": [
+  {
+   "at": "2026-12-04",
+   "concept": "nuclear-forces",
+   "from": "new",
+   "to": "gap",
+   "evidence": "Talk #51 (2026-12-03), on the quark guide's chapter 4: asked 'What is the strong force?', so the term needs a plain definition."
+  }
+ ],
  "next": {
-  "kind": "gap",
-  "concept": "atoms",
-  "title": "Atomic structure",
-  "branch": "matter",
-  "reason": "Priority 1 in the owner's learning profile, with no guide yet.",
-  "hook": "The wall you can’t walk through, though it’s almost all empty space",
-  "bigger": "The answer, quantum rules that keep electrons from crowding together, is why matter has a size and a shape at all: the first step toward asking what matter really is."
+  "kind": "ask",
+  "question": "What is the million-dollar mass gap problem, and why has nobody solved it?",
+  "reason": "The owner asked for it."
  },
  "beyond": [
   {
@@ -891,6 +895,11 @@
  ],
  "queue": [
   {
+   "kind": "ask",
+   "question": "What is the million-dollar mass gap problem, and why has nobody solved it?",
+   "reason": "The owner asked for it."
+  },
+  {
    "kind": "gap",
    "concept": "atoms",
    "title": "Atomic structure",
@@ -898,13 +907,6 @@
    "reason": "Priority 1 in the owner's learning profile, with no guide yet.",
    "hook": "The wall you can’t walk through, though it’s almost all empty space",
    "bigger": "The answer, quantum rules that keep electrons from crowding together, is why matter has a size and a shape at all: the first step toward asking what matter really is."
-  },
-  {
-   "kind": "beyond",
-   "theme": "mind",
-   "title": "The nature of consciousness",
-   "hook": "The hard problem of consciousness",
-   "reason": "The last 2 guides all grew the tree; this one goes beyond it, into the nature of consciousness."
   },
   {
    "kind": "partial",
@@ -916,6 +918,13 @@
    "bigger": "It takes a new force, far stronger than the electric one, and the discovery that protons aren’t fundamental at all."
   },
   {
+   "kind": "beyond",
+   "theme": "mind",
+   "title": "The nature of consciousness",
+   "hook": "The hard problem of consciousness",
+   "reason": "The last 2 guides all grew the tree; this one goes beyond it, into the nature of consciousness."
+  },
+  {
    "kind": "new",
    "concept": "quarks",
    "title": "Quarks and elementary particles",
@@ -923,15 +932,14 @@
    "reason": "Priority 3 in the owner's learning profile, with no guide yet.",
    "hook": "The particles no one has ever seen on their own",
    "bigger": "The pull between quarks grows as they move apart, so they can never be freed: a hint that particles are better thought of as features of fields."
-  },
-  {
-   "kind": "beyond",
-   "theme": "ai",
-   "title": "Artificial intelligence",
-   "hook": "How a neural network learns from its mistakes",
-   "reason": "The last 2 guides all grew the tree; this one goes beyond it, into artificial intelligence."
   }
  ],
  "style": "Tree guides are not textbook lessons: each opens on a real puzzle or surprise, lets the viewer guess before the reveal where it fits, and ends on where the idea leads in the bigger picture: how it connects to other branches and to the long-term questions about matter, space, time and the universe, saying plainly what is established and what is still open. Titles and openings vary: a surprising claim, a what-if, a challenge, a scene or a plain name as often as a question, and rarely a question that starts with Why.",
- "asks": []
+ "asks": [
+  {
+   "question": "What is the million-dollar mass gap problem, and why has nobody solved it?",
+   "at": "2026-12-04",
+   "from": "talk #53"
+  }
+ ]
 }

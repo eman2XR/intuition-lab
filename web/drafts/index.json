@@ -35,15 +35,6 @@
     "poster": "drafts/20261129T234147-atoms/poster.jpg"
   },
   {
-    "id": "20261202T003812-quarks",
-    "title": "The particles that never come alone",
-    "created": "2026-12-02T00:38:12.269965+00:00",
-    "kind": "quarks",
-    "review_status": "passed",
-    "poster": "drafts/20261202T003812-quarks/poster.jpg",
-    "curriculum": "11.3"
-  },
-  {
     "id": "20261202T192335-learn",
     "title": "A machine that learns from its mistakes",
     "created": "2026-12-02T19:23:35.588742+00:00",
