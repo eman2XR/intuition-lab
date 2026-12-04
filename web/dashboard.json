@@ -49,8 +49,8 @@
     "requires": "Awake Mac, logged-in user, VPN, and available CLI quota"
   },
   "checked": {
-    "at": "2026-12-03T19:17:35.607232+00:00",
-    "outcome": "Added Why a quark never comes out alone to the learning track (all five reviews passed); the learning guide now names gradient descent."
+    "at": "2026-12-04T19:26:42.985032+00:00",
+    "outcome": "Added A million dollars for one proof (the mass gap) to the learning track, all five reviews passed; archived the old quarks guide; the quark guide now defines the strong force."
   },
   "delivery": "Static status snapshot. Deployment and refresh can take several minutes.",
   "attempts": [
