@@ -1,6 +1,6 @@
 {
   "id": "20261204T192218-massgap",
-  "status": "draft",
+  "status": "reviewed",
   "question": "A million dollars for one proof",
   "topic": "massgap",
   "created": "2026-12-04T19:22:18.339021+00:00",
@@ -111,7 +111,7 @@
     "show_labels": true,
     "line_width": 2,
     "duration": 180,
-    "theme": "sky",
+    "theme": "cinema",
     "questions": [
       {
         "q": "What exactly is the prize problem?",
@@ -187,39 +187,29 @@
         "title": "Still open",
         "body": "Every calculation finds the gap, and nature agrees; what's missing is a proof. After more than twenty-five years, the million dollars is still waiting. In short: glue's lightest lump has weight, and nobody can yet prove it must."
       }
-    ]
+    ],
+    "film_script": "massgap",
+    "narration": {
+      "live": true,
+      "voice": "Algenib"
+    },
+    "film": {
+      "video": "published/20261204T192218-massgap/film.mp4",
+      "captions": "published/20261204T192218-massgap/captions.json",
+      "poster": "published/20261204T192218-massgap/poster.jpg"
+    }
   },
   "checks": [
     {
-      "name": "A photon's energy halves when its frequency halves, and a 1 kHz photon carries under a billionth of an electronvolt",
+      "name": "Every caption is at most 5 words (longest: 4)",
       "pass": true
     },
     {
-      "name": "Light has no smallest amount: a 1 Hz photon carries under 1e-14 eV, and a million fine steps start below 0.01 MeV",
+      "name": "At most 12 words of captions on the picture at once (most: 10)",
       "pass": true
     },
     {
-      "name": "Light's lowest allowed step shrinks toward zero as the steps get finer; glue's never falls below the lightest glueball",
-      "pass": true
-    },
-    {
-      "name": "The lightest glueball weighs about 1.8 protons",
-      "pass": true
-    },
-    {
-      "name": "A weightless carrier reaches without limit; the lightest strong-force particle, the pion, gives a reach of about 1.4 femtometres, a proton's width",
-      "pass": true
-    },
-    {
-      "name": "Subtitles read at most 14.0 characters per second (limit 15)",
-      "pass": true
-    },
-    {
-      "name": "Each chapter has at most 3 subtitle sentences (most: 3)",
-      "pass": true
-    },
-    {
-      "name": "Each subtitle stays up at least 3.6 s (minimum 2.5)",
+      "name": "Captions stay inside the picture",
       "pass": true
     },
     {
@@ -227,43 +217,15 @@
       "pass": true
     },
     {
-      "name": "Zero-mass control removes the modeled effect",
+      "name": "Each section has at most 6 subtitle sentences (most: 3)",
       "pass": true
     },
     {
-      "name": "Mass control updates the rendered model",
+      "name": "The takeaway is at most about 200 characters (158)",
       "pass": true
     },
     {
-      "name": "No-mass step shows zero and restores the chosen mass afterward",
-      "pass": true
-    },
-    {
-      "name": "Seeking reproduces identical canvas pixels",
-      "pass": true
-    },
-    {
-      "name": "At most 12 words of labels on the stage at once (most: 10)",
-      "pass": true
-    },
-    {
-      "name": "Every stage label is at most 5 words (longest: 5)",
-      "pass": true
-    },
-    {
-      "name": "Mobile page fits viewport",
-      "pass": true
-    },
-    {
-      "name": "The end card hint is plain text",
-      "pass": true
-    },
-    {
-      "name": "Labels stay inside the picture and clear of each other at every stage size (10 sizes, 8730 moments)",
-      "pass": true
-    },
-    {
-      "name": "Renderer has no JavaScript errors",
+      "name": "No \"not to scale\" notes",
       "pass": true
     }
   ],
@@ -271,7 +233,7 @@
   "provenance": {
     "sources_retrieved": true,
     "retrieved_by": "coordinator",
-    "intro_note": "Made in a coding session for the daily round of 4 December 2026, from the owner's voice questions about the million-dollar prize and the mass gap (talks #53 to #55). The sources are Wikipedia pages retrieved in the session; the Clay Institute's own pages were unreachable, so a reported 2026 AI proof of the problem's first half is given only as reported. The engine, model checks and guide were written by hand and passed the render and layout checks and five subagent reviews: the accuracy and beginner reviews in round 2, and the blind-viewer, narration and visual reviews in round 3. It is kept in the owner's learning track until the owner features it."
+    "intro_note": "Made in a coding session for the daily round of 4 December 2026, from the owner's voice questions about the million-dollar prize and the mass gap (talks #53 to #55). The sources are Wikipedia pages retrieved in the session; the Clay Institute's own pages were unreachable, so a reported 2026 AI proof of the problem's first half is given only as reported. The engine, model checks and guide were written by hand and passed the render and layout checks and five subagent reviews: the accuracy and beginner reviews in round 2, and the blind-viewer, narration and visual reviews in round 3. It is kept in the owner's learning track until the owner features it. On 2026-12-04 the owner asked for movie-style graphics and to feature it: the pictures became a pre-rendered film (film/massgap.js) with the reviewed words unchanged. The film's visual and blind reviews scored 6 to 8 over three rounds; the last round's two blocking points (overlapping captions on a phone in chapter 9, and the grid vanishing completely in chapter 7) were fixed afterwards and not reviewed again. The owner featured it from the learning track. The owner featured it from the learning track on 2026-12-04, publishing it as it is."
   },
   "revisions": [
     {
@@ -279,8 +241,8 @@
       "checks": [],
       "accepted": false,
       "frames": [
-        "drafts/20261204T192218-massgap/revision-1-0.png",
-        "drafts/20261204T192218-massgap/revision-1-1.png"
+        "published/20261204T192218-massgap/revision-1-0.png",
+        "published/20261204T192218-massgap/revision-1-1.png"
       ],
       "physics_review": {
         "pass": false,
@@ -411,8 +373,8 @@
       "checks": [],
       "accepted": false,
       "frames": [
-        "drafts/20261204T192218-massgap/revision-2-0.png",
-        "drafts/20261204T192218-massgap/revision-2-1.png"
+        "published/20261204T192218-massgap/revision-2-0.png",
+        "published/20261204T192218-massgap/revision-2-1.png"
       ],
       "physics_review": {
         "pass": true,
@@ -595,26 +557,26 @@
       ],
       "accepted": true,
       "frames": [
-        "drafts/20261204T192218-massgap/revision-3-0.png",
-        "drafts/20261204T192218-massgap/revision-3-1.png",
-        "drafts/20261204T192218-massgap/revision-3-2.png",
-        "drafts/20261204T192218-massgap/revision-3-3.png",
-        "drafts/20261204T192218-massgap/revision-3-4.png",
-        "drafts/20261204T192218-massgap/revision-3-5.png",
-        "drafts/20261204T192218-massgap/revision-3-6.png",
-        "drafts/20261204T192218-massgap/revision-3-7.png",
-        "drafts/20261204T192218-massgap/revision-3-8.png",
-        "drafts/20261204T192218-massgap/revision-3-9.png",
-        "drafts/20261204T192218-massgap/revision-3-10.png",
-        "drafts/20261204T192218-massgap/revision-3-11.png",
-        "drafts/20261204T192218-massgap/revision-3-12.png",
-        "drafts/20261204T192218-massgap/revision-3-13.png",
-        "drafts/20261204T192218-massgap/revision-3-14.png",
-        "drafts/20261204T192218-massgap/revision-3-15.png",
-        "drafts/20261204T192218-massgap/revision-3-16.png",
-        "drafts/20261204T192218-massgap/revision-3-17.png",
-        "drafts/20261204T192218-massgap/revision-3-18.png",
-        "drafts/20261204T192218-massgap/revision-3-19.png"
+        "published/20261204T192218-massgap/revision-3-0.png",
+        "published/20261204T192218-massgap/revision-3-1.png",
+        "published/20261204T192218-massgap/revision-3-2.png",
+        "published/20261204T192218-massgap/revision-3-3.png",
+        "published/20261204T192218-massgap/revision-3-4.png",
+        "published/20261204T192218-massgap/revision-3-5.png",
+        "published/20261204T192218-massgap/revision-3-6.png",
+        "published/20261204T192218-massgap/revision-3-7.png",
+        "published/20261204T192218-massgap/revision-3-8.png",
+        "published/20261204T192218-massgap/revision-3-9.png",
+        "published/20261204T192218-massgap/revision-3-10.png",
+        "published/20261204T192218-massgap/revision-3-11.png",
+        "published/20261204T192218-massgap/revision-3-12.png",
+        "published/20261204T192218-massgap/revision-3-13.png",
+        "published/20261204T192218-massgap/revision-3-14.png",
+        "published/20261204T192218-massgap/revision-3-15.png",
+        "published/20261204T192218-massgap/revision-3-16.png",
+        "published/20261204T192218-massgap/revision-3-17.png",
+        "published/20261204T192218-massgap/revision-3-18.png",
+        "published/20261204T192218-massgap/revision-3-19.png"
       ],
       "scene": {
         "title": "A million dollars for one proof",
@@ -751,6 +713,275 @@
           "Chapter 8, line 1: optionally change 'had never been built' to 'has never been fully built' to match the present tense of the next line ('the gap is still unproved'). Line 2 already makes clear that the 2026 AI proof was only reported."
         ],
         "blocking_issues": []
+      }
+    },
+    {
+      "number": 4,
+      "accepted": false,
+      "frames": [],
+      "checks": [],
+      "note": "Film round 1: the live pictures replaced by a pre-rendered film at the owner's request (\"improve this with some of the movie style graphics\"); words unchanged.",
+      "visual_review": {
+        "pass": false,
+        "score": 6,
+        "summary": "The film look is mostly good: deep blacks, restrained grain and bloom. The energy columns in chapters 5 and 10 and the prize cards in chapter 1 read clearly, and the captions are short, legible and clear of the subtitles. But several key objects don't read as themselves. The ball of glue is a bounded yellow-orange plasma disc with a darker rim, which reads as the Sun, and the proton with its orange halo reads as an eclipse. The gluon is drawn as the same sine wave as the photon. Two pictures contradict their idea: the lamp's light visibly reaches no farther than the proton's halo, and in chapter 9 the proton is drawn larger than the glueball it should be lighter than.",
+        "changes": [
+          "Gluon coil: replace the sine offset in wig() for coils with a looped curve, a prolate cycloid (the gluon line used in physics diagrams), so the gluon cannot be mistaken for the photon wave. Use a separate function, e.g. coilD(p,a,b,amp,turns,ph): x along = t*L + amp*0.9*cos(theta), y = amp*sin(theta), theta = t*turns*TAU + ph, and take the minimum distance over samples. Keep wig() for light only. Do the same for the small coil on the glue card in shot 1 and the coils in shot 4.",
+          "Ball of glue (plasma()): break the solar-disc read. Drop the smooth bright core and the darker limb ring: change body=smoothstep(1.,.15,d/r) to a rim-free falloff and remove the rim term. Build the ball from the six gluon coils curled tightly into a knot (keep the uCoilA coils on at 0.5 to 0.7 instead of fading them to 0.4 in shot 4) over a dimmer, more transparent orange haze (heat about 0.5, n contrast up so it looks stringy, not granular), with a slow wobble so its edge is not a perfect circle (r *= 1. + .06*fbm(vec3(angle*2., uTime*.3, 0.))).",
+          "Proton: the interior is washed out to a pale lavender-grey in shots 4, 6 and 9 (bloom on vec3(.08,.12,.2) plus glow). Lower the inside fill to vec3(.03,.045,.08) and the quark wide glow from .15 to .06, so it reads as a glassy shell holding three quarks rather than a moon.",
+          "Shot 6 halo: an even orange ring around a disc reads as the Sun or an eclipse. Make the halo a thin, quickly fading set of short orange coil strands or flicker reaching out about one radius, in the same orange as the glue, rather than a smooth gaussian annulus (exp(-pow((d-r)/(r*.45),2.))).",
+          "Shot 6 lamp: 'light reaches far' is not visible. The lamp's glow ends at about the same radius as the proton's halo and is muddy beige. Make the light visibly reach the frame edge: add faint long rays or a 1/d falloff (e.g. .02/(d+.02)) that stays above black to the edges, keep the core small and white, and move the lamp to xâ.35 so its glow does not wash over the mini screen at (.42,-.3).",
+          "Shot 9: the proton (r .2) is drawn bigger than the lightest lump of glue (r .12), right after chapter 4 captioned the glueball 'nearly two protons'. Viewers read size as weight. Use the chapter 4 ratio (proton r .15, ball r .17) or equal sizes.",
+          "Shot 8 caption 'reported, not confirmed': the narration says only 'reported', and the FAQ says it was verified by an independent team. 'Not confirmed' adds a claim the guide does not make. Change it to 'reported in 2026' or 'reported, not yet official'. Also uGrey*.6 makes no visible change to the wireframe; either strengthen it (uGrey up to 1 and also drop uPrintA to about .6) or remove it.",
+          "Shot 7 grid: the halving is barely visible on desktop and invisible on phone (phone-c07-60). Raise the point brightness (grid amplitude levels [.9,.6,.35] to [1.,.85,.7], point width px*px*2.2 to px*px*3.5), and limit the grid to a circle around the ball (multiply by smoothstep(.55,.35,length(p))) so the refining reads as a calculation on the glue rather than wallpaper.",
+          "Shot 2/3 wave ends: wig() with env=0 cuts the photon waves off with a hard vertical edge, and the bloom shows the clipped rectangle. Taper the amplitude and alpha over the last 8 percent at each end (multiply by smoothstep(0.,.08,t)*smoothstep(1.,.92,t)).",
+          "Columns (shots 5, 8, 10): a dim stray line sits above the top of the light column at uâ1.0, and a broad yellow skirt hangs below the floor. Clamp the light column's top step to u<=.99 and cut the glow below y0 (if(p.y<y0-.01) skip the step glow).",
+          "Shot 10: the file comment says 'the prize card glows above them' but the code never draws it. Either add the single orange glue card (uCards path with only i==4, small, above the glue column, under 'found, not yet proved') so the ending returns to the prize, or correct the comment.",
+          "Phone: the 'light' and 'glue' captions at y .4 and 'found, not yet proved' at y .42 touch the top edge of the phone frame. Lower them to y .36 to .38. 'Lightest lump of glue' at x .36 runs to the right edge on phone (phone-c09-60); move it to x .3 or put it under the ball."
+        ],
+        "blocking_issues": [
+          "The ball of glue (shots 4, 7, 9 and the poster) reads as the Sun: a bounded glowing yellow disc with a limb ring on a starfield. The proton with its smooth orange halo in shot 6 reads as an eclipse or a star.",
+          "The gluon is drawn as the same sine wave as the photon, so the 'gluon' and 'photon' in chapter 2 look like the same thing in two sizes. It needs a distinct looped coil.",
+          "Shot 6 does not show its idea: the lamp's light visibly reaches no farther than the proton's halo, so 'short reach' against 'light reaches far' isn't shown.",
+          "Shot 9 draws the proton larger than the lightest lump of glue, contradicting chapter 4's 'nearly two protons' through the size-as-weight reading.",
+          "The caption 'reported, not confirmed' asserts more than the narration, and it conflicts with the guide's own FAQ, which says the proof was verified by an independent team."
+        ]
+      },
+      "blind_review": {
+        "pass": true,
+        "score": 8,
+        "summary": "Looking only at the pictures, I got the main idea: a prize problem about the strong force, glue that weighs nothing, light's energy steps going all the way down to empty space while glue's steps start high above it, and a gap that is found but not proved. Chapters 1, 2, 3, 5 and 10 came through fully and chapter 4 nearly did. Chapters 6, 7, 8 and 9 came through only partly: their late frames depend on labels, or have lost the step that makes the point, and chapter 9 sizes the glue ball against the proton the opposite way from chapter 4.",
+        "changes": [
+          "Chapter 9: draw the 'lightest lump of glue' at least as big and bright as the proton, the way chapter 4 does. Right now it is clearly smaller than the proton, so a viewer reads it as lighter, which contradicts chapter 4's 'nearly two protons'.",
+          "Chapter 9: keep the proton's 'mostly energy' look (inner glow, the 'a proton: mostly energy' label) on screen late in the chapter. At 85% the proton is unlabelled and the point about energy making up its weight is gone.",
+          "Chapter 6: tie the far-reaching lamp to glue. Show it as what massless glue would do, for example the proton's halo stretching far and then snapping back to short, or a faint ghost halo next to the real one. As it stands it reads as a fact about light, not as the argument that weightless glue would reach far.",
+          "Chapter 6: make the small screen read as a computer result, for example a few step lines, a visible empty band and a tiny pointer to it. At this size the gap inside the screen is hard to make out.",
+          "Chapter 7: keep a faint trace of the grid of points, or a ghost of the finest grid, late in the chapter. At 85% the frame is just the glue ball from chapter 4 with a label, so the contrast between a grid and real space without one is carried by text alone.",
+          "Chapter 8: make the 'not confirmed' state visible on the box itself, for example a missing or dashed edge or a clearly greyed outline. The box is still bright white at 85%, so 'reported, not confirmed' rests on the label alone.",
+          "Chapter 2: draw the gluon as a coil (as the intent describes) rather than a sine wave, so it matches the coils inside the glue balls in chapters 4, 7 and 9 and is told apart from the photon by shape, not only colour."
+        ],
+        "blocking_issues": []
+      }
+    },
+    {
+      "number": 5,
+      "accepted": false,
+      "frames": [],
+      "checks": [],
+      "note": "Film round 2: the live pictures replaced by a pre-rendered film at the owner's request (\"improve this with some of the movie style graphics\"); words unchanged.",
+      "visual_review": {
+        "pass": false,
+        "score": 7,
+        "summary": "Round 2 is a clear step up. The grade is clean, with deep blacks, restrained bloom and fine grain; the cards, energy columns, lattice, proton and wireframe read as themselves, and the captions are short, accurate and clear of the subtitles. Two things still let it down. The gluon, the subject of chapter 2, is drawn as a string of separate beads inside a visible orange rectangle of clipped glow. And the ball of glue, a round orange disc with a crisp edge and a dark red rim on a starfield, still reads as the Sun or a cloudy planet, most of all in chapter 4 (where a hexagon of coils also stays over it), chapter 7 and chapter 9.",
+        "changes": [
+          "coilD (massgap.js line 28-29): the early-out `abs(q.y)>amp*2.` (and the matching q.x limits) cuts off the wide glow term exp(-d*d/(w*w*30.)), leaving a hard orange rectangle behind every coil (desk-c02-30/85, the card in c01-85). Widen the cull by the glow radius, e.g. `if(q.x<-amp*2.-.06||q.x>L+amp*2.+.06||abs(q.y)>amp*2.+.06)return 9.;`",
+          "coilD: 64 point samples for 5 turns leave visible gaps, so the coil looks like beads or fairy lights. Measure the distance to the segments between samples instead: keep `vec2 pc` from the previous step and use `best=min(best,seg(q,pc,c))`, with about 96 steps, so the loop draws as one continuous line.",
+          "Shot 'lumps' (line 108): the coils' alpha `1-.35*prog(...)` leaves a bright hexagonal ring over the finished ball (desk-c04-85). Fade them out fully as the ball forms, e.g. `1-prog(T,at(3,1)+.6,at(3,2))`, so only the tangle of strands is left.",
+          "plasma(): break up the disc so it stops reading as the Sun. Wobble the edge more (`.12*(fbm(...)-.5)` to about `.35`), widen and soften the haze (`smoothstep(1.,.0,rr)` to `smoothstep(1.45,.0,rr)`), let the strands trail past the edge (`body=smoothstep(1.5,.2,rr)`), and lower the haze fill (`*.55` to about `*.3`) so dark gaps between strands show and the strands, not a glowing surface, carry the shape.",
+          "Lower or drop the starfield in the glue and proton shots (uStarA about .2 in 'lumps', 'reach', 'grid' and 'matters'): stars around every glowing ball push the reading towards astronomy (ball = Sun, proton with halo = eclipse corona, lamp = star).",
+          "Shot 'reach': the lamp's 1/d glow paints the right half of the frame a muddy brown and lifts the blacks (desk-c06-85). Whiten the tint (vec3(1.,.9,.7) to vec3(1.,.95,.88)), cut `.013/(d+.02)` to about `.008/(d+.03)`, and raise the rays' floor (`.55+.45*` to `.7+.3*`) so the light still reaches the edges but stays clean.",
+          "Halo (line 59): `an*9.` gives regular radial spikes like a solar corona. Raise the angular frequency (about an*23.), shorten the reach (`r*.35` to `r*.25`) and keep it within r*1.6, so it reads as short flickering strands of glue.",
+          "Shot 'build': once reported, the wireframe still reads bright white (desk-c08-85). Use a dimmer grey (mix target vec3(.42,.44,.48)) and `uPrintA:1-.5*prog(...)` so it clearly steps back next to 'prove the gap'.",
+          "Phone, chapter 7 (phone-c07-60): 'finer and finer' and 'a grid of points' sit right on the lattice dots and are hard to read. Either shrink the grid's radius in the uGridA mask (smoothstep(.5,.32,...) to smoothstep(.42,.28,...)) or move those three captions up (y .36 to .43).",
+          "Phone, chapter 10 (phone-c10-60): 'found, not yet proved' almost touches the top of the glue column. Move it up (y .38 to .45) or lower uStG's top slightly in 'open'.",
+          "Phone, chapter 5 (phone-c05-60): 'empty space' crowds the two floor lines. Move it down (y -.42 to -.46)."
+        ],
+        "blocking_issues": [
+          "The gluon (chapter 2's main object, also on the glue card) is drawn as separate beads inside a visible rectangle of clipped glow: coilD's early-out cull and its 64-sample distance need fixing.",
+          "The ball of glue reads as the Sun or a planet (a crisp disc with a red rim on stars) in chapters 4, 7 and 9 and on the phone, and in chapter 4 a hexagon of coils stays over it: fade out the coils, and break up the disc's edge and fill so it reads as a tangle of glue."
+        ]
+      },
+      "blind_review": {
+        "pass": false,
+        "score": 7,
+        "summary": "Before reading the intent, I guessed most chapters correctly from the late frames alone. The film reads well wherever it uses the two energy columns (5, 10), light versus gluon (2, 3), the glueball beside the proton (4), and the seven prize cards (1). It is weaker in chapters 6 to 9: there the picture leans on a label, or the key visual has already faded by the late frame. Chapter 8's 'reported in 2026' is ambiguous enough that a viewer could think the theory has already been built.",
+        "changes": [
+          "Ch1 (partly, mostly yes): I read the seven cards, the solved tick and the strong-force card, but no 'a million dollars each' is visible late in the chapter. Keep a small prize cue, such as a faint '$1M' on each card, in the final state.",
+          "Ch2 (yes): the gluon coil reads as a beaded chain rather than a coil. Make its loops a little rounder and more open so it reads as a spring.",
+          "Ch3 (yes): the energy column is not visibly tied to the waves. Colour or connect it so it clearly belongs to the waves, for example by matching the bottom wave's colour to the lowest rungs.",
+          "Ch4 (yes): the glueball is drawn the same size as the proton, so 'nearly two protons' comes only from the label. Make the glueball visibly heavier, for example with a slightly larger, denser glow, or set it on a balance against two proton outlines.",
+          "Ch6 (partly): I read 'short reach' versus 'light reaches far', but the orange strands round the proton look like a corona, not a force that stops short. The 'every calculation: a gap' screen is too small to read as a gap. Enlarge the screen, show an empty band under its rungs, and let the orange strands visibly end at a ring close to the proton.",
+          "Ch7 (partly): by the late frame the grid has fully faded, so only a glowing ball and the label 'real space: no grid' remain. The idea that computers use a grid and a proof cannot is carried only by text. Leave a ghost of the finest lattice, or a split view with the grid on one half and smooth on the other, still visible late in the chapter.",
+          "Ch8 (partly): a wireframe box does not say 'the theory' by itself, and it is still bright white late in the chapter, not dimmed to grey. Dim it clearly to grey or dashed so it reads as unfinished. Reword 'reported in 2026' to say what was reported and that it is not accepted, for example 'a claim, 2026, unchecked', or drop it.",
+          "Ch9 (partly): the 'a proton: mostly energy' label is gone late in the chapter. The proton filled with glue swirls suggests glue inside it, not that energy makes up most of its weight. The glue ball is the same size as the proton, not a little bigger. Keep a short 'mostly energy' cue, or a weight bar that is mostly glow with a tiny sliver for quarks, and draw the glue ball visibly bigger.",
+          "Ch10 (yes): 'found, not yet proved' reads clearly. Consider brightening the faint glow in the gap band so 'found' is felt and not just read."
+        ],
+        "blocking_issues": [
+          "Ch8: 'Reported in 2026' under a bright, fully drawn theory box suggests the theory has been built, or the prize nearly won. That contradicts chapter 10's 'not yet proved' and could mislead viewers about the problem's status. Dim the box as an unfinished outline and reword or remove the label so it is clear nothing has been accepted."
+        ]
+      }
+    },
+    {
+      "number": 6,
+      "accepted": false,
+      "frames": [],
+      "checks": [
+        {
+          "name": "Every caption is at most 5 words (longest: 4)",
+          "pass": true
+        },
+        {
+          "name": "At most 12 words of captions on the picture at once (most: 10)",
+          "pass": true
+        },
+        {
+          "name": "Captions stay inside the picture",
+          "pass": true
+        },
+        {
+          "name": "Every subtitle is at most 80 characters (longest: 80)",
+          "pass": true
+        },
+        {
+          "name": "Each section has at most 6 subtitle sentences (most: 3)",
+          "pass": true
+        },
+        {
+          "name": "The takeaway is at most about 200 characters (158)",
+          "pass": true
+        },
+        {
+          "name": "No \"not to scale\" notes",
+          "pass": true
+        }
+      ],
+      "note": "Film round 3: the live pictures replaced by a pre-rendered film at the owner's request (\"improve this with some of the movie style graphics\"); words unchanged.",
+      "visual_review": {
+        "pass": false,
+        "score": 7,
+        "summary": "The film looks good: clean black levels, restrained bloom and grain, and objects that read as themselves. The prize cards, the single looped gluon coil, the waves, the energy columns with their red gap slab, the proton with its three quarks, the grid of points and the dashed unfinished wireframe all carry their chapter's idea, and the desktop captions are short, accurate and clear of the subtitles. One phone frame still has a caption collision that must be fixed: in chapter 9, 'mostly energy' and 'lightest lump of glue' run into each other ('MOSTLY ENERG|LIGHTEST'). The ball of glue also still leans towards reading as the Sun wherever it has no caption.",
+        "changes": [
+          "Chapter 9 captions (film/massgap.js line 138): move 'lightest lump of glue' above its ball, e.g. add('lightest lump of glue',.3,.27,...), and keep 'mostly energy' under the proton at (-.24,-.24). Or stagger them vertically (proton -.22, ball -.32) so they cannot share a line on narrow screens.",
+          "Chapter 7 (shot 'grid'): with no caption naming it, the big centred mottled orange ball on a starfield reads strongly as the Sun at 85% ('real space: no grid'). Cut uBallHeat or add a faint coil texture so it reads as glue, and keep uStarA low round it, as in chapter 9.",
+          "Chapter 6 (line 135): the gap inside the small screen under 'short reach' is hard to read at desktop size; the orange block at its bottom looks like a filled bar, not an empty jump. Draw the floor line inside the screen and give the gap the same dark-red slab as chapter 5, so 'every calculation: a gap' points at a visible gap.",
+          "Chapter 6 lamp halo ('light reaches far'): the outer brown haze is slightly muddy; push it towards neutral white-grey with lower saturation so it reads as clean light and not dust.",
+          "Chapter 5 phone (line 134): 'empty space' at y=-.46 sits almost on the bottom edge of the frame; raise it to about -.42.",
+          "Chapter 4 desktop (line 133): 'a glueball' (y=.27) and 'nearly two protons' (y=-.27) touch the ball's glowing rim; move them to about .31 and -.31 so they sit clear of the haze.",
+          "Chapter 4 sizing: at about 1.8 times the proton's diameter the ball of glue looks far more than 'nearly two protons' (by area it reads as more than three). Shrink the ball's radius to about 1.3 to 1.4 times the proton's, as in chapter 9."
+        ],
+        "blocking_issues": [
+          "Phone, chapter 9: the captions 'mostly energy' and 'lightest lump of glue' overlap and can't be read (film/massgap.js line 138, positions (-.24,-.24) and (.3,-.25) are on the same line). Separate them vertically or put one above its ball."
+        ]
+      },
+      "blind_review": {
+        "pass": false,
+        "score": 7,
+        "summary": "Before reading the intent I took chapters 1, 2, 3, 5 and 10 the way they are meant: seven prize cards with one solved and one strong-force card, gluon and photon both massless, light's energy ladder running down to zero, and glue's ladder stopping above the floor with the mass gap marked. Chapters 4, 6, 8 and 9 got across only part of their meaning. Chapter 7's late frame shows only a glueball under 'real space: no grid', so the idea that a computer's grid is not a proof does not come across.",
+        "changes": [
+          "Ch7: keep a faint ghost of the lattice (dim dots fading at the edges, or a split frame: grid on one side, smooth on the other) late in the chapter, so 'no grid' has a grid to contrast with.",
+          "Ch4: show the glueball's weight against protons directly, for example a balance or two small proton discs next to the glueball, so 'nearly two protons' reads as mass rather than as size.",
+          "Ch4: keep a hint of the coils curling into the ball late in the chapter, so the glueball reads as made of gluons pulling on each other.",
+          "Ch6: make the small screen read as a calculation (a few grid dots or a computer-monitor frame around the glue steps); as drawn it looks like a third unrelated object.",
+          "Ch6: put a small coil or hint of glue next to the lamp so 'light reaches far' reads as the contrast with weightless glue, rather than as just a separate light source.",
+          "Ch8: 'A 2026 claim' is ambiguous next to the unfinished dashed box; make clear that it is a claimed but unconfirmed construction, for example a question mark or a 'claimed' stamp on the box, or change the label.",
+          "Ch9: draw the proton's glow so it clearly comes from inside the proton (glue filling it, quarks small), and show the 'why it matters' link, for example a thin line tying the proton's energy to the glue lump.",
+          "Ch1: 'a million dollars each' is not visible late in the chapter; keep a small prize marker on the cards so the money stakes survive to the end."
+        ],
+        "blocking_issues": [
+          "Ch7 does not carry its idea from the picture alone: no grid is visible late in the chapter, so a viewer sees just a glueball and cannot tell that a computer's grid falls short of a proof."
+        ]
+      },
+      "scene": {
+        "title": "A million dollars for one proof",
+        "subtitle": "The particles that carry the strong force weigh nothing, yet the lightest thing they can make weighs nearly two protons. Everyone agrees this gap is real; a million-dollar prize waits for the proof.",
+        "why": "Gluons are massless but stick to each other, so pure glue only comes in heavy lumps (glueballs): there is a mass gap between empty space and the lightest particle. Lattice calculations show it and experiments fit it, but no one has proved the gap from a rigorous construction of the theory.",
+        "opening": "A million dollars for one proof",
+        "takeaway": "Gluons weigh nothing, yet the lightest lump of glue weighs nearly two protons. Every calculation finds that mass gap, and a million dollars waits for a proof.",
+        "mass": 1,
+        "distance": 1,
+        "controls": "none",
+        "accent": "blue",
+        "kind": "massgap",
+        "show_reference": false,
+        "show_labels": true,
+        "line_width": 2,
+        "duration": 180,
+        "questions": [
+          {
+            "q": "What exactly is the prize problem?",
+            "a": "The Clay Mathematics Institute's 'Yang-Mills existence and mass gap' problem, one of seven Millennium Prize Problems set in 2000. It asks for a proof that a quantum Yang-Mills theory (the kind that describes gluons) exists in our four dimensions of space and time, meeting strict mathematical standards, and that it has a mass gap: its lightest particle has a mass above zero. For the glue of the strong force (pure glue, without quarks), that means proving that nothing made of glue alone can be arbitrarily light."
+          },
+          {
+            "q": "Which problem was solved, and why was the money refused?",
+            "a": "The Poincare conjecture, about the shape of three-dimensional spaces, proved by Grigori Perelman in 2002 and 2003. He declined the prize, as he had earlier declined other awards."
+          },
+          {
+            "q": "Has anyone come close?",
+            "a": "The physics is not in doubt: lattice calculations and experiments all point to the gap. The hard part is mathematical. According to Wikipedia, on 26 October 2026 OpenAI announced an AI-generated proof of the first half, that the theory exists, and it was verified by an independent team led by David Gross (a statement by a shepherding committee of Douglas, Gross, Jaffe, Klebanov and Nekrasov, 9 November 2026, is cited); the mass gap half remains unproven. The lab could not check this against the institute's own pages, which were unreachable from here, and as far as it could check, the institute has not declared that half solved."
+          },
+          {
+            "q": "Why does a massless carrier mean a long reach?",
+            "a": "A carrier with mass can only be borrowed briefly, so it only reaches a short way; a massless one can reach any distance, which is why light and magnetism act across space. The strong force's tiny reach, about a proton's width, is one sign that nothing weightless made by the strong force roams free. That reach is set by its lightest particles, pions, which are made of quarks and have weight; the prize itself is about pure glue."
+          },
+          {
+            "q": "Have glueballs been seen?",
+            "a": "Not for certain. Glueballs mix with ordinary particles made of quarks, which makes them hard to pick out. Several particles seen in experiments, mostly between about 1 and 2 billion electronvolts, are candidates."
+          },
+          {
+            "q": "What is a grid calculation?",
+            "a": "Lattice QCD puts the theory on a grid of points in space and time, so a computer can work it out. Results get better as the grid gets finer, but a proof must deal with the smooth limit where the spacing shrinks to zero."
+          },
+          {
+            "q": "If the strong force reaches only a proton's width, how does it hold quarks so tightly?",
+            "a": "The reach is about how far its effects spread outside a proton or neutron. Inside, between the quarks themselves, the glue pulls hard and does not let go; outside, that pull is hidden, because each proton is neutral overall in the strong force's sense."
+          },
+          {
+            "q": "Are there other prizes like this in physics?",
+            "a": "The other Millennium problems are pure mathematics, though one, about the Navier-Stokes equations, describes flowing fluids. Physics discoveries are usually recognised by prizes such as the Nobel Prize, which reward findings rather than set a problem in advance."
+          }
+        ],
+        "beats": [
+          {
+            "title": "A million-dollar question",
+            "body": "In 2000, a maths institute offered a million dollars for each of seven problems. Only one has been officially solved, and its solver turned the money down. Another asks for a proof that the strong force's glue has a lightest lump."
+          },
+          {
+            "title": "Glue that weighs nothing",
+            "body": "That glue is the strong force, which holds quarks, the tiny bits inside protons. Its particles are gluons, and the strong force's theory says they weigh nothing. Light is made of photons, which weigh nothing too."
+          },
+          {
+            "title": "Light can be as faint as you like",
+            "body": "A photon's energy is set by how fast its wave wiggles: the slower, the less. Radio waves wiggle slowly, so each of their photons carries very little. That means a bit of light can carry as little energy as you like."
+          },
+          {
+            "title": "Glue comes in lumps",
+            "body": "Glue is different: gluons pull on each other, so glue can't spread out thin. It balls up, and a wave squeezed small must wiggle fast, which takes energy. Energy has weight; computer runs put glue's lightest ball near two protons."
+          },
+          {
+            "title": "The gap",
+            "body": "So between empty space and the lightest lump of glue there is a jump. That jump is the mass gap (mass means weight): nothing of glue alone is lighter. It's like a shop whose cheapest item costs a dollar: nothing for a cent."
+          },
+          {
+            "title": "How we know it's there",
+            "body": "Nature agrees: the strong force reaches only about a proton's width. Weightless glue on the loose would reach far, like light; we never see that. And supercomputer calculations of glue alone find the gap, every time."
+          },
+          {
+            "title": "A grid is not a proof",
+            "body": "But those computers cut space into a grid of points and work out the glue there. Real space has no grid, and no one has proved the gap survives without it. A proof must show it never vanishes; no computer can take that step."
+          },
+          {
+            "title": "Building the theory itself",
+            "body": "Worse, the theory itself had never been built to a mathematician's standard. An AI-made proof of that part was reported in 2026; the gap is still unproved. The prize asks for both: build the theory exactly, then prove the gap."
+          },
+          {
+            "title": "Why it matters",
+            "body": "Most of a proton's weight is energy: its glue and its racing quarks. A proof would show, from the theory alone, that glue's lightest lump has weight. It would be a big step toward knowing for sure where matter's weight comes from."
+          },
+          {
+            "title": "Still open",
+            "body": "Every calculation finds the gap, and nature agrees; what's missing is a proof. After more than twenty-five years, the million dollars is still waiting. In short: glue's lightest lump has weight, and nobody can yet prove it must."
+          }
+        ],
+        "film_script": "massgap",
+        "narration": {
+          "live": true,
+          "voice": "Algenib"
+        },
+        "film": {
+          "video": "published/20261204T192218-massgap/film.mp4",
+          "captions": "published/20261204T192218-massgap/captions.json",
+          "poster": "published/20261204T192218-massgap/poster.jpg"
+        }
       }
     }
   ]

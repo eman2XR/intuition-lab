@@ -1,5 +1,15 @@
 [
   {
+    "id": "20261204T192218-massgap",
+    "question": "A million dollars for one proof",
+    "topic": "massgap",
+    "created": "2026-12-04T19:22:18.339021+00:00",
+    "title": "A million dollars for one proof",
+    "theme": "cinema",
+    "poster": "published/20261204T192218-massgap/poster.jpg",
+    "curriculum": "11.5"
+  },
+  {
     "id": "20261129T062025-qft",
     "question": "What is a particle, really?",
     "topic": "qft",
