@@ -961,6 +961,21 @@
         'A step more than twice the ideal size makes each bounce bigger, so learning blows up': Math.abs(v(1.1, 10).at(-1)) > 1,
       }).map(([name, pass]) => ({ name, pass }));
     },
+    mgK: { h: 4.135667696e-15, glue: 1700, proton: 938.272, hbarc: 197.327, pion: 139.57 },
+    mgPhotonEV(f) { return this.mgK.h * f; },
+    // The lowest n allowed energies up to top (MeV): light's run evenly down toward zero, glue's start at the lightest glueball.
+    mgLadder(kind, n, top) { const lo = kind === 'glue' ? this.mgK.glue : 0, out = []; for (let i = 1; i <= n; i++) out.push(lo + (top - lo) * (kind === 'glue' ? (i - 1) : i) / n); return out; },
+    mgRangeFm(massMeV) { return massMeV > 0 ? this.mgK.hbarc / massMeV : Infinity; },
+    massGapChecks() {
+      const K = this.mgK, e1k = this.mgPhotonEV(1e3);
+      return Object.entries({
+        'A photon\'s energy halves when its frequency halves, and a 1 kHz photon carries under a billionth of an electronvolt': Math.abs(this.mgPhotonEV(5e14) * 2 - this.mgPhotonEV(1e15)) < 1e-12 && e1k < 1e-9,
+        'Light has no smallest amount: a 1 Hz photon carries under 1e-14 eV, and a million fine steps start below 0.01 MeV': this.mgPhotonEV(1) < 1e-14 && this.mgLadder('light', 1e6, 3000)[0] < .01,
+        'Light\'s lowest allowed step shrinks toward zero as the steps get finer; glue\'s never falls below the lightest glueball': this.mgLadder('light', 1000, 3000)[0] < this.mgLadder('light', 10, 3000)[0] && this.mgLadder('light', 1000, 3000)[0] < 5 && this.mgLadder('glue', 1000, 3000)[0] === K.glue,
+        'The lightest glueball weighs about 1.8 protons': K.glue / K.proton > 1.7 && K.glue / K.proton < 1.9,
+        'A weightless carrier reaches without limit; the lightest strong-force particle, the pion, gives a reach of about 1.4 femtometres, a proton\'s width': this.mgRangeFm(0) === Infinity && this.mgRangeFm(K.pion) > 1.3 && this.mgRangeFm(K.pion) < 1.5,
+      }).map(([name, pass]) => ({ name, pass }));
+    },
     quarkChecks() {
       const near = (a, b, e) => Math.abs(a - b) <= e;
       return Object.entries({
@@ -1163,7 +1178,7 @@
     },
     checkSets() {
       return {'gravity-clocks':this.clockChecks,'spacetime':this.spacetimeChecks,'interference':this.waveChecks,
-        'two-slit-particles':this.waveChecks,'seasons':this.seasonChecks,'standing-waves':this.ropeChecks,'tunneling':this.tunnelChecks,'wave-packet':this.packetChecks,'quantum-well':this.wellChecks,'falling-time':this.fallChecks,'diffraction':this.gapChecks,'twin-trip':this.spacetimeChecks,'spacetime-paths':this.pathChecks,'light-clock':this.lightClockChecks,'river':this.riverChecks,'fall-views':this.viewsChecks,'tides':this.tidesChecks,'lift':this.liftChecks,'moon-tides':this.moonChecks,'attention':this.attentionChecks,'speed-limit':this.limitChecks,'birthdays':this.birthdayChecks,'sky-colour':this.skyChecks,'night-sky':this.nightChecks,'simultaneity':this.simulChecks,'eratosthenes':this.earthChecks,'monty-hall':this.montyChecks,'simpson':this.simpsonChecks,'doppler':this.dopplerChecks,'radio':this.radioChecks,'moon-phases':this.phaseChecks,'expansion':this.expansionChecks,'arrow-of-time':this.arrowChecks,'flame':this.flameChecks,'holography':this.holoChecks,'qft':this.qftChecks,'atoms':this.atomChecks,'nuclear':this.nucChecks,'mind':this.mindChecks,'quarks':this.quarkChecks,'confine':this.quarkChecks,'learn':this.learnChecks,'quantum-gravity':this.qgChecks,
+        'two-slit-particles':this.waveChecks,'seasons':this.seasonChecks,'standing-waves':this.ropeChecks,'tunneling':this.tunnelChecks,'wave-packet':this.packetChecks,'quantum-well':this.wellChecks,'falling-time':this.fallChecks,'diffraction':this.gapChecks,'twin-trip':this.spacetimeChecks,'spacetime-paths':this.pathChecks,'light-clock':this.lightClockChecks,'river':this.riverChecks,'fall-views':this.viewsChecks,'tides':this.tidesChecks,'lift':this.liftChecks,'moon-tides':this.moonChecks,'attention':this.attentionChecks,'speed-limit':this.limitChecks,'birthdays':this.birthdayChecks,'sky-colour':this.skyChecks,'night-sky':this.nightChecks,'simultaneity':this.simulChecks,'eratosthenes':this.earthChecks,'monty-hall':this.montyChecks,'simpson':this.simpsonChecks,'doppler':this.dopplerChecks,'radio':this.radioChecks,'moon-phases':this.phaseChecks,'expansion':this.expansionChecks,'arrow-of-time':this.arrowChecks,'flame':this.flameChecks,'holography':this.holoChecks,'qft':this.qftChecks,'atoms':this.atomChecks,'nuclear':this.nucChecks,'mind':this.mindChecks,'quarks':this.quarkChecks,'confine':this.quarkChecks,'massgap':this.massGapChecks,'learn':this.learnChecks,'quantum-gravity':this.qgChecks,
         /* AGENT-ENGINES: checkSets. kind->checks entries for agent-built engines are spliced in above this line. */};
     },
     checksFor(kind) { return this.checkSets()[kind]?.call(this) || this.checks(); },

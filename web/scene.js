@@ -4710,6 +4710,133 @@ function drawConfine(ctx,w,h,spec,st){
  }
  for(const [s,x,y] of words)tag(s,x,y);
 }
+// The mass gap (kind massgap): flat line art on a light stage. Seven sealed problems, one ticked and one glowing; a balance
+// that reads zero for a gluon and a photon; light waves wiggling more slowly beside an energy ramp running down to zero
+// (Physics.mgPhotonEV); gluon springs sticking into a glueball beside a proton; two staircases, light's reaching zero and
+// glue's starting high above it, the gap shaded; the strong force's short reach; a grid refining without end; the two
+// tasks of the prize; and the open question.
+const GP={ink:'#22324a',soft:'rgba(34,50,74,.16)',glue:'#d9822b',light:'#e6b800',gap:'rgba(217,130,43,.18)',accent:'#2f6fd6',ok:'#2f9e5b'};
+function gpSpring(ctx,x0,y0,x1,y1,a=1,turns=7,amp=5,ph=0,col=GP.glue){if(a<=0)return;const L=Math.hypot(x1-x0,y1-y0);if(L<1)return;const ux=(x1-x0)/L, uy=(y1-y0)/L;ctx.save();ctx.globalAlpha=a;ctx.strokeStyle=col;ctx.lineWidth=2.2;ctx.lineCap='round';ctx.beginPath();
+ for(let i=0;i<=90;i++){const f=i/90, s=Math.sin(f*turns*TAU+ph)*amp*Math.sin(Math.PI*f);const px=x0+ux*L*f-uy*s, py=y0+uy*L*f+ux*s;i?ctx.lineTo(px,py):ctx.moveTo(px,py);}ctx.stroke();ctx.restore();}
+function gpWave(ctx,x0,x1,y,amp,cycles,a=1,ph=0,col=GP.light){if(a<=0)return;ctx.save();ctx.globalAlpha=a;ctx.strokeStyle=col;ctx.lineWidth=2.6;ctx.lineCap='round';ctx.beginPath();for(let i=0;i<=160;i++){const f=i/160, x=x0+(x1-x0)*f, yy=y+Math.sin(f*cycles*TAU+ph)*amp;i?ctx.lineTo(x,yy):ctx.moveTo(x,yy);}ctx.stroke();ctx.restore();}
+function gpCard(ctx,x,y,w,h,a=1,fill='#fff',edge=GP.ink){if(a<=0)return;ctx.save();ctx.globalAlpha=a;ctx.fillStyle=fill;ctx.strokeStyle=edge;ctx.lineWidth=1.8;ctx.beginPath();ctx.roundRect?ctx.roundRect(x-w/2,y-h/2,w,h,6):ctx.rect(x-w/2,y-h/2,w,h);ctx.fill();ctx.stroke();ctx.restore();}
+function gpTick(ctx,x,y,s,col=GP.ok,a=1){if(a<=0)return;ctx.save();ctx.globalAlpha=a;ctx.strokeStyle=col;ctx.lineWidth=3;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(x-s*.5,y);ctx.lineTo(x-s*.15,y+s*.35);ctx.lineTo(x+s*.5,y-s*.4);ctx.stroke();ctx.restore();}
+function gpText(ctx,s,x,y,sz,col=GP.ink,a=1,w=800){if(a<=0)return;ctx.save();ctx.globalAlpha=a;ctx.fillStyle=col;ctx.font=`${w} ${Math.round(sz)}px ${FONT}`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(s,x,y);ctx.restore();}
+// A staircase of allowed energies: steps from the floor (empty space) upward; light's steps start at the floor and get
+// finer, glue's start a fixed height up (Physics.mgLadder).
+function gpStairs(ctx,x,y0,w,hgt,kind,fine,a=1){if(a<=0)return;const n=Math.round(4+fine*40), top=Physics.mgK.glue*2.2, steps=Physics.mgLadder(kind,n,top);ctx.save();ctx.globalAlpha=a;
+ ctx.strokeStyle=GP.ink;ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(x-6,y0);ctx.lineTo(x+w+6,y0);ctx.stroke();
+ ctx.strokeStyle=kind==='light'?GP.light:GP.glue;ctx.lineWidth=2.4;for(const e of steps){if(e>top)break;const yy=y0-hgt*e/top;ctx.beginPath();ctx.moveTo(x,yy);ctx.lineTo(x+w,yy);ctx.stroke();}
+ if(kind==='glue'){const y1=y0-hgt*steps[0]/top;ctx.fillStyle=GP.gap;ctx.fillRect(x,y1,w,y0-y1);}ctx.restore();return y0-hgt*steps[0]/top;}
+function drawMassGap(ctx,w,h,spec,st){
+ const still=!!st.live&&!st.touched&&st.since!==undefined;
+ if(still||st.live){const c=st.chapters?.at(-1);st={...st,live:false,stage:(st.chapters?.length||10)-1,since:c?c.end-c.start:14};}
+ const small=w<520, labels=st.labels, size=small?11:13;
+ const preview=st.since===undefined, last=(st.chapters?.length||10)-1, stage=preview?0:Math.min(st.stage,last), since=preview?4:Math.max(0,st.since);
+ const ch=st.chapters?.[stage], at=i=>ch?.lines?.[i]?ch.lines[i].start-ch.start:1+4.5*i, t=since;
+ const T=themeOf(spec), bg=ctx.createLinearGradient(0,0,0,h);bg.addColorStop(0,T.top);bg.addColorStop(1,T.bottom);ctx.fillStyle=bg;ctx.fillRect(0,0,w,h);
+ const words=[], half=s=>{ctx.font=`700 ${size}px ${FONT}`;return ctx.measureText(s).width/2+8;},
+  tag=(s,x,y)=>{if(!labels||!s)return;const hw=half(s);pill(ctx,s,clamp(x,hw,w-hw),clamp(y,size+12,h-size-4),{align:'center',size,weight:700,color:'rgba(30,40,56,.92)'});};
+ const cx=w/2, cy=h*.54, R=Math.min(w*.34,h*.42);
+ const pic=['prize','weightless','ramp','lumps','gap','reach','grid','build','matters','open'][stage]||'open';
+ // The poster: two staircases, light's running down to the floor and glue's floating above it, the gap between glowing.
+ if(preview){const sw=Math.min(w*.2,h*.5), y0=h*.82, hg=h*.66;gpStairs(ctx,w*.28-sw/2,y0,sw,hg,'light',.8);gpStairs(ctx,w*.72-sw/2,y0,sw,hg,'glue',.3);gpText(ctx,'$1,000,000',cx,h*.16,Math.min(w,h)*.09,GP.ink);return;}
+ if(pic==='prize'){
+  // Seven sealed cards (first line); one ticked (second); one glows, a spring of glue on it (third).
+  const n=7, cw=Math.min(w*.1,small?w*.12:90), chh=cw*1.3, gap=cw*.28, x0=cx-(n*cw+(n-1)*gap)/2+cw/2, a1=smooth((t-.2)/1), a2=smooth((t-at(1)-.2)/.8), a3=smooth((t-at(2)-.2)/.8), solved=2, ours=4;
+  for(let k=0;k<n;k++){const x=x0+k*(cw+gap), up=k===ours?a3*chh*.25:0;gpCard(ctx,x,cy-up,cw,chh,a1,k===ours&&a3>0?'#fff5e8':'#fff',k===ours&&a3>0?GP.glue:GP.ink);gpText(ctx,'$1M',x,cy-up-chh*.28,cw*.22,GP.ink,a1*.6,700);
+   if(k===solved)gpTick(ctx,x,cy+chh*.12,cw*.4,GP.ok,a2);if(k===ours)gpSpring(ctx,x-cw*.32,cy-up+chh*.15,x+cw*.32,cy-up+chh*.15,a3,4,cw*.08,t*3);}
+  if(a1>.5&&a2<.5)words.push(['seven problems, a million each',cx,cy-chh*.9]);if(a2>.5&&a3<.5)words.push(['solved: just one',x0+solved*(cw+gap),cy+chh*.5+20]);if(a3>.5)words.push(['this one: the glue',x0+ours*(cw+gap),cy-chh*1.05]);
+ }
+ else if(pic==='weightless'){
+  // A balance: a gluon spring on the pan, the needle at zero (first and second lines); a light wave joins it, still zero (third).
+  const bx=cx, by=cy+R*.35, pw=Math.min(w*.8,R*1.6), a3=smooth((t-at(2)-.2)/.8);
+  ctx.save();ctx.strokeStyle=GP.ink;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(bx-pw/2,by);ctx.lineTo(bx+pw/2,by);ctx.stroke();ctx.beginPath();ctx.moveTo(bx,by);ctx.lineTo(bx,by+R*.35);ctx.stroke();ctx.beginPath();ctx.moveTo(bx-R*.4,by+R*.35);ctx.lineTo(bx+R*.4,by+R*.35);ctx.stroke();
+  const dx=bx, dy=by+R*.18, dr=R*.15;ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(dx,dy,dr,Math.PI,TAU);ctx.closePath();ctx.fill();ctx.stroke();ctx.strokeStyle=GP.accent;ctx.lineWidth=2.4;ctx.beginPath();ctx.moveTo(dx,dy);ctx.lineTo(dx-dr*.9,dy-dr*.15);ctx.stroke();ctx.restore();
+  gpText(ctx,'0',dx-dr*1.25,dy-dr*.2,dr*.5,GP.accent,1,800);
+  gpSpring(ctx,bx-pw*.42,by-R*.12,bx-pw*.05,by-R*.12,1,5,R*.05,t*3);gpWave(ctx,bx+pw*.05,bx+pw*.42,by-R*.12,R*.05,3,a3,t*3);
+  words.push(['gluon: no mass',bx-pw*.26,by-R*.36]);if(a3>.5)words.push(['photon: no mass',bx+pw*.26,by-R*.62]);
+ }
+ else if(pic==='ramp'){
+  // Three light waves, each wiggling more slowly than the one above (first and second lines), beside an energy ramp
+  // whose steps run down to zero (third).
+  const lx0=small?w*.06:w*.1, lx1=small?w*.58:w*.56, ys=[cy-R*.55,cy,cy+R*.55], a2=smooth((t-at(1)-.2)/.8), a3=smooth((t-at(2)-.2)/1), sw=Math.min(w*.22,R*.7), sx=small?w*.66:w*.66, y0=cy+R*.85;
+  [8,4,1.5].forEach((c,k)=>{const show=k<2?1:a2;gpWave(ctx,lx0,lx1,ys[k],R*.08,c*(k===2?1-.5*a2:1),show,t*c*.8);const e=Physics.mgPhotonEV(c*1e14), bar=Math.max(2,Math.min(sw*.5,sx-lx1-24)*e/Physics.mgPhotonEV(8e14));ctx.save();ctx.globalAlpha=show;ctx.fillStyle=GP.light;ctx.fillRect(lx1+12,ys[k]-5,bar,10);ctx.restore();});
+  if(a2>.5)words.push(['slower wiggle, less energy',(lx0+lx1)/2,ys[2]+R*.26]);
+  if(a3>0){gpStairs(ctx,sx,y0,sw,R*1.6,'light',(small?.15:.5)+(small?.25:.5)*a3,a3);if(a3>.5){words.push(['down toward zero',sx+sw/2,y0+24]);words.push(['light’s energies',sx+sw/2,y0-R*1.6-16]);}}
+ }
+ else if(pic==='lumps'){
+  // Gluon springs drift (first line), then stick together and curl into a ball: a glueball (second); a proton circle of
+  // about the same weight appears beside it (third).
+  const stick=smooth((t-at(1)+.4)/2.2), a3=smooth((t-at(2)-.2)/.8), gx=small?cx:cx-w*.14, gr=R*(small?.3:.38), gyc=small?cy-R*.5:cy;
+  for(let k=0;k<6;k++){const an=k/6*TAU+t*.3, free=[cx+Math.cos(k*2.1)*R*.9,cy+Math.sin(k*1.7)*R*.6], ring=[gx+Math.cos(an)*gr,gyc+Math.sin(an)*gr], an2=an+TAU/6, ring2=[gx+Math.cos(an2)*gr,gyc+Math.sin(an2)*gr];
+   const p0=[free[0]+(ring[0]-free[0])*stick,free[1]+(ring[1]-free[1])*stick], p1=[free[0]+R*.3+(ring2[0]-free[0]-R*.3)*stick,free[1]+(ring2[1]-free[1])*stick];gpSpring(ctx,...p0,...p1,1,5,R*.04,t*3+k);}
+  if(stick>.6){ctx.save();ctx.globalAlpha=(stick-.6)/.4*.25;ctx.fillStyle=GP.glue;ctx.beginPath();ctx.arc(gx,gyc,gr*1.15,0,TAU);ctx.fill();ctx.restore();}
+  if(a3>0){const px=small?cx:cx+w*.2, pyc=small?cy+R*.55:cy, pr=gr;ctx.save();ctx.globalAlpha=a3;ctx.strokeStyle=GP.ink;ctx.lineWidth=2;ctx.fillStyle='rgba(255,255,255,.8)';ctx.beginPath();ctx.arc(px,pyc,pr,0,TAU);ctx.fill();ctx.stroke();ctx.restore();
+   for(let k=0;k<3;k++){const an=-Math.PI/2+k*TAU/3;ctx.save();ctx.globalAlpha=a3;ctx.fillStyle=GP.accent;ctx.beginPath();ctx.arc(px+Math.cos(an)*pr*.45,pyc+Math.sin(an)*pr*.45,pr*.13,0,TAU);ctx.fill();ctx.restore();}if(a3>.5)words.push(['a proton: about half',px,pyc+pr+24]);}
+  if(t>at(0)+.4&&stick<.5)words.push(['gluons stick together',cx,cy-R*.95]);if(stick>=.5)words.push(['a glueball',gx,gyc-gr*1.15-22]);
+ }
+ else if(pic==='gap'){
+  // Two staircases on one floor, empty space (first line); glue's starts high, the gap shaded and named (second); a
+  // price tag on the lowest glue step (third).
+  const sw=Math.min(w*.22,R*.8), y0=cy+R*.8, hg=R*1.6, lx=cx-sw*(small?1.6:1.25), gx=cx+sw*(small?-.1:.25), a2=smooth((t-at(1)-.2)/.8), a3=smooth((t-at(2)-.2)/.8);
+  gpStairs(ctx,lx,y0,sw,hg,'light',.8);const yl=gpStairs(ctx,gx,y0,sw,hg,'glue',.3);
+  words.push(['empty space: zero',lx+half('empty space: zero')-8,y0+24]);words.push(['light',lx+sw/2,y0-hg-14]);words.push(['glue',gx+sw/2,y0-hg-14]);
+  if(a2>0){ctx.save();ctx.globalAlpha=a2;ctx.strokeStyle=GP.glue;ctx.lineWidth=2;ctx.setLineDash([4,4]);ctx.beginPath();ctx.moveTo(gx+sw+14,y0);ctx.lineTo(gx+sw+14,yl);ctx.stroke();ctx.restore();if(a2>.5)words.push(['the mass gap',gx+sw+14+half('the mass gap'),y0-(y0-yl)*.4]);}
+  if(a3>.5)words.push(['cheapest item',gx+sw+12+half('cheapest item'),yl]);
+ }
+ else if(pic==='reach'){
+  // A proton with the strong force's reach drawn as a short halo (first line), beside a bulb whose light spreads far
+  // (second); a computer screen showing the gap found (third). Stacked on narrow stages.
+  const a2=smooth((t-at(1)-.2)/.8), a3=smooth((t-at(2)-.2)/.8), pr=R*(small?.2:.26), px=small?cx:cx-w*.24, py=small?cy-R*.85:cy-R*.15, lx=small?w*.14:cx+w*.02, ly=small?cy+R*.05:cy-R*.15;
+  ctx.save();const g=ctx.createRadialGradient(px,py,pr,px,py,pr*1.8);g.addColorStop(0,'rgba(217,130,43,.45)');g.addColorStop(1,'rgba(217,130,43,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(px,py,pr*1.8,0,TAU);ctx.fill();
+  ctx.strokeStyle='rgba(217,130,43,.7)';ctx.setLineDash([4,4]);ctx.lineWidth=1.6;ctx.beginPath();ctx.arc(px,py,pr*1.8,0,TAU);ctx.stroke();ctx.setLineDash([]);ctx.strokeStyle=GP.ink;ctx.lineWidth=2;ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(px,py,pr,0,TAU);ctx.fill();ctx.stroke();
+  for(let k=0;k<3;k++){const an=-Math.PI/2+k*TAU/3;ctx.fillStyle=GP.accent;ctx.beginPath();ctx.arc(px+Math.cos(an)*pr*.45,py+Math.sin(an)*pr*.45,pr*.13,0,TAU);ctx.fill();}ctx.restore();
+  words.push(['strong pull: short reach',px,py-pr*1.8-18]);
+  if(a2>0){const reach=small?w*.08:w*.07, span=small?.4:.55;ctx.save();ctx.globalAlpha=a2;for(let k=1;k<=4;k++){ctx.strokeStyle=`rgba(230,184,0,${.6-.1*k})`;ctx.lineWidth=2;ctx.beginPath();ctx.arc(lx,ly,k*reach,-span,span);ctx.stroke();}
+   ctx.fillStyle=GP.light;ctx.strokeStyle=GP.ink;ctx.lineWidth=1.6;ctx.beginPath();ctx.arc(lx,ly,10,0,TAU);ctx.fill();ctx.stroke();ctx.fillStyle='#9aa3ad';ctx.fillRect(lx-5,ly+9,10,7);ctx.restore();if(a2>.5)words.push(['light: reaches far',small?lx+reach*4.4+half('light: reaches far')-8:lx+reach*2,small?ly:ly-reach*.9-14]);}
+  if(a3>0){const sx=small?cx:cx-w*.24, sy=small?cy+R*.9:cy+R*.7, sw2=Math.min(small?w*.36:w*.18,130), sh=sw2*.6;gpCard(ctx,sx,sy,sw2,sh,a3,'#eef4ff');gpStairs(ctx,sx-sw2*.3,sy+sh*.35,sw2*.6,sh*.7,'glue',0,a3);if(a3>.5)words.push(['computer: gap found',sx,sy+sh/2+22]);}
+ }
+ else if(pic==='grid'){
+  // A grid over a lump of glue, refining step by step (all three lines); the spacing halves again and again.
+  const gs=Math.min(w*.5,R*1.6), gx=cx-gs/2, gy=cy-gs/2, lvl=clamp((t-at(0)-.5)/1.6,0,Math.max(1,Math.floor(Math.log2(gs/3))-2)), n=Math.pow(2,2+Math.floor(lvl)), fade=lvl%1, gone=smooth((t-at(2)-.2)/1.5);
+  ctx.save();ctx.globalAlpha=1-gone;ctx.strokeStyle=GP.soft;ctx.lineWidth=1;for(let i=0;i<=n;i++){ctx.beginPath();ctx.moveTo(gx+gs*i/n,gy);ctx.lineTo(gx+gs*i/n,gy+gs);ctx.moveTo(gx,gy+gs*i/n);ctx.lineTo(gx+gs,gy+gs*i/n);ctx.stroke();}
+  ctx.globalAlpha=fade*.6*(1-gone);for(let i=0;i<2*n;i+=2){ctx.beginPath();ctx.moveTo(gx+gs*(i+1)/(2*n),gy);ctx.lineTo(gx+gs*(i+1)/(2*n),gy+gs);ctx.moveTo(gx,gy+gs*(i+1)/(2*n));ctx.lineTo(gx+gs,gy+gs*(i+1)/(2*n));ctx.stroke();}ctx.restore();
+  ctx.save();const g=ctx.createRadialGradient(cx,cy,0,cx,cy,gs*.28);g.addColorStop(0,'rgba(217,130,43,.6)');g.addColorStop(1,'rgba(217,130,43,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(cx,cy,gs*.28,0,TAU);ctx.fill();ctx.restore();
+  ctx.save();ctx.strokeStyle=GP.ink;ctx.lineWidth=1.8;ctx.strokeRect(gx,gy,gs,gs);ctx.restore();
+  if(t<at(1))words.push(['the computer’s grid',cx,gy-20]);else if(t<at(2))words.push(['finer, and finer, and finer',cx,gy-20]);else words.push(['real space: no grid',cx,gy-20]);
+ }
+ else if(pic==='build'){
+  // Two task cards with empty boxes: build the theory, its dashed outline drawing itself (first and second lines), then
+  // prove the gap (third).
+  const cw=Math.min(w*(small?.8:.4),300), chh=Math.min(70,cw*.26), y1=cy-chh*.75, y2=cy+chh*.75, a3=smooth((t-at(2)-.2)/.8), draw=clamp((t-at(0)-.3)/3);
+  const task=(y,lab,a)=>{gpCard(ctx,cx,y,cw,chh,a);ctx.save();ctx.globalAlpha=a;ctx.strokeStyle=GP.ink;ctx.lineWidth=2;const bs=chh*.36;ctx.strokeRect(cx+cw/2-bs-14,y-bs/2,bs,bs);ctx.restore();words.push([lab,cx-cw/2+16+half(lab)-8,y]);};
+  task(y1,'1: build the theory',1);
+  if(draw>0){const x0=cx-cw/2+10, w0=cw-chh*.36-42, y0=y1-chh/2+10, h0=chh-20, per=2*(w0+h0);ctx.save();ctx.strokeStyle=GP.accent;ctx.lineWidth=1.6;ctx.setLineDash([5,4]);ctx.beginPath();let left=per*draw;const pts=[[x0,y0],[x0+w0,y0],[x0+w0,y0+h0],[x0,y0+h0],[x0,y0]];ctx.moveTo(...pts[0]);for(let k=1;k<5&&left>0;k++){const [ax,ay]=pts[k-1],[bx,by]=pts[k], L=Math.hypot(bx-ax,by-ay), f=Math.min(1,left/L);ctx.lineTo(ax+(bx-ax)*f,ay+(by-ay)*f);left-=L;}ctx.stroke();ctx.restore();}
+  const a2=smooth((t-at(1)-.2)/.8);if(a2>0){const bs=chh*.36, bx=cx+cw/2-bs-14+bs/2;ctx.save();ctx.globalAlpha=a2;ctx.setLineDash([3,3]);gpTick(ctx,bx,y1,bs*.7,'#8a94a3',a2);ctx.restore();if(a2>.5&&a3<.5)words.push(['reported, not confirmed',cx,y1-chh/2-20]);}
+  if(a3>0)task(y2,'2: prove the gap',a3);
+ }
+ else if(pic==='matters'){
+  // A proton, its glue and racing quarks (first line); a lump of glue with 'if the gap were proved' (second); an arrow to
+  // where matter's weight comes from (third).
+  const a2=smooth((t-at(1)-.2)/.8), a3=smooth((t-at(2)-.2)/.8), pr=R*.3, px=a2>0?cx-R*.75*a2:cx, py=cy, gx=cx+R*.75, gr=R*.2;
+  ctx.save();ctx.fillStyle=GP.gap;ctx.beginPath();ctx.arc(px,py,pr,0,TAU);ctx.fill();ctx.strokeStyle=GP.ink;ctx.lineWidth=2;ctx.stroke();ctx.restore();
+  const qs=[0,1,2].map(k=>{const an=-Math.PI/2+k*TAU/3+t*.4;return [px+Math.cos(an)*pr*.5,py+Math.sin(an)*pr*.5];});for(let k=0;k<3;k++)gpSpring(ctx,...qs[k],...qs[(k+1)%3],1,4,pr*.05,t*3);qs.forEach(([x,y])=>{ctx.save();ctx.fillStyle=GP.accent;ctx.beginPath();ctx.arc(x,y,pr*.12,0,TAU);ctx.fill();ctx.restore();});
+  if(a2<.5)words.push(['a proton: mostly energy',px,py-pr-22]);
+  if(a2>0){ctx.save();ctx.globalAlpha=a2;ctx.fillStyle=GP.gap;ctx.beginPath();ctx.arc(gx,py,gr*1.15,0,TAU);ctx.fill();ctx.restore();for(let k=0;k<6;k++){const an=k/6*TAU+t*.3;gpSpring(ctx,gx+Math.cos(an)*gr,py+Math.sin(an)*gr,gx+Math.cos(an+TAU/6)*gr,py+Math.sin(an+TAU/6)*gr,a2,3,R*.025,t*3);}if(a2>.5)words.push(['if the gap were proved',gx,py-gr*1.15-22]);}
+  if(a3>0){const x0=gx-gr*1.3, x1=px+pr+10;ctx.save();ctx.globalAlpha=a3;ctx.strokeStyle=GP.ink;ctx.fillStyle=GP.ink;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x0,py);ctx.lineTo(x1,py);ctx.stroke();ctx.beginPath();ctx.moveTo(x1,py);ctx.lineTo(x1+10,py-6);ctx.lineTo(x1+10,py+6);ctx.closePath();ctx.fill();ctx.restore();if(a3>.5)words.push(['where weight comes from',(x0+x1)/2,py+pr+30]);}
+ }
+ else{
+  // The prize card, still sealed, glowing gently (first and second lines); the two staircases return, the gap named (third).
+  const a3=smooth((t-at(2)-.2)/.8), cw=Math.min(w*.2,140), chh=cw*1.3, glow=.5+.5*Math.sin(t*2);
+  ctx.save();ctx.globalAlpha=(1-a3)*.35*glow;ctx.fillStyle=GP.glue;ctx.beginPath();ctx.arc(cx,cy,cw*.95,0,TAU);ctx.fill();ctx.restore();gpCard(ctx,cx,cy,cw,chh,1-a3,'#fff5e8',GP.glue);gpText(ctx,'$1,000,000',cx,cy-chh*.15,cw*.15,GP.ink,1-a3);gpSpring(ctx,cx-cw*.3,cy+chh*.15,cx+cw*.3,cy+chh*.15,1-a3,4,cw*.06,t*3);
+  if(a3<.5)words.push(['still waiting',cx,cy+chh/2+40]);
+  if(a3>0){const sw=Math.min(w*.2,R*.7), y0=cy+R*.8, hg=R*1.5, lx=cx-sw*1.2, gx=cx+sw*.2;gpStairs(ctx,lx,y0,sw,hg,'light',.8,a3);const yl=gpStairs(ctx,gx,y0,sw,hg,'glue',.3,a3);
+   ctx.save();ctx.globalAlpha=a3;ctx.strokeStyle=GP.glue;ctx.lineWidth=2;ctx.setLineDash([4,4]);ctx.beginPath();ctx.moveTo(gx+sw+12,y0);ctx.lineTo(gx+sw+12,yl);ctx.stroke();ctx.restore();
+   if(a3>.5){words.push(['found, not yet proved',cx,y0-hg-16]);words.push(['light',lx+sw/2,y0+22]);words.push(['glue',gx+sw/2,y0+22]);}}
+ }
+ for(const [s,x,y] of words)tag(s,x,y);
+}
 // Quarks and confinement (kind quarks): flat line art on a light stage, quarks as inked discs in bold red, green and
 // blue. Two protons colliding into a shower; electrons scattering off hard bits inside a proton; the proton and
 // neutron and their charges; colour charge mixing to white; light ignoring light while gluons grab each other; field
@@ -6641,6 +6768,12 @@ const ENGINES={
   effect:a=>clamp(a)*Physics.quarkStringGeV(1),
   disclosure:'Quarks are drawn as shaded balls inside a glassy sphere; they are not little balls, and a proton has no sharp edge. An antiquark is drawn blue. The scattering picture shows a few electrons bouncing back; the experiments at the Stanford Linear Accelerator Center from 1968 measured how often electrons scattered at large angles, far more often than a smooth proton would allow, and won the 1990 Nobel Prize. The gluon field between quarks is drawn as beads that bunch into a glowing string; the real field is a quantum field, and its narrow flux tube is seen in supercomputer calculations of the theory (lattice QCD). The string pulls the same at any length once the quarks are more than about a femtometre (roughly a proton\u2019s radius) apart, until it breaks; closer in, the pull is stronger. Its pull, about 0.9 billion electronvolts of energy per femtometre (roughly a proton\u2019s radius), comes from a string tension of about 0.18 GeV squared, inferred from the energy levels of particles made of heavy quarks and from lattice calculations, and equals about 150,000 newtons, the weight of some fifteen tonnes, acting only over the size of a proton. The magnets\u2019 arrows shrink with the square of the distance, as between two single poles; two small magnets far apart weaken even faster. When the string snaps, one new quark and antiquark come from its stored energy and each joins one end; real string breaking in a collision makes many particles, seen as jets. The quarks\u2019 own masses (up about 2.2 and down about 4.7 MeV) add to about 1% of the proton\u2019s 938 MeV; the rest is the energy of the moving quarks and the gluon field. That quarks always stay confined is supported by every experiment and by lattice calculations, but has no mathematical proof; the related Yang-Mills mass gap question is a Millennium Prize problem.',
   try:'',aria:'A warm stage with soft shaded spheres. A glassy proton holding three red balls, the quarks. Two protons fly together, flash and burst into a spray of small balls. Two quarks joined by a glowing gold string. Small blue electrons dart through a proton; a few bounce back where three hidden stones then show. Two magnets drift apart while the arrows between them shrink; below, two quarks drift apart on a string while their arrows stay the same length, and a fifteen-tonne weight hangs from the string. Gold beads flowing between two quarks bunch into a narrow glowing string. The string stretches as the quarks are pulled apart and an energy bar fills. The string snaps in a flash; a new red quark and blue antiquark appear at the break and two pairs drift apart. From a collision point two narrow sprays fly out, a quark racing ahead of each. A glowing proton beside a bar, a thin red sliver for the quarks and the rest gold. A proton held together by three glowing strings.'},
+ 'massgap':{draw:drawMassGap,demo:false,a:['Unused','',''],b:['Unused','',''],
+  fa:a=>'',fb:b=>'',
+  // The modelled effect for the render checks: the height of the gap, the lightest glue energy above empty space (GeV).
+  effect:a=>clamp(a)*Physics.mgLadder('glue',4,5000)[0]/1000,
+  disclosure:'The seven cards stand for the Clay Mathematics Institute\u2019s Millennium Prize Problems of 2000, a million dollars each; only the Poincar\u00e9 conjecture has been declared solved. The balance reads zero because the gluon and the photon are massless in their theories. A photon\u2019s energy is Planck\u2019s constant times its frequency (E = hf), so for any energy, however small, a slower-wiggling wave carries less: light\u2019s staircase of allowed energies runs down to zero. Gluons are drawn as coiled springs and a glueball as springs stuck in a ring; lattice and sum-rule calculations put the lightest glueball at about 1 to 1.7 billion electronvolts, one to two proton masses, and candidates seen in experiments are not yet confirmed. The glue staircase starts at that height; the steps above it are a picture, not a list of real states. Real QCD with quarks also has light pions, which set the strong force\u2019s reach of about a proton\u2019s width; the prize problem is about pure glue. The grid stands for lattice QCD, which works on a four-dimensional grid of points and approaches real space only as the spacing goes to zero. The prize asks for a rigorous construction of quantum Yang-Mills theory in four dimensions, meeting axioms such as Wightman\u2019s, and a proof that its lightest particle has positive mass. Wikipedia reports an AI-generated proof of the construction half, announced in October 2026; this lab could not check it against the institute\u2019s own pages. The mass gap remains unproven.',
+  try:'',aria:'A light stage of simple line drawings. Seven cards, each worth a million dollars; one gets a green tick and one rises with an orange spring on it. A balance whose dial reads zero with a coiled orange spring on its pan, then a yellow wave. Three yellow waves, each wiggling more slowly, with shrinking energy bars, beside a staircase of fine yellow steps that runs down to the floor. Orange springs drift, then link into a ring, a glueball, beside a proton circle. Two staircases on one floor: yellow steps from the floor upward, and orange steps starting high above it, the gap between shaded and marked. A proton with a short orange halo, beside a lamp whose light spreads far, and a small screen showing the gap. A grid over a glowing lump that keeps doubling its lines. Two task cards with empty boxes: build the theory, prove the gap. A proton full of glue and racing quarks, then a ring of glue with an arrow back to it, where weight comes from. A sealed prize card glowing, then the two staircases again.'},
  'quarks':{draw:drawQuarks,demo:false,a:['Unused','',''],b:['Unused','',''],
   fa:a=>'',fb:b=>'',
   // The modelled effect for the render checks: the energy (GeV) stored in the gluon tube between two quarks a

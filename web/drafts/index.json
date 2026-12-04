@@ -51,5 +51,14 @@
     "review_status": "passed",
     "poster": "drafts/20261203T191324-confine/poster.jpg",
     "curriculum": "11.4"
+  },
+  {
+    "id": "20261204T192218-massgap",
+    "title": "A million dollars for one proof",
+    "created": "2026-12-04T19:22:18.339021+00:00",
+    "kind": "massgap",
+    "review_status": "passed",
+    "poster": "drafts/20261204T192218-massgap/poster.jpg",
+    "curriculum": "11.5"
   }
 ]
