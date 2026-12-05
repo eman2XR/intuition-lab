@@ -98,10 +98,10 @@
   },
   "scene": {
     "title": "A million dollars for one proof",
-    "subtitle": "The particles that carry the strong force weigh nothing, yet the lightest thing they can make weighs nearly two protons. Everyone agrees this gap is real; a million-dollar prize waits for the proof.",
-    "why": "Gluons are massless but stick to each other, so pure glue only comes in heavy lumps (glueballs): there is a mass gap between empty space and the lightest particle. Lattice calculations show it and experiments fit it, but no one has proved the gap from a rigorous construction of the theory.",
+    "subtitle": "Gluons, which hold the inside of every proton together, weigh nothing. Yet the lightest lump they make on their own weighs nearly as much as two protons. Physicists are sure this gap is real; a million dollars waits for a proof.",
+    "why": "Gluons weigh nothing, but they pull on each other, so glue on its own bunches into lumps, and the lightest lump weighs nearly two protons. That jump from nothing to the lightest lump is the mass gap. Computers find it every time; no one has yet proved it must be there.",
     "opening": "A million dollars for one proof",
-    "takeaway": "Gluons weigh nothing, yet the lightest lump of glue weighs nearly two protons. Every calculation finds that mass gap, and a million dollars waits for a proof.",
+    "takeaway": "Gluons weigh nothing, yet the lightest lump of glue weighs nearly two protons. Computer calculations always find this jump, the mass gap; a million dollars waits for a proof.",
     "mass": 1,
     "distance": 1,
     "controls": "none",
@@ -115,77 +115,77 @@
     "questions": [
       {
         "q": "What exactly is the prize problem?",
-        "a": "The Clay Mathematics Institute's 'Yang-Mills existence and mass gap' problem, one of seven Millennium Prize Problems set in 2000. It asks for a proof that a quantum Yang-Mills theory (the kind that describes gluons) exists in our four dimensions of space and time, meeting strict mathematical standards, and that it has a mass gap: its lightest particle has a mass above zero. For the glue of the strong force (pure glue, without quarks), that means proving that nothing made of glue alone can be arbitrarily light."
+        "a": "It's called the Yang-Mills existence and mass gap problem, one of the Clay Mathematics Institute's seven Millennium Prize Problems from 2000. It has two parts. First, write down the theory that describes gluons exactly, for our three dimensions of space plus time, to the strict standard mathematicians use. Second, prove that glue on its own can't come in lumps lighter than some fixed amount: that the mass gap is real."
       },
       {
-        "q": "Which problem was solved, and why was the money refused?",
-        "a": "The Poincare conjecture, about the shape of three-dimensional spaces, proved by Grigori Perelman in 2002 and 2003. When the prize was awarded in 2010 he declined it and its money, because it was not also offered to Richard Hamilton, whose work on the Ricci flow he built on; he said Hamilton's contribution was no less than his own. He had earlier turned down other awards too."
+        "q": "Who solved the one problem, and why did he refuse the money?",
+        "a": "Grigori Perelman proved the Poincare conjecture, a question about the possible shapes of space, in 2002 and 2003. When the prize was awarded in 2010 he refused it, because it wasn't also offered to Richard Hamilton, whose method he had built on; he said Hamilton had contributed just as much. He had turned down other awards before."
       },
       {
         "q": "Has anyone come close?",
-        "a": "The physics is not in doubt: lattice calculations and experiments all point to the gap. The hard part is mathematical. According to Wikipedia, on 26 October 2026 OpenAI announced an AI-generated proof of the first half, that the theory exists, and it was verified by an independent team led by David Gross (a statement by a shepherding committee of Douglas, Gross, Jaffe, Klebanov and Nekrasov, 9 November 2026, is cited); the mass gap half remains unproven. The lab could not check this against the institute's own pages, which were unreachable from here, and as far as it could check, the institute has not declared that half solved."
+        "a": "Physicists don't doubt the gap: computer calculations and experiments all point to it. The hard part is the mathematics. Wikipedia reports that in October 2026 OpenAI announced an AI-made proof of the first part, writing the theory down exactly, and that a committee of physicists including David Gross reported checking it. The second part, the gap, is still unproved. The lab couldn't reach the institute's own website to confirm this, and as far as it could tell the institute hasn't declared that part solved."
       },
       {
-        "q": "Why does a massless carrier mean a long reach?",
-        "a": "A carrier with mass can only be borrowed briefly, so it only reaches a short way; a massless one can reach any distance, which is why light and magnetism act across space. The strong force's tiny reach, about a proton's width, is one sign that nothing weightless made by the strong force roams free. That reach is set by its lightest particles, pions, which are made of quarks and have weight; the prize itself is about pure glue."
+        "q": "Why would weightless glue reach far?",
+        "a": "Forces are carried by particles. A heavy carrier can only travel a short way, so its force is short-range; a weightless one can travel any distance, which is why light and magnets act across a room. The strong force only reaches about a proton's width, so nothing weightless from it roams free. Strictly, that reach is set by pions, the lightest particles made of quarks; the prize is about glue on its own."
       },
       {
-        "q": "Have glueballs been seen?",
-        "a": "Not for certain. Glueballs mix with ordinary particles made of quarks, which makes them hard to pick out. Several particles seen in experiments, mostly between about 1 and 2 billion electronvolts, are candidates."
+        "q": "Has a lump of glue ever been seen?",
+        "a": "Not for certain. A lump of glue (a glueball) would look much like ordinary particles made of quarks, and the two mix, which makes one hard to pick out. Several particles seen in experiments are candidates."
       },
       {
-        "q": "What is a grid calculation?",
-        "a": "Lattice QCD puts the theory on a grid of points in space and time, so a computer can work it out. Results get better as the grid gets finer, but a proof must deal with the smooth limit where the spacing shrinks to zero."
+        "q": "What is the computers' grid?",
+        "a": "Physicists put the theory on a grid of points in space and time so a computer can work it out; this is called lattice QCD. The answers get better as the grid gets finer, but a proof has to deal with real, smooth space, where there is no grid at all."
       },
       {
         "q": "If the strong force reaches only a proton's width, how does it hold quarks so tightly?",
-        "a": "The reach is about how far its effects spread outside a proton or neutron. Inside, between the quarks themselves, the glue pulls hard and does not let go; outside, that pull is hidden, because each proton is neutral overall in the strong force's sense."
+        "a": "The short reach is about how far the force acts outside a proton. Inside, between its quarks, the glue pulls hard and never lets go. Outside, the pulls of the three quarks largely cancel, so very little leaks out."
       },
       {
-        "q": "Are there other prizes like this in physics?",
-        "a": "The other Millennium problems are pure mathematics, though one, about the Navier-Stokes equations, describes flowing fluids. Physics discoveries are usually recognised by prizes such as the Nobel Prize, which reward findings rather than set a problem in advance."
+        "q": "Are there other prizes like this?",
+        "a": "All seven are maths problems; this one and one about the equations of flowing water and air come from physics. Physics discoveries are usually rewarded afterwards, with prizes such as the Nobel, rather than by a prize set in advance."
       }
     ],
     "beats": [
       {
         "title": "A million-dollar question",
-        "body": "In 2000, a maths institute offered a million dollars for each of seven problems. Only one has been officially solved, by the mathematician Grigori Perelman. He turned the money down, saying the man whose work he built on deserved it too. Another asks for a proof that the strong force's glue has a lightest lump."
+        "body": "In 2000, a maths institute offered a million dollars for each of seven problems. Only one has been declared solved, by the mathematician Grigori Perelman. He turned the money down, saying the man whose work he built on deserved it too. Another of the seven is about the glue inside every atom. Its pieces weigh nothing, yet physicists are sure its lightest lump has weight. No one can prove it."
       },
       {
         "title": "Glue that weighs nothing",
-        "body": "That glue is the strong force, which holds quarks, the tiny bits inside protons. Its particles are gluons, and the strong force's theory says they weigh nothing. Light is made of photons, which weigh nothing too."
+        "body": "That glue is the strong force, which binds quarks, the tiny bits inside protons. It's carried by particles called gluons, and its theory says they weigh nothing. Light is the same: it is made of photons, which also weigh nothing."
       },
       {
         "title": "Light can be as faint as you like",
-        "body": "A photon's energy is set by how fast its wave wiggles: the slower, the less. Radio waves wiggle slowly, so each of their photons carries very little. That means a bit of light can carry as little energy as you like."
+        "body": "Each photon is also a wave, and its energy depends on how fast the wave wiggles. Slower means less: radio waves wiggle slowly, so their photons carry little. You can always find a slower wave, so there is no smallest bit of light."
       },
       {
         "title": "Glue comes in lumps",
-        "body": "Glue is different: gluons pull on each other, so glue can't spread out thin. It balls up, and a wave squeezed small must wiggle fast, which takes energy. Energy has weight; computer runs put glue's lightest ball near two protons."
+        "body": "Glue is different: gluons pull on each other, so glue can't spread out thin. It bunches into tight lumps, and a wave squeezed that small must wiggle fast. It's like a short guitar string, which can only play high notes. Fast wiggling means energy, and Einstein showed that energy has weight. Computers find that the lightest lump of glue alone weighs nearly two protons."
       },
       {
         "title": "The gap",
-        "body": "So between empty space and the lightest lump of glue there is a jump. That jump is the mass gap (mass means weight): nothing of glue alone is lighter. It's like a shop whose cheapest item costs a dollar: nothing for a cent."
+        "body": "So there is a jump between nothing at all and the lightest lump of glue. Light has no such jump. Physicists call weight mass, so this jump is called the mass gap. Nothing made of glue alone can weigh less than that lump. Like a shop whose cheapest item costs a dollar: you can't spend just a cent."
       },
       {
         "title": "How we know it's there",
-        "body": "Nature agrees: the strong force reaches only about a proton's width. Weightless glue on the loose would reach far, like light; we never see that. And supercomputer calculations of glue alone find the gap, every time."
+        "body": "How do we know the gap is there? First, by measuring: the strong force reaches only about a proton's width. If weightless bits of glue roamed free, like light, it would reach much further. Second, by calculating: computers that work out what glue does find the gap."
       },
       {
         "title": "A grid is not a proof",
-        "body": "But those computers cut space into a grid of points and work out the glue there. Real space has no grid, and no one has proved the gap survives without it. A proof must show it never vanishes; no computer can take that step."
+        "body": "But those computers need a shortcut: they chop space into a grid of points. Real space has no grid, and no one has shown the gap survives without one. A computer can only try finer and finer grids, never no grid at all. No grid calculation can take that last step; only a proof can."
       },
       {
-        "title": "Building the theory itself",
-        "body": "Worse, the theory itself had never been built to a mathematician's standard. An AI-made proof of that part was reported in 2026; the gap is still unproved. The prize asks for both: build the theory exactly, then prove the gap."
+        "title": "Writing the theory down",
+        "body": "Worse, no one had ever written the theory itself down exactly. Physicists use it with great success, but only through careful approximations. In 2026 an AI was reported to have done that part; it isn't yet confirmed. The gap is still unproved. The prize needs both: the theory written down exactly, and the gap proved."
       },
       {
         "title": "Why it matters",
-        "body": "Most of a proton's weight is energy: its glue and its racing quarks. A proof would show, from the theory alone, that glue's lightest lump has weight. It would be a big step toward knowing for sure where matter's weight comes from."
+        "body": "Why does it matter? The three quarks' own weight is only about one percent of a proton's. The rest is energy: its glue, and the quarks racing about inside. A proof would show, from the theory, that glue alone must have weight. That would help us know for sure where the weight of matter comes from."
       },
       {
         "title": "Still open",
-        "body": "Every calculation finds the gap, and nature agrees; what's missing is a proof. After more than twenty-five years, the million dollars is still waiting. In short: glue's lightest lump has weight, and nobody can yet prove it must."
+        "body": "Measurements and computers both point to the gap; what's missing is a proof. After more than twenty-five years, the million dollars is still waiting. In short: weightless gluons make heavy lumps; nobody can yet prove they must."
       }
     ],
     "film_script": "massgap",
@@ -202,11 +202,11 @@
   },
   "checks": [
     {
-      "name": "Every caption is at most 5 words (longest: 4)",
+      "name": "Every caption is at most 5 words (longest: 5)",
       "pass": true
     },
     {
-      "name": "At most 12 words of captions on the picture at once (most: 10)",
+      "name": "At most 12 words of captions on the picture at once (most: 11)",
       "pass": true
     },
     {
@@ -218,11 +218,11 @@
       "pass": true
     },
     {
-      "name": "Each section has at most 6 subtitle sentences (most: 4)",
+      "name": "Each section has at most 6 subtitle sentences (most: 6)",
       "pass": true
     },
     {
-      "name": "The takeaway is at most about 200 characters (158)",
+      "name": "The takeaway is at most about 200 characters (174)",
       "pass": true
     },
     {
@@ -234,7 +234,7 @@
   "provenance": {
     "sources_retrieved": true,
     "retrieved_by": "coordinator",
-    "intro_note": "Made in a coding session for the daily round of 4 December 2026, from the owner's voice questions about the million-dollar prize and the mass gap (talks #53 to #55). The sources are Wikipedia pages retrieved in the session; the Clay Institute's own pages were unreachable, so a reported 2026 AI proof of the problem's first half is given only as reported. The engine, model checks and guide were written by hand and passed the render and layout checks and five subagent reviews: the accuracy and beginner reviews in round 2, and the blind-viewer, narration and visual reviews in round 3. It is kept in the owner's learning track until the owner features it. On 2026-12-04 the owner asked for movie-style graphics and to feature it: the pictures became a pre-rendered film (film/massgap.js) with the reviewed words unchanged. The film's visual and blind reviews scored 6 to 8 over three rounds; the last round's two blocking points (overlapping captions on a phone in chapter 9, and the grid vanishing completely in chapter 7) were fixed afterwards and not reviewed again. The owner featured it from the learning track. The owner featured it from the learning track on 2026-12-04, publishing it as it is. Later the same day, at the owner's request, the voice was set to read each chapter as one flowing passage, the film re-rendered to match, and chapter 1 gained who solved the one problem and why he refused the money; the accuracy (8.5) and narration (8) reviews passed that change."
+    "intro_note": "Made in a coding session for the daily round of 4 December 2026, from the owner's voice questions about the million-dollar prize and the mass gap (talks #53 to #55). The sources are Wikipedia pages retrieved in the session; the Clay Institute's own pages were unreachable, so a reported 2026 AI proof of the problem's first half is given only as reported. The engine, model checks and guide were written by hand and passed the render and layout checks and five subagent reviews: the accuracy and beginner reviews in round 2, and the blind-viewer, narration and visual reviews in round 3. It is kept in the owner's learning track until the owner features it. On 2026-12-04 the owner asked for movie-style graphics and to feature it: the pictures became a pre-rendered film (film/massgap.js) with the reviewed words unchanged. The film's visual and blind reviews scored 6 to 8 over three rounds; the last round's two blocking points (overlapping captions on a phone in chapter 9, and the grid vanishing completely in chapter 7) were fixed afterwards and not reviewed again. The owner featured it from the learning track. The owner featured it from the learning track on 2026-12-04, publishing it as it is. Later the same day, at the owner's request, the voice was set to read each chapter as one flowing passage, the film re-rendered to match, and chapter 1 gained who solved the one problem and why he refused the money; the accuracy (8.5) and narration (8) reviews passed that change. Later that day, at the owner's request, all of its text was rewritten in plainer words; accuracy (8), the first-time reader (8) and narration (9) passed the new wording, and the film was re-rendered to its timing."
   },
   "revisions": [
     {
@@ -1151,6 +1151,310 @@
           "Ch8: replace 'An AI-made proof of that part was reported in 2026; the gap is still unproved.' with 'A 2026 AI-made proof of that part has been reported, but not yet checked.' followed by 'Either way, the gap itself is still unproved.' (the claim comes only from a Wikipedia page the lab could not verify, so the narration should not present it as settled)"
         ],
         "blocking_issues": []
+      }
+    },
+    {
+      "number": 8,
+      "accepted": true,
+      "frames": [],
+      "checks": [
+        {
+          "name": "Every caption is at most 5 words (longest: 5)",
+          "pass": true
+        },
+        {
+          "name": "At most 12 words of captions on the picture at once (most: 11)",
+          "pass": true
+        },
+        {
+          "name": "Captions stay inside the picture",
+          "pass": true
+        },
+        {
+          "name": "Every subtitle is at most 80 characters (longest: 80)",
+          "pass": true
+        },
+        {
+          "name": "Each section has at most 6 subtitle sentences (most: 6)",
+          "pass": true
+        },
+        {
+          "name": "The takeaway is at most about 200 characters (174)",
+          "pass": true
+        },
+        {
+          "name": "No \"not to scale\" notes",
+          "pass": true
+        }
+      ],
+      "scene": {
+        "title": "A million dollars for one proof",
+        "subtitle": "Gluons, which hold the inside of every proton together, weigh nothing. Yet the lightest lump they make on their own weighs nearly as much as two protons. Physicists are sure this gap is real; a million dollars waits for a proof.",
+        "why": "Gluons weigh nothing, but they pull on each other, so glue on its own bunches into lumps, and the lightest lump weighs nearly two protons. That jump from nothing to the lightest lump is the mass gap. Computers find it every time; no one has yet proved it must be there.",
+        "opening": "A million dollars for one proof",
+        "takeaway": "Gluons weigh nothing, yet the lightest lump of glue weighs nearly two protons. Computer calculations always find this jump, the mass gap; a million dollars waits for a proof.",
+        "mass": 1,
+        "distance": 1,
+        "controls": "none",
+        "accent": "blue",
+        "kind": "massgap",
+        "show_reference": false,
+        "show_labels": true,
+        "line_width": 2,
+        "duration": 180,
+        "questions": [
+          {
+            "q": "What exactly is the prize problem?",
+            "a": "It's called the Yang-Mills existence and mass gap problem, one of the Clay Mathematics Institute's seven Millennium Prize Problems from 2000. It has two parts. First, write down the theory that describes gluons exactly, for our three dimensions of space plus time, to the strict standard mathematicians use. Second, prove that glue on its own can't come in lumps lighter than some fixed amount: that the mass gap is real."
+          },
+          {
+            "q": "Who solved the one problem, and why did he refuse the money?",
+            "a": "Grigori Perelman proved the Poincare conjecture, a question about the possible shapes of space, in 2002 and 2003. When the prize was awarded in 2010 he refused it, because it wasn't also offered to Richard Hamilton, whose method he had built on; he said Hamilton had contributed just as much. He had turned down other awards before."
+          },
+          {
+            "q": "Has anyone come close?",
+            "a": "Physicists don't doubt the gap: computer calculations and experiments all point to it. The hard part is the mathematics. Wikipedia reports that in October 2026 OpenAI announced an AI-made proof of the first part, writing the theory down exactly, and that a committee of physicists including David Gross reported checking it. The second part, the gap, is still unproved. The lab couldn't reach the institute's own website to confirm this, and as far as it could tell the institute hasn't declared that part solved."
+          },
+          {
+            "q": "Why would weightless glue reach far?",
+            "a": "Forces are carried by particles. A heavy carrier can only travel a short way, so its force is short-range; a weightless one can travel any distance, which is why light and magnets act across a room. The strong force only reaches about a proton's width, so nothing weightless from it roams free. Strictly, that reach is set by pions, the lightest particles made of quarks; the prize is about glue on its own."
+          },
+          {
+            "q": "Has a lump of glue ever been seen?",
+            "a": "Not for certain. A lump of glue (a glueball) would look much like ordinary particles made of quarks, and the two mix, which makes one hard to pick out. Several particles seen in experiments are candidates."
+          },
+          {
+            "q": "What is the computers' grid?",
+            "a": "Physicists put the theory on a grid of points in space and time so a computer can work it out; this is called lattice QCD. The answers get better as the grid gets finer, but a proof has to deal with real, smooth space, where there is no grid at all."
+          },
+          {
+            "q": "If the strong force reaches only a proton's width, how does it hold quarks so tightly?",
+            "a": "The short reach is about how far the force acts outside a proton. Inside, between its quarks, the glue pulls hard and never lets go. Outside, the pulls of the three quarks largely cancel, so very little leaks out."
+          },
+          {
+            "q": "Are there other prizes like this?",
+            "a": "All seven are maths problems; this one and one about the equations of flowing water and air come from physics. Physics discoveries are usually rewarded afterwards, with prizes such as the Nobel, rather than by a prize set in advance."
+          }
+        ],
+        "beats": [
+          {
+            "title": "A million-dollar question",
+            "body": "In 2000, a maths institute offered a million dollars for each of seven problems. Only one has been declared solved, by the mathematician Grigori Perelman. He turned the money down, saying the man whose work he built on deserved it too. Another of the seven is about the glue inside every atom. Its pieces weigh nothing, yet physicists are sure its lightest lump has weight. No one can prove it."
+          },
+          {
+            "title": "Glue that weighs nothing",
+            "body": "That glue is the strong force, which binds quarks, the tiny bits inside protons. It's carried by particles called gluons, and its theory says they weigh nothing. Light is the same: it is made of photons, which also weigh nothing."
+          },
+          {
+            "title": "Light can be as faint as you like",
+            "body": "Each photon is also a wave, and its energy depends on how fast the wave wiggles. Slower means less: radio waves wiggle slowly, so their photons carry little. You can always find a slower wave, so there is no smallest bit of light."
+          },
+          {
+            "title": "Glue comes in lumps",
+            "body": "Glue is different: gluons pull on each other, so glue can't spread out thin. It bunches into tight lumps, and a wave squeezed that small must wiggle fast. It's like a short guitar string, which can only play high notes. Fast wiggling means energy, and Einstein showed that energy has weight. Computers find that the lightest lump of glue alone weighs nearly two protons."
+          },
+          {
+            "title": "The gap",
+            "body": "So there is a jump between nothing at all and the lightest lump of glue. Light has no such jump. Physicists call weight mass, so this jump is called the mass gap. Nothing made of glue alone can weigh less than that lump. Like a shop whose cheapest item costs a dollar: you can't spend just a cent."
+          },
+          {
+            "title": "How we know it's there",
+            "body": "How do we know the gap is there? First, by measuring: the strong force reaches only about a proton's width. If weightless bits of glue roamed free, like light, it would reach much further. Second, by calculating: computers that work out what glue does find the gap."
+          },
+          {
+            "title": "A grid is not a proof",
+            "body": "But those computers need a shortcut: they chop space into a grid of points. Real space has no grid, and no one has shown the gap survives without one. A computer can only try finer and finer grids, never no grid at all. No grid calculation can take that last step; only a proof can."
+          },
+          {
+            "title": "Writing the theory down",
+            "body": "Worse, no one had ever written the theory itself down exactly. Physicists use it with great success, but only through careful approximations. In 2026 an AI was reported to have done that part; it isn't yet confirmed. The gap is still unproved. The prize needs both: the theory written down exactly, and the gap proved."
+          },
+          {
+            "title": "Why it matters",
+            "body": "Why does it matter? The three quarks' own weight is only about one percent of a proton's. The rest is energy: its glue, and the quarks racing about inside. A proof would show, from the theory, that glue alone must have weight. That would help us know for sure where the weight of matter comes from."
+          },
+          {
+            "title": "Still open",
+            "body": "Measurements and computers both point to the gap; what's missing is a proof. After more than twenty-five years, the million dollars is still waiting. In short: weightless gluons make heavy lumps; nobody can yet prove they must."
+          }
+        ],
+        "film_script": "massgap",
+        "narration": {
+          "live": true,
+          "voice": "Algenib",
+          "flow": true
+        },
+        "film": {
+          "video": "published/20261204T192218-massgap/film.mp4",
+          "captions": "published/20261204T192218-massgap/captions.json",
+          "poster": "published/20261204T192218-massgap/poster.jpg"
+        }
+      },
+      "note": "Owner request: a plain-words pass over all the text (subtitle, summary, takeaway, narration, captions, questions, notes). Reviewed twice by accuracy, narration and a first-time reader, the agreed edits applied, then a final narration read.",
+      "physics_review": {
+        "pass": true,
+        "score": 8,
+        "summary": "The physics is now right and honestly hedged. The guide gets the Clay prize and Perelman right, says gluons and photons are massless and that E = hf, puts pure-glue glueballs at about 1.7 GeV (about 1.8 protons, matching the lattice value of 1730 Â± 80 MeV), keeps the grid apart from smooth space, separates the reported 2026 AI existence proof from the gap, which is still unproved, and correctly credits the strong force's reach to pions in the disclosure and questions. What remains are small precision points: one sentence in chapter 9 contradicts itself, chapter 6 slightly overstates what the measured reach shows about glue on its own, and the subtitle's 'sure of it' is ambiguous. The physics.js numbers are correct: h = 4.1357e-15 eV s, hbar c = 197.327 MeV fm, the pion's 197.3/139.57 = 1.41 fm, and 1700/938.27 = 1.81.",
+        "changes": [
+          "Chapter 9: replace 'A proton's three quarks make up only one percent of it.' with 'The three quarks' own weight is only about one percent of a proton's.' As written, the quarks are 'one percent', and then the next line counts 'the quarks racing about' as part of the other 99 percent.",
+          "Chapter 6: replace 'First, by measuring: the strong force reaches only about a proton's width.' with 'First, by measuring: the strong force reaches only about a proton's width, so nothing weightless leaks out.' Then replace 'If weightless bits of glue roamed free, like light, it would reach much further.' with 'If weightless bits of glue roamed free, like light, it would reach far.' The measured reach shows that nothing weightless from the strong force roams free (it is set by pions). It is not a measurement of the pure-glue gap, so 'how we know the gap' should stay at this level of claim.",
+          "Subtitle: replace 'Physicists are sure of it, and a million dollars waits for whoever proves it.' with 'Physicists are sure this gap is real; a million dollars waits for a proof.' 'Sure of it' can be read as being sure of the exact weight, which is a calculated estimate.",
+          "Chapter 1: replace 'Only one has been solved, by the mathematician Grigori Perelman.' with 'Only one has been declared solved, proved by the mathematician Grigori Perelman.' This matches the institute's official status and leaves room for the 2026 report in chapter 8.",
+          "Chapter 5: replace 'So the jump is called the mass gap: nothing of glue alone weighs less.' with 'So the jump is called the mass gap: nothing made of glue alone weighs less.' It reads more clearly aloud.",
+          "Chapter 8: replace 'Worse, no one had ever written the theory itself down exactly.' with 'Worse, no one had ever written the full theory down exactly, in our world's dimensions.' This version is an optional precision, not required: simpler versions with fewer dimensions have been built rigorously, and the prize asks for four-dimensional space-time.",
+          "Takeaway: replace 'Computers find this jump, the mass gap, every time;' with 'Computer calculations always find this jump, the mass gap;'. It is equally accurate and avoids suggesting repeated experiments.",
+          "Research notes: record that the KITP shepherding committee's third statement (Douglas, Gross, Jaffe, Klebanov, Nekrasov, 9 Nov 2026) is the cited check of the AI existence proof, and keep it described as reported rather than confirmed, as the narration and questions already do."
+        ],
+        "blocking_issues": []
+      },
+      "learner_review": {
+        "pass": true,
+        "score": 8,
+        "summary": "As a beginner I can now follow one chain of reasons: weightless pieces, light can be as faint as you like, glue pulls on itself and squeezes into lumps that must wiggle fast, Einstein turns that energy into weight, so there is a gap that computers find but nobody has proved. Every subtitle fits in 80 characters, the pictures (the two staircases, the short orange halo against the lamp, the grid that doubles its lines) match the words, and what is measured, what is calculated and what is open are kept apart. A few lines are still awkward or leave an obvious question open: the double 'So' and the phrase 'nothing of glue alone' in chapter 5, what 'written down exactly' means in chapter 8, and the ambiguous 'three quarks make up only one percent' in chapter 9.",
+        "changes": [
+          "Ch5: the definition of mass sits between two 'So' sentences and breaks the flow, and 'nothing of glue alone weighs less' is hard to say aloud. Replace the middle with: 'Light has no such jump.' / 'Physicists call weight mass, so this jump is called the mass gap.' / 'Nothing made of glue alone can weigh less than that lump.'",
+          "Ch8: the obvious objection is 'don't physicists already have the equations?' Replace 'Physicists use it with great success, but only through careful approximations.' with 'Physicists have its equations, but not a version a mathematician can check.' (75 chars), then keep 'They get answers by careful approximations.'",
+          "Ch8: the AI claim is unconfirmed, so make the hedge audible. Replace 'In 2026 an AI was reported to have done that part.' with 'In 2026 an AI was reported to have done that part; it isn't yet confirmed.' (74 chars)",
+          "Ch9: 'A proton's three quarks make up only one percent of it' sounds like it contradicts 'the quarks racing about inside' in the next sentence. Replace it with 'The three quarks' own weight is only about one percent of a proton's.' (69 chars)",
+          "Ch4: 'glue on its own' leaves a learner asking whether glue alone ever exists. After the computers sentence, add 'In nature glue always comes with quarks; computers can study it alone.' (70 chars), or put this in a Question.",
+          "Ch6: the step from 'short reach' to 'no weightless bits' assumes the listener knows that heavy carriers travel only a short way. Consider 'A force carried by weightless bits reaches far, like light across a room.' (73 chars) before 'If weightless bits of glue roamed free...', or shorten that sentence to 'Weightless glue roaming free would make it reach much further.' (62 chars)",
+          "Ch9: the last step (a proof about pure glue tells us where the weight of matter comes from) is loose. Consider 'A proof would show, from the theory alone, that glue's energy must become weight.' (81 chars, too long), or keep the current line and rely on 'help us know' as the hedge."
+        ],
+        "blocking_issues": []
+      },
+      "narration_review": {
+        "pass": true,
+        "score": 9,
+        "summary": "Read aloud as one script, it holds together. It opens on a real puzzle (the prize, Perelman, weightless glue that still has weight) and states the main idea early. It then builds one chain from light, to lumps of glue, to the gap, to how we know, to why a grid is not a proof, and ends by restating the idea. Terms are defined the first time they come up, established and open are kept apart (measured, calculated, unproved, and the hedged 2026 AI report), and no line refers to another guide or needs the picture. Only small phrasing improvements remain.",
+        "changes": [
+          "Chapter 9: replace 'The three quarks' own weight is only about one percent of a proton's.' with 'A proton holds three quarks, yet their own weight is about one percent of it.' The script has not said before that a proton holds exactly three quarks, so a listener hears 'the three quarks' as something they missed.",
+          "Chapter 5: replace 'Like a shop whose cheapest item costs a dollar: you can't spend just a cent.' with 'It's like a shop whose cheapest item costs a dollar: you can't spend a cent.' It reads more smoothly aloud as a full sentence.",
+          "Chapter 10: replace 'In short: weightless gluons make heavy lumps; nobody can yet prove they must.' with 'In short: weightless glue makes heavy lumps, a mass gap; no one can yet prove it must.' The closing line then names the mass gap and uses 'glue', the word the rest of the script relies on.",
+          "Chapter 7 (optional): replace 'No grid calculation can take that last step; only a proof can.' with 'That last step, from grid to real space, needs a proof.' This removes the repetition of the sentence before it."
+        ],
+        "blocking_issues": []
+      },
+      "earlier_reviews": {
+        "narration1": {
+          "pass": true,
+          "score": 8,
+          "summary": "Read with eyes closed, the script is one clear chain: a million-dollar hook, then weightless glue like weightless light, then light that can be as faint as you like against glue that comes only in heavy lumps, then the gap, how we know it, why computers are not a proof, and why it matters, and it ends on the main idea. A listener with no physics training could say what the mass gap is and why proving it is hard. A few lines still jar: 'nature fits' is clipped and used twice; 'So does light' reads awkwardly; chapter 8's AI-proof line comes before the listener knows what the two parts are, and 'that part' is unclear; chapter 1 never says the glue weighs nothing, so the paradox is not stated early.",
+          "changes": [
+            "Ch1, last line: replace 'Physicists are sure its lightest lump has weight, but no one can prove it.' with 'This glue weighs nothing, yet physicists are sure its lightest lump has weight.' followed by 'No one can prove it.' (this states the main idea early)",
+            "Ch2: replace 'So does light: it is made of photons, which weigh nothing too.' with 'Light is the same: it is made of photons, which also weigh nothing.'",
+            "Ch2: replace 'It's carried by particles called gluons, and the theory says they weigh nothing.' with 'It's carried by particles called gluons, and its theory says they weigh nothing.' ('the theory' is otherwise unexplained on first use)",
+            "Ch3: replace 'So light can come in amounts as faint as you like.' with 'You can always find a slower wave, so there is no smallest bit of light.' (this sets up the gap and removes the second 'So' opening in a row)",
+            "Ch4: replace 'Fast wiggling means energy, and energy has weight.' with 'Fast wiggling means energy, and energy has weight, as Einstein showed.' (this answers 'how do we know' for the least intuitive step)",
+            "Ch5: replace 'It's like a shop whose cheapest item costs a dollar: no cent's worth for sale.' with 'Like a shop whose cheapest item costs a dollar: you can't buy a cent's worth.'",
+            "Ch6: replace 'Nature fits it: the strong force only reaches about a proton's width.' with 'Nature agrees: the strong force reaches only about a proton's width.'",
+            "Ch8: replace 'There's a deeper problem: the theory itself was never written down exactly.' with 'There's a deeper problem: the theory of glue was never written down exactly.'",
+            "Ch8: replace 'Physicists use its rules with great success, but no one showed they never clash.' with 'Its rules work very well, but no one has shown they never contradict each other.'",
+            "Ch8: reorder so 'The prize needs both: the theory written down exactly, and the gap proved.' comes third, then replace the AI line with two sentences: 'A 2026 report says an AI wrote the theory down exactly; it is not yet checked.' and 'The gap itself is still unproved.'",
+            "Ch9 (optional, for what it means): after 'It is the energy of its glue and of the quarks racing about inside.' add 'So most of your own weight is this energy too.'",
+            "Ch10: replace 'Computers find the gap every time, and nature fits; what's missing is a proof.' with 'Computers find the gap every time, and nature agrees; what's missing is a proof.'"
+          ],
+          "blocking_issues": []
+        },
+        "learner1": {
+          "pass": false,
+          "score": 7,
+          "summary": "As a learner I can follow the new narration and it reads aloud well: free cash prize, weightless gluons, light that can be as faint as you like, glue that bunches into heavy lumps, the shop with no one-cent item, how we know, why a grid is not a proof, and why it matters. Several steps still give the what without the why: why a squeezed wave must wiggle fast, why energy has weight, what 'mass' means once the word 'mass gap' arrives, why a computer can never take the last step, and what it means that the theory's rules might 'clash'. The plain-words pass also stopped at the narration and film: the live canvas labels in drawMassGap still use the old words ('gluon: no mass', 'a glueball', 'gluons stick together', 'strong pull: short reach'), and the captured frames in g2/ are from 11:12, before the rewrite, so they show old subtitles and the pictures could not be checked against the current text.",
+          "changes": [
+            "Ch1: give the puzzle, not just its conclusion. Replace sentences 4-5 with: 'Another of the seven is about the glue inside every atom.' / 'Its pieces weigh nothing, yet physicists are sure its lightest lump has weight.' / 'No one can prove it.'",
+            "Ch3: link the photon to its wave: 'Light comes in tiny bits called photons, and each one is also a wave.' / 'A photon's energy depends on how fast its wave wiggles: slower means less.'",
+            "Ch4: add a familiar comparison for the squeezed wave and say where 'energy has weight' comes from. Replace sentences 2-3 with: 'It bunches into tight lumps, and a wave squeezed that small must wiggle fast.' / 'Like a short guitar string, which can only play high notes.' / 'Fast wiggling means energy, and Einstein showed energy has weight.'",
+            "Ch5: define 'mass' and say plainly that light has no jump: 'So there is a jump between nothing at all and the lightest lump of glue.' / 'Light has no such jump. Mass is the physicist's word for weight.' / 'So the jump is called the mass gap: nothing made of glue alone weighs less.' Make the shop line easier to say aloud: 'It's like a shop whose cheapest item costs a dollar: you can't spend just a cent.'",
+            "Ch6: 'Nature fits it' is awkward to say and vague. Use: 'How do we know the gap is there? First, by measuring.' / 'The strong force only reaches about a proton's width.' / 'Weightless bits of glue would reach much further, the way light does.' / 'Second, by calculating: computers that work out what glue does find the gap every time.' This also labels which evidence is measured and which is calculated.",
+            "Ch6 or Ch4: answer the obvious objection (if gluons weigh nothing, why is the force short?) in one line: 'Gluons never fly free on their own; they stay locked inside lumps.'",
+            "Ch7: say why a computer can't finish the job: 'A computer can only try finer and finer grids, never one with no grid at all.' / 'Only a proof can take that last step.'",
+            "Ch8: 'no one showed they never clash' is unclear. Replace with: 'Physicists use it with great success, but only through careful approximations.' / 'No one has shown that the full theory, with nothing left out, makes sense.' Also mark the 2026 claim as unconfirmed: 'An AI-made proof of that part was reported in 2026, not yet confirmed by the prize's institute.'",
+            "Ch9: give a number for the familiar picture: 'A proton's three quarks make up only about one percent of its weight.' / 'The rest is energy: its glue, and the quarks racing about inside.'",
+            "Ch10: drop 'and nature fits'. Use: 'Measurements and computers both point to the gap; what's missing is a proof.' Keep the closing one-sentence summary; it works.",
+            "Takeaway: name the gap. 'Gluons weigh nothing, yet the lightest lump of glue weighs nearly two protons. Computers find this jump, the mass gap, every time; a million dollars waits for a proof.'",
+            "Canvas labels in drawMassGap (web/scene.js): use the same words as the narration and film. 'gluon: no mass' -> 'gluon: weight zero'; 'photon: no mass' -> 'photon: weight zero'; 'a glueball' -> 'a lump of glue'; 'gluons stick together' -> 'gluons pull together'; 'strong pull: short reach' -> 'short reach'; 'computer: gap found' -> 'computers: always a gap'.",
+            "Disclosure (massgap entry): it still uses unexplained jargon ('E = hf', 'billion electronvolts', 'lattice QCD', 'Wightman axioms', 'rigour') and says 'one to two proton masses', while the narration says 'nearly two'. Use: 'computer calculations of glue alone put the lightest lump at nearly two proton masses (about 1.7 billion electronvolts; other methods give 1 to 1.7)'. Gloss each technical term in plain words the first time it appears. The disclosure says 'glowing tangle' and the aria says 'ring'; use one word in both."
+          ],
+          "blocking_issues": [
+            "The player frames in g2/ (captured 11:12) come from before the plain-words rewrite (18:05): they show old subtitles such as 'Only one has been officially solved...' and 'Weightless glue on the loose would reach far...'. Re-capture and re-check before publishing, so the pictures can be confirmed to match the new narration and labels.",
+            "The live canvas labels were not renamed with the rest of the text: 'gluon: no mass', 'photon: no mass', 'a glueball' and 'gluons stick together' use words the narration no longer uses ('mass' is never defined in the narration, and it now says 'lump of glue'). This breaks the consistent terms the owner asked for."
+          ]
+        },
+        "accuracy1": {
+          "pass": true,
+          "score": 8,
+          "summary": "The plain-words pass is accurate on the main points. The Clay prize (2000, seven problems, only Poincare declared solved, Perelman refusing because of Hamilton), massless gluons and photons, E = hf, the pure-glue glueball at about 1.7 GeV (about 1.8 protons), the two-part prize, the continuum-limit problem, the proton's mass coming mostly from energy, and the pion caveat on the strong force's reach all match standard physics and the retrieved sources. The 2026 AI existence claim is correctly hedged and kept apart from the still-open gap. The physics.js numbers check out: h = 4.1357e-15 eV s; hbar c = 197.327 MeV fm; 197.327 / 139.57 = 1.41 fm; 1700 / 938.27 = 1.81. What remains is minor wording that could mislead, plus a few term mismatches between the labels and the narration.",
+          "changes": [
+            "Chapter 7, last sentence: 'A computer can never take that last step; only a proof can.' clashes with chapter 8's AI-made proof (an AI runs on a computer) and with computer-assisted proofs. Replace with: 'No grid calculation can take that last step; only a proof can.'",
+            "Chapter 8: 'the theory itself was never written down exactly' then says a 2026 proof of that part was reported, which contradicts itself. Replace the first sentence with: 'There's a deeper problem: no one had ever written the theory itself down exactly.' Replace the AI sentence with: 'In 2026 an AI was reported to have done that part. The gap is still unproved.'",
+            "Chapter 6: 'Nature fits it' can be heard as saying the strong force's reach measures the pure-glue gap, but in the real world that reach is set by pions, which are made of quarks. Replace the first two sentences after the question with: 'Nature agrees: the strong force reaches only about a proton's width. If weightless bits of glue roamed free, like light, it would reach much further.'",
+            "Chapter 4, last sentence, and the subtitle: the 1.7 GeV figure is for glue on its own. Say 'Computers find that the lightest lump of glue on its own weighs nearly two protons.' In the subtitle, say 'Yet the lightest lump they make on their own weighs nearly as much as two protons.'",
+            "Disclosure: 'about 1 to 1.7 billion electronvolts, one to two proton masses' does not match the narration's 'nearly two protons' or the model's 1700 MeV. Replace with: 'computer calculations of glue on its own put the lightest one at about 1.7 billion electronvolts, nearly two proton masses (with quarks included, estimates run from about 1 to 1.7)'.",
+            "Question 'Has anyone come close?': the source's citation is dated 6 October while its text says 26 October, so say 'in October 2026'. Write 'a committee of physicists including David Gross reported checking it' instead of 'a team led by the physicist David Gross checked it'.",
+            "Question 'Are there other prizes like this?': 'The other six Millennium problems are mathematics' implies this one is not. Replace with: 'All seven are maths problems; this one and one about the equations of flowing water and air come from physics.'",
+            "Canvas labels in drawMassGap: 'a glueball' is a word the narration never uses, so change it to 'a lump of glue' (as the film caption already does). Change 'gluons stick together' to 'gluons pull on each other' to match chapter 4. 'a proton: about half' is unclear (half of what?), so change it to 'a proton: half as heavy'.",
+            "Chapter 9 picture: 'if the gap were proved' over a lump of glue, with an arrow to 'where weight comes from', can suggest that the proton's weight is glueballs. The narration's 'help us know' is fine; keep the label as 'where weight comes from' and do not add any claim that the gap proof proves confinement ('quarks locked in' in the older frames would overstate this, because the gap and confinement are related but separate).",
+            "The captured frames in g2/ (11:12) predate the revised scene (18:05): their subtitles and some labels ('quarks locked in', 'most of your weight', duration 3:20) are from the old version. Re-capture before the visual and blind reviews."
+          ],
+          "blocking_issues": []
+        },
+        "narration2": {
+          "pass": true,
+          "score": 8,
+          "summary": "Read with eyes closed, the script holds together. It opens on a real puzzle (weightless pieces, heavy lumps), builds one chain from light waves to squeezed glue to the gap, keeps measured, calculated and unproved apart, and restates the main idea at the end. A beginner could say what the mass gap is and why proving it is hard. A few lines still jar aloud: a garden-path sentence in chapter 4, the abrupt 'Mass is the physicist's word for weight' and the garbled 'nothing of glue alone weighs less' in chapter 5, the vague 'one percent of it' in chapter 9, and the unconfirmed 2026 AI report, which needs a clearer hedge.",
+          "changes": [
+            "Ch3: replace 'Slower means less: radio waves wiggle slowly, so their photons carry little.' with 'Slower means less energy: radio waves wiggle slowly and carry very little.'",
+            "Ch4: replace 'Computers find the lightest lump of glue on its own weighs nearly two protons.' with 'Computers find that the lightest lump of pure glue weighs nearly two protons.' (the current line reads as 'glue on its own weighs' when heard aloud)",
+            "Ch5: replace the two sentences 'Mass is the physicist's word for weight. So the jump is called the mass gap: nothing of glue alone weighs less.' with 'Physicists call weight mass, so this jump is called the mass gap.' followed by 'Nothing made of glue alone can weigh less than that lightest lump.'",
+            "Ch8: replace 'In 2026 an AI was reported to have done that part.' with 'In 2026 an AI was reported to have done that part; it is not yet confirmed.' so the listener does not take the unchecked report as settled",
+            "Ch9: replace 'A proton's three quarks make up only one percent of it.' with 'A proton's three quarks make up only about one percent of its weight.'",
+            "Optional, for consistent terms: the script says 'glue on its own' (ch4), 'glue alone' (ch5) and 'glue by itself' (ch9). Pick one wording, such as 'glue alone', and use it in all three places.",
+            "Optional: in ch7, 'No grid calculation can take that last step; only a proof can.' repeats the sentence before it. It could become 'Only a proof can take that last step.'"
+          ],
+          "blocking_issues": []
+        },
+        "accuracy2": {
+          "pass": true,
+          "score": 8,
+          "summary": "The physics is now right and honestly hedged. The guide gets the Clay prize and Perelman right, says gluons and photons are massless and that E = hf, puts pure-glue glueballs at about 1.7 GeV (about 1.8 protons, matching the lattice value of 1730 Â± 80 MeV), keeps the grid apart from smooth space, separates the reported 2026 AI existence proof from the gap, which is still unproved, and correctly credits the strong force's reach to pions in the disclosure and questions. What remains are small precision points: one sentence in chapter 9 contradicts itself, chapter 6 slightly overstates what the measured reach shows about glue on its own, and the subtitle's 'sure of it' is ambiguous. The physics.js numbers are correct: h = 4.1357e-15 eV s, hbar c = 197.327 MeV fm, the pion's 197.3/139.57 = 1.41 fm, and 1700/938.27 = 1.81.",
+          "changes": [
+            "Chapter 9: replace 'A proton's three quarks make up only one percent of it.' with 'The three quarks' own weight is only about one percent of a proton's.' As written, the quarks are 'one percent', and then the next line counts 'the quarks racing about' as part of the other 99 percent.",
+            "Chapter 6: replace 'First, by measuring: the strong force reaches only about a proton's width.' with 'First, by measuring: the strong force reaches only about a proton's width, so nothing weightless leaks out.' Then replace 'If weightless bits of glue roamed free, like light, it would reach much further.' with 'If weightless bits of glue roamed free, like light, it would reach far.' The measured reach shows that nothing weightless from the strong force roams free (it is set by pions). It is not a measurement of the pure-glue gap, so 'how we know the gap' should stay at this level of claim.",
+            "Subtitle: replace 'Physicists are sure of it, and a million dollars waits for whoever proves it.' with 'Physicists are sure this gap is real; a million dollars waits for a proof.' 'Sure of it' can be read as being sure of the exact weight, which is a calculated estimate.",
+            "Chapter 1: replace 'Only one has been solved, by the mathematician Grigori Perelman.' with 'Only one has been declared solved, proved by the mathematician Grigori Perelman.' This matches the institute's official status and leaves room for the 2026 report in chapter 8.",
+            "Chapter 5: replace 'So the jump is called the mass gap: nothing of glue alone weighs less.' with 'So the jump is called the mass gap: nothing made of glue alone weighs less.' It reads more clearly aloud.",
+            "Chapter 8: replace 'Worse, no one had ever written the theory itself down exactly.' with 'Worse, no one had ever written the full theory down exactly, in our world's dimensions.' This version is an optional precision, not required: simpler versions with fewer dimensions have been built rigorously, and the prize asks for four-dimensional space-time.",
+            "Takeaway: replace 'Computers find this jump, the mass gap, every time;' with 'Computer calculations always find this jump, the mass gap;'. It is equally accurate and avoids suggesting repeated experiments.",
+            "Research notes: record that the KITP shepherding committee's third statement (Douglas, Gross, Jaffe, Klebanov, Nekrasov, 9 Nov 2026) is the cited check of the AI existence proof, and keep it described as reported rather than confirmed, as the narration and questions already do."
+          ],
+          "blocking_issues": []
+        },
+        "learner2": {
+          "pass": true,
+          "score": 8,
+          "summary": "As a beginner I can now follow one chain of reasons: weightless pieces, light can be as faint as you like, glue pulls on itself and squeezes into lumps that must wiggle fast, Einstein turns that energy into weight, so there is a gap that computers find but nobody has proved. Every subtitle fits in 80 characters, the pictures (the two staircases, the short orange halo against the lamp, the grid that doubles its lines) match the words, and what is measured, what is calculated and what is open are kept apart. A few lines are still awkward or leave an obvious question open: the double 'So' and the phrase 'nothing of glue alone' in chapter 5, what 'written down exactly' means in chapter 8, and the ambiguous 'three quarks make up only one percent' in chapter 9.",
+          "changes": [
+            "Ch5: the definition of mass sits between two 'So' sentences and breaks the flow, and 'nothing of glue alone weighs less' is hard to say aloud. Replace the middle with: 'Light has no such jump.' / 'Physicists call weight mass, so this jump is called the mass gap.' / 'Nothing made of glue alone can weigh less than that lump.'",
+            "Ch8: the obvious objection is 'don't physicists already have the equations?' Replace 'Physicists use it with great success, but only through careful approximations.' with 'Physicists have its equations, but not a version a mathematician can check.' (75 chars), then keep 'They get answers by careful approximations.'",
+            "Ch8: the AI claim is unconfirmed, so make the hedge audible. Replace 'In 2026 an AI was reported to have done that part.' with 'In 2026 an AI was reported to have done that part; it isn't yet confirmed.' (74 chars)",
+            "Ch9: 'A proton's three quarks make up only one percent of it' sounds like it contradicts 'the quarks racing about inside' in the next sentence. Replace it with 'The three quarks' own weight is only about one percent of a proton's.' (69 chars)",
+            "Ch4: 'glue on its own' leaves a learner asking whether glue alone ever exists. After the computers sentence, add 'In nature glue always comes with quarks; computers can study it alone.' (70 chars), or put this in a Question.",
+            "Ch6: the step from 'short reach' to 'no weightless bits' assumes the listener knows that heavy carriers travel only a short way. Consider 'A force carried by weightless bits reaches far, like light across a room.' (73 chars) before 'If weightless bits of glue roamed free...', or shorten that sentence to 'Weightless glue roaming free would make it reach much further.' (62 chars)",
+            "Ch9: the last step (a proof about pure glue tells us where the weight of matter comes from) is loose. Consider 'A proof would show, from the theory alone, that glue's energy must become weight.' (81 chars, too long), or keep the current line and rely on 'help us know' as the hedge."
+          ],
+          "blocking_issues": []
+        },
+        "narration3": {
+          "pass": true,
+          "score": 9,
+          "summary": "Read aloud as one script, it holds together. It opens on a real puzzle (the prize, Perelman, weightless glue that still has weight) and states the main idea early. It then builds one chain from light, to lumps of glue, to the gap, to how we know, to why a grid is not a proof, and ends by restating the idea. Terms are defined the first time they come up, established and open are kept apart (measured, calculated, unproved, and the hedged 2026 AI report), and no line refers to another guide or needs the picture. Only small phrasing improvements remain.",
+          "changes": [
+            "Chapter 9: replace 'The three quarks' own weight is only about one percent of a proton's.' with 'A proton holds three quarks, yet their own weight is about one percent of it.' The script has not said before that a proton holds exactly three quarks, so a listener hears 'the three quarks' as something they missed.",
+            "Chapter 5: replace 'Like a shop whose cheapest item costs a dollar: you can't spend just a cent.' with 'It's like a shop whose cheapest item costs a dollar: you can't spend a cent.' It reads more smoothly aloud as a full sentence.",
+            "Chapter 10: replace 'In short: weightless gluons make heavy lumps; nobody can yet prove they must.' with 'In short: weightless glue makes heavy lumps, a mass gap; no one can yet prove it must.' The closing line then names the mass gap and uses 'glue', the word the rest of the script relies on.",
+            "Chapter 7 (optional): replace 'No grid calculation can take that last step; only a proof can.' with 'That last step, from grid to real space, needs a proof.' This removes the repetition of the sentence before it."
+          ],
+          "blocking_issues": []
+        }
       }
     }
   ]

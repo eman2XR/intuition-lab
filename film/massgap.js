@@ -106,19 +106,19 @@ function build(chapters,{aspect=16/9}={}){
  shots.push(part('lumps',3,GLOW,C[3].start+X,C[3].end+X,(t,T)=>{const k=prog(T,at(3,0)+1.2,at(3,1)+1.2,'inOutCubic'),bx=-.2;
   const list=[0,1,2,3,4,5].map(i=>{const a=i/6*Math.PI*2+T*.3,b=a+Math.PI*2/6,f=[[-.7+.25*i,.28-.11*i],[-.55+.25*i,.22-.11*i]];const r=.12*k+.0;
    const p0=[f[0][0]+(bx+Math.cos(a)*r-f[0][0])*k,f[0][1]+(Math.sin(a)*r-f[0][1])*k],p1=[f[1][0]+(bx+Math.cos(b)*r-f[1][0])*k,f[1][1]+(Math.sin(b)*r-f[1][1])*k];return [...p0,...p1,1-prog(T,at(3,1)+.6,at(3,2))];});
-  return {...Z,...coils(list),uBall:[bx,0,.17,prog(T,at(3,1),at(3,1)+1.6)],uBallHeat:.6+.4*prog(T,at(3,1)+.8,at(3,2)+.5),uProton:[.34,0,.13,prog(T,at(3,2),at(3,2)+1)],uStarA:.2};}));
+  return {...Z,...coils(list),uBall:[bx,0,.17,prog(T,at(3,1),at(3,1)+1.6)],uBallHeat:.6+.4*prog(T,at(3,1)+.8,at(3,2)+.5),uProton:[.34,0,.13,prog(T,at(3,4),at(3,4)+1)],uStarA:.2};}));
  // 5. The two columns side by side: light's reaching the floor, glue's starting high, the gap between glowing.
  shots.push(part('gap',4,GLOW,C[4].start+X,C[4].end+X,(t,T)=>({...Z,...stairs(prog(T,C[4].start+.3,at(4,0)+1.2),{gap:prog(T,at(4,1),at(4,1)+1)}),uStarA:.6})));
  // 6. A proton with a short halo; a lamp whose light reaches the frame's edge; a small screen showing the gap.
- shots.push(part('reach',5,GLOW,C[5].start+X,C[5].end+X,(t,T)=>({...Z,uProton:[-.4,.05,.12,1],uHalo:prog(T,C[5].start+.3,at(5,0)+1.2),uLamp:[.36,.08,1,prog(T,at(5,1),at(5,1)+1.2)],uMini:[-.4,-.3,.13,.08],uMiniA:prog(T,at(5,2),at(5,2)+1),uStarA:.2})));
+ shots.push(part('reach',5,GLOW,C[5].start+X,C[5].end+X,(t,T)=>({...Z,uProton:[-.4,.05,.12,1],uHalo:prog(T,at(5,1)-.3,at(5,1)+1),uLamp:[.36,.08,1,prog(T,at(5,2),at(5,2)+1.2)],uMini:[-.4,-.3,.13,.08],uMiniA:prog(T,at(5,3),at(5,3)+1),uStarA:.2})));
  // 7. A lattice of points over the ball of glue, its spacing halving step by step; then the points fade away.
  shots.push(part('grid',6,GLOW,C[6].start+X,C[6].end+X,(t,T)=>{const lv=Math.min(2,Math.floor(Math.max(0,T-C[6].start-.6)/2.2));
-  return {...Z,uBall:[0,0,.2,1],uBallHeat:.65,uGridS:.16/Math.pow(2,lv),uGridA:(1-.7*prog(T,at(6,2)+.2,at(6,2)+1.8))*[1,.85,.7][lv],uStarA:.15};}));
+  return {...Z,uBall:[0,0,.2,1],uBallHeat:.65,uGridS:.16/Math.pow(2,lv),uGridA:(1-.7*prog(T,at(6,3)+.2,at(6,3)+1.8))*[1,.85,.7][lv],uStarA:.15};}));
  // 8. A theory's wireframe drawing itself, greyed as merely reported; beside it, the gap still to prove.
- shots.push(part('build',7,GLOW,C[7].start+X,C[7].end+X,(t,T)=>({...Z,uPrint:prog(T,C[7].start+.4,at(7,1)),uPrintA:1-.5*prog(T,at(7,1),at(7,1)+1),uGrey:prog(T,at(7,1),at(7,1)+1),
-  ...stairs(prog(T,at(7,2),at(7,2)+1),{la:0,gap:1}),uStG:[.2,-.3,.22,.6],uStarA:.5})));
+ shots.push(part('build',7,GLOW,C[7].start+X,C[7].end+X,(t,T)=>({...Z,uPrint:prog(T,C[7].start+.4,at(7,2)),uPrintA:1-.5*prog(T,at(7,2),at(7,2)+1),uGrey:prog(T,at(7,2),at(7,2)+1),
+  ...stairs(prog(T,at(7,3),at(7,3)+1),{la:0,gap:1}),uStG:[.2,-.3,.22,.6],uStarA:.5})));
  // 9. A proton filling with the glowing energy of its glue and racing quarks; then the ball of glue beside it.
- shots.push(part('matters',8,GLOW,C[8].start+X,C[8].end+X,(t,T)=>{const s=prog(T,at(8,1),at(8,1)+1.6,'inOutCubic');
+ shots.push(part('matters',8,GLOW,C[8].start+X,C[8].end+X,(t,T)=>{const s=prog(T,at(8,3),at(8,3)+1.6,'inOutCubic');
   return {...Z,uProton:[-.24*s,0,.14,1],uProtonGlow:prog(T,C[8].start+.4,at(8,0)+2)*.5,uBall:[.3,0,.19,s],uBallHeat:.9,uStarA:.2};}));
  // 10. The columns once more, the gap glowing.
  shots.push(part('open',9,GLOW,C[9].start+X,end,(t,T)=>({...Z,...stairs(1,{gap:1}),uStarA:.6+.2*prog(T,at(9,2),end)}),{fo:1.4}));
@@ -128,14 +128,14 @@ function build(chapters,{aspect=16/9}={}){
  const captions=t=>{const out=[];const fade=(a,b)=>Math.min(prog(t,a,a+.5),1-prog(t,b-.5,b));
   const add=(text,x,y,a)=>{if(a>.01){const [sx,sy]=toScreen(x,y);out.push({text,x:sx,y:sy,alpha:a,align:'center'});}};
   if(t<C[0].end){add('a million dollars each',0,.3,fade(.8,at(0,1)+.2));add('solved: one',-.22,-.2,fade(at(0,1)+.8,at(0,3)));add('the strong force',.22,.28,fade(at(0,3)+1,C[0].end));}
-  if(t>=C[1].start&&t<C[1].end){add('gluon',-.2,.18,fade(at(1,1),C[1].end));add('photon',.29,.06,fade(at(1,2)+.8,C[1].end));add('mass: zero',0,-.3,fade(at(1,1)+.6,C[1].end));}
+  if(t>=C[1].start&&t<C[1].end){add('gluon',-.2,.18,fade(at(1,1),C[1].end));add('photon',.29,.06,fade(at(1,2)+.8,C[1].end));add('weight: zero',0,-.3,fade(at(1,1)+.6,C[1].end));}
   if(t>=C[2].start&&t<C[2].end){add('less energy',-.45,-.31,fade(at(2,1)+1,C[2].end));add('down toward zero',.29,-.44,fade(at(2,2)+.6,C[2].end));}
-  if(t>=C[3].start&&t<C[3].end){add('a glueball',-.2,.31,fade(at(3,1)+1,C[3].end));add('a proton',.32,.23,fade(at(3,2)+.6,C[3].end));add('nearly two protons',-.2,-.31,fade(at(3,2)+.9,C[3].end));}
-  if(t>=C[4].start&&t<C[4].end){add('light',-.29,.37,fade(C[4].start+.8,C[4].end));add('glue',.25,.37,fade(C[4].start+.8,C[4].end));add('the mass gap',.25,-.21,fade(at(4,1)+.6,C[4].end));add('empty space',-.03,-.44,fade(at(4,0)+.6,C[4].end));}
-  if(t>=C[5].start&&t<C[5].end){add('short reach',-.4,.28,fade(C[5].start+.9,C[5].end));add('light reaches far',.3,.3,fade(at(5,1)+.8,C[5].end));add('every calculation: a gap',-.4,-.43,fade(at(5,2)+.6,C[5].end));}
-  if(t>=C[6].start&&t<C[6].end){add('a grid of points',0,.43,fade(C[6].start+.8,at(6,1)));add('finer and finer',0,.43,fade(at(6,1)+.2,at(6,2)));add('real space: no grid',0,.43,fade(at(6,2)+1.2,C[6].end));}
-  if(t>=C[7].start&&t<C[7].end){add('build the theory',-.33,.33,fade(C[7].start+.8,C[7].end));add('a 2026 claim',-.33,-.33,fade(at(7,1)+.8,C[7].end));add('prove the gap: open',.31,.38,fade(at(7,2)+.6,C[7].end));}
-  if(t>=C[8].start&&t<C[8].end){add('a proton: mostly energy',-.1,.3,fade(C[8].start+1,at(8,1)+.4));add('mostly energy',-.24,-.24,fade(at(8,1)+1,C[8].end));add('lightest lump of glue',.3,.29,fade(at(8,1)+1.4,C[8].end));}
+  if(t>=C[3].start&&t<C[3].end){add('a lump of glue',-.2,.31,fade(at(3,1)+1,C[3].end));add('a proton',.32,.23,fade(at(3,4)+.6,C[3].end));add('nearly two protons',-.2,-.31,fade(at(3,4)+.9,C[3].end));}
+  if(t>=C[4].start&&t<C[4].end){add('light',-.29,.37,fade(C[4].start+.8,C[4].end));add('glue',.25,.37,fade(C[4].start+.8,C[4].end));add('the mass gap',.25,-.21,fade(at(4,2)+.6,C[4].end));add('nothing at all',-.03,-.44,fade(at(4,0)+.6,C[4].end));}
+  if(t>=C[5].start&&t<C[5].end){add('short reach',-.4,.28,fade(at(5,1)+.6,C[5].end));add('light reaches far',.3,.3,fade(at(5,2)+.8,C[5].end));add('computers: always a gap',-.4,-.43,fade(at(5,3)+.6,C[5].end));}
+  if(t>=C[6].start&&t<C[6].end){add('a grid of points',0,.43,fade(C[6].start+.8,at(6,1)));add('real space: no grid',0,.43,fade(at(6,1)+.2,at(6,2)));add('finer and finer',0,.43,fade(at(6,2)+.2,at(6,3)));add('only a proof will do',0,.43,fade(at(6,3)+.4,C[6].end));}
+  if(t>=C[7].start&&t<C[7].end){add('write the theory exactly',-.33,.33,fade(C[7].start+.8,C[7].end));add('reported in 2026',-.33,-.33,fade(at(7,2)+.8,C[7].end));add('prove the gap: open',.31,.38,fade(at(7,3)+.6,C[7].end));}
+  if(t>=C[8].start&&t<C[8].end){add('a proton: mostly energy',-.1,.3,fade(at(8,1)+.4,at(8,3)+.4));add('mostly energy',-.24,-.24,fade(at(8,3)+1,C[8].end));add('lightest lump of glue',.3,.29,fade(at(8,3)+1.4,C[8].end));}
   if(t>=C[9].start){add('the mass gap',.25,-.21,fade(C[9].start+.8,end));add('found, not yet proved',0,.45,fade(at(9,0)+.8,end));}
   return out;};
  // The poster: a glowing ball of glue with a faint wave of light passing below it.
