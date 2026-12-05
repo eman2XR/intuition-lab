@@ -94,7 +94,7 @@ function build(chapters,{aspect=16/9}={}){
  const coils=list=>{const c=[],a=[];for(let i=0;i<6;i++){const s=list[i]||[0,0,0,0,0];c.push(s[0],s[1],s[2],s[3]);a.push(s[4]);}return {uCoil:c,uCoilA:a};};
  const stairs=(k,{la=1,ga=1,gap=1,fine=.6}={})=>({uStL:[-.42,-.36,.26,.7],uStG:[.12,-.36,.26,.7],uStLA:la*k,uStGA:ga*k,uGapA:gap*k,uStFine:fine});
  // 1. Seven glass cards; one gets a green tick; one, the glue, rises with a coil on it.
- shots.push(part('prize',0,GLOW,0,C[0].end+X,(t,T)=>({...Z,uCards:prog(T,.2,1.6),uSolved:prog(T,at(0,1)+.3,at(0,1)+1.2),uGlueCard:prog(T,at(0,2)+.2,at(0,2)+1.2),uLift:prog(T,at(0,2)+.2,at(0,2)+1.4,'inOutCubic'),uStarA:.8})));
+ shots.push(part('prize',0,GLOW,0,C[0].end+X,(t,T)=>({...Z,uCards:prog(T,.2,1.6),uSolved:prog(T,at(0,1)+.3,at(0,1)+1.2),uGlueCard:prog(T,at(0,3)+.2,at(0,3)+1.2),uLift:prog(T,at(0,3)+.2,at(0,3)+1.4,'inOutCubic'),uStarA:.8})));
  // 2. A gluon's coil drifting alone; a photon's wave joins it; neither weighs anything.
  shots.push(part('weightless',1,GLOW,C[1].start+X,C[1].end+X,(t,T)=>{const dr=.03*Math.sin(T*.4);
   return {...Z,...coils([[-.36,.06+dr,-.04,.06+dr,prog(T,C[1].start+.4,at(1,0)+1.4)]]),...waves([[.08,.5,-.06-dr,.03,6,prog(T,at(1,2),at(1,2)+1.2)]])};}));
@@ -127,7 +127,7 @@ function build(chapters,{aspect=16/9}={}){
  const toScreen=(x,y)=>[.5+x/aspect,.5-y];
  const captions=t=>{const out=[];const fade=(a,b)=>Math.min(prog(t,a,a+.5),1-prog(t,b-.5,b));
   const add=(text,x,y,a)=>{if(a>.01){const [sx,sy]=toScreen(x,y);out.push({text,x:sx,y:sy,alpha:a,align:'center'});}};
-  if(t<C[0].end){add('a million dollars each',0,.3,fade(.8,at(0,1)+.2));add('solved: one',-.22,-.2,fade(at(0,1)+.8,at(0,2)));add('the strong force',.22,.28,fade(at(0,2)+1,C[0].end));}
+  if(t<C[0].end){add('a million dollars each',0,.3,fade(.8,at(0,1)+.2));add('solved: one',-.22,-.2,fade(at(0,1)+.8,at(0,3)));add('the strong force',.22,.28,fade(at(0,3)+1,C[0].end));}
   if(t>=C[1].start&&t<C[1].end){add('gluon',-.2,.18,fade(at(1,1),C[1].end));add('photon',.29,.06,fade(at(1,2)+.8,C[1].end));add('mass: zero',0,-.3,fade(at(1,1)+.6,C[1].end));}
   if(t>=C[2].start&&t<C[2].end){add('less energy',-.45,-.31,fade(at(2,1)+1,C[2].end));add('down toward zero',.29,-.44,fade(at(2,2)+.6,C[2].end));}
   if(t>=C[3].start&&t<C[3].end){add('a glueball',-.2,.31,fade(at(3,1)+1,C[3].end));add('a proton',.32,.23,fade(at(3,2)+.6,C[3].end));add('nearly two protons',-.2,-.31,fade(at(3,2)+.9,C[3].end));}

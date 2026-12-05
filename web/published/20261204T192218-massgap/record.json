@@ -119,7 +119,7 @@
       },
       {
         "q": "Which problem was solved, and why was the money refused?",
-        "a": "The Poincare conjecture, about the shape of three-dimensional spaces, proved by Grigori Perelman in 2002 and 2003. He declined the prize, as he had earlier declined other awards."
+        "a": "The Poincare conjecture, about the shape of three-dimensional spaces, proved by Grigori Perelman in 2002 and 2003. When the prize was awarded in 2010 he declined it and its money, because it was not also offered to Richard Hamilton, whose work on the Ricci flow he built on; he said Hamilton's contribution was no less than his own. He had earlier turned down other awards too."
       },
       {
         "q": "Has anyone come close?",
@@ -149,7 +149,7 @@
     "beats": [
       {
         "title": "A million-dollar question",
-        "body": "In 2000, a maths institute offered a million dollars for each of seven problems. Only one has been officially solved, and its solver turned the money down. Another asks for a proof that the strong force's glue has a lightest lump."
+        "body": "In 2000, a maths institute offered a million dollars for each of seven problems. Only one has been officially solved, by the mathematician Grigori Perelman. He turned the money down, saying the man whose work he built on deserved it too. Another asks for a proof that the strong force's glue has a lightest lump."
       },
       {
         "title": "Glue that weighs nothing",
@@ -191,7 +191,8 @@
     "film_script": "massgap",
     "narration": {
       "live": true,
-      "voice": "Algenib"
+      "voice": "Algenib",
+      "flow": true
     },
     "film": {
       "video": "published/20261204T192218-massgap/film.mp4",
@@ -217,7 +218,7 @@
       "pass": true
     },
     {
-      "name": "Each section has at most 6 subtitle sentences (most: 3)",
+      "name": "Each section has at most 6 subtitle sentences (most: 4)",
       "pass": true
     },
     {
@@ -233,7 +234,7 @@
   "provenance": {
     "sources_retrieved": true,
     "retrieved_by": "coordinator",
-    "intro_note": "Made in a coding session for the daily round of 4 December 2026, from the owner's voice questions about the million-dollar prize and the mass gap (talks #53 to #55). The sources are Wikipedia pages retrieved in the session; the Clay Institute's own pages were unreachable, so a reported 2026 AI proof of the problem's first half is given only as reported. The engine, model checks and guide were written by hand and passed the render and layout checks and five subagent reviews: the accuracy and beginner reviews in round 2, and the blind-viewer, narration and visual reviews in round 3. It is kept in the owner's learning track until the owner features it. On 2026-12-04 the owner asked for movie-style graphics and to feature it: the pictures became a pre-rendered film (film/massgap.js) with the reviewed words unchanged. The film's visual and blind reviews scored 6 to 8 over three rounds; the last round's two blocking points (overlapping captions on a phone in chapter 9, and the grid vanishing completely in chapter 7) were fixed afterwards and not reviewed again. The owner featured it from the learning track. The owner featured it from the learning track on 2026-12-04, publishing it as it is."
+    "intro_note": "Made in a coding session for the daily round of 4 December 2026, from the owner's voice questions about the million-dollar prize and the mass gap (talks #53 to #55). The sources are Wikipedia pages retrieved in the session; the Clay Institute's own pages were unreachable, so a reported 2026 AI proof of the problem's first half is given only as reported. The engine, model checks and guide were written by hand and passed the render and layout checks and five subagent reviews: the accuracy and beginner reviews in round 2, and the blind-viewer, narration and visual reviews in round 3. It is kept in the owner's learning track until the owner features it. On 2026-12-04 the owner asked for movie-style graphics and to feature it: the pictures became a pre-rendered film (film/massgap.js) with the reviewed words unchanged. The film's visual and blind reviews scored 6 to 8 over three rounds; the last round's two blocking points (overlapping captions on a phone in chapter 9, and the grid vanishing completely in chapter 7) were fixed afterwards and not reviewed again. The owner featured it from the learning track. The owner featured it from the learning track on 2026-12-04, publishing it as it is. Later the same day, at the owner's request, the voice was set to read each chapter as one flowing passage, the film re-rendered to match, and chapter 1 gained who solved the one problem and why he refused the money; the accuracy (8.5) and narration (8) reviews passed that change."
   },
   "revisions": [
     {
@@ -982,6 +983,174 @@
           "captions": "published/20261204T192218-massgap/captions.json",
           "poster": "published/20261204T192218-massgap/poster.jpg"
         }
+      }
+    },
+    {
+      "number": 7,
+      "accepted": true,
+      "frames": [],
+      "checks": [
+        {
+          "name": "Every caption is at most 5 words (longest: 4)",
+          "pass": true
+        },
+        {
+          "name": "At most 12 words of captions on the picture at once (most: 10)",
+          "pass": true
+        },
+        {
+          "name": "Captions stay inside the picture",
+          "pass": true
+        },
+        {
+          "name": "Every subtitle is at most 80 characters (longest: 80)",
+          "pass": true
+        },
+        {
+          "name": "Each section has at most 6 subtitle sentences (most: 4)",
+          "pass": true
+        },
+        {
+          "name": "The takeaway is at most about 200 characters (158)",
+          "pass": true
+        },
+        {
+          "name": "No \"not to scale\" notes",
+          "pass": true
+        }
+      ],
+      "scene": {
+        "title": "A million dollars for one proof",
+        "subtitle": "The particles that carry the strong force weigh nothing, yet the lightest thing they can make weighs nearly two protons. Everyone agrees this gap is real; a million-dollar prize waits for the proof.",
+        "why": "Gluons are massless but stick to each other, so pure glue only comes in heavy lumps (glueballs): there is a mass gap between empty space and the lightest particle. Lattice calculations show it and experiments fit it, but no one has proved the gap from a rigorous construction of the theory.",
+        "opening": "A million dollars for one proof",
+        "takeaway": "Gluons weigh nothing, yet the lightest lump of glue weighs nearly two protons. Every calculation finds that mass gap, and a million dollars waits for a proof.",
+        "mass": 1,
+        "distance": 1,
+        "controls": "none",
+        "accent": "blue",
+        "kind": "massgap",
+        "show_reference": false,
+        "show_labels": true,
+        "line_width": 2,
+        "duration": 180,
+        "questions": [
+          {
+            "q": "What exactly is the prize problem?",
+            "a": "The Clay Mathematics Institute's 'Yang-Mills existence and mass gap' problem, one of seven Millennium Prize Problems set in 2000. It asks for a proof that a quantum Yang-Mills theory (the kind that describes gluons) exists in our four dimensions of space and time, meeting strict mathematical standards, and that it has a mass gap: its lightest particle has a mass above zero. For the glue of the strong force (pure glue, without quarks), that means proving that nothing made of glue alone can be arbitrarily light."
+          },
+          {
+            "q": "Which problem was solved, and why was the money refused?",
+            "a": "The Poincare conjecture, about the shape of three-dimensional spaces, proved by Grigori Perelman in 2002 and 2003. When the prize was awarded in 2010 he declined it and its money, because it was not also offered to Richard Hamilton, whose work on the Ricci flow he built on; he said Hamilton's contribution was no less than his own. He had earlier turned down other awards too."
+          },
+          {
+            "q": "Has anyone come close?",
+            "a": "The physics is not in doubt: lattice calculations and experiments all point to the gap. The hard part is mathematical. According to Wikipedia, on 26 October 2026 OpenAI announced an AI-generated proof of the first half, that the theory exists, and it was verified by an independent team led by David Gross (a statement by a shepherding committee of Douglas, Gross, Jaffe, Klebanov and Nekrasov, 9 November 2026, is cited); the mass gap half remains unproven. The lab could not check this against the institute's own pages, which were unreachable from here, and as far as it could check, the institute has not declared that half solved."
+          },
+          {
+            "q": "Why does a massless carrier mean a long reach?",
+            "a": "A carrier with mass can only be borrowed briefly, so it only reaches a short way; a massless one can reach any distance, which is why light and magnetism act across space. The strong force's tiny reach, about a proton's width, is one sign that nothing weightless made by the strong force roams free. That reach is set by its lightest particles, pions, which are made of quarks and have weight; the prize itself is about pure glue."
+          },
+          {
+            "q": "Have glueballs been seen?",
+            "a": "Not for certain. Glueballs mix with ordinary particles made of quarks, which makes them hard to pick out. Several particles seen in experiments, mostly between about 1 and 2 billion electronvolts, are candidates."
+          },
+          {
+            "q": "What is a grid calculation?",
+            "a": "Lattice QCD puts the theory on a grid of points in space and time, so a computer can work it out. Results get better as the grid gets finer, but a proof must deal with the smooth limit where the spacing shrinks to zero."
+          },
+          {
+            "q": "If the strong force reaches only a proton's width, how does it hold quarks so tightly?",
+            "a": "The reach is about how far its effects spread outside a proton or neutron. Inside, between the quarks themselves, the glue pulls hard and does not let go; outside, that pull is hidden, because each proton is neutral overall in the strong force's sense."
+          },
+          {
+            "q": "Are there other prizes like this in physics?",
+            "a": "The other Millennium problems are pure mathematics, though one, about the Navier-Stokes equations, describes flowing fluids. Physics discoveries are usually recognised by prizes such as the Nobel Prize, which reward findings rather than set a problem in advance."
+          }
+        ],
+        "beats": [
+          {
+            "title": "A million-dollar question",
+            "body": "In 2000, a maths institute offered a million dollars for each of seven problems. Only one has been officially solved, by the mathematician Grigori Perelman. He turned the money down, saying the man whose work he built on deserved it too. Another asks for a proof that the strong force's glue has a lightest lump."
+          },
+          {
+            "title": "Glue that weighs nothing",
+            "body": "That glue is the strong force, which holds quarks, the tiny bits inside protons. Its particles are gluons, and the strong force's theory says they weigh nothing. Light is made of photons, which weigh nothing too."
+          },
+          {
+            "title": "Light can be as faint as you like",
+            "body": "A photon's energy is set by how fast its wave wiggles: the slower, the less. Radio waves wiggle slowly, so each of their photons carries very little. That means a bit of light can carry as little energy as you like."
+          },
+          {
+            "title": "Glue comes in lumps",
+            "body": "Glue is different: gluons pull on each other, so glue can't spread out thin. It balls up, and a wave squeezed small must wiggle fast, which takes energy. Energy has weight; computer runs put glue's lightest ball near two protons."
+          },
+          {
+            "title": "The gap",
+            "body": "So between empty space and the lightest lump of glue there is a jump. That jump is the mass gap (mass means weight): nothing of glue alone is lighter. It's like a shop whose cheapest item costs a dollar: nothing for a cent."
+          },
+          {
+            "title": "How we know it's there",
+            "body": "Nature agrees: the strong force reaches only about a proton's width. Weightless glue on the loose would reach far, like light; we never see that. And supercomputer calculations of glue alone find the gap, every time."
+          },
+          {
+            "title": "A grid is not a proof",
+            "body": "But those computers cut space into a grid of points and work out the glue there. Real space has no grid, and no one has proved the gap survives without it. A proof must show it never vanishes; no computer can take that step."
+          },
+          {
+            "title": "Building the theory itself",
+            "body": "Worse, the theory itself had never been built to a mathematician's standard. An AI-made proof of that part was reported in 2026; the gap is still unproved. The prize asks for both: build the theory exactly, then prove the gap."
+          },
+          {
+            "title": "Why it matters",
+            "body": "Most of a proton's weight is energy: its glue and its racing quarks. A proof would show, from the theory alone, that glue's lightest lump has weight. It would be a big step toward knowing for sure where matter's weight comes from."
+          },
+          {
+            "title": "Still open",
+            "body": "Every calculation finds the gap, and nature agrees; what's missing is a proof. After more than twenty-five years, the million dollars is still waiting. In short: glue's lightest lump has weight, and nobody can yet prove it must."
+          }
+        ],
+        "film_script": "massgap",
+        "narration": {
+          "live": true,
+          "voice": "Algenib",
+          "flow": true
+        },
+        "film": {
+          "video": "published/20261204T192218-massgap/film.mp4",
+          "captions": "published/20261204T192218-massgap/captions.json",
+          "poster": "published/20261204T192218-massgap/poster.jpg"
+        }
+      },
+      "note": "Owner feedback: the film's voice paused after every sentence; it now reads each chapter as one flowing passage (narration flow), the film re-rendered to that timing. Chapter 1 now says who solved the one problem (Grigori Perelman) and why he turned the money down. Re-reviewed for accuracy and narration.",
+      "physics_review": {
+        "pass": true,
+        "score": 8.5,
+        "summary": "The revised chapter 1 matches the sources. The Clay institute set seven problems in 2000 (Millennium_Prize_Problems.txt), Poincare is the only one officially declared solved, and Perelman refused the 2010 prize because Hamilton, whose Ricci flow he built on, was not offered it too and in his view contributed no less (Grigori_Perelman.txt). 'Deserved it too' is a fair simplification, and the chapter flows as one passage into chapter 2's 'That glue is the strong force'. The rest of the guide is sound: massless gluons and photons, E = hf, a pure-glue glueball near 1.7 GeV (about 1.8 protons), the short reach credited to pions in the answer and the disclosure, lattice QCD and the continuum limit, existence plus gap, and a properly hedged report of the 2026 AI existence proof. Only small overstatements remain, none blocking. The physics.js numbers check out: h = 4.1357e-15 eV s, hbar*c = 197.327 MeV fm, pion 139.57 MeV, so its reach is 197.327/139.57 = 1.41 fm, and 1700/938.272 = 1.81.",
+        "changes": [
+          "Chapter 6, first sentence: real QCD's short reach is set by pions and confinement, so it fits the gap but does not test the pure-glue gap directly. Replace 'Nature agrees: the strong force reaches only about a proton's width.' with 'Nature fits this: the strong force reaches only about a proton's width.' (69 chars).",
+          "Chapter 9, third sentence: proving the pure-glue gap would not settle where the proton's mass comes from, because real QCD also involves quarks and chiral symmetry breaking. Replace 'It would be a big step toward knowing for sure where matter's weight comes from.' with 'It would be a step toward knowing for sure where matter's weight comes from.' (76 chars).",
+          "Field 'why': 'experiments fit it' overstates the evidence, since no glueball is confirmed (Glueball.txt). Replace 'Lattice calculations show it and experiments fit it' with 'Lattice calculations show it and experiments are consistent with it'.",
+          "Optional, chapter 1, fourth sentence: 'has a lightest lump' could be read as trivially true, since the point is that the lightest lump has weight above zero. Consider 'Another asks for a proof that the strong force's glue can't come in weightless lumps.' (79 chars).",
+          "Optional, chapter 5: '(mass means weight)' is a forgivable simplification for beginners. If a gentler wording is wanted: 'That jump is the mass gap (mass, roughly weight): nothing of glue alone is lighter.' (79 chars).",
+          "Housekeeping: g2/checks.json still reports 'at most 3 subtitle sentences (most: 3)', but chapter 1 now has four sentences, all within 80 characters. Re-run the render checks on the revised scene, with the per-chapter sentence limit raised for the film format, so the record matches the captured text and frames."
+        ],
+        "blocking_issues": []
+      },
+      "narration_review": {
+        "pass": true,
+        "score": 8,
+        "summary": "Read with eyes closed, the script is coherent and follows one chain of reasons: the prize, massless glue, light that can be as faint as you like, glue that balls into lumps, the gap, how we know it, why a grid is not a proof, and what is still open. The revised chapter 1 matches the sources (src/Millennium_Prize_Problems.txt: the Poincare conjecture is the only problem officially solved, and Perelman declined because the prize was not also offered to Richard Hamilton, whose work he built on). It still leads into chapter 2, but it never says which problem was solved, and 'the strong force's glue' comes before the strong force is defined, which makes 'That glue is the strong force' sound circular. A few lines are clipped when read aloud (ch4 'near two protons', the ch5 parenthesis), and ch8 states the 2026 AI proof report without saying it has not been checked.",
+        "changes": [
+          "Ch1: replace 'Only one has been officially solved, by the mathematician Grigori Perelman.' with 'Only one, a puzzle about shapes, has officially been solved, by Grigori Perelman.' (80 chars; this answers the owner's question of which problem was solved)",
+          "Ch1: replace 'Another asks for a proof that the strong force's glue has a lightest lump.' with 'Another of the seven asks for proof that glue inside atoms has a lightest lump.' ('Another' no longer seems to point back to 'the man', and the strong force is not named before ch2 defines it)",
+          "Ch2: replace 'That glue is the strong force, which holds quarks, the tiny bits inside protons.' with 'That glue is the strong force, which binds quarks, the tiny bits inside protons.' ('holds quarks' on its own sounds unfinished)",
+          "Ch2: replace 'Its particles are gluons, and the strong force's theory says they weigh nothing.' with 'Its particles are gluons, and the theory of the strong force says they weigh nothing.' if it fits the subtitle split, or 'Its particles are gluons, and the theory says they weigh nothing.' (reads more smoothly aloud)",
+          "Ch4: replace 'Energy has weight; computer runs put glue's lightest ball near two protons.' with 'Energy has weight, so computers put the lightest lump near two protons' weight.' (79 chars; 'near two protons' is ambiguous by ear, and 'ball' should be 'lump' to match chapters 1, 5 and 10)",
+          "Ch5: replace 'That jump is the mass gap (mass means weight): nothing of glue alone is lighter.' with 'That jump is the mass gap; mass means weight. Nothing made of glue weighs less.' (a parenthesis does not work in a spoken line)",
+          "Ch8: replace 'An AI-made proof of that part was reported in 2026; the gap is still unproved.' with 'A 2026 AI-made proof of that part has been reported, but not yet checked.' followed by 'Either way, the gap itself is still unproved.' (the claim comes only from a Wikipedia page the lab could not verify, so the narration should not present it as settled)"
+        ],
+        "blocking_issues": []
       }
     }
   ]
