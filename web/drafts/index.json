@@ -51,5 +51,14 @@
     "review_status": "passed",
     "poster": "drafts/20261203T191324-confine/poster.jpg",
     "curriculum": "11.4"
+  },
+  {
+    "id": "20261206T002435-pci",
+    "title": "Is anyone in there?",
+    "created": "2026-12-06T00:24:35.977056+00:00",
+    "kind": "pci",
+    "review_status": "passed",
+    "poster": "drafts/20261206T002435-pci/poster.jpg",
+    "curriculum": "12.2"
   }
 ]

@@ -6562,6 +6562,298 @@ function labHit(x,y){
  return null;
 }
 
+// Can consciousness be measured? (kind pci): a dark stage with glowing light. A head in profile with the brain seen
+// through it; a brain whose patches glow as they answer a magnetic knock (Physics.pciAnswer), the glow a density field
+// splatted onto a small buffer and drawn through one warm colour ramp, the knocked patch ringed; the knock's
+// coil and the scalp's electrodes; the echo's on/off grid (Physics.pciRaster) and how far it shrinks when zipped
+// (Physics.pciLZ); the measured scores of 200 measurements and of 43 unresponsive patients on one line (pciBench,
+// pciPatients); a crowd of dots for linked and varied; an octopus and a chip the score is not tuned for.
+const PZ={bg0:'#0b0f1c',bg1:'#05070d',line:'rgba(190,205,235,.34)',soft:'rgba(190,205,235,.14)',gold:'#ffc857',warm:'#ff8a5b',cool:'#5fd4e6',dim:'#56617a',green:'#7be08f',ink:'rgba(20,23,28,.88)'};
+let pzBufs=[], pzSlot=0, pzMemo=null;
+const pzData=()=>pzMemo||(pzMemo={nodes:Physics.pciNodes(),raster:{awake:Physics.pciRaster('awake'),sleep:Physics.pciRaster('sleep'),xenon:Physics.pciRaster('xenon')},
+ lz:{awake:Physics.pciLZ(Physics.pciString('awake')),sleep:Physics.pciLZ(Physics.pciString('sleep'))},score:{awake:Physics.pciIndex('awake'),sleep:Physics.pciIndex('sleep')}});
+const pzRnd=k=>{const s=Math.sin(k*127.1+311.7)*43758.5453;return s-Math.floor(s);};
+// Brain units: u across from the front (0) to the back (1), v down from the top; the box is bw wide and bw*.72 tall.
+const PZ_BRAIN=[[.05,.55],[.03,.38],[.1,.18],[.25,.06],[.45,.02],[.65,.04],[.83,.12],[.95,.28],[.98,.48],[.93,.64],[.8,.72],[.62,.7],[.5,.78],[.36,.8],[.22,.76],[.1,.68]];
+const PZ_HEAD=[[.8,1.3],[.98,.98],[1.1,.56],[1.03,.14],[.76,-.15],[.4,-.21],[.1,-.11],[-.08,.14],[-.12,.4],[-.08,.5],[-.2,.67],[-.1,.74],[-.13,.82],[-.09,.9],[-.12,.98],[.05,1.05],[.24,1.08],[.3,1.3]];
+function pzMap(B,u,v){return [B.x+u*B.w,B.y+v*B.w*.72];}
+function pzSmoothPath(ctx,B,pts,closed){const P=pts.map(([u,v])=>pzMap(B,u,v)), n=P.length;ctx.beginPath();
+ if(closed){const m=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2], s=m(P[n-1],P[0]);ctx.moveTo(...s);for(let i=0;i<n;i++){const e=m(P[i],P[(i+1)%n]);ctx.quadraticCurveTo(P[i][0],P[i][1],e[0],e[1]);}ctx.closePath();}
+ else{ctx.moveTo(...P[0]);for(let i=1;i<n-1;i++){const e=[(P[i][0]+P[i+1][0])/2,(P[i][1]+P[i+1][1])/2];ctx.quadraticCurveTo(P[i][0],P[i][1],e[0],e[1]);}ctx.lineTo(...P[n-1]);}}
+// A patch's place on the stage: the toy cortex fitted inside the outline.
+function pzNodeXY(B,n){return pzMap(B,.08+.84*n.u,.1+.8*n.v);}
+function pzStage(ctx,w,h){const g=ctx.createRadialGradient(w*.5,h*.42,0,w*.5,h*.5,Math.max(w,h)*.75);g.addColorStop(0,PZ.bg0);g.addColorStop(1,PZ.bg1);ctx.fillStyle=g;ctx.fillRect(0,0,w,h);}
+// The brain's outline, its cerebellum (with folds) and stem, and faint folds on the cortex.
+function pzBrain(ctx,B,a=1,lit=0){if(a<=0)return;ctx.save();ctx.globalAlpha=a;
+ pzSmoothPath(ctx,B,PZ_BRAIN,true);const g=ctx.createRadialGradient(...pzMap(B,.45,.3),0,...pzMap(B,.5,.4),B.w*.6);g.addColorStop(0,'rgba(70,84,120,.32)');g.addColorStop(1,'rgba(30,38,60,.22)');ctx.fillStyle=g;ctx.fill();
+ ctx.strokeStyle=PZ.line;ctx.lineWidth=1.6;ctx.stroke();
+ ctx.save();pzSmoothPath(ctx,B,PZ_BRAIN,true);ctx.clip();ctx.strokeStyle='rgba(190,205,235,.2)';ctx.lineWidth=Math.max(1.2,B.w*.004);
+ // Folds: short wavy grooves across the cortex, and the two deep ones (the central groove and the side groove).
+ ctx.lineCap='round';ctx.lineJoin='round';for(let k=0;k<48;k++){let u=.06+.88*pzRnd(k+400), v=.06+.66*pzRnd(k+450), an=pzRnd(k+480)*TAU;ctx.beginPath();ctx.moveTo(...pzMap(B,u,v));for(let s2=0;s2<12;s2++){an+=(pzRnd(k*31+s2)-.5)*2.4;u+=Math.cos(an)*.018;v+=Math.sin(an)*.018/.72;ctx.lineTo(...pzMap(B,u,v));}ctx.stroke();}
+ ctx.lineWidth=1.8;ctx.strokeStyle='rgba(190,205,235,.24)';for(const f of [[[.42,.03],[.47,.26],[.4,.5]],[[.18,.58],[.42,.5],[.68,.6]]]){ctx.beginPath();ctx.moveTo(...pzMap(B,...f[0]));ctx.quadraticCurveTo(...pzMap(B,...f[1]),...pzMap(B,...f[2]));ctx.stroke();}
+ ctx.restore();
+ const [sx,sy]=pzMap(B,.6,.74), [ex,ey]=pzMap(B,.57,1);ctx.strokeStyle=PZ.line;ctx.lineWidth=Math.max(6,B.w*.05);ctx.globalAlpha=a*.35;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(sx,sy);ctx.lineTo(ex,ey);ctx.stroke();ctx.globalAlpha=a;
+ const [cx,cy]=pzMap(B,.8,.83);ctx.beginPath();ctx.ellipse(cx,cy,B.w*.14,B.w*.72*.1,-.1,0,TAU);ctx.fillStyle=`rgba(${Math.round(60+150*lit)},${Math.round(72+110*lit)},${Math.round(110+20*lit)},${.3+.3*lit})`;ctx.fill();ctx.strokeStyle=PZ.line;ctx.lineWidth=1.4;ctx.stroke();
+ ctx.save();ctx.beginPath();ctx.ellipse(cx,cy,B.w*.14,B.w*.72*.1,-.1,0,TAU);ctx.clip();ctx.strokeStyle=PZ.soft;for(let k=-3;k<=3;k++){ctx.beginPath();ctx.ellipse(cx,cy+k*B.w*.018,B.w*.15,B.w*.02,-.1,Math.PI*1.05,Math.PI*1.95);ctx.stroke();}ctx.restore();
+ ctx.restore();}
+function pzHead(ctx,B,a=1){if(a<=0)return;ctx.save();ctx.globalAlpha=a;pzSmoothPath(ctx,B,PZ_HEAD,false);ctx.strokeStyle='rgba(215,225,245,.5)';ctx.lineWidth=2;ctx.lineCap='round';ctx.stroke();ctx.restore();}
+// A pillow under the back of the head, so the head reads as lying in bed.
+function pzPillow(ctx,B,a=1){if(a<=0)return;const [x0,y0]=pzMap(B,.55,1.02), [x1,y1]=pzMap(B,1.45,.95);ctx.save();ctx.globalAlpha=a*.6;ctx.strokeStyle='rgba(215,225,245,.4)';ctx.lineWidth=2;ctx.lineCap='round';
+ ctx.beginPath();ctx.moveTo(x0,y0);ctx.quadraticCurveTo((x0+x1)/2,y0+B.w*.12,x1,y1);ctx.quadraticCurveTo(x1+B.w*.06,y1-B.w*.2,x1-B.w*.05,y1-B.w*.32);ctx.stroke();ctx.restore();}
+// The eye, its pupil moved up or down by look (-1 to 1).
+function pzEye(ctx,B,a=1,look=0){if(a<=0)return;const [x,y]=pzMap(B,-.03,.53), r=B.w*.035;ctx.save();ctx.globalAlpha=a;ctx.strokeStyle='rgba(215,225,245,.7)';ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(x-r,y);ctx.quadraticCurveTo(x,y-r*1.1,x+r,y);ctx.quadraticCurveTo(x,y+r*1.1,x-r,y);ctx.stroke();
+ ctx.fillStyle='rgba(215,225,245,.9)';ctx.beginPath();ctx.arc(x-r*.25,y+look*r*.42,r*.3,0,TAU);ctx.fill();ctx.restore();}
+// Electrode discs along the top of the scalp.
+const PZ_SCALP=[[-.05,.17],[.1,-.08],[.4,-.18],[.76,-.12],[1.0,.16],[1.07,.52]];
+function pzElectrodes(ctx,B,a=1,lit=0){if(a<=0)return;const P=[];for(let k=0;k<13;k++){const f=k/12*(PZ_SCALP.length-1), i=Math.min(PZ_SCALP.length-2,Math.floor(f)), r=f-i, u=PZ_SCALP[i][0]+(PZ_SCALP[i+1][0]-PZ_SCALP[i][0])*r, v=PZ_SCALP[i][1]+(PZ_SCALP[i+1][1]-PZ_SCALP[i][1])*r;P.push(pzMap(B,u,v));}
+ ctx.save();ctx.globalAlpha=a;for(const [x,y] of P){ctx.fillStyle=`rgba(${Math.round(150+105*lit)},${Math.round(170+60*lit)},${Math.round(200-80*lit)},.9)`;ctx.beginPath();ctx.arc(x,y,Math.max(2.5,B.w*.014),0,TAU);ctx.fill();}ctx.restore();}
+// The figure-of-eight coil resting on the scalp above the front of the head, its handle rising from the join
+// between its loops, flashing with each pulse.
+const PZ_COIL=[.17,-.2];
+function pzCoil(ctx,B,a=1,flash=0){if(a<=0)return;const [x,y]=pzMap(B,...PZ_COIL), r=B.w*.06;ctx.save();ctx.globalAlpha=a;
+ if(flash>0){const g=ctx.createRadialGradient(x,y+r,0,x,y+r,r*3);g.addColorStop(0,`rgba(255,236,170,${.75*flash})`);g.addColorStop(1,'rgba(255,236,170,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y+r,r*3,0,TAU);ctx.fill();}
+ const col=`rgba(${Math.round(200+55*flash)},${Math.round(190+40*flash)},150,.95)`;ctx.strokeStyle=col;ctx.lineWidth=3;for(const s of [-1,1]){ctx.beginPath();ctx.ellipse(x+s*r*.98,y,r,r*.45,0,0,TAU);ctx.stroke();}
+ ctx.lineWidth=6;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(x,y-r*.3);ctx.lineTo(x,y-r*2.4);ctx.stroke();ctx.restore();}
+// Each patch's answer at time ms (signed), for one state.
+const pzAnswers=(state,ms)=>pzData().nodes.map((n,i)=>ms<0?0:Physics.pciAnswer(state,i,ms));
+// The glow: how strongly every patch answers (either way), splatted onto a small grid over the brain and drawn through
+// one warm ramp, ember red through gold to near white, clipped to the cortex and added onto the stage.
+// Each glow drawn in a frame gets its own small buffer, since the browser may read a buffer only when it paints.
+function pzGlow(ctx,B,vals,amp=1){const NX=72, NY=52;pzSlot=(pzSlot+1)%4;if(!pzBufs[pzSlot]){const c=document.createElement('canvas');c.width=NX;c.height=NY;pzBufs[pzSlot]=c;}
+ const pzBuf=pzBufs[pzSlot], b=pzBuf.getContext('2d'), img=b.createImageData(NX,NY), N=pzData().nodes, sg=.05, inv=1/(2*sg*sg);
+ const pts=N.map(n=>[.08+.84*n.u,(.1+.8*n.v)*.72]);
+ for(let j=0;j<NY;j++)for(let i=0;i<NX;i++){const u=i/(NX-1), v=j/(NY-1)*.72;let m=0;
+  for(let k=0;k<N.length;k++){const a=vals[k];if(!a)continue;const du=u-pts[k][0], dv=v-pts[k][1], d2=du*du+dv*dv;if(d2>.03)continue;m+=Math.exp(-d2*inv)*Math.max(0,Math.abs(a)-.15);}
+  m*=amp;const p=smooth(m/1.2), hot=smooth((m-2.2)/1.2), o=(j*NX+i)*4;
+  img.data[o]=255;img.data[o+1]=Math.min(255,60+165*p+30*hot);img.data[o+2]=Math.min(255,40+50*p*p+160*hot);img.data[o+3]=255*Math.min(1,p*.92);}
+ b.putImageData(img,0,0);ctx.save();pzSmoothPath(ctx,B,PZ_BRAIN,true);ctx.clip();ctx.globalCompositeOperation='lighter';ctx.imageSmoothingEnabled=true;ctx.drawImage(pzBuf,B.x,B.y,B.w,B.w*.72);ctx.restore();}
+// The knocked patch, marked by a small bright ring.
+function pzKnock(ctx,B,a=1){if(a<=0)return;const [x,y]=pzNodeXY(B,pzData().nodes[Physics.pciK.knock]);ctx.save();ctx.globalAlpha=a;ctx.strokeStyle='#fff6d8';ctx.lineWidth=2;ctx.shadowColor='#fff6d8';ctx.shadowBlur=8;ctx.beginPath();ctx.arc(x,y,Math.max(5,B.w*.025),0,TAU);ctx.stroke();ctx.restore();}
+// The echo's on/off grid: one row per patch, one column per moment, drawn up to the moment shown, with a faint frame.
+function pzRaster(ctx,x,y,W,H,R,upto,col,a=1){if(a<=0)return;const rows=R.length, cols=R[0].length, cw=W/cols, rh=H/rows;ctx.save();ctx.globalAlpha=a;ctx.fillStyle='rgba(255,255,255,.04)';ctx.fillRect(x,y,W,H);
+ ctx.fillStyle=col;for(let i=0;i<rows;i++)for(let k=0;k<Math.min(cols,upto);k++)if(R[i][k])ctx.fillRect(x+k*cw,y+i*rh,Math.max(1,cw-.4),Math.max(1,rh-.3));
+ ctx.strokeStyle=PZ.soft;ctx.lineWidth=1;ctx.strokeRect(x,y,W,H);ctx.restore();}
+// One knock every period seconds: the time since the last one, in milliseconds of the echo.
+const pzEchoMs=(t,t0,period=5.5,rate=60)=>t<t0?-1:((t-t0)%period)*rate;
+// The awake echo as seen: each patch at the strongest of its answers over the last 60 ms, so the spread leaves a short
+// trail, and the knocked patch keeps a dimmer glow while the echo lasts.
+const pzEcho=ms=>ms<0?pzData().nodes.map(()=>0):pzData().nodes.map((n,i)=>Math.max(...[0,30,60].map(d=>ms-d<0?0:Math.abs(Physics.pciAnswer('awake',i,ms-d))))*.9+(i===Physics.pciK.knock&&ms<330?.6+.9*Math.max(0,1-ms/80):0));
+// A held, fully spread echo for chapters that sum up: each patch at the strongest of its answers at four moments a
+// sixth of the echo apart, the moments drifting gently, so the whole cortex glows and keeps shifting.
+const pzHeld=t=>{const m0=40+30*Math.sin(t*.7);return pzData().nodes.map((n,i)=>Math.max(...[0,90,180].map(d=>Math.abs(Physics.pciAnswer('awake',i,m0+d)))));};
+// A score line from 0 to 0.7, with the 0.31 line (its label below the axis).
+function pzAxis(ctx,x0,x1,y,a=1,cut=0,top=120){const X=v=>x0+(x1-x0)*v/.7;if(a<=0)return X;ctx.save();ctx.globalAlpha=a;ctx.strokeStyle=PZ.line;ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(x0,y);ctx.lineTo(x1,y);ctx.stroke();
+ for(let k=0;k<=7;k++){ctx.beginPath();ctx.moveTo(X(k/10),y);ctx.lineTo(X(k/10),y+(k%7===0?7:4));ctx.stroke();}
+ text(ctx,'0',X(0),y+18,{align:'center',size:11,weight:600,color:'rgba(200,210,230,.75)'});text(ctx,'0.7',X(.7),y+18,{align:'center',size:11,weight:600,color:'rgba(200,210,230,.75)'});
+ if(cut>0){const xc=X(Physics.pciK.cut);ctx.globalAlpha=a*cut;ctx.shadowColor=PZ.gold;ctx.shadowBlur=10;ctx.strokeStyle=PZ.gold;ctx.lineWidth=2;ctx.setLineDash([5,4]);ctx.beginPath();ctx.moveTo(xc,y+6);ctx.lineTo(xc,y-top);ctx.stroke();}
+ ctx.restore();return X;}
+function pzDot(ctx,x,y,r,col,a=1,glow=0){if(a<=0)return;ctx.save();ctx.globalAlpha=a;if(glow>0){ctx.shadowColor=col;ctx.shadowBlur=8*glow;}ctx.fillStyle=col;ctx.beginPath();ctx.arc(x,y,r,0,TAU);ctx.fill();ctx.restore();}
+function pzRing(ctx,x,y,r,col,a=1){if(a<=0)return;ctx.save();ctx.globalAlpha=a;ctx.strokeStyle=col;ctx.lineWidth=1.6;ctx.beginPath();ctx.arc(x,y,r,0,TAU);ctx.stroke();ctx.restore();}
+// The benchmark's 200 measurements as dots: [score, reported an experience, condition, key]. Dots at or below the
+// line are drawn just left of it, so none sits on it.
+const pzBenchDots=()=>Physics.pciBench.flatMap((g,gi)=>Array.from({length:g[1]},(_,j)=>[Physics.pciSpread(g[3],g[2],g[4],j,g[1]),g[5],g[0],gi*1000+j]));
+function pzOctopus(ctx,x,y,s,a=1){if(a<=0)return;ctx.save();ctx.globalAlpha=a;ctx.strokeStyle='rgba(215,225,245,.7)';ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(x,y-s*.35,s*.42,s*.5,0,Math.PI,0);ctx.lineTo(x+s*.42,y-s*.1);ctx.stroke();
+ for(let k=0;k<6;k++){const x0=x-s*.38+k*s*.152;ctx.beginPath();ctx.moveTo(x0,y-s*.12);ctx.bezierCurveTo(x0+(k-2.5)*s*.08,y+s*.25,x0+(k-2.5)*s*.25,y+s*.35,x0+(k-2.5)*s*.18,y+s*.5);ctx.stroke();}
+ ctx.beginPath();ctx.arc(x-s*.15,y-s*.38,s*.05,0,TAU);ctx.arc(x+s*.15,y-s*.38,s*.05,0,TAU);ctx.fillStyle='rgba(215,225,245,.7)';ctx.fill();ctx.restore();}
+function pzChip(ctx,x,y,s,a=1){if(a<=0)return;ctx.save();ctx.globalAlpha=a;ctx.strokeStyle='rgba(215,225,245,.7)';ctx.lineWidth=2;ctx.strokeRect(x-s*.4,y-s*.4,s*.8,s*.8);ctx.strokeRect(x-s*.2,y-s*.2,s*.4,s*.4);
+ for(let k=0;k<4;k++){const o=-s*.3+k*s*.2;for(const [ax,ay,bx,by] of [[x+o,y-s*.4,x+o,y-s*.55],[x+o,y+s*.4,x+o,y+s*.55],[x-s*.4,y+o,x-s*.55,y+o],[x+s*.4,y+o,x+s*.55,y+o]]){ctx.beginPath();ctx.moveTo(ax,ay);ctx.lineTo(bx,by);ctx.stroke();}}ctx.restore();}
+// The brain's patches as dots joined to their neighbours, with pulses running along the links.
+function pzNetwork(ctx,B,t,a=1,cols=null,beat=0){if(a<=0)return;const D=pzData(), P=D.nodes.map(n=>pzNodeXY(B,n));ctx.save();ctx.lineWidth=1.4;
+ for(let i=0;i<48;i++)for(let j=i+1;j<48;j++){const d=Math.hypot(P[i][0]-P[j][0],P[i][1]-P[j][1]);if(d>B.w*.16)continue;ctx.globalAlpha=a*.35;ctx.strokeStyle='rgba(190,215,255,1)';ctx.beginPath();ctx.moveTo(...P[i]);ctx.lineTo(...P[j]);ctx.stroke();
+  const ph=(t*.6+pzRnd(i*48+j))%1;if((i+j)%5===0)pzDot(ctx,P[i][0]+(P[j][0]-P[i][0])*ph,P[i][1]+(P[j][1]-P[i][1])*ph,2,'#fff',a*.8);}
+ ctx.restore();D.nodes.forEach((n,i)=>{const b=beat>0?.5+.5*Math.sin(t*(2+n.area*.45)+n.area):0, col=cols&&beat>.05?cols[n.area%cols.length]:'rgba(200,215,240,.85)';pzDot(ctx,P[i][0],P[i][1],Math.max(3,B.w*.017)*(1+.35*b*beat),col,a,beat*b);});}
+const PZ_AREAS=[PZ.gold,PZ.cool,PZ.warm,'#b892ff',PZ.green,'#ff6fae','#9fd3ff','#ffe08a','#7cf0d0','#ffa94d','#c4b5fd','#f9a8d4'];
+function drawPci(ctx,w,h,spec,st){
+ const still=!!st.live&&!st.touched&&st.since!==undefined;
+ if(still||st.live){const c=st.chapters?.at(-1);st={...st,live:false,stage:(st.chapters?.length||15)-1,since:c?c.end-c.start:14};}
+ const small=w<520, labels=st.labels, size=small?11:13;
+ const preview=st.since===undefined, last=(st.chapters?.length||15)-1, stage=preview?0:Math.min(st.stage,last), since=preview?3:Math.max(0,st.since);
+ const ch=st.chapters?.[stage], at=i=>ch?.lines?.[i]?ch.lines[i].start-ch.start:1+4.5*i, t=since;
+ pzStage(ctx,w,h);
+ const words=[], tag=(s,x,y)=>{if(!labels||!s)return;ctx.font=`700 ${size}px ${FONT}`;const hw=ctx.measureText(s).width/2+8;pill(ctx,s,clamp(x,hw,w-hw),clamp(y,size+10,h-size-6),{align:'center',size,weight:700,color:PZ.ink});};
+ const D=pzData();
+ // A brain box: the brain alone fits wb of the width and hb of the height, centred at (cx, cy).
+ const brainBox=(cx,cy,wb,hb)=>{const bw=Math.min(w*wb,h*hb/.72);return {x:cx-bw/2,y:cy-bw*.72/2,w:bw};};
+ // With the head round it: the head runs from -0.2 to 1.1 across and, with the coil, -0.5 to 1.3 down in brain units.
+ const headBox=(cx,cy,wb,hb)=>{const bw=Math.min(w*wb/1.3,h*hb/(1.78*.72));return {x:cx-bw*.45,y:cy-bw*.72*.39,w:bw};};
+ const pic=['bed','asked','tennis','busy','two','crowd','knock','awake','asleep','zip','line','dream','bedside','limits','open'][stage]||'open';
+ // The poster: a glowing brain answering a knock, its echo spreading from the knocked patch, on a dark stage.
+ if(preview){const B=brainBox(w*.5,h*.52,.62,.74);pzBrain(ctx,B,1);pzGlow(ctx,B,pzAnswers('awake',150),1.3);
+  const [kx,ky]=pzNodeXY(B,D.nodes[0]);for(let k=1;k<=3;k++){ctx.save();ctx.globalAlpha=.5/k;ctx.strokeStyle=PZ.gold;ctx.lineWidth=2;ctx.beginPath();ctx.arc(kx,ky,B.w*.09*k,0,TAU);ctx.stroke();ctx.restore();}
+  pzDot(ctx,kx,ky,Math.max(3,B.w*.016),'#fff6d8',1,2);return;}
+ if(pic==='bed'){
+  // A head in profile on a pillow, eyes open, beside a monitor's steady trace (first line); the brain inside dims and
+  // brightens, unknown (second); the coil knocks at the front, and an echo spreads from there (third).
+  const B=headBox(w*(small?.46:.42),h*.53,small?.78:.62,.8), a=smooth((t-.2)/1), s2=smooth((t-at(1)+.2)/1), s3=t>=at(2);
+  pzPillow(ctx,B,a);pzHead(ctx,B,a);pzEye(ctx,B,a);pzBrain(ctx,B,a*(.35+.5*s2));
+  if(s2>0&&!s3){const pulse=.5+.5*Math.sin(t*1.6);ctx.save();ctx.globalAlpha=s2*.35*pulse;const [gx,gy]=pzMap(B,.5,.38), g=ctx.createRadialGradient(gx,gy,0,gx,gy,B.w*.5);g.addColorStop(0,'rgba(160,180,255,.6)');g.addColorStop(1,'rgba(160,180,255,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(gx,gy,B.w*.5,0,TAU);ctx.fill();ctx.restore();}
+  if(s3){const ms=pzEchoMs(t,at(2)+.4);pzCoil(ctx,B,smooth((t-at(2))/.6),ms>=0&&ms<40?1-ms/40:0);pzGlow(ctx,B,pzEcho(ms));pzKnock(ctx,B,smooth((t-at(2)-.3)/.5));}
+  {const mw=small?Math.min(76,w*.2):Math.min(150,w*.16), mx=small?w-mw/2-12:w*.8, my=small?h*.16:h*.36, mh=mw*.62;ctx.save();ctx.globalAlpha=a;ctx.strokeStyle=PZ.line;ctx.lineWidth=1.6;ctx.strokeRect(mx-mw/2,my-mh/2,mw,mh);ctx.strokeStyle=PZ.green;ctx.lineWidth=2;ctx.beginPath();
+   for(let k=0;k<=60;k++){const x=mx-mw/2+6+k*(mw-12)/60, ph=((k/60)*2+t*.8)%1, beat=ph>.45&&ph<.5?-mh*.32:ph>.5&&ph<.53?mh*.18:0;k?ctx.lineTo(x,my+beat):ctx.moveTo(x,my+beat);}ctx.stroke();ctx.restore();}
+  const lx=w*(small?.42:.42), ly=small?h*.06:h*.08;
+  if(a>.5&&t<at(1))words.push(['eyes open, no answer',lx,ly]);
+  if(s2>.5&&!s3)words.push(['is anyone there?',lx,ly]);
+  if(s3&&t>at(2)+.5)words.push(['knock, then listen',lx,ly]);
+ }
+ else if(pic==='asked'){
+  // "Squeeze my hand": the head stays still (first line); 44 patients judged unaware, 18 of them lighting up as they
+  // show faint awareness (second); a head whose pupil alone moves, up and down, with small arrows just above and
+  // below the eye (third).
+  const s2=t>=at(1)-.2, s3=t>=at(2)-.2;
+  if(!s2||s3){const B=headBox(w*.5,h*.54,.6,.78), a=smooth((t-(s3?at(2)-.2:.2))/.8), look=s3?Math.sin((t-at(2))*2.2):0;pzHead(ctx,B,a);pzBrain(ctx,B,a*.45);pzEye(ctx,B,a,look);
+   if(s3){const [ex,ey]=pzMap(B,-.03,.53), r=B.w*.035;ctx.save();ctx.globalAlpha=a*.85;ctx.strokeStyle=PZ.gold;ctx.lineWidth=2;ctx.lineCap='round';for(const s of [-1,1]){const y0=ey+s*r*1.25, y1=ey+s*r*2.1, on=.4+.6*Math.max(0,s*look);ctx.globalAlpha=a*.85*on;ctx.beginPath();ctx.moveTo(ex,y0);ctx.lineTo(ex,y1);ctx.moveTo(ex-4,y1-s*5);ctx.lineTo(ex,y1);ctx.lineTo(ex+4,y1-s*5);ctx.stroke();}ctx.restore();
+    if(a>.5)words.push(['aware, moving only the eyes',w*.5,h*.08]);}
+   else if(a>.5)words.push(['“squeeze my hand”',w*.5,h*.08]);}
+  else{const tt=t-at(1)+.2, cols=11, gw=Math.min(w*.7,520), gx=w/2-gw/2, gy=h*.32, dx=gw/(cols-1), dy=Math.min(dx,h*.12), lit=smooth((tt-1.4)/1.6);
+   const pick=new Set([...Array(44).keys()].sort((x,y)=>pzRnd(x+3)-pzRnd(y+3)).slice(0,18));
+   for(let k=0;k<44;k++){const c=k%cols, r=Math.floor(k/cols), on=pick.has(k)?1:0;const x=gx+c*dx, y=gy+r*dy, a=smooth((tt-k*.02)/.6);
+    pzDot(ctx,x,y,Math.max(4,dx*.18),on&&lit>0?PZ.gold:PZ.dim,a,on?lit:0);}
+   words.push(['44 judged unaware',w/2,gy-34]);if(lit>.5)words.push(['18 showed faint awareness',w/2,gy+3*dy+44]);}
+ }
+ else if(pic==='tennis'){
+  // Two brains side by side, a woman judged unaware and a healthy volunteer (first line); both light up at the top as
+  // each imagines playing tennis (second); the same glow, a mind the body hid (third).
+  const gap=small?0:w*.04, B1=brainBox(small?w*.5:w*.27+gap/2,small?h*.27:h*.5,small?.66:.4,small?.34:.5), B2=brainBox(small?w*.5:w*.73-gap/2,small?h*.7:h*.5,small?.66:.4,small?.34:.5);
+  const a=smooth((t-.2)/.8), g=smooth((t-at(1)-.3)/1.2)*(.8+.2*Math.sin(t*3));
+  for(const B of [B1,B2]){pzBrain(ctx,B,a);if(g>0){const vals=D.nodes.map(n=>{const d=Math.hypot(n.u-.42,n.v-.05);return d<.24?3.2*Math.exp(-d*d/.01):0;});pzGlow(ctx,B,vals,g);}}
+  if(a>.5){words.push(['judged unaware',B1.x+B1.w/2,B1.y-18]);words.push(['healthy volunteer',B2.x+B2.w/2,B2.y-18]);}
+  const ly=small?h-26:B1.y+B1.w*.72+34;
+  if(g>.3&&t<at(2))words.push(['imagine tennis',w/2,ly]);
+  if(t>=at(2))words.push(['a mind the body hid',w/2,ly]);
+ }
+ else if(pic==='busy'){
+  // A brain in deep sleep, sparks of firing cells all over it (first and second lines); the cerebellum at the back,
+  // packed with sparks, lit up as it holds most of the brain's nerve cells (third), labelled beside it.
+  const B=brainBox(w*(small?.44:.46),h*.48,small?.7:.62,.68), a=smooth((t-.2)/.8), cb=smooth((t-at(2)-.2)/1);pzBrain(ctx,B,a,cb);
+  ctx.save();ctx.globalCompositeOperation='lighter';
+  for(let k=0;k<220;k++){const n=D.nodes[k%48], [x,y]=pzNodeXY(B,n), jx=(pzRnd(k)-.5)*B.w*.1, jy=(pzRnd(k+500)-.5)*B.w*.08, f=Math.pow(Math.max(0,Math.sin(t*(1.3+2.2*pzRnd(k+90))+pzRnd(k+7)*TAU)),5);
+   pzDot(ctx,x+jx,y+jy,Math.max(1.5,B.w*.008),'rgba(150,200,255,.9)',a*f*(1-.5*cb));}
+  const [cx,cy]=pzMap(B,.8,.83);
+  if(cb>0){for(let k=0;k<120;k++){const an=pzRnd(k+1200)*TAU, rr=Math.sqrt(pzRnd(k+1300)), x=cx+Math.cos(an)*rr*B.w*.13, y=cy+Math.sin(an)*rr*B.w*.065, f=.4+.6*Math.pow(Math.max(0,Math.sin(t*(2+2*pzRnd(k+40))+k)),4);pzDot(ctx,x,y,Math.max(1.2,B.w*.006),PZ.gold,cb*f);}}
+  ctx.restore();
+  if(a>.5&&t<at(1))words.push(['deep sleep: still busy',w/2,B.y-22]);
+  if(t>=at(1)&&cb<.5)words.push(['nothing to report',w/2,B.y-22]);
+  if(cb>.5){words.push(['cerebellum: most nerve cells',Math.min(w-90,cx+B.w*.05),Math.min(h-44,cy+B.w*.12)]);words.push(['little role in awareness',Math.min(w-90,cx+B.w*.05),Math.min(h-16,cy+B.w*.12+30)]);}
+ }
+ else if(pic==='two'){
+  // The brain's patches as dots (first line); links light up between neighbours, pulses running along them (second);
+  // each area's patches pulse in their own colour and rhythm (third).
+  const B=brainBox(w*.5,h*.52,.66,.7), a=smooth((t-.2)/.8), l=smooth((t-at(1)-.2)/1), vr=smooth((t-at(2)-.2)/1);pzBrain(ctx,B,a);
+  if(l>0)pzNetwork(ctx,B,t,l,null,0);
+  D.nodes.forEach((n,i)=>{const [x,y]=pzNodeXY(B,n), beat=vr>0?.5+.5*Math.sin(t*(2+n.area*.45)+n.area):0, col=vr>.05?PZ_AREAS[n.area%PZ_AREAS.length]:'rgba(200,215,240,.85)';pzDot(ctx,x,y,Math.max(3,B.w*.017)*(1+.35*beat*vr),col,a,vr*beat);});
+  if(a>.5&&t<at(1))words.push(['how the cells work together',w/2,B.y-22]);
+  else if(l>.5&&vr<=.5)words.push(['linked',w/2,B.y-22]);
+  else if(vr>.5)words.push(['linked and varied',w/2,B.y-22]);
+ }
+ else if(pic==='crowd'){
+  // A stadium crowd: people as heads and shoulders on stepped stands. All flash together, chanting one word (first
+  // line); each flickers on their own (second); a wave of varied colours runs through them, linked and varied (third).
+  const cols=small?10:18, rows=5, gw=Math.min(w*.8,700), dx=gw/(cols-1), dy=Math.min(dx*.85,h*.1), gx=w/2-gw/2, gy=h*.34, s2=t>=at(1), s3=t>=at(2), hr=Math.max(4,dx*.17);
+  for(let r=0;r<rows;r++){const y=gy+r*dy+hr*2.2, sx=gx-dx*.6-r*dx*.08, ex=gx+gw+dx*.6+r*dx*.08;ctx.save();ctx.fillStyle='rgba(120,140,180,.10)';ctx.fillRect(sx,y,ex-sx,dy*.28);ctx.strokeStyle=PZ.soft;ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(sx,y);ctx.lineTo(ex,y);ctx.stroke();ctx.restore();}
+  for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){const k=r*cols+c, x=gx+c*dx+(r%2)*dx*.25, y=gy+r*dy;let on, col='rgba(225,232,248,.95)';
+   if(!s2)on=.6+.4*Math.pow(.5+.5*Math.sin(t*6.3),2);
+   else if(!s3){on=Math.pow(Math.max(0,Math.sin(t*(2+3*pzRnd(k))+pzRnd(k+99)*TAU)),6)*.8;col=[PZ.gold,PZ.cool,PZ.warm,'#b892ff'][k%4];}
+   else{const ph=(c/cols)*TAU*1.2-(t-at(2))*3+r*.35;on=Math.pow(Math.max(0,Math.sin(ph)),3);col=[PZ.gold,PZ.cool,PZ.warm,'#b892ff'][(Math.floor(c/3)+r)%4];}
+   const lift=s3?on*dy*.25:0, cc=on>.3?col:PZ.dim, al=.35+.65*on;
+   ctx.save();ctx.globalAlpha=al;ctx.fillStyle=cc;if(on>.3){ctx.shadowColor=cc;ctx.shadowBlur=6*on;}ctx.beginPath();ctx.ellipse(x,y+hr*1.9-lift,hr*1.35,hr*.8,0,Math.PI,0);ctx.fill();ctx.beginPath();ctx.arc(x,y+hr*.4-lift,hr*.85,0,TAU);ctx.fill();ctx.restore();}
+  const ly=gy-28;
+  if(!s2)words.push(['all alike: one chant',w/2,ly]);else if(!s3)words.push(['each alone: no whole',w/2,ly]);else words.push(['linked and varied',w/2,ly]);
+ }
+ else if(pic==='knock'){
+  // The head with the brain inside; a coil resting on the scalp above the front, pulsing (first line); the patch below
+  // it lighting up (second); electrodes along the scalp lighting as they pick up the answer (third).
+  const B=headBox(w*.5,h*.56,.6,.74), a=smooth((t-.2)/.8), pulse=t>=at(0)+1?((t-at(0)-1)%2.6):-1, fl=pulse>=0&&pulse<.35?1-pulse/.35:0, s2=smooth((t-at(1)-.1)/.8), s3=smooth((t-at(2)-.1)/.8);
+  pzHead(ctx,B,a);pzBrain(ctx,B,a*.8);pzCoil(ctx,B,a,fl);
+  if(s2>0){const vals=D.nodes.map((n,i)=>i===0?1.4*(pulse>=0?Math.max(.25,1-pulse/1.2):.25):0);pzGlow(ctx,B,vals,s2);pzKnock(ctx,B,s2);}
+  pzElectrodes(ctx,B,s3,fl*.8);
+  const [kx,ky]=pzMap(B,...PZ_COIL), lx=small?pzMap(B,.85,-.12)[0]:kx+B.w*.55, ly=small?pzMap(B,.85,-.12)[1]-30:ky-B.w*.1;
+  if(a>.5&&t<at(1))words.push(['a magnetic pulse',lx,ly]);
+  if(s2>.5&&t<at(2))words.push(['a brief current below',lx,ly]);
+  if(s3>.5)words.push(['electrodes listen',lx,ly]);
+ }
+ else if(pic==='awake'||pic==='asleep'||pic==='open'||pic==='limits'){
+  // The echo: the brain glowing as its patches answer the knock, which is marked. Awake: one knock every few seconds,
+  // the echo spreading out from the knocked patch, every area ringing its own way. Asleep: deep sleep's echo stays
+  // where it began (first line), xenon's is one wave everywhere alike (second), both side by side (third). The last
+  // two chapters hold a fully spread echo: beside a level that fills up (how much, not what), beside an octopus and
+  // a chip it is not tuned for, and with the linked network faintly over it at the end.
+  const s2=t>=at(1)-.1, s3=t>=at(2)-.1, a=smooth((t-.2)/.8);
+  if(pic==='asleep'&&s3){const A=smooth((t-at(2)+.1)/.8), B1=brainBox(small?w*.5:w*.28,small?h*.27:h*.48,small?.62:.4,small?.34:.56), B2=brainBox(small?w*.5:w*.72,small?h*.7:h*.48,small?.62:.4,small?.34:.56);
+   pzBrain(ctx,B1,A);pzGlow(ctx,B1,pzAnswers('sleep',50),A);pzKnock(ctx,B1,A);pzBrain(ctx,B2,A);pzGlow(ctx,B2,pzAnswers('xenon',110),A);pzKnock(ctx,B2,A);
+   words.push(['deep sleep: not linked',B1.x+B1.w/2,small?B1.y-16:B1.y+B1.w*.72+30]);words.push(['xenon: not varied',B2.x+B2.w/2,small?B2.y+B2.w*.72+18:B2.y+B2.w*.72+30]);}
+  else{
+   const side=pic==='limits'&&s2, B=brainBox(side?w*(small?.5:.34):w*.5,side&&small?h*.32:h*.5,side&&!small?.44:.64,side&&small?.4:.7);
+   const state=pic==='asleep'?(s2?'xenon':'sleep'):'awake', held=pic==='limits'||pic==='open';
+   const ms=held?0:pzEchoMs(t,pic==='asleep'&&s2?at(1)+.2:.4);
+   pzBrain(ctx,B,a);pzGlow(ctx,B,held?pzHeld(t):state==='awake'?pzEcho(ms):pzAnswers(state,ms),held?a*.7:a);pzKnock(ctx,B,a);
+   const [kx,ky]=pzNodeXY(B,D.nodes[0]);if(!held&&ms>=0&&ms<35)pzDot(ctx,kx,ky,Math.max(3,B.w*.02),'#fff6d8',1-ms/35,2);
+   if(pic==='awake'){if(t<at(1))words.push(['awake',w/2,B.y-20]);else if(t<at(2))words.push(['it spreads and varies',w/2,B.y-20]);else words.push(['linked and varied',w/2,B.y-20]);}
+   if(pic==='asleep'){if(!s2)words.push(['deep sleep: it stays put',w/2,B.y-20]);else words.push(['xenon: one wave, all alike',w/2,B.y-20]);}
+   if(pic==='limits'){
+    if(!s2){const gx=B.x+B.w+Math.min(40,w*.05), gh=B.w*.5, gy=B.y+B.w*.36+gh/2, f=smooth((t-.6)/2)*D.score.awake;ctx.save();ctx.strokeStyle=PZ.line;ctx.lineWidth=1.6;ctx.strokeRect(gx-6,gy-gh,12,gh);ctx.fillStyle=PZ.gold;ctx.shadowColor=PZ.gold;ctx.shadowBlur=8;ctx.fillRect(gx-5,gy-gh*f,10,gh*f);ctx.restore();words.push(['score',gx,gy+22]);
+     words.push(['how much, not what',w/2,B.y-20]);}
+    else{const s=Math.min(w*.16,h*.22), fade=s3?.35:1;pzOctopus(ctx,small?w*.3:w*.68,small?h*.74:h*.5,s,smooth((t-at(1))/.8)*fade);pzChip(ctx,small?w*.7:w*.87,small?h*.74:h*.5,s*.8,smooth((t-at(1)-.3)/.8)*fade);
+     if(!s3){words.push(['tuned on human brains',B.x+B.w/2,B.y-20]);words.push(['not yet testable',small?w*.5:w*.775,small?h*.74+s*.75:h*.5+s*.75]);}
+     else{words.push(['a sign, not an explanation',B.x+B.w/2,B.y-20]);words.push(['tuned on human brains',small?w*.5:w*.775,small?h*.74+s*.75:h*.5+s*.75]);}}}
+   if(pic==='open'){if(t>=at(2)-.1)pzNetwork(ctx,B,t,.55*smooth((t-at(2))/1),PZ_AREAS,.8);
+    if(t<at(1))words.push(['linked and varied',w/2,B.y-20]);else if(t<at(2))words.push(['measured',w/2,B.y-20]);else words.push(['why it feels: open',w/2,B.y-20]);}
+  }
+ }
+ else if(pic==='zip'){
+  // The awake echo's grid, one row per patch and one column per moment (first line); beside it deep sleep's, and under
+  // each the length it zips down to, against a faint outline of its full length, the awake one barely shrinking
+  // (second); a score from 0 to 1 with both marked (third).
+  const s2=t>=at(1)-.1, s3=t>=at(2)-.1, col={awake:PZ.gold,sleep:PZ.cool}, name={awake:'awake',sleep:'deep sleep'};
+  // Side by side on wide stages, one above the other on narrow ones; each grid named above it, its bar below it.
+  const gw=small?Math.min(w*.8,320):Math.min(w*.38,300), gh=small?Math.min(h*.14,110):Math.min(h*.28,160);
+  const place=small?{awake:[w/2,h*.1],sleep:[w/2,h*.5]}:{awake:[w*.29,h*.16],sleep:[w*.71,h*.16]};
+  if(!s2){const W=Math.min(w*.72,560), H=Math.min(h*.3,170), y0=h*.2;pzRaster(ctx,w/2-W/2,y0,W,H,D.raster.awake,40,PZ.gold,smooth((t-.2)/.8));words.push(['awake',w/2,y0-18]);words.push(['rows: patches; across: time',w/2,y0+H+26]);}
+  else{const sh=smooth((t-at(1)-.3)/1.4), full=D.lz.awake*1.12;
+   for(const key of ['awake','sleep']){const [x,y0]=place[key];pzRaster(ctx,x-gw/2,y0+6,gw,gh,D.raster[key],40,col[key],1);ctx.save();ctx.strokeStyle=PZ.soft;ctx.strokeRect(x-gw/2,y0,gw,gh+12);ctx.restore();
+    const by=y0+gh+26, bl=gw*(1-sh*(1-D.lz[key]/full));
+    ctx.save();ctx.strokeStyle=PZ.line;ctx.lineWidth=1;ctx.strokeRect(x-gw/2,by,gw,10);ctx.fillStyle=col[key];ctx.globalAlpha=.85;ctx.shadowColor=col[key];ctx.shadowBlur=8;ctx.fillRect(x-gw/2,by,bl,10);ctx.restore();
+    words.push([name[key],x,y0-16]);if(!s3)words.push([key==='awake'?'barely shrinks':'shrinks a lot',x,by+30]);}
+   if(s3){const x0=w*.14, x1=w*.86, y=small?h*.86:Math.min(h-40,h*.16+gh+120), A=smooth((t-at(2)-.1)/.8);ctx.save();ctx.globalAlpha=A;ctx.strokeStyle=PZ.line;ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(x0,y);ctx.lineTo(x1,y);ctx.stroke();ctx.restore();
+    text(ctx,'0',x0,y+18,{align:'center',size:11,weight:600,color:'rgba(200,210,230,.75)'});text(ctx,'1',x1,y+18,{align:'center',size:11,weight:600,color:'rgba(200,210,230,.75)'});
+    pzDot(ctx,x0+(x1-x0)*D.score.awake,y,6,PZ.gold,A,1.5);pzDot(ctx,x0+(x1-x0)*D.score.sleep,y,6,PZ.cool,A,1.5);words.push(['complexity score',w/2,y-26]);}}
+ }
+ else if(pic==='line'||pic==='dream'){
+  // The 200 benchmark measurements (each person's best score in each state) on one score line: grey at first (first
+  // line), coloured by whether the person reported an experience, gold, or not, blue (second), the 0.31 line glowing
+  // between them, its label below the axis (third). Dreaming: the dreamers' dots light up white (first line), then the
+  // ketamine dots, white with a ring (second), then both together (third), each labelled above its own dots.
+  const x0=w*.1, x1=w*.9, y=h*.74, band=Math.min(h*.42,200), A=smooth((t-.2)/.8), col=pic==='dream'?1:smooth((t-at(1)-.2)/1), cut=pic==='dream'?1:smooth((t-at(2)-.2)/.8);
+  const X=pzAxis(ctx,x0,x1,y,A,cut,band+10), dots=pzBenchDots(), r=Math.max(2.4,Math.min(4,(x1-x0)/160)), cutX=X(Physics.pciK.cut);
+  const hl=pic==='dream'?(t<at(1)?['dreaming']:t<at(2)?['ketamine']:['dreaming','ketamine']):[];const pos={dreaming:[],ketamine:[]};
+  dots.forEach(([v,rep,name,k],i)=>{const yy=y-12-pzRnd(k)*band, ap=smooth((t-.3-i*.004)/.5), on=hl.includes(name), xx=rep?X(v):Math.min(X(v),cutX-r-8);
+   if(on)pos[name].push([xx,yy]);
+   const c=col<.05?PZ.dim:rep?PZ.gold:PZ.cool;pzDot(ctx,xx,yy,on?r*1.4:r,on?'#ffffff':c,pic==='dream'?(on?1:.28):ap*(.55+.45*col),on?1.5:col*.6);if(on&&name==='ketamine')pzRing(ctx,xx,yy,r*2.4,'#ffffff',.9);});
+  if(pic==='line'){if(t<at(1))words.push(['200 measurements, 150 people',w/2,y-band-34]);
+   else{words.push(['told of an experience',X(.55),y-band-34]);words.push(['nothing to report',X(.14),y-band-34]);}
+   if(cut>.5)words.push(['0.31',cutX,y+40]);}
+  else{const top=name=>{const P=pos[name];return P.length?[P.reduce((s,p)=>s+p[0],0)/P.length,Math.min(...P.map(p=>p[1]))]:[X(.45),y-band];};
+   if(t<at(2)){const nm=hl[0], [cx,cy]=top(nm);words.push([nm,cx,Math.max(size+12,cy-26)]);}
+   else{const all=[...pos.dreaming,...pos.ketamine], cx=all.reduce((s,p)=>s+p[0],0)/Math.max(1,all.length);words.push(['still, yet scored high',cx,y-band-34]);}
+   words.push(['0.31',cutX,y+40]);}
+ }
+ else if(pic==='bedside'){
+  // 43 patients judged unaware, as dots in a block (first line); they move onto the score line: 13 with no echo at all
+  // in a neat column at 0, 21 with a simple echo below 0.31, 9 rich above it (second); six of the nine get a green ring
+  // for later signs of awareness (third).
+  const P=Physics.pciPatients, x0=w*.1, x1=w*.9, y=h*.74, A=smooth((t-.2)/.8), go=smooth((t-at(1)-.2)/1.6), ring=smooth((t-at(2)-.2)/1), bandH=Math.min(h*.36,170);
+  const X=pzAxis(ctx,x0,x1,y,A*go,go,bandH+10), cols=small?9:11, dx=Math.min(26,(w*.6)/cols), bx=w/2-dx*(cols-1)/2, by=h*.3, rr=Math.max(3,Math.min(5,dx*.18));
+  for(let i=0;i<43;i++){const grp=i<P.none?0:i<P.none+P.simple?1:2, j=grp===0?i:grp===1?i-P.none:i-P.none-P.simple;
+   const v=grp===0?0:grp===1?Physics.pciSpread(.12,.24,.31,j,P.simple):Physics.pciSpread(.33,.4,.52,j,P.rich);
+   const tx=grp===0?X(0)+10+(j%2)*rr*2.6:grp===1?Math.min(X(v),X(Physics.pciK.cut)-rr-8):X(v), ty=grp===0?y-12-Math.floor(j/2)*rr*2.6:y-12-pzRnd(i+77)*bandH;
+   const sx=bx+(i%cols)*dx, sy=by+Math.floor(i/cols)*dx, x=sx+(tx-sx)*go, yy=sy+(ty-sy)*go, c=go<.5?'rgba(200,215,240,.85)':grp===2?PZ.gold:PZ.cool;
+   pzDot(ctx,x,yy,rr,c,A,grp===2?go:0);
+   if(grp===2&&j<P.richLater&&ring>0)pzRing(ctx,x,yy,rr*1.6,PZ.green,ring);}
+  if(go<.5)words.push(['43 judged unaware',w/2,by-30]);
+  else{words.push(['9 rich echoes',X(.48),y-bandH-34]);words.push(['no echo',X(0)+28,y-12-7*rr*2.6-24]);if(ring>.5)words.push(['6 later showed awareness',X(.45),y+44]);}
+ }
+ for(const [s,x,y] of words)tag(s,x,y);
+}
+
 /* AGENT-ENGINES: scene. Draw functions and helpers for engines the daily run builds from a research brief are
    spliced in above this line (lab/build_engine.py); they are top-level declarations in this closure. */
 
@@ -6768,6 +7060,12 @@ const ENGINES={
   effect:a=>clamp(a)*Physics.quarkStringGeV(1),
   disclosure:'Quarks are drawn as shaded balls inside a glassy sphere; they are not little balls, and a proton has no sharp edge. An antiquark is drawn blue. The scattering picture shows a few electrons bouncing back; the experiments at the Stanford Linear Accelerator Center from 1968 measured how often electrons scattered at large angles, far more often than a smooth proton would allow, and won the 1990 Nobel Prize. The gluon field between quarks is drawn as beads that bunch into a glowing string; the real field is a quantum field, and its narrow flux tube is seen in supercomputer calculations of the theory (lattice QCD). The string pulls the same at any length once the quarks are more than about a femtometre (roughly a proton\u2019s radius) apart, until it breaks; closer in, the pull is stronger. Its pull, about 0.9 billion electronvolts of energy per femtometre (roughly a proton\u2019s radius), comes from a string tension of about 0.18 GeV squared, inferred from the energy levels of particles made of heavy quarks and from lattice calculations, and equals about 150,000 newtons, the weight of some fifteen tonnes, acting only over the size of a proton. The magnets\u2019 arrows shrink with the square of the distance, as between two single poles; two small magnets far apart weaken even faster. When the string snaps, one new quark and antiquark come from its stored energy and each joins one end; real string breaking in a collision makes many particles, seen as jets. The quarks\u2019 own masses (up about 2.2 and down about 4.7 MeV) add to about 1% of the proton\u2019s 938 MeV; the rest is the energy of the moving quarks and the gluon field. That quarks always stay confined is supported by every experiment and by lattice calculations, but has no mathematical proof; the related Yang-Mills mass gap question is a Millennium Prize problem.',
   try:'',aria:'A warm stage with soft shaded spheres. A glassy proton holding three red balls, the quarks. Two protons fly together, flash and burst into a spray of small balls. Two quarks joined by a glowing gold string. Small blue electrons dart through a proton; a few bounce back where three hidden stones then show. Two magnets drift apart while the arrows between them shrink; below, two quarks drift apart on a string while their arrows stay the same length, and a fifteen-tonne weight hangs from the string. Gold beads flowing between two quarks bunch into a narrow glowing string. The string stretches as the quarks are pulled apart and an energy bar fills. The string snaps in a flash; a new red quark and blue antiquark appear at the break and two pairs drift apart. From a collision point two narrow sprays fly out, a quark racing ahead of each. A glowing proton beside a bar, a thin red sliver for the quarks and the rest gold. A proton held together by three glowing strings.'},
+ 'pci':{draw:drawPci,demo:false,a:['Unused','',''],b:['Unused','',''],
+  fa:a=>'',fb:b=>'',
+  // The modelled effect for the render checks: the toy awake echo's complexity score.
+  effect:a=>clamp(a)*Physics.pciIndex('awake'),
+  disclosure:'The brain is a simple outline seen from the side, not anatomy, and its glow is a toy: 48 patches of cortex answering one knock, each area at its own pace when awake, a strong answer that dies near the knock in deep sleep, and one slow wave nearly alike everywhere under the anaesthetic gas xenon, after the patterns described by Massimini and colleagues (2005) and Sarasso and colleagues (2015). The glow shows how strongly each patch answers, in either electrical direction; the ringed spot is the knocked patch. The on and off grids are that toy echo, sampled every 7.5 milliseconds for 300; the real measurement uses many electrodes, works out where in the cortex the answer comes from and keeps only answers that stand out from the background. The score is the perturbational complexity index of Casali and colleagues (2013): the grid read moment by moment and compressed by counting its new pieces (Lempel and Ziv, 1976), scaled so that a plain pattern scores near 0 and pure noise about 1; the toy scores about 0.58 awake, 0.25 in deep sleep and 0.12 under xenon. The dots on the score line are the 200 best scores (each person’s highest in each state) of 150 people in Casarotto and colleagues (2016), placed within each condition’s measured lowest, middle and highest values; their exact values are not drawn, they are scattered up and down only so they can be seen, and those at the line are drawn just left of it. Each person’s highest score was above 0.31 in every state with a report, at once or on waking, and never in one without; single knocks could score lower, so several spots were knocked. The 43 patients judged unaware (in a vegetative state) are drawn the same way: 13 with no answer to the knock, 21 with a simple echo and 9 with a rich one; six of those nine showed signs of awareness six months later, against five of the 21. The 18 of 44, found minimally conscious on a standard bedside scale after a clinical team had judged them vegetative, comes from Schnakers and colleagues (2009), the tennis test from Owen and colleagues (2006). The score measures the capacity for consciousness in brains like those it was tuned on; it does not say what someone experiences.',
+  try:'',aria:'A dark stage. A head in profile with its eyes open and the brain seen inside it, beside a monitor with a steady heartbeat. Grey dots for 44 patients, 18 turning gold. Two brains lighting up at the top. A sleeping brain full of tiny sparks, then the cerebellum at the back glowing gold. The brain’s patches as dots, then linked by lines, then pulsing in many colours. A crowd of heads and shoulders on stepped stands flashing together, then flickering apart, then a wave of colours running through them. A coil above the head flashes, the patch below glows and electrodes along the scalp light up. Awake, a warm glow spreads from a ringed spot at the front of the brain across the whole cortex, patches brightening and fading at their own pace; in deep sleep the glow stays at the front and dies; under xenon one glow fills the brain and fades; then the two side by side. Two grids of dots, one row per patch, are zipped into bars, the awake one barely shorter, the sleep one much shorter, then marked on a scale from 0 to 1. Two hundred dots on a score line, gold above a glowing line at 0.31 and blue below it; the dreamers’ dots glow. Forty-three dots move onto the line, nine of them above it, six circled in green. A brain beside a level that fills up, then beside an octopus and a computer chip. The glowing brain again, its patches linked by faint lines.'},
  'massgap':{draw:drawMassGap,demo:false,a:['Unused','',''],b:['Unused','',''],
   fa:a=>'',fb:b=>'',
   // The modelled effect for the render checks: the height of the gap, the lightest glue energy above empty space (GeV).

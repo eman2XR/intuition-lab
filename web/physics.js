@@ -966,6 +966,81 @@
     // The lowest n allowed energies up to top (MeV): light's run evenly down toward zero, glue's start at the lightest glueball.
     mgLadder(kind, n, top) { const lo = kind === 'glue' ? this.mgK.glue : 0, out = []; for (let i = 1; i <= n; i++) out.push(lo + (top - lo) * (kind === 'glue' ? (i - 1) : i) / n); return out; },
     mgRangeFm(massMeV) { return massMeV > 0 ? this.mgK.hbarc / massMeV : Infinity; },
+    // Measuring consciousness by a knock (kind pci). A toy cortex of 48 patches seen from the side (u across from the
+    // front, v down from the top) answers one magnetic knock, sampled every 7.5 ms for 300 ms; a patch is "on" where its
+    // answer passes a threshold. The index reads the on/off grid moment by moment and counts how many new pieces it
+    // takes to rebuild it (Lempel and Ziv, 1976), scaled so plain patterns score near 0 and noise about 1, as in Casali
+    // et al. (2013). Measured values (Casarotto et al. 2016, Table 1) are kept in pciBench and pciPatients.
+    pciK: { n: 48, bins: 40, ms: 300, cut: 0.31, knock: 0 },
+    pciNodes() {
+      const out = [];
+      for (let k = 0; k < this.pciK.n; k++) {
+        const row = Math.floor(k / 8), col = k % 8, j = Math.sin(k * 12.9898) * 43758.5453, jx = j - Math.floor(j), jy = (j * 7.13) % 1;
+        out.push({ u: .1 + col * .115 + (jx - .5) * .05 + (row % 2) * .03, v: .14 + row * .12 + (jy - .5) * .04, area: Math.floor(col / 2) + 4 * Math.floor(row / 3) });
+      }
+      return out;
+    },
+    // How strongly patch i answers at time ms after the knock (signed). Awake or dreaming: the answer reaches each area
+    // in turn and every area rings at its own pace; deep sleep: a strong answer near the knock that dies on the spot;
+    // xenon: one big slow wave, nearly the same everywhere.
+    pciAnswer(state, i, ms) {
+      const N = this.pciNodes(), a = N[i], s = N[this.pciK.knock], d = Math.hypot(a.u - s.u, a.v - s.v), tau = 2 * Math.PI;
+      if (state === 'sleep') { const amp = Math.exp(-(d * d) / (2 * .2 * .2)), x = ms - 3; return x < 0 || x > 200 ? 0 : amp * 1.8 * Math.sin(tau * x / 200); }
+      if (state === 'xenon') { const x = ms - 10 - d * 20; return x < 0 || x > 220 ? 0 : 1.2 * Math.sin(Math.PI * x / 220); }
+      const C = N.filter(b => b.area === a.area), cu = C.reduce((q, b) => q + b.u, 0) / C.length, cv = C.reduce((q, b) => q + b.v, 0) / C.length;
+      const delay = Math.hypot(cu - s.u, cv - s.v) * 260 + (d < .05 ? 0 : 6 * (i % 3)), x = ms - delay; if (x < 0) return 0;
+      const f = 4 + 1.5 * (a.area % 4) + Math.floor(a.area / 4), ph = a.area * 1.7 + i * .05;
+      return (state === 'dream' ? .85 : 1) * Math.exp(-x / 140) * Math.sin(tau * f * x / 1000 + ph);
+    },
+    pciRaster(state) {
+      const { n, bins, ms } = this.pciK, out = [];
+      for (let i = 0; i < n; i++) { const row = []; for (let b = 0; b < bins; b++) row.push(Math.abs(this.pciAnswer(state, i, (b + .5) * ms / bins)) > .35 ? 1 : 0); out.push(row); }
+      return out;
+    },
+    // The raster read moment by moment: every patch at the first moment, then every patch at the next.
+    pciString(state) { const R = this.pciRaster(state), s = []; for (let b = 0; b < this.pciK.bins; b++) for (const row of R) s.push(row[b]); return s; },
+    // Lempel-Ziv (1976) phrase count, as computed by Kaspar and Schuster (1987): the number of new pieces a reader
+    // must store to rebuild the sequence, copying everything else from what came before.
+    pciLZ(s) {
+      const n = s.length; if (n < 2) return n; let c = 1, l = 1, i = 0, k = 1, kmax = 1;
+      for (;;) {
+        if (s[i + k - 1] === s[l + k - 1]) { k++; if (l + k > n) { c++; break; } }
+        else { if (k > kmax) kmax = k; i++; if (i === l) { c++; l += kmax; if (l + 1 > n) break; i = 0; k = 1; kmax = 1; } else k = 1; }
+      }
+      return c;
+    },
+    // The phrase count scaled by what a random string of the same length and share of "on" cells would give.
+    pciScore(s) {
+      const L = s.length, p = s.reduce((a, b) => a + b, 0) / L; if (p === 0 || p === 1) return 0;
+      const H = -p * Math.log2(p) - (1 - p) * Math.log2(1 - p);
+      return this.pciLZ(s) * Math.log2(L) / (L * H);
+    },
+    pciIndex(state) { return this.pciScore(this.pciString(state)); },
+    // Casarotto et al. (2016), Table 1: each person's highest score, by condition: [name, measurements, median, min,
+    // max, reported an experience]. 200 measurements of 150 people.
+    pciBench: [['deep sleep', 18, .25, .15, .31, 0], ['midazolam', 6, .30, .23, .31, 0], ['xenon', 6, .23, .11, .31, 0], ['propofol', 6, .26, .23, .31, 0],
+      ['dreaming', 8, .48, .36, .56, 1], ['ketamine', 6, .43, .36, .52, 1], ['awake', 102, .53, .39, .70, 1], ['locked-in', 5, .47, .44, .60, 1],
+      ['subcortical stroke', 16, .52, .36, .61, 1], ['cortical stroke', 18, .46, .34, .57, 1], ['recovered from coma', 9, .52, .39, .61, 1]],
+    // The 43 patients judged unaware (vegetative state): no response at all, a simple echo, or a rich one; and how many
+    // of the rich ones showed signs of awareness six months later (one unknown).
+    pciPatients: { none: 13, simple: 21, rich: 9, richLater: 6 },
+    // A measurement's place in its group: the j-th of n spread from the group's lowest through its median to its highest.
+    pciSpread(min, med, max, j, n) { const q = n > 1 ? j / (n - 1) : .5; return q < .5 ? min + (med - min) * q * 2 : med + (max - med) * (q - .5) * 2; },
+    pciChecks() {
+      const K = this.pciK, aw = this.pciIndex('awake'), dr = this.pciIndex('dream'), sl = this.pciIndex('sleep'), xe = this.pciIndex('xenon');
+      const rowsOn = s => this.pciRaster(s).filter(r => r.some(x => x)).length, B = this.pciBench, P = this.pciPatients;
+      const rnd = []; let seed = 7; for (let i = 0; i < 1920; i++) { seed = (seed * 16807) % 2147483647; rnd.push(seed % 2); }
+      return Object.entries({
+        'The awake and dreaming echoes score above the 0.31 line; deep sleep\'s and xenon\'s score below it': aw > K.cut && dr > K.cut && sl < K.cut && xe < K.cut,
+        'Awake, the echo reaches every patch; in deep sleep it stays within a few patches of the knock': rowsOn('awake') === K.n && rowsOn('sleep') <= 12,
+        'Under xenon every patch answers, yet its echo scores lowest of all': rowsOn('xenon') === K.n && xe < sl && xe < aw,
+        'The toy\'s scores sit inside the measured ranges: awake 0.39 to 0.70, deep sleep and xenon 0.11 to 0.31': aw >= .39 && aw <= .70 && sl >= .11 && sl <= .31 && xe >= .11 && xe <= .31,
+        'Phrase counts: a blank string 2, a repeating one 3, Kaspar and Schuster\'s example 6, and a random string scores about 1': this.pciLZ([0, 0, 0, 0, 0, 0, 0, 0]) === 2 && this.pciLZ([0, 1, 0, 1, 0, 1, 0, 1]) === 3 && this.pciLZ('0001101001000101'.split('').map(Number)) === 6 && Math.abs(this.pciScore(rnd) - 1) < .1,
+        'The awake echo barely shrinks next to the deep-sleep one: it needs more new pieces': this.pciLZ(this.pciString('awake')) > this.pciLZ(this.pciString('sleep')),
+        'Benchmark: 200 measurements; every one with no report at or below 0.31, every one with a report above it': B.reduce((a, g) => a + g[1], 0) === 200 && B.every(g => g[5] ? g[3] > K.cut : g[4] <= K.cut),
+        'The 43 patients judged unaware: 13 with no response, 21 simple, 9 rich, 6 of them later showing awareness': P.none + P.simple + P.rich === 43 && P.rich === 9 && P.richLater <= P.rich,
+      }).map(([name, pass]) => ({ name, pass }));
+    },
     massGapChecks() {
       const K = this.mgK, e1k = this.mgPhotonEV(1e3);
       return Object.entries({
@@ -1178,7 +1253,7 @@
     },
     checkSets() {
       return {'gravity-clocks':this.clockChecks,'spacetime':this.spacetimeChecks,'interference':this.waveChecks,
-        'two-slit-particles':this.waveChecks,'seasons':this.seasonChecks,'standing-waves':this.ropeChecks,'tunneling':this.tunnelChecks,'wave-packet':this.packetChecks,'quantum-well':this.wellChecks,'falling-time':this.fallChecks,'diffraction':this.gapChecks,'twin-trip':this.spacetimeChecks,'spacetime-paths':this.pathChecks,'light-clock':this.lightClockChecks,'river':this.riverChecks,'fall-views':this.viewsChecks,'tides':this.tidesChecks,'lift':this.liftChecks,'moon-tides':this.moonChecks,'attention':this.attentionChecks,'speed-limit':this.limitChecks,'birthdays':this.birthdayChecks,'sky-colour':this.skyChecks,'night-sky':this.nightChecks,'simultaneity':this.simulChecks,'eratosthenes':this.earthChecks,'monty-hall':this.montyChecks,'simpson':this.simpsonChecks,'doppler':this.dopplerChecks,'radio':this.radioChecks,'moon-phases':this.phaseChecks,'expansion':this.expansionChecks,'arrow-of-time':this.arrowChecks,'flame':this.flameChecks,'holography':this.holoChecks,'qft':this.qftChecks,'atoms':this.atomChecks,'nuclear':this.nucChecks,'mind':this.mindChecks,'quarks':this.quarkChecks,'confine':this.quarkChecks,'massgap':this.massGapChecks,'learn':this.learnChecks,'quantum-gravity':this.qgChecks,
+        'two-slit-particles':this.waveChecks,'seasons':this.seasonChecks,'standing-waves':this.ropeChecks,'tunneling':this.tunnelChecks,'wave-packet':this.packetChecks,'quantum-well':this.wellChecks,'falling-time':this.fallChecks,'diffraction':this.gapChecks,'twin-trip':this.spacetimeChecks,'spacetime-paths':this.pathChecks,'light-clock':this.lightClockChecks,'river':this.riverChecks,'fall-views':this.viewsChecks,'tides':this.tidesChecks,'lift':this.liftChecks,'moon-tides':this.moonChecks,'attention':this.attentionChecks,'speed-limit':this.limitChecks,'birthdays':this.birthdayChecks,'sky-colour':this.skyChecks,'night-sky':this.nightChecks,'simultaneity':this.simulChecks,'eratosthenes':this.earthChecks,'monty-hall':this.montyChecks,'simpson':this.simpsonChecks,'doppler':this.dopplerChecks,'radio':this.radioChecks,'moon-phases':this.phaseChecks,'expansion':this.expansionChecks,'arrow-of-time':this.arrowChecks,'flame':this.flameChecks,'holography':this.holoChecks,'qft':this.qftChecks,'atoms':this.atomChecks,'nuclear':this.nucChecks,'mind':this.mindChecks,'quarks':this.quarkChecks,'confine':this.quarkChecks,'massgap':this.massGapChecks,'pci':this.pciChecks,'learn':this.learnChecks,'quantum-gravity':this.qgChecks,
         /* AGENT-ENGINES: checkSets. kind->checks entries for agent-built engines are spliced in above this line. */};
     },
     checksFor(kind) { return this.checkSets()[kind]?.call(this) || this.checks(); },
