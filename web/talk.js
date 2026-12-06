@@ -245,7 +245,11 @@ const NARRATOR='You are the narrator of a science documentary, telling it like a
 // For a narration read a line at a time: one line per message, and nothing more.
 const LINE_NARRATOR='You are the narrator of a calm science documentary film. Each message you receive is the next line of the script. Read it aloud exactly as written, word for word, in an even, clear, unhurried voice. Never add, drop or change a word, never continue the story, never answer or comment, and say nothing else.';
 const RATE=24000;
-const wordsOf=t=>(t.match(/[\p{L}\p{N}']+/gu)||[]).length;
+// Words in a text; curly apostrophes count as straight ones, so a transcript's "don’t" is one word, as in the script.
+const wordsOf=t=>(t.replace(/[’‘]/g,"'").match(/[\p{L}\p{N}']+/gu)||[]).length;
+// How many more words than the script the transcript may hold before the voice counts as going on past it: numbers
+// are spoken as several words ("0.31", "150"), so the allowance grows with the passage.
+const overrun=n=>n+4+Math.ceil(n*.2);
 async function narratorModel(key){
  let res;try{res=await fetch(`https://${HOST}/v1beta/models?pageSize=200`,{headers:{'x-goog-api-key':key}});}catch{throw new Error('Gemini could not be reached.');}
  if(!res.ok)throw new Error(`Gemini answered ${res.status}.`);
@@ -303,7 +307,7 @@ function narrator({id,voice,lines,flow}){
    if(msg.setupComplete){s.ready=true;tries=0;pump();return;}
    const sc=msg.serverContent;if(!sc||!s.job)return;
    // Anything said past the words asked for is dropped.
-   if(sc.outputTranscription?.text){s.job.heard=(s.job.heard||'')+sc.outputTranscription.text;if(wordsOf(s.job.heard)>s.job.words+2)s.job.over=true;}
+   if(sc.outputTranscription?.text){s.job.heard=(s.job.heard||'')+sc.outputTranscription.text;if(wordsOf(s.job.heard)>overrun(s.job.words))s.job.over=true;}
    if(!s.job.over)for(const p of sc.modelTurn?.parts||[])if(p.inlineData?.data)take(s.job,pcmOf(p.inlineData.data));
    if(sc.turnComplete){finish(s.job);s.job=null;pump();}
   };
@@ -390,7 +394,7 @@ function flowNarrator({id,voice,lines}){
    if(msg.setupComplete){s.ready=true;tries=0;pump();return;}
    const sc=msg.serverContent;if(!sc||!s.job)return;
    if(sc.outputTranscription?.text)heard(s.job,sc.outputTranscription.text);
-   if(wordsOf(s.job.heard)<=s.job.cum[s.job.cum.length-1]+2)for(const p of sc.modelTurn?.parts||[])if(p.inlineData?.data)take(s.job,pcmOf(p.inlineData.data));
+   if(wordsOf(s.job.heard)<=overrun(s.job.cum[s.job.cum.length-1]))for(const p of sc.modelTurn?.parts||[])if(p.inlineData?.data)take(s.job,pcmOf(p.inlineData.data));
    if(sc.turnComplete){finish(s.job);s.job=null;pump();}
   };
   s.ws.onclose=()=>{if(!s.ready){put(KEYS.narrator,'');model=null;}if(s.job&&!s.job.done&&s.job!==cur){const k=passages.indexOf(s.job);if(k>=0)passages.splice(k,1);}s.job=null;const k=socks.indexOf(s);if(k>=0)socks.splice(k,1);};
