@@ -103,7 +103,7 @@
     "questions": [
       {
         "q": "How do we know the score tracks awareness, not just being awake?",
-        "a": "It was checked against people's own reports. In a 2016 study, 150 people were measured 200 times in all, each time in one state: awake, in deep sleep, dreaming, under several anaesthetics, and after brain injuries that left them able to communicate. People woken from dreams or from ketamine, who had not responded at all, later described vivid experiences and scored high; people with nothing to report scored low. Each person's best score in each state fell on one side of a line at 0.31: above it for every state with a report, never for one without. A single knock can score lower, so several spots are tested."
+        "a": "It was checked against people's own reports. In a 2016 study, 150 people were tested in one or more states: awake, in deep sleep, dreaming, under several anaesthetics, and after brain injuries that left them able to communicate. That gave 200 best scores, one for each person in each state. People woken from dreams or from ketamine, who had not responded at all, later described vivid experiences and scored high; people with nothing to report scored low. Each person's best score in each state fell on one side of a line at 0.31: above it for every state with a report, never for one without. A single knock can score lower, so several spots are tested."
       },
       {
         "q": "Does the magnetic pulse hurt or harm the brain?",
@@ -111,7 +111,7 @@
       },
       {
         "q": "What does 'zipping' the echo mean?",
-        "a": "Computers shrink files by storing each repeated piece only once. The score uses a method by Lempel and Ziv from 1976: read the on-and-off grid moment by moment and count how many new pieces are needed to rebuild it, copying everything else from what came before. A plain or repetitive echo needs few new pieces, a rich one many. The count is scaled so noise would score about 1."
+        "a": "Computers shrink files by storing each repeated piece only once. The score uses a method by Lempel and Ziv from 1976: read the on-and-off grid moment by moment and count how many new pieces are needed to rebuild it, copying everything else from what came before. A plain or repetitive echo needs few new pieces, a rich one many. The count is scaled so noise would score about 1. Only answers that stand out from the brain's background count, so a brain that does not answer the knock scores near 0, however noisy it is."
       },
       {
         "q": "What is the cerebellum, and how do we know it adds little to awareness?",
@@ -131,41 +131,41 @@
       },
       {
         "q": "Does this prove a theory of consciousness?",
-        "a": "No. The test grew out of integrated information theory, which says awareness is a system acting as one whole while each part does something different, but it works whether or not that theory is right. It is a measured sign that goes with awareness, like a pulse goes with being alive; why it goes with feeling anything at all is still unexplained."
+        "a": "No. The test grew out of integrated information theory, which says awareness is a system acting as one whole while each part does something different, but its check against people's reports does not depend on that theory being right. It is a measured sign that goes with awareness, like a pulse goes with being alive; why it goes with feeling anything at all is still unexplained."
       }
     ],
     "beats": [
       {
         "title": "Eyes open, no answer",
-        "body": "A man lies in a hospital bed, eyes open, but he answers nothing. Is he aware of the room around him, or is no one there at all? One test now helps, by knocking on the brain and judging how rich its echo is."
+        "body": "A man lies in a hospital bed, eyes open, but he answers nothing. Is anyone in there, and how could we tell without asking him? Here's a test that knocks on the brain and listens to how rich its echo is."
       },
       {
-        "title": "Silence isn't absence",
-        "body": "Doctors usually judge by asking a patient to squeeze a hand or follow a finger. In 2009, closer tests found faint awareness in 18 of 44 patients judged unaware. And some people are fully aware, yet can move only their eyes."
+        "title": "Why watching fails",
+        "body": "First, why we can't just watch him: bedside checks often miss awareness. In 2009, closer tests found faint awareness in 18 of 44 patients judged unaware. And some people are fully aware, yet can move only their eyes."
       },
       {
         "title": "Imagine tennis",
-        "body": "In 2006, a brain scanner watched a young woman judged to be unaware. Asked to imagine playing tennis, her brain lit up just like a healthy person's. A still body can hide a mind, but that test needs the patient to hear and try."
+        "body": "In 2006, a brain scanner watched a young woman judged to be unaware. Asked to imagine playing tennis, her brain lit up just like a healthy person's. So a mind can hide in a still body, but that test needs her to hear and try."
       },
       {
         "title": "Busy isn't aware",
-        "body": "A test that asks nothing can't just look for activity: deep sleep is busy too. Its cells keep firing, yet people woken from it often have nothing to report. And the cerebellum, with most of our nerve cells, adds little to awareness."
+        "body": "We want a test that asks nothing, but a busy brain isn't proof enough. In deep sleep, cells keep firing, yet people woken often have nothing to report. And the cerebellum, with most of our nerve cells, adds little to awareness."
       },
       {
         "title": "Linked and varied",
-        "body": "So what may matter is how the cells work together, not how many or how busy. One idea: an aware brain's parts are linked, so news in one can reach many. And they're varied: each part answers in its own way, not all alike."
+        "body": "So what does an aware brain do differently? One leading idea: its parts are linked, so news in one can reach many. And they're varied: each part answers in its own way, not all alike."
       },
       {
         "title": "A crowd",
-        "body": "Think of a stadium crowd: if all chant one word, they're linked but alike. If each person mutters alone, they differ, but nothing joins up. A real conversation is both: linked, and each voice adding something new."
+        "body": "Think of a stadium crowd: if all chant one word, they're linked but alike. If each person mutters alone, they're varied, but nothing joins up. A real conversation is both, and that's what the test looks for."
       },
       {
         "title": "The knock",
-        "body": "To test this, researchers knock on the brain with a magnetic pulse. A coil held to the scalp sets off a brief current in the brain patch below. Metal discs on the scalp, called electrodes, then record the echo."
+        "body": "Here's the test. A magnetic coil held to the scalp gives one small patch of brain a knock. Metal discs on the scalp, called electrodes, then record the echo as it spreads."
       },
       {
         "title": "Awake: a rich echo",
-        "body": "In an awake person, the knock spreads well beyond the patch it hit. Waves travel to areas several centimetres away, each ringing in its own way. Linked and varied: the echo of a brain that's aware."
+        "body": "In an awake person, the echo spreads far beyond the patch that was knocked. Areas several centimetres away answer, each ringing in its own way. Linked and varied: that's what a rich echo looks like."
       },
       {
         "title": "Asleep: a simple echo",
@@ -173,19 +173,19 @@
       },
       {
         "title": "Zip it",
-        "body": "To put a number on it, each patch is marked ringing or quiet, moment by moment. Then it's squeezed, as a computer zips a file: repeats shrink, surprises don't. A rich echo barely shrinks, so it scores high, on a scale from 0 to 1."
+        "body": "Next, a number: each patch is marked ringing or quiet, moment by moment. Then it's squeezed, as a computer zips a file: repeats shrink, surprises don't. A rich echo barely shrinks, so it scores high, on a scale from 0 to 1."
       },
       {
         "title": "Tested on 150 people",
-        "body": "To check it, 150 people were tested awake, asleep, dreaming or put under. Each was knocked several times, then said if they'd experienced anything. Everyone who told of an experience had a best score above 0.31; no one else did."
+        "body": "But does the number really track awareness? To check, 150 people were tested awake, asleep, dreaming or put under. All who later told of an experience had a best score over 0.31; no one else did."
       },
       {
         "title": "Still, yet dreaming",
-        "body": "But maybe the score just spots who's awake and moving? No: dreamers lie still, yet scored high; so did people put under with ketamine. Both woke telling of vivid experiences, so the score saw what the body hid."
+        "body": "Maybe the score just spots who's awake and moving? No: dreamers lie still, yet scored high; so did people put under with ketamine. Both woke telling of vivid experiences, so the score saw what the body hid."
       },
       {
         "title": "Back to the bedside",
-        "body": "Then the test was used on 43 patients who seemed completely unaware. Nine of them had echoes as rich as an aware person's. Six months on, six of those nine showed awareness, against five of the other 34."
+        "body": "Now back to the bedside: the test was used on 43 patients who seemed unaware. Nine of them had echoes as rich as an aware person's. Six months on, six of those nine showed awareness, against five of the other 34."
       },
       {
         "title": "What it can't say",
@@ -193,7 +193,7 @@
       },
       {
         "title": "Still open",
-        "body": "In short: an aware brain answers a knock with an echo both linked and varied. That's measured; one disputed theory goes further: such linking is awareness. Why that echo should feel like anything from inside is still open."
+        "body": "In short: an aware brain answers a knock with an echo both linked and varied. That's been measured, and it may find minds that a still body hides. Why that echo should feel like anything from inside is still open."
       }
     ]
   },
@@ -239,7 +239,7 @@
       "pass": true
     },
     {
-      "name": "Each subtitle stays up at least 3.7 s (minimum 2.5)",
+      "name": "Each subtitle stays up at least 2.8 s (minimum 2.5)",
       "pass": true
     },
     {
@@ -279,7 +279,7 @@
       "pass": true
     },
     {
-      "name": "Labels stay inside the picture and clear of each other at every stage size (10 sizes, 12540 moments)",
+      "name": "Labels stay inside the picture and clear of each other at every stage size (10 sizes, 12210 moments)",
       "pass": true
     },
     {
@@ -291,7 +291,7 @@
   "provenance": {
     "sources_retrieved": true,
     "retrieved_by": "coordinator",
-    "intro_note": "Made in a coding session for the daily round of 5 December 2026, as the learning tree's turn beyond the tree, in the theme of the nature of consciousness. The sources are abstracts and one full paper retrieved through Europe PMC (PubMed itself was unreachable) and Wikipedia pages, all retrieved in the session. The engine, its toy model of a knocked cortex and the guide were written by hand, and passed the render and layout checks and five subagent reviews: the beginner review in round 1 (8), the accuracy (9) and narration (8.5) reviews in round 2, and the blind-viewer (8) and visual (8) reviews in round 3. The round 3 visual review's remaining small polish points (the first chapter's coil sitting a little above the scalp, the timing of the dreamers' highlight, a few clamped dots lined up by the 0.31 line, a label in chapter 14) were not changed. It is kept in the owner's learning track until the owner features it."
+    "intro_note": "Made in a coding session for the daily round of 5 December 2026, as the learning tree's turn beyond the tree, in the theme of the nature of consciousness. The sources are abstracts and one full paper retrieved through Europe PMC (PubMed itself was unreachable) and Wikipedia pages, all retrieved in the session. The engine, its toy model of a knocked cortex and the guide were written by hand, and passed the render and layout checks and five subagent reviews: the beginner review in round 1 (8), the accuracy (9) and narration (8.5) reviews in round 2, and the blind-viewer (8) and visual (8) reviews in round 3. The round 3 visual review's remaining small polish points (the first chapter's coil sitting a little above the scalp, the timing of the dreamers' highlight, a few clamped dots lined up by the 0.31 line, a label in chapter 14) were not changed. It is kept in the owner's learning track until the owner features it. Revised the same day after the owner, halfway through, was not sure where it was going: the narration was rewritten so each part says what comes next (why watching fails, what an aware brain does, the test, the number, the check, the bedside, the limits), and re-reviewed for accuracy (8.5), the first-time reader (8.5) and narration (8); the pictures were unchanged, and two answers in the questions were corrected for precision after the accuracy review."
   },
   "revisions": [
     {
@@ -595,7 +595,7 @@
           "pass": true
         }
       ],
-      "accepted": true,
+      "accepted": false,
       "frames": [
         "drafts/20261206T002435-pci/revision-3-0.png",
         "drafts/20261206T002435-pci/revision-3-1.png",
@@ -777,6 +777,295 @@
         ],
         "blocking_issues": []
       }
+    },
+    {
+      "number": 4,
+      "checks": [
+        {
+          "name": "The awake and dreaming echoes score above the 0.31 line; deep sleep's and xenon's score below it",
+          "pass": true
+        },
+        {
+          "name": "Awake, the echo reaches every patch; in deep sleep it stays within a few patches of the knock",
+          "pass": true
+        },
+        {
+          "name": "Under xenon every patch answers, yet its echo scores lowest of all",
+          "pass": true
+        },
+        {
+          "name": "The toy's scores sit inside the measured ranges: awake 0.39 to 0.70, deep sleep and xenon 0.11 to 0.31",
+          "pass": true
+        },
+        {
+          "name": "Phrase counts: a blank string 2, a repeating one 3, Kaspar and Schuster's example 6, and a random string scores about 1",
+          "pass": true
+        },
+        {
+          "name": "The awake echo barely shrinks next to the deep-sleep one: it needs more new pieces",
+          "pass": true
+        },
+        {
+          "name": "Benchmark: 200 measurements; every one with no report at or below 0.31, every one with a report above it",
+          "pass": true
+        },
+        {
+          "name": "The 43 patients judged unaware: 13 with no response, 21 simple, 9 rich, 6 of them later showing awareness",
+          "pass": true
+        },
+        {
+          "name": "Subtitles read at most 14.0 characters per second (limit 15)",
+          "pass": true
+        },
+        {
+          "name": "Each chapter has at most 3 subtitle sentences (most: 3)",
+          "pass": true
+        },
+        {
+          "name": "Each subtitle stays up at least 2.8 s (minimum 2.5)",
+          "pass": true
+        },
+        {
+          "name": "Every subtitle is at most 80 characters (longest: 80)",
+          "pass": true
+        },
+        {
+          "name": "Zero-mass control removes the modeled effect",
+          "pass": true
+        },
+        {
+          "name": "Mass control updates the rendered model",
+          "pass": true
+        },
+        {
+          "name": "No-mass step shows zero and restores the chosen mass afterward",
+          "pass": true
+        },
+        {
+          "name": "Seeking reproduces identical canvas pixels",
+          "pass": true
+        },
+        {
+          "name": "At most 12 words of labels on the stage at once (most: 11)",
+          "pass": true
+        },
+        {
+          "name": "Every stage label is at most 5 words (longest: 5)",
+          "pass": true
+        },
+        {
+          "name": "Mobile page fits viewport",
+          "pass": true
+        },
+        {
+          "name": "The end card hint is plain text",
+          "pass": true
+        },
+        {
+          "name": "Labels stay inside the picture and clear of each other at every stage size (10 sizes, 12210 moments)",
+          "pass": true
+        },
+        {
+          "name": "Renderer has no JavaScript errors",
+          "pass": true
+        }
+      ],
+      "accepted": true,
+      "frames": [
+        "drafts/20261206T002435-pci/revision-4-0.png",
+        "drafts/20261206T002435-pci/revision-4-1.png",
+        "drafts/20261206T002435-pci/revision-4-2.png",
+        "drafts/20261206T002435-pci/revision-4-3.png",
+        "drafts/20261206T002435-pci/revision-4-4.png",
+        "drafts/20261206T002435-pci/revision-4-5.png",
+        "drafts/20261206T002435-pci/revision-4-6.png",
+        "drafts/20261206T002435-pci/revision-4-7.png",
+        "drafts/20261206T002435-pci/revision-4-8.png",
+        "drafts/20261206T002435-pci/revision-4-9.png",
+        "drafts/20261206T002435-pci/revision-4-10.png",
+        "drafts/20261206T002435-pci/revision-4-11.png",
+        "drafts/20261206T002435-pci/revision-4-12.png",
+        "drafts/20261206T002435-pci/revision-4-13.png",
+        "drafts/20261206T002435-pci/revision-4-14.png",
+        "drafts/20261206T002435-pci/revision-4-15.png",
+        "drafts/20261206T002435-pci/revision-4-16.png",
+        "drafts/20261206T002435-pci/revision-4-17.png",
+        "drafts/20261206T002435-pci/revision-4-18.png",
+        "drafts/20261206T002435-pci/revision-4-19.png",
+        "drafts/20261206T002435-pci/revision-4-20.png",
+        "drafts/20261206T002435-pci/revision-4-21.png",
+        "drafts/20261206T002435-pci/revision-4-22.png",
+        "drafts/20261206T002435-pci/revision-4-23.png",
+        "drafts/20261206T002435-pci/revision-4-24.png",
+        "drafts/20261206T002435-pci/revision-4-25.png",
+        "drafts/20261206T002435-pci/revision-4-26.png",
+        "drafts/20261206T002435-pci/revision-4-27.png",
+        "drafts/20261206T002435-pci/revision-4-28.png",
+        "drafts/20261206T002435-pci/revision-4-29.png"
+      ],
+      "scene": {
+        "title": "Is anyone in there?",
+        "subtitle": "A patient lies still, eyes open, answering nothing. A magnetic knock on the brain, and how rich its echo is, can now hint whether someone is still aware.",
+        "why": "An aware brain's parts are both linked and varied, so a knock on one patch sets off an echo that spreads and keeps changing; in dreamless sleep or deep anaesthesia the echo stays local or is the same everywhere, and compressing it shows the difference as a number.",
+        "opening": "Is anyone in there?",
+        "takeaway": "An aware brain answers a knock with an echo that is both linked and varied. That can be measured, even when the body can't answer; why it feels like anything is still open.",
+        "mass": 1,
+        "distance": 1,
+        "controls": "none",
+        "accent": "rose",
+        "kind": "pci",
+        "show_reference": false,
+        "show_labels": true,
+        "line_width": 2,
+        "duration": 280,
+        "questions": [
+          {
+            "q": "How do we know the score tracks awareness, not just being awake?",
+            "a": "It was checked against people's own reports. In a 2016 study, 150 people were tested in one or more states: awake, in deep sleep, dreaming, under several anaesthetics, and after brain injuries that left them able to communicate. That gave 200 best scores, one for each person in each state. People woken from dreams or from ketamine, who had not responded at all, later described vivid experiences and scored high; people with nothing to report scored low. Each person's best score in each state fell on one side of a line at 0.31: above it for every state with a report, never for one without. A single knock can score lower, so several spots are tested."
+          },
+          {
+            "q": "Does the magnetic pulse hurt or harm the brain?",
+            "a": "Transcranial magnetic stimulation is non-invasive: a coil held against the scalp makes a magnetic field that passes through the skull and sets off a small current in the brain tissue below. Repeated pulses are used in clinics, for example to treat depression, and can cause discomfort such as twitching scalp muscles; the test here uses single brief pulses."
+          },
+          {
+            "q": "What does 'zipping' the echo mean?",
+            "a": "Computers shrink files by storing each repeated piece only once. The score uses a method by Lempel and Ziv from 1976: read the on-and-off grid moment by moment and count how many new pieces are needed to rebuild it, copying everything else from what came before. A plain or repetitive echo needs few new pieces, a rich one many. The count is scaled so noise would score about 1. Only answers that stand out from the brain's background count, so a brain that does not answer the knock scores near 0, however noisy it is."
+          },
+          {
+            "q": "What is the cerebellum, and how do we know it adds little to awareness?",
+            "a": "It is the wrinkled lump low at the back of the brain, which helps coordinate movement. It holds more neurons than the rest of the brain put together, yet damage to it brings trouble with fine movement, balance and posture rather than a loss of awareness, and it does not appear to contribute to consciousness. That is one reason researchers think the number of cells is not what matters."
+          },
+          {
+            "q": "What does 'vegetative state' mean?",
+            "a": "It is the medical name for patients who have woken from a coma, open their eyes and have sleep-wake cycles, but show no sign of awareness of themselves or their surroundings. A minimally conscious state is one where small signs, such as following a finger now and then, come and go. Telling them apart by watching alone is hard, which is why so many are misjudged."
+          },
+          {
+            "q": "Could the score be fooled by a brain that is awake but not aware?",
+            "a": "That is why it was tested on people whose state was known from what they reported, rather than on whether they moved. In the test group, no one with nothing to report had a best score above the line. But the score was tuned on human brains with similar injuries and drugs; it may need new checks for babies, other animals or very different damage."
+          },
+          {
+            "q": "Wasn't the 0.31 line just chosen to fit?",
+            "a": "It was set once, on the 150 people whose state was known from their reports, and then applied unchanged to 81 new patients who could not communicate. Among the 38 judged minimally conscious, who show small signs of awareness now and then, it put 36 above the line, about 95%."
+          },
+          {
+            "q": "Does this prove a theory of consciousness?",
+            "a": "No. The test grew out of integrated information theory, which says awareness is a system acting as one whole while each part does something different, but its check against people's reports does not depend on that theory being right. It is a measured sign that goes with awareness, like a pulse goes with being alive; why it goes with feeling anything at all is still unexplained."
+          }
+        ],
+        "beats": [
+          {
+            "title": "Eyes open, no answer",
+            "body": "A man lies in a hospital bed, eyes open, but he answers nothing. Is anyone in there, and how could we tell without asking him? Here's a test that knocks on the brain and listens to how rich its echo is."
+          },
+          {
+            "title": "Why watching fails",
+            "body": "First, why we can't just watch him: bedside checks often miss awareness. In 2009, closer tests found faint awareness in 18 of 44 patients judged unaware. And some people are fully aware, yet can move only their eyes."
+          },
+          {
+            "title": "Imagine tennis",
+            "body": "In 2006, a brain scanner watched a young woman judged to be unaware. Asked to imagine playing tennis, her brain lit up just like a healthy person's. So a mind can hide in a still body, but that test needs her to hear and try."
+          },
+          {
+            "title": "Busy isn't aware",
+            "body": "We want a test that asks nothing, but a busy brain isn't proof enough. In deep sleep, cells keep firing, yet people woken often have nothing to report. And the cerebellum, with most of our nerve cells, adds little to awareness."
+          },
+          {
+            "title": "Linked and varied",
+            "body": "So what does an aware brain do differently? One leading idea: its parts are linked, so news in one can reach many. And they're varied: each part answers in its own way, not all alike."
+          },
+          {
+            "title": "A crowd",
+            "body": "Think of a stadium crowd: if all chant one word, they're linked but alike. If each person mutters alone, they're varied, but nothing joins up. A real conversation is both, and that's what the test looks for."
+          },
+          {
+            "title": "The knock",
+            "body": "Here's the test. A magnetic coil held to the scalp gives one small patch of brain a knock. Metal discs on the scalp, called electrodes, then record the echo as it spreads."
+          },
+          {
+            "title": "Awake: a rich echo",
+            "body": "In an awake person, the echo spreads far beyond the patch that was knocked. Areas several centimetres away answer, each ringing in its own way. Linked and varied: that's what a rich echo looks like."
+          },
+          {
+            "title": "Asleep: a simple echo",
+            "body": "In deep sleep, the knocked patch answers even louder, but the echo stays put. With xenon, a gas that puts people under for surgery, one wave sweeps all alike. Sleep's echo isn't linked, xenon's isn't varied: either way, it's simple."
+          },
+          {
+            "title": "Zip it",
+            "body": "Next, a number: each patch is marked ringing or quiet, moment by moment. Then it's squeezed, as a computer zips a file: repeats shrink, surprises don't. A rich echo barely shrinks, so it scores high, on a scale from 0 to 1."
+          },
+          {
+            "title": "Tested on 150 people",
+            "body": "But does the number really track awareness? To check, 150 people were tested awake, asleep, dreaming or put under. All who later told of an experience had a best score over 0.31; no one else did."
+          },
+          {
+            "title": "Still, yet dreaming",
+            "body": "Maybe the score just spots who's awake and moving? No: dreamers lie still, yet scored high; so did people put under with ketamine. Both woke telling of vivid experiences, so the score saw what the body hid."
+          },
+          {
+            "title": "Back to the bedside",
+            "body": "Now back to the bedside: the test was used on 43 patients who seemed unaware. Nine of them had echoes as rich as an aware person's. Six months on, six of those nine showed awareness, against five of the other 34."
+          },
+          {
+            "title": "What it can't say",
+            "body": "The score says whether a brain can be aware, not what it's aware of. It was tuned on human brains, so it can't yet judge an octopus or a computer. And it measures a sign of awareness, which isn't the same as explaining it."
+          },
+          {
+            "title": "Still open",
+            "body": "In short: an aware brain answers a knock with an echo both linked and varied. That's been measured, and it may find minds that a still body hides. Why that echo should feel like anything from inside is still open."
+          }
+        ]
+      },
+      "note": "Owner feedback revision: the narration rewritten so each part says where the story is going.",
+      "physics_review": {
+        "pass": true,
+        "score": 8.5,
+        "summary": "The guide's facts mostly hold up against the sources. The 18 of 44 (Schnakers 2009), the tennis patient (Owen 2006), sleep's stronger but local echo (Massimini 2005), xenon's one global wave against ketamine's rich echo and dream reports (Sarasso 2015), the 0.31 cutoff, 36 of 38, 9 of 43, and 6 of 9 against 5 of 34 (Casarotto 2016: 5 of 21 simple-echo patients plus 0 of 13 with no echo) are all correct, the toy model stays inside the measured ranges, and the guide keeps measured, proposed (the linked-and-varied idea, IIT) and open apart. Halfway through, a first-time viewer knows where it is going: chapter 1 states the question and promises the knock-and-echo test, and each chapter opens with a signpost ('First, why we can't just watch him', 'We want a test that asks nothing', 'So what does an aware brain do differently?', 'Here's the test', 'Next, a number', 'But does the number really track awareness?', 'Now back to the bedside'). The fixes below are about precision; none of them blocks publishing.",
+        "changes": [
+          "Question 'How do we know the score tracks awareness...': '150 people were measured 200 times in all, each time in one state' is wrong. The study analysed 540 sets of responses; 200 is the number of best scores, one per person per state, and the disclosure already says this. Replace with: 'In a 2016 study, 150 people were tested in one or more states: awake, in deep sleep, dreaming, under several anaesthetics, and after brain injuries that left them able to communicate. That gave 200 best scores, one for each person in each state.'",
+          "Chapter 11, third sentence: 'All who later told of an experience' leaves out awake people, who reported at once. Replace 'All who later told of an experience had a best score over 0.31; no one else did.' with 'All who told of an experience, then or later, had a best score over 0.31; no one else did.'",
+          "Chapter 11, second sentence: the benchmark also included 48 brain-injured patients who could communicate (locked-in, stroke, recovered from a disorder of consciousness). Including them is what lets the cutoff carry over to the bedside. Suggested: 'To check, 150 people, some with brain injuries, were tested in different states.' (Dreaming is still named in chapter 12.)",
+          "Chapter 13: the outcome was a move to a behavioural minimally conscious state (one of the nine had no known outcome), not full awareness. Replace 'Six months on, six of those nine showed awareness, against five of the other 34.' with 'Six months on, six of the nine showed some awareness; five of the other 34 did.'",
+          "Question 'What does zipping the echo mean?': 'noise would score about 1' could suggest that random noise is the most aware. After that sentence, add: 'Only answers that stand out from the brain's background count, so a brain that does not answer the knock scores near 0, however noisy it is.'",
+          "Question 'Does this prove a theory of consciousness?': 'but it works whether or not that theory is right' claims too much. Replace with 'but its check against people's reports does not depend on that theory being right.'",
+          "Question 'Does the magnetic pulse hurt...': 'the test here uses single brief pulses' undersells the dose, since each measurement uses at least 200 pulses. Replace with 'the test here uses a few hundred single brief pulses, spaced a couple of seconds apart.'",
+          "Optional, chapter 10 or the zip question: after 'on a scale from 0 to 1', add that awake people score about 0.4 to 0.7, so a viewer doesn't expect an aware brain to reach 1."
+        ],
+        "blocking_issues": []
+      },
+      "learner_review": {
+        "pass": true,
+        "score": 8.5,
+        "summary": "The revision is clear. Each chapter says where the story goes next (the question, why watching fails, the tennis test that needs the patient's help, a test that asks nothing, linked and varied, the knock, the echoes, the number, the check, the bedside, the limits), so at the halfway point, chapters 7 and 8, a first-time viewer knows a knock-and-echo test is being built and why. I can answer every question the brief asks in my own words from the narration and pictures. Watching misses awareness: 18 of 44 patients judged unaware were in fact faintly aware, and some aware people can move only their eyes. Activity alone is not enough, because deep sleep is busy but empty. Linked and varied is the crowd's conversation. The knock is a coil and the echo is what the electrodes record. The score is how little the on/off grid compresses, checked against people's own reports with a line at 0.31. At the bedside, 9 of 43 patients had rich echoes and 6 of them later showed awareness. The limits are that it gives capacity, not content, works only on human brains and explains nothing. The remaining gaps are small: the narration never explains why the cerebellum doesn't count, 'later told' and 'best score' are loose in chapter 11, and ketamine is unexplained.",
+        "changes": [
+          "Ch4 line 3: the narration never explains what the cerebellum is or how we know it adds little. Replace with: \"The cerebellum, at the back, has most nerve cells; harm to it spares awareness.\" (79 chars)",
+          "Ch11 line 3: 'later told' does not fit people who were awake and reported at once. Replace with: \"Whoever told of an experience, then or later, scored over 0.31; no one else did.\" (80 chars). Leave 'best score' and why several spots are knocked to the questions and answers, which already explain it.",
+          "Ch12 line 2: ketamine is not explained. Replace with: \"No: dreamers lie still, yet scored high; so did people under the drug ketamine.\" (79 chars). Optionally change line 3 to \"Both woke telling of vivid experiences: the score saw what the body hid.\" (72 chars), which reads more smoothly aloud than 'so the score saw'.",
+          "Ch10 (desktop): the lower half of the stage is empty and there is no score line, while the phone view shows a 'complexity score' line from 0 to 1. Show the same score line on desktop so 'scores high, on a scale from 0 to 1' has something to point at.",
+          "Ch10: the on/off grids have no axes. A beginner may not see that rows are patches and columns are moments. Consider two tiny edge labels ('patches', 'time'), within the label limit.",
+          "Ch13: 'five of the other 34' counts the 13 patients with no echo and the 21 with a simple echo together, and the outcomes of three patients are unknown. This is accurate enough for narration, but the disclosure says 'five of the 21'. Make the two consistent, for example by adding to the disclosure that none of the 13 with no echo improved.",
+          "Teaser: the second sentence is long and passive ('A magnetic knock on the brain, and how rich its echo is, can now hint...'). Suggest: \"A patient lies still, eyes open, answering nothing. Knock on the brain and listen to the echo: how rich it is hints whether someone is still aware.\"",
+          "Takeaway: fine. Consider 'even when the body can't answer' -> 'even when the body can't show it', to echo the closing line."
+        ],
+        "blocking_issues": []
+      },
+      "narration_review": {
+        "pass": true,
+        "score": 8,
+        "summary": "Read as one script with eyes closed, the narration is coherent. It signposts every step: the question, why watching fails, what an aware brain does, the test, the number, the check, the bedside and the limits. A first-time viewer halfway through (chapters 7-8) would know the guide is building a no-questions test of a 'linked and varied' echo, and why each chapter is there. All 45 lines are within 80 characters and every chapter has three sentences; the remaining problems are a few vague or clipped lines and two undefined terms, none blocking.",
+        "changes": [
+          "Ch1, line 3: replace \"Here's a test that knocks on the brain and listens to how rich its echo is.\" with \"Here's a test: knock on the brain, and an aware one answers with a rich echo.\" (77). This states the main idea early, so the listener knows why richness matters.",
+          "Ch4, line 1: replace \"We want a test that asks nothing, but a busy brain isn't proof enough.\" with \"We need a test that asks nothing, yet a busy brain alone isn't proof.\" (69). It reads more cleanly aloud and makes the turn clearer.",
+          "Ch4, line 3: replace \"And the cerebellum, with most of our nerve cells, adds little to awareness.\" with \"The cerebellum, at the back, has most nerve cells yet adds little to awareness.\" (79). 'Cerebellum' is otherwise undefined by ear.",
+          "Ch6, line 3: replace \"A real conversation is both, and that's what the test looks for.\" with \"A crowd that really talks is both, and that's what the test looks for.\" (70). This keeps the stadium image instead of switching metaphors.",
+          "Ch7, line 3: replace \"Metal discs on the scalp, called electrodes, then record the echo as it spreads.\" with \"Metal discs on the scalp, called electrodes, then record its electrical echo.\" (77). This says what the 'echo' physically is the first time it is recorded.",
+          "Ch11, line 3: replace \"All who later told of an experience had a best score over 0.31; no one else did.\" with \"Everyone who later reported an experience scored over 0.31; no one else did.\" (76). By ear, 'best score' is unexplained and jars.",
+          "Ch12, line 2: replace \"No: dreamers lie still, yet scored high; so did people put under with ketamine.\" with \"No: dreamers lie still, yet scored high; so did people under the drug ketamine.\" (79). This says what ketamine is.",
+          "Ch13, line 3: replace \"Six months on, six of those nine showed awareness, against five of the other 34.\" with \"Six months later, six of those nine showed awareness; of the other 34, five did.\" (80). 'Against five of the other 34' is clipped when heard.",
+          "Ch15, line 2: replace \"That's been measured, and it may find minds that a still body hides.\" with \"That's measured in people who could tell us, and it may find minds a body hides.\" (80). 'That's been measured' is vague about what was measured; this also answers 'how do we know' in the summary."
+        ],
+        "blocking_issues": []
+      }
     }
-  ]
+  ],
+  "updated": "2026-12-06T01:28:43.071257+00:00"
 }
