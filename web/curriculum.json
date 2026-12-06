@@ -267,6 +267,17 @@
           "model": "learn"
         }
       ]
+    },
+    {
+      "title": "Fields and light",
+      "engine": "flat line art",
+      "items": [
+        {
+          "id": "14.1",
+          "question": "Wiggle a charge, and wait",
+          "model": "fieldnews"
+        }
+      ]
     }
   ]
 }

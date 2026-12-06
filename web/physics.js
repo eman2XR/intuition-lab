@@ -1041,6 +1041,46 @@
         'The 43 patients judged unaware: 13 with no response, 21 simple, 9 rich, 6 of them later showing awareness': P.none + P.simple + P.rich === 43 && P.rich === 9 && P.richLater <= P.rich,
       }).map(([name, pass]) => ({ name, pass }));
     },
+    // How fast a field hears the news (kind fieldnews). A charge's field lines drawn the textbook way: each line leaves
+    // the charge at a fixed angle, and every point on it travels straight out at the speed of light from where the charge
+    // was when that point set off. A charge that jumps and stops leaves lines pointing at its new place inside a circle
+    // growing at light speed, at its old place outside, and a kink joining them at the circle; shaken, it sends out kinks
+    // one after another, a wave. A slow-motion construction (speeds well below light's) that puts the old lines, the new
+    // lines and the join in the right places.
+    fnK: { c: 299792458, mu0: 1.25663706212e-6, eps0: 8.8541878128e-12, moonM: 384400e3, sunM: 1.495978707e11, gwLy: 130e6, gwGap: 1.7, year: 3.15576e7 },
+    fnLightFromConstants() { return 1 / Math.sqrt(this.fnK.mu0 * this.fnK.eps0); },
+    fnDelay(m) { return m / this.fnK.c; },
+    // Where the charge is at time tau for a motion: 'still', 'jump' (a distance d over time T from tau 0, then stops) or
+    // 'wiggle' (back and forth with amplitude d and period T from tau 0). Units are the picture's own.
+    fnPos(motion, tau) {
+      const { kind, d = 1, T = 1 } = motion;
+      if (tau <= 0 || kind === 'still') return [0, 0];
+      if (kind === 'jump') { const u = Math.min(1, tau / T); return [d * u * u * (3 - 2 * u), 0]; }
+      return [d * Math.sin(2 * Math.PI * tau / T), 0];
+    },
+    // One field line at angle th, seen at time t: points set off at times tau from t - R/c to t, each now c(t - tau) out
+    // from where the charge was at tau.
+    fnLine(motion, th, t, R, c, n = 120) {
+      const out = [];
+      for (let k = 0; k <= n; k++) { const age = R / c * (1 - k / n), tau = t - age, [x, y] = this.fnPos(motion, tau); out.push([x + c * age * Math.cos(th), y + c * age * Math.sin(th)]); }
+      return out;
+    },
+    fieldNewsChecks() {
+      const K = this.fnK, near = (a, b, e) => Math.abs(a - b) <= e, jump = { kind: 'jump', d: 1, T: .5 }, c = 2, t = 3, R = 10;
+      const line = this.fnLine(jump, Math.PI / 3, t, R, c, 400);
+      const dirFrom = ([x, y], o) => Math.atan2(y - o[1], x - o[0]);
+      const outside = line.filter(([x, y]) => Math.hypot(x, y) > c * t + .05), inside = line.filter(([x, y]) => Math.hypot(x - 1, y) < c * (t - jump.T) - 1.05 && Math.hypot(x - 1, y) > .01);
+      return Object.entries({
+        'Light\'s speed comes out of two lab constants of electricity and magnetism: 1/sqrt(mu0 eps0) is 299,792,458 m/s': near(this.fnLightFromConstants(), K.c, 1),
+        'Across a 10 m room the news takes about 33 billionths of a second': near(this.fnDelay(10) * 1e9, 33.4, .1),
+        'Light to the Moon and back takes about 2.5 seconds; from the Sun about 8.3 minutes': near(2 * this.fnDelay(K.moonM), 2.56, .02) && near(this.fnDelay(K.sunM) / 60, 8.32, .02),
+        'Gravity and light 1.7 s apart after 130 million years: even if all of it were the trip, their speeds differ by under a few parts in a million billion': K.gwGap / (K.gwLy * K.year) < 3e-15,
+        'Outside the circle the news has reached, a jumped charge\'s lines still point at its old place': outside.length > 10 && outside.every(p => near(dirFrom(p, [0, 0]), Math.PI / 3, 1e-9)),
+        'Well inside it, they point at the new place': inside.length > 10 && inside.every(p => near(dirFrom(p, [1, 0]), Math.PI / 3, 1e-9)),
+        'Each line is unbroken: neighbouring points stay close, even across the kink': line.every((p, i) => i === 0 || Math.hypot(p[0] - line[i - 1][0], p[1] - line[i - 1][1]) < .1),
+        'A shaken charge sends out one kink per shake, a wavelength apart: c times the period': (() => { const w = { kind: 'wiggle', d: .3, T: 1 }, L = this.fnLine(w, Math.PI / 2, 6, 10, c, 600); const xs = L.map(p => p[0]); let cross = 0; for (let i = 1; i < xs.length; i++) if ((xs[i - 1] < 0) !== (xs[i] < 0)) cross++; return cross >= 9 && cross <= 13; })(),
+      }).map(([name, pass]) => ({ name, pass }));
+    },
     massGapChecks() {
       const K = this.mgK, e1k = this.mgPhotonEV(1e3);
       return Object.entries({
@@ -1253,7 +1293,7 @@
     },
     checkSets() {
       return {'gravity-clocks':this.clockChecks,'spacetime':this.spacetimeChecks,'interference':this.waveChecks,
-        'two-slit-particles':this.waveChecks,'seasons':this.seasonChecks,'standing-waves':this.ropeChecks,'tunneling':this.tunnelChecks,'wave-packet':this.packetChecks,'quantum-well':this.wellChecks,'falling-time':this.fallChecks,'diffraction':this.gapChecks,'twin-trip':this.spacetimeChecks,'spacetime-paths':this.pathChecks,'light-clock':this.lightClockChecks,'river':this.riverChecks,'fall-views':this.viewsChecks,'tides':this.tidesChecks,'lift':this.liftChecks,'moon-tides':this.moonChecks,'attention':this.attentionChecks,'speed-limit':this.limitChecks,'birthdays':this.birthdayChecks,'sky-colour':this.skyChecks,'night-sky':this.nightChecks,'simultaneity':this.simulChecks,'eratosthenes':this.earthChecks,'monty-hall':this.montyChecks,'simpson':this.simpsonChecks,'doppler':this.dopplerChecks,'radio':this.radioChecks,'moon-phases':this.phaseChecks,'expansion':this.expansionChecks,'arrow-of-time':this.arrowChecks,'flame':this.flameChecks,'holography':this.holoChecks,'qft':this.qftChecks,'atoms':this.atomChecks,'nuclear':this.nucChecks,'mind':this.mindChecks,'quarks':this.quarkChecks,'confine':this.quarkChecks,'massgap':this.massGapChecks,'pci':this.pciChecks,'learn':this.learnChecks,'quantum-gravity':this.qgChecks,
+        'two-slit-particles':this.waveChecks,'seasons':this.seasonChecks,'standing-waves':this.ropeChecks,'tunneling':this.tunnelChecks,'wave-packet':this.packetChecks,'quantum-well':this.wellChecks,'falling-time':this.fallChecks,'diffraction':this.gapChecks,'twin-trip':this.spacetimeChecks,'spacetime-paths':this.pathChecks,'light-clock':this.lightClockChecks,'river':this.riverChecks,'fall-views':this.viewsChecks,'tides':this.tidesChecks,'lift':this.liftChecks,'moon-tides':this.moonChecks,'attention':this.attentionChecks,'speed-limit':this.limitChecks,'birthdays':this.birthdayChecks,'sky-colour':this.skyChecks,'night-sky':this.nightChecks,'simultaneity':this.simulChecks,'eratosthenes':this.earthChecks,'monty-hall':this.montyChecks,'simpson':this.simpsonChecks,'doppler':this.dopplerChecks,'radio':this.radioChecks,'moon-phases':this.phaseChecks,'expansion':this.expansionChecks,'arrow-of-time':this.arrowChecks,'flame':this.flameChecks,'holography':this.holoChecks,'qft':this.qftChecks,'atoms':this.atomChecks,'nuclear':this.nucChecks,'mind':this.mindChecks,'quarks':this.quarkChecks,'confine':this.quarkChecks,'massgap':this.massGapChecks,'pci':this.pciChecks,'fieldnews':this.fieldNewsChecks,'learn':this.learnChecks,'quantum-gravity':this.qgChecks,
         /* AGENT-ENGINES: checkSets. kind->checks entries for agent-built engines are spliced in above this line. */};
     },
     checksFor(kind) { return this.checkSets()[kind]?.call(this) || this.checks(); },

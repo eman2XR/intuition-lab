@@ -61,5 +61,14 @@
     "poster": "drafts/20261206T002435-pci/poster.jpg",
     "curriculum": "12.2",
     "updated": "2026-12-06T01:28:43.071257+00:00"
+  },
+  {
+    "id": "20261206T192801-fieldnews",
+    "title": "Wiggle a charge, and wait",
+    "created": "2026-12-06T19:28:01.799751+00:00",
+    "kind": "fieldnews",
+    "review_status": "passed",
+    "poster": "drafts/20261206T192801-fieldnews/poster.jpg",
+    "curriculum": "14.1"
   }
 ]

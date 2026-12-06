@@ -6854,6 +6854,156 @@ function drawPci(ctx,w,h,spec,st){
  for(const [s,x,y] of words)tag(s,x,y);
 }
 
+// How fast a field hears the news (kind fieldnews): flat line art on a light stage. A rubbed balloon and a hair across
+// the room; a charge with its field lines and a small charge feeling a push; lines drawn from where the charge was, so a
+// charge that jumps keeps its old lines outside a circle of news growing at light speed and new lines inside, with a
+// kink joining them (Physics.fnLine); a flick on a rope; a shaken charge sending out ripples; Maxwell's lab constants and
+// Hertz's spark and loop; the Moon and back, and a far crash sending gravity and light; a spacetime diagram of news
+// faster than light; ripples carrying energy, and a particle as a lump on a field line.
+const FN={ink:'#1f2a3a',soft:'rgba(31,42,58,.18)',line:'rgba(31,42,58,.62)',charge:'#e4572e',news:'#2f6fd6',gold:'#e0a100',grav:'#7b4bd1',earth:'#3a86c8',green:'#2f9e5b'};
+function fnCharge(ctx,x,y,r,a=1,sign='+'){if(a<=0)return;ctx.save();ctx.globalAlpha=a;ctx.fillStyle=FN.charge;ctx.beginPath();ctx.arc(x,y,r,0,TAU);ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=Math.max(1.6,r*.22);ctx.lineCap='round';
+ ctx.beginPath();ctx.moveTo(x-r*.45,y);ctx.lineTo(x+r*.45,y);if(sign==='+'){ctx.moveTo(x,y-r*.45);ctx.lineTo(x,y+r*.45);}ctx.stroke();ctx.restore();}
+// A charge's field lines at scene time tt for a motion (Physics.fnPos units), drawn s pixels to a unit around (ox, oy),
+// the news spreading at c units a second, out to radius R units.
+function fnField(ctx,ox,oy,s,motion,tt,c,R,n=16,a=1,col=FN.line,lw=1.6,phase=Math.PI/16){if(a<=0)return;ctx.save();ctx.globalAlpha=a;ctx.strokeStyle=col;ctx.lineWidth=lw;ctx.lineJoin='round';
+ for(let k=0;k<n;k++){const th=phase+k/n*TAU, L=Physics.fnLine(motion,th,tt,R,c,160);ctx.beginPath();L.forEach(([x,y],i)=>{const X=ox+x*s, Y=oy-y*s;i?ctx.lineTo(X,Y):ctx.moveTo(X,Y);});ctx.stroke();}
+ ctx.restore();}
+function fnShell(ctx,x,y,r,a=1){if(a<=0||r<=0)return;ctx.save();ctx.globalAlpha=a;ctx.strokeStyle=FN.news;ctx.lineWidth=2;ctx.setLineDash([6,6]);ctx.beginPath();ctx.arc(x,y,r,0,TAU);ctx.stroke();ctx.restore();}
+function fnArrow(ctx,x0,y0,x1,y1,col,lw=2.4,a=1){if(a<=0)return;const an=Math.atan2(y1-y0,x1-x0);ctx.save();ctx.globalAlpha=a;ctx.strokeStyle=col;ctx.fillStyle=col;ctx.lineWidth=lw;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(x0,y0);ctx.lineTo(x1,y1);ctx.stroke();
+ ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x1-Math.cos(an-.45)*10,y1-Math.sin(an-.45)*10);ctx.lineTo(x1-Math.cos(an+.45)*10,y1-Math.sin(an+.45)*10);ctx.closePath();ctx.fill();ctx.restore();}
+function fnBalloon(ctx,x,y,r,a=1){if(a<=0)return;ctx.save();ctx.globalAlpha=a;ctx.fillStyle='#f4a7a0';ctx.strokeStyle=FN.ink;ctx.lineWidth=1.8;ctx.beginPath();ctx.ellipse(x,y,r*.82,r,0,0,TAU);ctx.fill();ctx.stroke();
+ ctx.beginPath();ctx.moveTo(x-r*.12,y+r);ctx.lineTo(x+r*.12,y+r);ctx.lineTo(x,y+r*1.12);ctx.closePath();ctx.fillStyle=FN.ink;ctx.fill();ctx.beginPath();ctx.moveTo(x,y+r*1.12);ctx.bezierCurveTo(x-r*.3,y+r*1.5,x+r*.3,y+r*1.8,x,y+r*2.2);ctx.stroke();
+ ctx.fillStyle=FN.ink;ctx.font=`700 ${Math.round(r*.42)}px ${FONT}`;ctx.textAlign='center';ctx.textBaseline='middle';for(const [dx,dy] of [[-.4,-.45],[.15,-.55],[.45,-.05],[-.35,.25],[.15,.45],[-.05,-.05]])ctx.fillText('−',x+dx*r,y+dy*r);ctx.restore();}
+// A hair hanging from a small stand at (x, y), tilted by tilt radians toward the left.
+function fnHair(ctx,x,y,L,tilt,a=1){if(a<=0)return;ctx.save();ctx.globalAlpha=a;ctx.strokeStyle=FN.ink;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x+14,y-8);ctx.lineTo(x+14,y+L*1.15);ctx.moveTo(x-2,y-8);ctx.lineTo(x+14,y-8);ctx.moveTo(x-4,y+L*1.15);ctx.lineTo(x+32,y+L*1.15);ctx.stroke();ctx.fillStyle=FN.ink;ctx.beginPath();ctx.arc(x,y-8,3,0,TAU);ctx.fill();
+ ctx.strokeStyle='#5b3a1e';ctx.lineWidth=2.2;ctx.beginPath();ctx.moveTo(x,y-8);ctx.quadraticCurveTo(x-Math.sin(tilt)*L*.4,y+L*.5,x-Math.sin(tilt)*L,y-8+Math.cos(tilt)*L);ctx.stroke();ctx.restore();}
+function drawFieldNews(ctx,w,h,spec,st){
+ const still=!!st.live&&!st.touched&&st.since!==undefined;
+ if(still||st.live){const c=st.chapters?.at(-1);st={...st,live:false,stage:(st.chapters?.length||12)-1,since:c?c.end-c.start:14};}
+ const small=w<520, labels=st.labels, size=small?11:13;
+ const preview=st.since===undefined, last=(st.chapters?.length||12)-1, stage=preview?0:Math.min(st.stage,last), since=preview?3:Math.max(0,st.since);
+ const ch=st.chapters?.[stage], at=i=>ch?.lines?.[i]?ch.lines[i].start-ch.start:1+4.5*i, t=since;
+ const T=themeOf(spec), bg=ctx.createLinearGradient(0,0,0,h);bg.addColorStop(0,T.top);bg.addColorStop(1,T.bottom);ctx.fillStyle=bg;ctx.fillRect(0,0,w,h);
+ const words=[], tag=(s,x,y)=>{if(!labels||!s)return;ctx.font=`700 ${size}px ${FONT}`;const hw=ctx.measureText(s).width/2+8;pill(ctx,s,clamp(x,hw,w-hw),clamp(y,size+10,h-size-6),{align:'center',size,weight:700,color:'rgba(31,42,58,.92)'});};
+ const cx=w/2, cy=h*.5, s=Math.min(w,h)*.11, R=Math.hypot(w,h)/s*.6, rq=Math.max(8,Math.min(14,s*.18));
+ const pic=['balloon','field','newton','jump','speed','kink','wiggle','maxwell','moon','limit','real','open'][stage]||'open';
+ // The poster: a charge that has just jumped, its new lines inside a circle of news and its old lines outside, kinked
+ // at the circle.
+ if(preview){const c=1, m={kind:'jump',d:1.1,T:1.5*1.1/(.42*c)}, tt=m.T+1.3;fnField(ctx,cx-s*.55,cy,s,m,tt,c,R,18,1,FN.line,1.8);fnShell(ctx,cx-s*.55,cy,c*tt*s,.9);fnCharge(ctx,cx+s*.55,cy,rq*1.2);return;}
+ if(pic==='balloon'){
+  // A rubbed balloon and, across the room, a hair leaning toward it (first line); the balloon jerks away, the hair
+  // still leaning (second); a circle of news spreads from where the balloon was, and the hair swings back only once it
+  // arrives (third).
+  const bx0=w*(small?.3:.32), by=h*.42, br=Math.min(w,h)*.08, hx=w*(small?.78:.72), hy=h*.3, hl=h*.32;
+  const go=t>=at(1)+.8, moved=smooth((t-at(1)-.8)/.5), bx=bx0-moved*w*(small?.18:.22);
+  const r=t>=at(2)?(t-at(2))*w*.12:0, reach=hx-bx0, reached=r>=reach, swing=reached?smooth((r-reach)/(w*.08)):0;
+  if(moved>0){ctx.save();ctx.globalAlpha=.45*moved;ctx.strokeStyle=FN.ink;ctx.lineWidth=1.4;ctx.setLineDash([4,4]);ctx.beginPath();ctx.ellipse(bx0,by,br*.82,br,0,0,TAU);ctx.stroke();ctx.restore();}
+  fnBalloon(ctx,bx,by,br);fnHair(ctx,hx,hy,hl,.32*(1-swing));
+  if(swing>0){ctx.save();ctx.globalAlpha=.7*swing;ctx.strokeStyle=FN.ink;ctx.lineWidth=1.6;for(const k of [1,2]){ctx.beginPath();ctx.arc(hx,hy-8,hl*(.55+.18*k),Math.PI/2-.05,Math.PI/2+.42);ctx.stroke();}ctx.restore();}
+  if(r>0)fnShell(ctx,bx0,by,r,.9*(1-smooth((r-w)/(w*.3))));
+  if(t<at(1))words.push(['a rubbed balloon',bx0,by-br-26]);if(t<at(1))words.push(['a hair, leaning in',hx-hl*.2,hy+hl*1.25+24]);
+  if(t>=at(1)&&t<at(2))words.push([go?'moved: has the hair heard?':'jerk it away',w/2,h*.1]);
+  if(t>=at(2))words.push([reached?'news arrived: it swings':'the news, spreading',w/2,h*.1]);
+ }
+ else if(pic==='field'){
+  // A charge appears (first line); its field lines grow out, and a small test charge moves about, its push arrow
+  // pointing along the lines (second); the lines named (third).
+  const a=smooth((t-.2)/.8), grow=smooth((t-at(1)+.6)/1.6), m={kind:'still'};
+  ctx.save();ctx.beginPath();ctx.arc(cx,cy,Math.max(1,grow*Math.hypot(w,h)),0,TAU);ctx.clip();fnField(ctx,cx,cy,s,m,5,1,R,16,a);ctx.restore();
+  fnCharge(ctx,cx,cy,rq*1.3,a);
+  if(t>=at(1)){const an=.6+(t-at(1))*.25, d=s*(2.2+.6*Math.sin((t-at(1))*.8)), px=cx+Math.cos(an)*d, py=cy-Math.sin(an)*d, f=Math.min(s*1.2,s*4.5/(d/s)**2);fnArrow(ctx,px,py,px+Math.cos(an)*f,py-Math.sin(an)*f,FN.charge,2.6,grow);fnCharge(ctx,px,py,rq*.6,grow);
+   if(t<at(2))words.push(['a push at every point',w/2,h*.08]);}
+  if(t<at(1)&&a>.5)words.push(['a charge',cx,cy+rq*1.3+26]);
+  if(t>=at(2))words.push(['field lines',w/2,h*.08]);
+ }
+ else if(pic==='newton'){
+  // The lines (first line); the charge jumps and, as Newton's picture would have it, every line snaps to its new place
+  // at once, the old ones a fading ghost (second); the same, asking whether it is so (third).
+  const a=smooth((t-.2)/.8), jumpAt=at(1)+.8, j=smooth((t-jumpAt)/.4), x=cx-s*.5+j*s;
+  if(j>0&&j<1||t>=jumpAt){ctx.save();ctx.setLineDash([4,6]);fnField(ctx,cx-s*.5,cy,s,{kind:'still'},5,1,R,16,.32,FN.line,1.3);ctx.restore();ctx.save();ctx.strokeStyle='rgba(228,87,46,.55)';ctx.lineWidth=1.6;ctx.setLineDash([3,3]);ctx.beginPath();ctx.arc(cx-s*.5,cy,rq*1.3,0,TAU);ctx.stroke();ctx.restore();}
+  fnField(ctx,x,cy,s,{kind:'still'},5,1,R,16,a);fnCharge(ctx,x,cy,rq*1.3,a);
+  if(t<at(1))words.push(['news at once?',w/2,h*.08]);else if(t<at(2))words.push(['every line redrawn at once',w/2,h*.08]);else words.push(['guess: is it instant?',w/2,h*.08]);
+ }
+ else if(pic==='jump'||pic==='speed'||pic==='kink'){
+  // The charge jumps right and stops; lines are drawn from where it was, so inside a dashed circle of news growing at a
+  // slowed light speed they point at its new place and outside at its old one (jump). The same with the circle named and
+  // a 10 m scale (speed). Kink: the same lines, one of them dark, its kink ringed; then a rope below, a flick travelling.
+  const dur=ch?ch.end-ch.start:14, P=Math.max(6,dur-.6), loop=0, tt=t-.6, c=pic==='kink'?(.4*Math.min(w,h)/s)/(P*.75):(.36*w/s)/P, d=small?.6:1, m={kind:'jump',d,T:1.5*d/(.42*c)};
+  const ox=cx-s*d/2, rope=pic==='kink'&&t>=at(2)-.1, oy=rope?h*.36:cy;
+  fnField(ctx,ox,oy,s,m,tt,c,R,16,1);
+  if(pic==='kink'){const L=Physics.fnLine(m,TAU/16+Math.PI/16,tt,R,c,160);ctx.save();ctx.strokeStyle=FN.charge;ctx.lineWidth=3;ctx.beginPath();L.forEach(([x,y],i)=>{const X=ox+x*s,Y=oy-y*s;i?ctx.lineTo(X,Y):ctx.moveTo(X,Y);});ctx.stroke();ctx.restore();
+   const rk=c*(tt-m.T/2)*s, kx=ox+s*d/2+Math.cos(TAU/16+Math.PI/16)*rk, ky=oy-Math.sin(TAU/16+Math.PI/16)*rk;if(t>=at(1)-.1&&tt>m.T){ctx.save();ctx.strokeStyle=FN.charge;ctx.lineWidth=2;ctx.beginPath();ctx.arc(kx,ky,Math.max(14,s*.35),0,TAU);ctx.stroke();ctx.restore();}}
+  if(tt>m.T*.3){ctx.save();ctx.strokeStyle='rgba(228,87,46,.55)';ctx.lineWidth=1.6;ctx.setLineDash([3,3]);ctx.beginPath();ctx.arc(ox,oy,rq*1.3,0,TAU);ctx.stroke();ctx.restore();}
+  const [px]=Physics.fnPos(m,tt);fnCharge(ctx,ox+px*s,oy,rq*1.3);
+  if(tt>0)fnShell(ctx,ox,oy,c*tt*s,.85);
+  if(rope){ctx.save();ctx.fillStyle=T.bottom;ctx.globalAlpha=.88;ctx.fillRect(0,h*.68,w,h*.32);ctx.restore();const y0=h*.84, x0=w*.12, x1=w*.88, ph=((t-at(2)+.1)*.18)%1, xp=x0+ph*(x1-x0), wd=w*.06;ctx.save();ctx.strokeStyle=FN.ink;ctx.lineWidth=2.4;ctx.beginPath();for(let k=0;k<=120;k++){const x=x0+k/120*(x1-x0), u=(x-xp)/wd;ctx[k?'lineTo':'moveTo'](x,y0-h*.07*Math.exp(-u*u));}ctx.stroke();
+   ctx.fillStyle=FN.soft;ctx.fillRect(x1,y0-h*.1,8,h*.16);ctx.restore();words.push(['like a flicked rope',x0+w*.12,y0-h*.1]);}
+  if(pic==='jump'){if(t<at(1))words.push(['a charge jumps, then stops',w/2,h*.08]);else if(t<at(2))words.push(['inside: pointing to now',w/2,h*.08]);else words.push(['outside: the old news',w/2,h*.08]);}
+  if(pic==='speed'){words.push(['the news: light speed',w/2,h*.08]);if(t>=at(1)-.1){const sx=w*.78, sy=h*.92, sl=s*1.6;ctx.save();ctx.strokeStyle=FN.ink;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(sx,sy);ctx.lineTo(sx+sl,sy);ctx.moveTo(sx,sy-5);ctx.lineTo(sx,sy+5);ctx.moveTo(sx+sl,sy-5);ctx.lineTo(sx+sl,sy+5);ctx.stroke();ctx.restore();words.push(['10 m: 33 billionths s',sx+sl/2+40,sy-22]);}}
+  if(pic==='kink'&&!rope){if(t<at(1))words.push(['lines never break',w/2,h*.08]);else words.push(['a kink joins old, new',w/2,h*.08]);}
+ }
+ else if(pic==='wiggle'||pic==='open'||pic==='real'){
+  // The charge shaken up and down, its lines carrying kinks outward one after another, a wave (wiggle and open). Real:
+  // the same, the ripples warmed where they carry energy; then a single field line with a lump travelling along it.
+  const c=R/10, m={kind:'wiggle',d:pic==='open'?.18:.22,T:pic==='open'?5:3.6}, tt=t+8, lump=pic==='real'&&t>=at(2)-.1;
+  const rot=(motion)=>({...motion});
+  if(!lump){ctx.save();ctx.translate(cx,cy);ctx.rotate(-Math.PI/2);fnField(ctx,0,0,s,rot(m),tt,c,R,18,1,FN.line,1.6);const [px]=Physics.fnPos(m,tt);fnCharge(ctx,px*s,0,rq*1.3);ctx.restore();if(pic==='wiggle'){fnArrow(ctx,cx+rq*2.6,cy,cx+rq*2.6,cy-rq*2.6,FN.charge,2,.8);fnArrow(ctx,cx+rq*2.6,cy,cx+rq*2.6,cy+rq*2.6,FN.charge,2,.8);}
+   if(pic==='real'&&t>=at(1)-.1){ctx.save();ctx.globalCompositeOperation='multiply';ctx.lineWidth=8;for(let k=1;k<6;k++){const r=((tt*c+k*c*m.T)%(c*m.T*6))*s;for(let j=0;j<48;j++){const a0=j/48*TAU, sn=Math.cos(a0+TAU/96);ctx.strokeStyle=`rgba(224,161,0,${.4*sn*sn*smooth((t-at(1))/.8)})`;ctx.beginPath();ctx.arc(cx,cy,r,a0,a0+TAU/48+.01);ctx.stroke();}}ctx.restore();}}
+  else{const y0=h*.55, x0=w*.08, x1=w*.92, xp=x0+((t-at(2)+.1)*.12%1)*(x1-x0), wd=w*.05;ctx.save();ctx.fillStyle=FN.grav;for(let k=0;k<=70;k++){const x=x0+k/70*(x1-x0), u=(x-xp)/wd;ctx.beginPath();ctx.arc(x,y0-h*.12*Math.exp(-u*u)*Math.cos(u*2.2),2.6,0,TAU);ctx.fill();}ctx.restore();
+words.push(['a particle: a ripple',xp,y0-h*.12-34]);words.push(['a quantum field',x0+60,y0+30]);}
+  if(pic==='wiggle'){if(t<at(1))words.push(['shake the charge',w/2,h*.08]);else if(t<at(2))words.push(['ripples pour out',w/2,h*.08]);else words.push(['radio waves, and light',w/2,h*.08]);}
+  if(pic==='real'&&!lump){if(t<at(1))words.push(['fields: real things',w/2,h*.08]);else words.push(['carrying energy outward',w/2,h*.08]);}
+  if(pic==='open'){if(t<at(1))words.push(['why this strength? open',w/2,h*.08]);else if(t<at(2))words.push(['what fields are: open',w/2,h*.08]);else words.push(['news at light speed',w/2,h*.08]);}
+ }
+ else if(pic==='maxwell'){
+  // A capacitor (two plates) and a coil, the lab's electric and magnetic tests (first line); an arrow to a predicted
+  // speed matching light's (second); Hertz's spark gap sending ripples to a wire loop across the room (third).
+  const s3=t>=at(2)-.1, a=smooth((t-.2)/.8), a2=smooth((t-at(1)-.2)/.8), y=h*.45;
+  if(!s3){const px=w*(small?.2:.24)+(1-a2)*w*(small?.12:.14);ctx.save();ctx.globalAlpha=a;ctx.strokeStyle=FN.ink;ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(px-12,y-h*.12);ctx.lineTo(px-12,y+h*.12);ctx.moveTo(px+12,y-h*.12);ctx.lineTo(px+12,y+h*.12);ctx.stroke();
+    ctx.lineWidth=2;ctx.beginPath();const cl=w*.12, lr=h*.05;ctx.moveTo(px+w*.09,y+lr);for(let k=0;k<=240;k++){const u=k/240*6*TAU, X=px+w*.11+u/(6*TAU)*cl-Math.sin(u)*lr*.7, Y=y+Math.cos(u)*lr;ctx.lineTo(X,Y);}ctx.lineTo(px+w*.11+cl+w*.03,y+lr);ctx.stroke();ctx.restore();
+   words.push(['electric and magnetic tests',px+w*.1,y+h*.2]);
+   if(a2>0){fnArrow(ctx,w*(small?.52:.55),y,w*(small?.62:.66),y,FN.ink,2.6,a2);ctx.save();ctx.globalAlpha=a2;ctx.fillStyle=FN.ink;ctx.font=`700 ${small?16:22}px ${FONT}`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('300,000 km/s',w*(small?.81:.8),y);ctx.restore();words.push(['= the speed of light',w*(small?.81:.8),y+h*.12]);}}
+  else{const A=smooth((t-at(2)+.1)/.8), sx=w*.2, rx=w*.8;ctx.save();ctx.globalAlpha=A;ctx.strokeStyle=FN.ink;ctx.lineWidth=2.4;ctx.beginPath();ctx.moveTo(sx,y-h*.18);ctx.lineTo(sx,y-6);ctx.moveTo(sx,y+6);ctx.lineTo(sx,y+h*.18);ctx.stroke();
+    ctx.fillStyle=FN.ink;for(const d of [-6,6]){ctx.beginPath();ctx.arc(sx,y+d,4,0,TAU);ctx.fill();}const fl=.5+.5*Math.sin(t*12);ctx.strokeStyle=FN.gold;ctx.lineWidth=2;ctx.globalAlpha=A*fl;ctx.beginPath();ctx.moveTo(sx-3,y-4);ctx.lineTo(sx+3,y);ctx.lineTo(sx-3,y+4);ctx.stroke();ctx.globalAlpha=A;
+    ctx.strokeStyle=FN.ink;ctx.lineWidth=2.4;ctx.beginPath();ctx.arc(rx,y,h*.1,.35,TAU-.35);ctx.stroke();{const gx=rx+h*.1*Math.cos(.35), fl2=.5+.5*Math.sin(t*12+1.3);ctx.strokeStyle=FN.gold;ctx.lineWidth=2;ctx.globalAlpha=A*fl2;ctx.beginPath();ctx.moveTo(gx-2,y-h*.03);ctx.lineTo(gx+4,y);ctx.lineTo(gx-2,y+h*.03);ctx.stroke();ctx.globalAlpha=A;}
+    ctx.strokeStyle=FN.news;ctx.lineWidth=2;for(let k=0;k<5;k++){const r=((t*.25+k/5)%1)*(rx-sx-h*.1);ctx.globalAlpha=A*(1-r/(rx-sx));ctx.beginPath();ctx.arc(sx,y,r,-.5,.5);ctx.stroke();}ctx.restore();
+   words.push(['1888: Hertz makes the waves',w/2,h*.06]);words.push(['spark',sx,y+h*.24]);words.push(['loop',rx,y+h*.24]);}
+ }
+ else if(pic==='moon'){
+  // Earth and the Moon, a pulse of light going out and back, a timer (first line); a far-off crash of two stars, rings
+  // of gravity (dashed purple) and light (gold) setting out together (second) and arriving at Earth together (third).
+  const s2=t>=at(1)-.1;
+  if(!s2){const ex=w*.15, mx=w*.85, y=h*.5, er=Math.min(w,h)*.08, mr=er*.27, ph=((t-.6)/5)%1, go=ph<.5, x=go?ex+er+(mx-mr-ex-er)*ph*2:mx-mr-(mx-mr-ex-er)*(ph*2-1);
+   ctx.save();ctx.fillStyle=FN.earth;ctx.beginPath();ctx.arc(ex,y,er,0,TAU);ctx.fill();ctx.fillStyle='#bcc3cc';ctx.beginPath();ctx.arc(mx,y,mr,0,TAU);ctx.fill();ctx.strokeStyle=FN.soft;ctx.setLineDash([3,5]);ctx.beginPath();ctx.moveTo(ex+er,y);ctx.lineTo(mx-mr,y);ctx.stroke();ctx.restore();
+   if(t>.6)fnLight(ctx,x,y);words.push(['Moon and back: 2.5 s',w/2,y-h*.16]);words.push(['Earth',ex,y+er+22]);words.push(['Moon',mx,y+mr+22]);}
+  else{const ex=w*.86, y=h*.5, sx=w*.12, tt=t-at(1)+.1, frac=smooth(Math.min(1,tt/(at(2)-at(1)+1.6))), r=frac*(ex-sx);
+   ctx.save();ctx.fillStyle=FN.earth;ctx.beginPath();ctx.arc(ex,y,Math.min(w,h)*.05,0,TAU);ctx.fill();ctx.fillStyle=FN.gold;ctx.beginPath();ctx.arc(sx,y,6,0,TAU);ctx.fill();ctx.restore();
+   ctx.save();ctx.strokeStyle=FN.grav;ctx.lineWidth=2.4;ctx.setLineDash([8,6]);ctx.beginPath();ctx.arc(sx,y,r,-.5,.5);ctx.stroke();ctx.setLineDash([]);ctx.strokeStyle=FN.gold;ctx.lineWidth=2.4;ctx.beginPath();ctx.arc(sx,y,Math.max(0,r-6),-.5,.5);ctx.stroke();ctx.restore();
+   if(t>=at(2)){words.push(['arrived 2 s apart',w/2,h*.08]);words.push(['gravity',ex-w*.1,y-h*.2]);words.push(['light',ex-w*.1,y+h*.2]);}words.push(['colliding stars',sx+20,y-h*.1]);words.push(['Earth',ex,y+Math.min(w,h)*.05+22]);
+   if(r>w*.25&&t<at(2)){words.push(['gravity',sx+(r+34)*Math.cos(.3),y-(r+34)*Math.sin(.3)]);words.push(['light',sx+(r-34)*Math.cos(.3),y+(r-34)*Math.sin(.3)]);}}
+ }
+ else if(pic==='limit'){
+  // A spacetime diagram: across is place, up is time. Light's limit as two diagonal lines from the event "sent"; an
+  // event "heard" outside them, reached only by news faster than light (first line); a still observer's "now" line,
+  // flat, puts it after (second); a moving observer's tilted "now" line through it passes below "sent": heard before
+  // sent (third).
+  const ox=w*(small?.4:.36), oy=h*.62, u=Math.min(w,h)*(small?.12:.14), a=smooth((t-.2)/.8), hx=ox+u*2.4, hy=oy-u*.6, s2=t>=at(1)-.1, s3=t>=at(2)-.1;
+  ctx.save();ctx.strokeStyle=FN.soft;ctx.lineWidth=1.4;ctx.beginPath();ctx.moveTo(w*.06,oy);ctx.lineTo(w*.94,oy);ctx.moveTo(ox,h*.94);ctx.lineTo(ox,h*.12);ctx.stroke();
+  ctx.globalAlpha=a;ctx.fillStyle='rgba(224,161,0,.12)';ctx.beginPath();ctx.moveTo(ox,oy);ctx.lineTo(ox+u*2.6,oy-u*2.6);ctx.lineTo(ox-u*2.6,oy-u*2.6);ctx.closePath();ctx.fill();
+  ctx.strokeStyle=FN.gold;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(ox-u*2.6,oy-u*2.6);ctx.lineTo(ox,oy);ctx.lineTo(ox+u*2.6,oy-u*2.6);ctx.stroke();
+  ctx.setLineDash([5,5]);ctx.strokeStyle=FN.charge;ctx.beginPath();ctx.moveTo(ox,oy);ctx.lineTo(hx,hy);ctx.stroke();ctx.setLineDash([]);ctx.restore();
+  fnDot(ctx,ox,oy,FN.ink);fnDot(ctx,hx,hy,FN.charge);
+  if(s2&&!s3){ctx.save();ctx.strokeStyle=FN.news;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(w*.06,hy);ctx.lineTo(w*.94,hy);ctx.stroke();ctx.restore();}
+  if(s3){const k=.5, y0=hy+k*(hx-ox);ctx.save();ctx.strokeStyle=FN.news;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(w*.06,hy+k*(hx-w*.06));ctx.lineTo(w*.94,hy-k*(w*.94-hx));ctx.stroke();ctx.restore();}
+  words.push(['sent',ox-30,oy+22]);words.push(['heard?',hx+10,hy-26]);words.push(['time',ox-34,h*.18]);words.push(['space',w*.9,oy+22]);words.push(['light’s reach',ox,oy-u*2.2]);
+  if(!s2)words.push(['faster than light?',w/2,h*.06]);else if(!s3)words.push(['one observer’s now: after',w/2,h*.06]);else words.push(['a mover’s now: before sent',w/2,h*.06]);
+ }
+ for(const [s2,x,y] of words)tag(s2,x,y);
+}
+// A small pulse of light: a gold dot with a soft halo.
+function fnLight(ctx,x,y){ctx.save();const g=ctx.createRadialGradient(x,y,0,x,y,14);g.addColorStop(0,'rgba(224,161,0,.9)');g.addColorStop(1,'rgba(224,161,0,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,14,0,TAU);ctx.fill();ctx.fillStyle=FN.gold;ctx.beginPath();ctx.arc(x,y,4,0,TAU);ctx.fill();ctx.restore();}
+function fnDot(ctx,x,y,col){ctx.save();ctx.fillStyle=col;ctx.beginPath();ctx.arc(x,y,6,0,TAU);ctx.fill();ctx.restore();}
+
 /* AGENT-ENGINES: scene. Draw functions and helpers for engines the daily run builds from a research brief are
    spliced in above this line (lab/build_engine.py); they are top-level declarations in this closure. */
 
@@ -7060,6 +7210,12 @@ const ENGINES={
   effect:a=>clamp(a)*Physics.quarkStringGeV(1),
   disclosure:'Quarks are drawn as shaded balls inside a glassy sphere; they are not little balls, and a proton has no sharp edge. An antiquark is drawn blue. The scattering picture shows a few electrons bouncing back; the experiments at the Stanford Linear Accelerator Center from 1968 measured how often electrons scattered at large angles, far more often than a smooth proton would allow, and won the 1990 Nobel Prize. The gluon field between quarks is drawn as beads that bunch into a glowing string; the real field is a quantum field, and its narrow flux tube is seen in supercomputer calculations of the theory (lattice QCD). The string pulls the same at any length once the quarks are more than about a femtometre (roughly a proton\u2019s radius) apart, until it breaks; closer in, the pull is stronger. Its pull, about 0.9 billion electronvolts of energy per femtometre (roughly a proton\u2019s radius), comes from a string tension of about 0.18 GeV squared, inferred from the energy levels of particles made of heavy quarks and from lattice calculations, and equals about 150,000 newtons, the weight of some fifteen tonnes, acting only over the size of a proton. The magnets\u2019 arrows shrink with the square of the distance, as between two single poles; two small magnets far apart weaken even faster. When the string snaps, one new quark and antiquark come from its stored energy and each joins one end; real string breaking in a collision makes many particles, seen as jets. The quarks\u2019 own masses (up about 2.2 and down about 4.7 MeV) add to about 1% of the proton\u2019s 938 MeV; the rest is the energy of the moving quarks and the gluon field. That quarks always stay confined is supported by every experiment and by lattice calculations, but has no mathematical proof; the related Yang-Mills mass gap question is a Millennium Prize problem.',
   try:'',aria:'A warm stage with soft shaded spheres. A glassy proton holding three red balls, the quarks. Two protons fly together, flash and burst into a spray of small balls. Two quarks joined by a glowing gold string. Small blue electrons dart through a proton; a few bounce back where three hidden stones then show. Two magnets drift apart while the arrows between them shrink; below, two quarks drift apart on a string while their arrows stay the same length, and a fifteen-tonne weight hangs from the string. Gold beads flowing between two quarks bunch into a narrow glowing string. The string stretches as the quarks are pulled apart and an energy bar fills. The string snaps in a flash; a new red quark and blue antiquark appear at the break and two pairs drift apart. From a collision point two narrow sprays fly out, a quark racing ahead of each. A glowing proton beside a bar, a thin red sliver for the quarks and the rest gold. A proton held together by three glowing strings.'},
+ 'fieldnews':{draw:drawFieldNews,demo:false,a:['Unused','',''],b:['Unused','',''],
+  fa:a=>'',fb:b=>'',
+  // The modelled effect for the render checks: light's speed from the two lab constants, in hundreds of thousands of km/s.
+  effect:a=>clamp(a)*Physics.fnLightFromConstants()/1e8,
+  disclosure:'The field lines are drawn with a simple slow-motion construction that puts the old lines, the new lines and the join in the right places: each line leaves the charge at a fixed angle, and each point on it moves straight out at the speed of light from where the charge was when that point set off. So a charge that slides over and stops keeps its old lines outside a circle (standing for a sphere) growing at the speed of light, has new lines inside, and a bend in each line joins the two; a shaken charge sends out one bend after another. In a real field the join turns more sideways the farther out it is, which is why the ripple fades more slowly with distance than the still charge’s pull. In the pictures the news spreads millions of times slower than light so it can be seen, and the charge always moves at under half the drawn speed of the news. A real field has a value at every point; the lines are a way to draw it, pointing the way a small positive charge would be pushed. The rubbed balloon carries extra electrons, so a negative charge, and its lines would point inward; the charge drawn after it is positive, and either sign behaves the same way here. The hair leans toward the balloon. Maxwell worked out in the 1860s that waves of electric and magnetic fields travel at one over the square root of two constants measured in the lab with charges and currents, the vacuum permittivity and permeability (Weber and Kohlrausch had measured the needed ratio in 1855 and 1856), and it matched the measured speed of light; Hertz sent and detected such waves across a room in 1886 to 1888. Laser light to the Moon and back takes about 2.5 seconds. In August 2017 gravitational waves and a burst of gamma rays from two neutron stars merging about 130 million light years away arrived 1.7 seconds apart (the gamma rays were probably given off a little after the merger), which keeps any difference between the speeds of gravity and light to a few parts in a million billion. The spacetime diagram shows place across and time up; light travels along the diagonals; the tilted line is the set of moments a moving observer counts as happening at once, which for news faster than light passes below the sending.',
+  try:'',aria:'A light stage of simple line drawings. A pink rubbed balloon and, across the room, a hair leaning toward it; the balloon moves away and a dashed blue circle spreads from where it was until it reaches the hair, which swings straight. A red charge with straight lines running out from it, and a small charge moving about with an arrow along the lines. The charge jumps and every line redraws at once. Then it jumps again: inside a growing dashed circle the lines point to it, outside they point to where it was, with a sharp bend at the circle; a rope below with a bump travelling along it. The charge shaken up and down, its lines rippling outward in waves. Two plates and a coil, an arrow to 300,000 km/s; a spark gap sending ripples to a wire loop. Earth and the Moon with a pulse of light going out and back; a far-off crash sending a dashed purple ring and a gold ring toward Earth together. A spacetime diagram: a gold cone from a point marked sent, a red point outside it, a flat line then a tilted line. The rippling charge again, with warm rings strongest to the sides, then a dotted purple band with a lump moving along it.'},
  'pci':{draw:drawPci,demo:false,a:['Unused','',''],b:['Unused','',''],
   fa:a=>'',fb:b=>'',
   // The modelled effect for the render checks: the toy awake echo's complexity score.

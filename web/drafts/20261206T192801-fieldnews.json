@@ -1,0 +1,753 @@
+{
+  "id": "20261206T192801-fieldnews",
+  "status": "draft",
+  "question": "Wiggle a charge, and wait",
+  "topic": "fieldnews",
+  "created": "2026-12-06T19:28:01.799751+00:00",
+  "research": {
+    "question": "Wiggle a charge, and wait",
+    "claim": "A change in a charge's position reaches the rest of its field at the speed of light, not instantly. Field lines are continuous (they begin on positive charges and end on negative ones or run off to infinity), so lines from the old position (outside a sphere growing at c) and the new position (inside) are joined by a kink that travels outward; a charge shaken back and forth emits a train of kinks, electromagnetic radiation, produced by accelerating charges. Maxwell (1860s) found that the speed of electromagnetic waves, 1/sqrt(mu0 eps0), predicted from lab experiments on charges and currents (Weber and Kohlrausch, 1855-56), matches the speed of light; Hertz demonstrated the waves in 1886-88. Light takes about 2.5 s to the Moon and back and about 8 minutes from the Sun. GW170817 (2017): gravitational waves and gamma rays from a neutron-star merger about 130 million light years away arrived 1.7 s apart, limiting the difference between the speeds of gravity and light to between -3e-15 and +7e-16 of c. The relativity of simultaneity means that signals faster than light would reverse cause and effect for some observers.",
+    "explanation": "c = 1/sqrt(mu0 eps0) = 1/sqrt(1.25663706212e-6 x 8.8541878128e-12) = 299,792,458 m/s. 10 m / c = 33.4 ns. Moon: 2 x 384,400 km / c = 2.56 s. Sun: 1 au / c = 499 s = 8.3 min. GW170817: 1.7 s / (130e6 yr x 3.156e7 s/yr) = 4e-16. The field lines are drawn by the low-speed construction: each point of a line moves radially at c from the charge's position at the time it set off.",
+    "assumptions": [
+      "Field lines are drawn for a charge moving far slower than light; at high speeds the lines also crowd sideways.",
+      "The news is drawn spreading millions of times slower than light so it can be seen.",
+      "The rope is an analogy for the kink travelling, not a model of the field."
+    ],
+    "prediction": "Any change in an electric, magnetic or gravitational source is felt at a distance d only after d/c; accelerating charges radiate electromagnetic waves travelling at c.",
+    "falsifier": "A measured influence of a moving charge or mass that arrives at a distance sooner than light could.",
+    "limitations": [
+      "Magnetic fields and the full Maxwell equations are not shown, only electric field lines.",
+      "Relativity of simultaneity is given in one line, without the full argument.",
+      "Quantum fields are mentioned only at the end."
+    ],
+    "misconceptions": [
+      "Electric and magnetic pulls act instantly.",
+      "Field lines are physical strings.",
+      "Light needs a medium to wave in."
+    ],
+    "questions": [],
+    "sources": [
+      {
+        "title": "Speed of light (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Speed_of_light",
+        "supports": "c = 299,792,458 m/s; sunlight takes about 8 minutes; Maxwell's 1865 paper proposed light is an electromagnetic wave travelling at c; c^2 = 1/(eps0 mu0); Weber and Kohlrausch measured the ratio of units in 1856."
+      },
+      {
+        "title": "Maxwell's equations (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Maxwell%27s_equations",
+        "supports": "The speed calculated for electromagnetic waves, predicted from experiments on charges and currents, matches the speed of light; Weber and Kohlrausch measured (eps0 mu0)^-1/2 in 1855 with a Leyden jar."
+      },
+      {
+        "title": "Electromagnetic radiation (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Electromagnetic_radiation",
+        "supports": "Electromagnetic radiation is produced by accelerating charged particles and travels at the speed of light."
+      },
+      {
+        "title": "Heinrich Hertz (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Heinrich_Hertz",
+        "supports": "Hertz first conclusively proved the electromagnetic waves Maxwell predicted (1886-1888), showing waves travelling at a finite speed."
+      },
+      {
+        "title": "Field line (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Field_line",
+        "supports": "Electric field lines begin on positive charges and end on negative charges, or extend to infinity."
+      },
+      {
+        "title": "Electric field (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Electric_field",
+        "supports": "The electric field is the force per unit charge on a test charge at each point."
+      },
+      {
+        "title": "Electric charge (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Electric_charge",
+        "supports": "Charge carried by electrons (negative) and protons (positive); matter with extra electrons is negatively charged."
+      },
+      {
+        "title": "Action at a distance (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Action_at_a_distance",
+        "supports": "Newtonian gravity as instantaneous action at a distance; Faraday and Maxwell's fields as the alternative."
+      },
+      {
+        "title": "Lunar Laser Ranging experiment (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Lunar_Laser_Ranging_experiment",
+        "supports": "Round-trip time to the Moon about 2.5 seconds."
+      },
+      {
+        "title": "GW170817 (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/GW170817",
+        "supports": "Gravitational waves from a neutron-star merger in NGC 4993, about 130 to 134 million light years away; gamma-ray burst detected 1.7 seconds after the gravitational wave."
+      },
+      {
+        "title": "Speed of gravity (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Speed_of_gravity",
+        "supports": "GW170817 limits the difference between gravitational and electromagnetic wave speeds to between -3e-15 and +7e-16 of c."
+      },
+      {
+        "title": "Relativity of simultaneity (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Relativity_of_simultaneity",
+        "supports": "Events can occur in different orders for observers in different states of motion."
+      }
+    ]
+  },
+  "scene": {
+    "title": "Wiggle a charge, and wait",
+    "subtitle": "Jerk a charged balloon away and a hair across the room feels it, but not at once. The news has to travel out through its field, and the ripple it leaves is the same stuff as light.",
+    "why": "Field lines run unbroken from a charge, and a change in the charge spreads outward through its field at the speed of light; the kink that joins old lines to new ones travels out, and a shaken charge sends out a train of such kinks, an electromagnetic wave.",
+    "opening": "Wiggle a charge, and wait",
+    "takeaway": "Move a charge and its field passes the news outward at the speed of light. The kinks it leaves are electromagnetic waves: radio, and, shaken fast enough, light.",
+    "mass": 1,
+    "distance": 1,
+    "controls": "none",
+    "accent": "rose",
+    "kind": "fieldnews",
+    "show_reference": false,
+    "show_labels": true,
+    "line_width": 2,
+    "duration": 220,
+    "theme": "rose",
+    "questions": [
+      {
+        "q": "How do we know the news isn't instant?",
+        "a": "We time it. Light is that news: in every radio link, electrons pushed in one antenna move electrons in another only after the distance divided by light's speed. Laser pulses sent to reflectors on the Moon come back about 2.5 seconds later, and sunlight is about eight minutes old when it arrives. Over a room the delay is tiny but measurable with fast electronics, about 33 billionths of a second for 10 metres."
+      },
+      {
+        "q": "What exactly is a field?",
+        "a": "Something with a value at every point in space. The electric field at a point is the push a tiny test charge would feel there, for each unit of its charge. Field lines are a way to draw it: they show the direction of the push, and where they crowd together the push is stronger."
+      },
+      {
+        "q": "Why must field lines be unbroken?",
+        "a": "Electric field lines start on positive charges and end on negative ones, or run off to great distances; they don't stop in empty space. That is why the old lines outside the circle and the new ones inside have to join up, and the join is the kink."
+      },
+      {
+        "q": "How did Maxwell get the speed without measuring light?",
+        "a": "His equations say waves of electric and magnetic fields travel at one over the square root of the product of two constants, which set how strongly charges push and how strongly currents push. Weber and Kohlrausch had measured the needed number in 1855 and 1856, comparing a charge's push when it sits still with its push when it flows as a current, and the speed it gave matched the measured speed of light."
+      },
+      {
+        "q": "Does gravity's news really travel at light speed too?",
+        "a": "General relativity says so, and in August 2017 two neutron stars merging about 130 million light years away sent gravitational waves and a burst of gamma rays that arrived 1.7 seconds apart. The gamma rays were probably given off a little after the merger, so much of that gap may not be the trip at all. Either way, any difference between the two speeds is at most a few parts in a million billion."
+      },
+      {
+        "q": "Why would faster-than-light news arrive before it was sent?",
+        "a": "Observers moving relative to each other slice spacetime into 'now' differently. For two events that light can't connect, some observers say one came first and others say the other did. If news could jump between such events, then for some observers it would arrive before it left, and effects could come before their causes."
+      },
+      {
+        "q": "Where is the magnetic part?",
+        "a": "A charge at rest has only an electric field; a moving charge also makes a magnetic one, which is what pushes on compass needles. In a ripple the two travel together, each changing as the other does, so the wave is called electromagnetic."
+      },
+      {
+        "q": "If I wave a charged balloon, am I making light?",
+        "a": "In a sense, yes: any charge that speeds up or slows down sends out electromagnetic waves. A balloon waved once a second makes an extremely weak wave hundreds of thousands of kilometres long, longer than even the longest radio waves. Light comes from charges, such as electrons in atoms, shaking hundreds of trillions of times a second."
+      },
+      {
+        "q": "How does this fit with light coming in lumps called photons?",
+        "a": "Quantum theory says the energy in these waves comes in small lumps, photons, whose energy grows with how fast the wave shakes. The wave picture here describes where light goes and how fast; the lumps show up when it is absorbed, one at a time."
+      },
+      {
+        "q": "Is the field just a way of doing the sums?",
+        "a": "If it were, nothing would be in the space between the charges while the news is on its way. But the ripple carries energy and momentum across that space: sunlight warms you eight minutes after it left the Sun. Something real is carrying it."
+      }
+    ],
+    "beats": [
+      {
+        "title": "A hair across the room",
+        "body": "Rub a balloon on your hair, and it tugs on a hair from a little way off. Now jerk the balloon away: does a hair across the room feel it at once? No: the news that it moved spreads through a field, at the speed of light."
+      },
+      {
+        "title": "What a field is",
+        "body": "Charge is what makes things push or pull electrically, like a rubbed balloon. Around every charge sits a field: a push waiting at every point in space. We draw it as lines from the charge, showing which way a small charge is pushed."
+      },
+      {
+        "title": "Instant, or not?",
+        "body": "Isaac Newton's gravity acted at once across any distance, with nothing between. If fields worked that way, moving a charge would redraw every line at once. It feels instant, but watching one charge move shows what really happens."
+      },
+      {
+        "title": "A circle of news",
+        "body": "Here a charge jumps a short way, then stops. Inside a growing circle around it, the lines point to where the charge is now. Outside, they still point to where it was: the news hasn't got there yet."
+      },
+      {
+        "title": "Light speed",
+        "body": "The circle's edge is the news, and it spreads at the speed of light. That's 300,000 kilometres a second: a 10-metre room in 33 billionths of one. Far too fast to notice, which is why the tug seems instant."
+      },
+      {
+        "title": "The kink",
+        "body": "Field lines never just break off: each runs on from its charge without a gap. So at the circle each line bends, joining its old direction to its new one. That bend, a kink, races outward, like a flick travelling down a rope."
+      },
+      {
+        "title": "Shake it",
+        "body": "Now shake the charge up and down, and kinks keep pouring out. Moving charges push magnets too, so each ripple is both electric and magnetic. These are electromagnetic waves: radio, and, shaken far faster, light itself."
+      },
+      {
+        "title": "How we know",
+        "body": "In the 1860s, James Clerk Maxwell worked out how fast such ripples should go. He used only lab measurements of electric and magnetic forces, not light. His result matched light's speed, and by 1888 Heinrich Hertz had made the waves."
+      },
+      {
+        "title": "Delays you can measure",
+        "body": "Far away, the delay is plain: light to the Moon and back takes 2.5 seconds. In 2017, two dead stars collided far off, sending ripples of gravity and light. After 130 million years on the way, they arrived just 2 seconds apart."
+      },
+      {
+        "title": "Why there's a limit",
+        "body": "Why the limit: observers moving differently disagree on what happens at once. So for some of them, news faster than light would arrive before it was sent. Effects before causes: relativity forbids that, and no test has ever seen it."
+      },
+      {
+        "title": "Fields are real",
+        "body": "While the news is on its way, something has to carry it across the gap. That something is the field: it carries light's energy across empty space. Today's best theories go further: every particle is a ripple in a field."
+      },
+      {
+        "title": "Still open",
+        "body": "Why electric forces have just the strength they do, no one knows. Nor what a field is made of, if it's made of anything at all. In short: move a charge, and its field passes on the news at the speed of light."
+      }
+    ]
+  },
+  "checks": [
+    {
+      "name": "Light's speed comes out of two lab constants of electricity and magnetism: 1/sqrt(mu0 eps0) is 299,792,458 m/s",
+      "pass": true
+    },
+    {
+      "name": "Across a 10 m room the news takes about 33 billionths of a second",
+      "pass": true
+    },
+    {
+      "name": "Light to the Moon and back takes about 2.5 seconds; from the Sun about 8.3 minutes",
+      "pass": true
+    },
+    {
+      "name": "Gravity and light 1.7 s apart after 130 million years: even if all of it were the trip, their speeds differ by under a few parts in a million billion",
+      "pass": true
+    },
+    {
+      "name": "Outside the circle the news has reached, a jumped charge's lines still point at its old place",
+      "pass": true
+    },
+    {
+      "name": "Well inside it, they point at the new place",
+      "pass": true
+    },
+    {
+      "name": "Each line is unbroken: neighbouring points stay close, even across the kink",
+      "pass": true
+    },
+    {
+      "name": "A shaken charge sends out one kink per shake, a wavelength apart: c times the period",
+      "pass": true
+    },
+    {
+      "name": "Subtitles read at most 14.0 characters per second (limit 15)",
+      "pass": true
+    },
+    {
+      "name": "Each chapter has at most 3 subtitle sentences (most: 3)",
+      "pass": true
+    },
+    {
+      "name": "Each subtitle stays up at least 3.1 s (minimum 2.5)",
+      "pass": true
+    },
+    {
+      "name": "Every subtitle is at most 80 characters (longest: 80)",
+      "pass": true
+    },
+    {
+      "name": "Zero-mass control removes the modeled effect",
+      "pass": true
+    },
+    {
+      "name": "Mass control updates the rendered model",
+      "pass": true
+    },
+    {
+      "name": "No-mass step shows zero and restores the chosen mass afterward",
+      "pass": true
+    },
+    {
+      "name": "Seeking reproduces identical canvas pixels",
+      "pass": true
+    },
+    {
+      "name": "At most 12 words of labels on the stage at once (most: 11)",
+      "pass": true
+    },
+    {
+      "name": "Every stage label is at most 5 words (longest: 5)",
+      "pass": true
+    },
+    {
+      "name": "Mobile page fits viewport",
+      "pass": true
+    },
+    {
+      "name": "The end card hint is plain text",
+      "pass": true
+    },
+    {
+      "name": "Labels stay inside the picture and clear of each other at every stage size (10 sizes, 10220 moments)",
+      "pass": true
+    },
+    {
+      "name": "Renderer has no JavaScript errors",
+      "pass": true
+    }
+  ],
+  "provider": "reviewed-agents",
+  "provenance": {
+    "sources_retrieved": true,
+    "retrieved_by": "coordinator",
+    "intro_note": "Made in a coding session for the daily round of 6 December 2026, filling the learning tree's idea of field signals. The sources are Wikipedia pages retrieved in the session. The engine, its field-line model and the guide were written by hand, and passed the render and layout checks and five subagent reviews: the accuracy, visual, beginner and narration reviews in round 2 (8 each), and the blind-viewer review in round 3 (8). The round 3 changes were to the pictures only (a ghost of the charge's old spot, a kink kept in view, motion marks and labels kept later in their chapters), checked by the blind viewer but not by a new visual review; the narration is as reviewed. It is kept in the owner's learning track until the owner features it."
+  },
+  "revisions": [
+    {
+      "number": 1,
+      "checks": [],
+      "accepted": false,
+      "frames": [
+        "drafts/20261206T192801-fieldnews/revision-1-0.png",
+        "drafts/20261206T192801-fieldnews/revision-1-1.png"
+      ],
+      "physics_review": {
+        "pass": false,
+        "score": 6,
+        "summary": "Most of the physics is right and well sourced: Gauss-law continuity of field lines, the old-outside, new-inside and kink-between picture, Maxwell's speed from Weber and Kohlrausch's lab ratio, Hertz 1886-88, the 33 ns, 2.5 s and 8 min delays, the GW170817 bound, and the simultaneity spacetime diagram (the tilted 'now' line for the mover correctly passes below 'sent'). But the jump pictures, chapters 4-6 and the poster, show a charge moving several times faster than the news it sends. That folds the field lines back on themselves, so the guide's central picture contradicts its own speed limit. The 'Still open' chapter also presents a units artefact (the value of c) as an open question.",
+        "changes": [
+          "Chapter 5: make the room numbers agree with the label and the Q&A. Replace 'That's 300,000 kilometres each second, crossing a room in 30 billionths of one.' with 'That's 300,000 kilometres a second: a 10-metre room in 33 billionths of one.' Change the label 'a room: 33 billionths s' to '10 m: 33 billionths of a second' or '10 metres: 33 ns'.",
+          "Q 'How did Maxwell get the speed...': Weber and Kohlrausch measured the ratio of the two constants, not each one. Replace the last sentence with: 'Weber and Kohlrausch had measured the ratio of the two in 1855 and 1856, with a charged Leyden jar and a current meter, and the speed it gave matched the measured speed of light to within a few percent.' In the same answer, 'which measure how strongly charges push and how strongly currents push' should read 'which set how strongly charges push and how strongly currents push'.",
+          "Q 'Does gravity's news...' and the disclosure: the GW170817 bound runs from -3e-15 to +7e-16, which is not 'under a millionth of a billionth' on the slow side. Replace with 'That keeps any difference between the two speeds to a few parts in a million billion.' Also say what the 1.7 s includes: 'the gamma rays were probably given off a little after the merger, so most of the 1.7 seconds may be that delay, not the trip.' Rename the physics.js check to match ('under a few parts in 10^15', or keep the 4e-16 central estimate and say so).",
+          "Chapter 10, first line: the measurements do not show that nothing goes faster, so the 'So' conclusion is an overreach. Replace 'So nothing carries news faster than light, whether through gravity or charge.' with 'Could any news travel faster than light? Relativity says no, and none ever has.' This keeps the measured part (no faster signal seen) apart from the reasoning (relativity).",
+          "Q 'How do we know the news isn't instant?': the answer times light, not the field's news. Link the two by adding: 'Light is that news: every radio link is a test, as electrons pushed in one antenna move electrons in another only after the distance divided by the speed of light.'",
+          "Subtitle and takeaway: a jerked balloon sends a very slow ripple of the same kind as light, not visible light. Subtitle: replace 'and the ripple it leaves is light' with 'and the ripple it leaves is the same stuff as light'. Takeaway: replace 'The kinks it leaves in the field lines are light itself.' with 'The kinks it leaves in the field lines are electromagnetic waves: radio, and, shaken fast enough, light.'",
+          "Opening subtitle and chapter 1: a hair across the room would not visibly swing toward a balloon. Frame it as in principle: 'Jerk a charged balloon away and a hair across the room feels it, in principle, but not at once.' Chapter 1 answers 'No' and chapter 3 then asks the viewer to guess. Either drop the 'No:' line in chapter 1 or make it 'The answer depends on how the news gets there.'",
+          "Chapter 2: 'the way a push would go' should read 'the way it would push a small positive charge'. The drawn charge is positive, but the balloon in chapter 1 is negative, and its lines point inward.",
+          "Disclosure and the physics.js comment ('exact in shape') overclaim. Replace 'drawn the textbook way' with: 'drawn with a simple slow-motion construction that puts the old lines, the new lines and the join in the right places; in a real field the join turns more sideways the farther out it is, which is why the ripple fades more slowly than the still charge's pull.' Remove 'where this picture is exact in shape' from the comment. Also add that the circle stands for a growing sphere.",
+          "Chapter 11 picture: drawing a particle as a lump on a single field line in the same colour as the electric field lines suggests that particles ride along field lines. Draw the quantum field as something visibly different, for example a row of small dots or a band in another colour, and label it 'a quantum field' instead of 'a field'.",
+          "Chapter 11 warm rings: a shaken charge sends no energy straight along the line it is shaken in, and the field-line picture correctly shows straight lines there. Fade the warm rings to nothing toward the shake axis rather than drawing full circles.",
+          "Wiggle chapters (7, 11, 12): the peak speed of the shaken charge is about 0.8 c on the drawn scale (2*pi*0.35/2.2 against c = R/10). Lower d or raise T so the peak stays near 0.3 c, where the slow-motion construction holds."
+        ],
+        "blocking_issues": [
+          "The jump pictures (chapters 4, 5 and 6, and the poster) show a charge moving faster than light on their own scale, so the field lines fold back. In the 'jump' branch, c = min(w,h)*.44/s/5.6 is about 0.71 units/s, while the jump is d = 1.6 over T = 0.6: an average speed of about 3.7 c and a peak (smoothstep) of about 5.6 c. The poster (d = .8, T = .5, c = 1.6) peaks at 1.5 c. As a result the forward-side lines in frame-7.png and mid-6.png zig-zag backward through the circle and run over their neighbours, and the charge outruns its own circle of news. That contradicts the guide's point that nothing outruns light, and it breaks the slow-motion construction the disclosure promises. Fix: keep the peak jump speed (1.5*d/T for the smoothstep) at or below about 0.4 c on the drawn scale, for example d = 0.6 and T = 2.5 at c = 0.71, or raise the drawn c. Then check that no line doubles back and that the kink is a single forward-leaning bend. Do the same for the poster.",
+          "Chapter 12, 'Why light's speed has the value it has, no one knows.', is misleading. The number 299,792,458 m/s comes from our units, because the metre is defined from c. What is actually open is the strength of electric force, a pure number (the fine-structure constant, about 1/137). Replace it with 'Why electric forces have just the strength they do, no one knows.' and change the label 'why this speed? open' to 'why this strength? open'."
+        ]
+      },
+      "visual_review": {
+        "pass": false,
+        "score": 6,
+        "summary": "The flat line art is calm and consistent. The balloon, the hair, the charge and its field lines, the test charge, the Hertz spark gap and loop, and the shaken-charge waves mostly read as themselves, and the poster at card size clearly hints at a field passing on news. But the core kink picture in chapters 4 to 6 draws jagged spikes that poke outside the dashed circle, which contradicts the line 'at the circle each line bends'. The room label also says 33 billionths of a second while the narration says 30. Several scenes need labels for their objects (crash, Earth, Moon, spacetime axes) and some clutter cleared.",
+        "changes": [
+          "Chapters 4-6 and poster (fnField with motion): end each inside segment exactly on the dashed circle (radius c*(t - t_jump) from the old position) and draw the kink as one straight connector along the shell to the outside segment's start on that same circle. On the side the charge moved toward (right), the inside lines currently overshoot the circle by 20-40 px and fold back, which looks like a sawtooth glitch (frames 7, 9, 10, 11, 12, mid-4/5/6, phone-4/5/6).",
+          "Remove the doubled dark segment on the horizontal field line right of the charge (desktop about x 775-850 in chapter 4, x 800-880 in chapter 6; poster about x 1020-1040). It looks like a stray overdraw.",
+          "Chapter 5: change the label 'a room: 33 billionths s' to 'a room: 30 billionths s' (or change the narration) so the picture and the subtitle match.",
+          "Chapter 4 at 92% (frame-8): the jump loop has restarted, so the circle is tiny and about 20 kinked lines are bunched into a 60 px knot at the charge just as the subtitle says 'Outside, they still point to where it was'. Hold the loop with the circle at 40-60% of the stage height during the last subtitle line, or slow the loop so it does not restart mid-line.",
+          "Chapter 6 (frame-12, phone-6): the rope runs across six or more field lines and its label sits on a field line. Fade the field lines below y = 0.7h to about 25% opacity while the rope is shown, or put the rope in its own clear band (move the field up further, or show the rope alone for its line). Move 'like a flicked rope' just above the rope's flat left end.",
+          "Chapter 1: the hair hangs from a gallows-like bracket. Replace it with a short stand (a small base and a peg) or a strand under a hair clip, and keep the bracket under 40 px wide so the hair is the main thing. On the phone (phone-1) the hair is already straight while the dashed circle has not yet reached it: start the swing when the circle's radius passes the hair's x, as the desktop does.",
+          "Chapters 2-4, 7, 11, 12: the top-centre label pills sit right on the vertical field line. Shift them 40-60 px to the side of that line (for example right of centre at y = 0.12h), or end the vertical line just below the pill.",
+          "Chapter 8: the 'coil' reads as a sine wave. Draw it as 6 overlapping loops (a cursive 'eeee' or stacked ellipses with a straight lead at each end). The scene is left-heavy for its first half: centre the plates-and-coil group until the arrow and '300,000 km/s' appear.",
+          "Chapter 9: label the objects. 'Earth' under the blue disc and 'Moon' under the grey disc in the first half; 'a crash' beside the gold dot and 'Earth' under the blue disc in the second half. Add a two-item key or inline labels on the rings ('gravity' on the dashed purple ring, 'light' on the solid gold ring) so a viewer knows which is which.",
+          "Chapter 10: add axis labels ('time' at the top of the vertical axis, 'space' at the right end of the horizontal axis), label the light cone ('light's reach') and the blue line ('a mover's \"now\"', placed along that line near its right end), and move 'for a mover: before' / 'for one observer: after' next to the blue line instead of top centre. On the phone (phone-10) the cone is cut off at the left: centre the origin horizontally on narrow stages.",
+          "Phone chapters 7 and 12: small tick-like blips appear on the vertical field line (about y 232, 662 and 826). Remove them; they look like the joins of overlapping segments.",
+          "Chapters 11-12: the end reuses the wavy field. To make the open questions feel calmer, slow the shaking to about half speed (or let the waves settle) during 'Still open', so only one gentle thing moves under the final summary line."
+        ],
+        "blocking_issues": [
+          "The kink geometry in chapters 4-6 (and faintly in the poster) makes inside field lines overshoot the dashed circle and fold back in sawtooth spikes, so the picture contradicts the narration that each line bends at the circle and the kinks look like a rendering glitch.",
+          "The chapter 5 label '33 billionths s' contradicts the subtitle 'crossing a room in 30 billionths of one'.",
+          "Chapter 9 has no labels for the crash, Earth or the Moon and no way to tell the gravity ring from the light ring, and chapter 10's spacetime diagram has no axis or line labels, so a beginner cannot read either picture on its own."
+        ]
+      },
+      "learner_review": {
+        "pass": false,
+        "score": 7,
+        "summary": "Chapters 1 to 9 are easy to follow: the balloon-and-hair puzzle, the field as a push at every point, the growing circle of news, the kink and the rope comparison together give me the why and not just the what, and by halfway I know the story is heading to 'the ripple is light'. The guide loses me at chapter 10. It states its conclusion first and then gives the reason, both sentences open with 'So', and the spacetime picture has no time or space axes and no name for the blue line, so I can't see why faster-than-light news would arrive before it was sent. Chapter 11's 'That's why' doesn't follow from chapter 10, and the word 'magnetic' in 'electromagnetic' is never explained.",
+        "changes": [
+          "Ch5: the subtitle says 'crossing a room in 30 billionths of one' but the label says 'a room: 33 billionths s'. Make them agree, e.g. subtitle 'That's 300,000 kilometres each second: about 33 billionths of one to cross a room.'",
+          "Ch4/6 picture: the circle is centred left of the charge without explanation, and on the right the joining segments fold back into a tight sawtooth that looks like lines crossing (very busy at phone size, where the rope in ch6 also sits on top of field lines). Calm the right-side kinks or fade the old lines, and on the phone move the rope clear of the lines or fade the lines behind it.",
+          "Ch1 picture: the balloon is marked with minus signs, but from ch2 on the charge is a plus. Use one sign throughout, or say in a line that either sign works.",
+          "Ch7: 'electromagnetic' is used but magnetism is never introduced. Suggested second sentence: 'A moving charge also pushes magnets, so each ripple is electric and magnetic.' Also add a concrete number to the third: 'These are electromagnetic waves: radio, and shaken trillions of times a second, light.'",
+          "Ch8: 'It matched' -> 'His answer matched the measured speed of light.' Give Hertz his first name and what he did: 'By 1888, Heinrich Hertz had made such waves with sparks and timed them.' (Keep it to three sentences by merging the first two.)",
+          "Ch9: 'one crash far away' doesn't say what crashed. Use 'In 2017, two dead stars collided, sending out ripples of gravity and a flash of light.'",
+          "Ch10 rewrite (reason first, one 'So', at most 80 characters per line): 'Observers moving differently disagree about which far-off events happen at once.' / 'So for some of them, news faster than light would arrive before it was sent.' / 'Effects before causes: that's why nothing, gravity or charge, outruns light.'",
+          "Ch10 picture: add short labels 'time' on the vertical axis and 'space' on the horizontal, name the cone ('where light can reach'), and label the blue line 'a mover's now' so 'for a mover: before' can be read.",
+          "Ch11 rewrite so it follows from the delay: 'While the news is on its way, something has to carry it across the gap.' / 'That something is the field: it carries light's energy across empty space.' / 'Today's best theories go further: every particle, light's too, is a field's ripple.'",
+          "Ch12: 'Why light's speed has the value it has' invites the objection that the number depends on our units. Consider 'Why nature's forces have the strengths they do, no one knows.' The ending restates the main idea but doesn't give the bigger picture. Consider: 'Every star you see is news of charges shaken long ago, still arriving.'",
+          "Teaser: 'through the field' -> 'through its field'.",
+          "Questions: add 'Where is the magnetic part?', 'If I wave a charged balloon, am I making light?' (yes: an extremely weak, very long radio wave) and 'How does this fit with light being made of photons?', since the owner is shaky on what light is made of.",
+          "Questions, 'How did Maxwell get the speed': replace 'one over the square root of two constants' with plainer words, or give the two constants their names and say what each measures."
+        ],
+        "blocking_issues": [
+          "Chapter 10 does not explain why nothing can carry news faster than light. Its first sentence states the conclusion as if it followed from the 2017 measurement, the reason comes after it, both sentences start with 'So', and the spacetime diagram has no labelled axes, cone or 'now' line, so a learner with only a partial grasp of simultaneity can't follow the argument in the narration or in the picture.",
+          "Chapter 7 calls the ripples 'electromagnetic waves' without ever explaining the magnetic part, which leaves a basic term undefined."
+        ]
+      },
+      "blind_review": {
+        "pass": true,
+        "score": 8,
+        "summary": "Looking only at the pictures, I read chapters 2 and 4 to 8 and 11 as intended. The charge with its straight lines, the circle with old lines outside and new lines inside, the kink and the rope, the wavy lines from a shaken charge, Hertz's spark and loop, and the field with a ripple all carried their meaning without help. Chapters 1, 3, 9, 10 and 12 came through only partly: the minus signs on the balloon looked like a sleepy face, and the hair looked like a gallows rope that was not moving. The ghost lines in chapter 3 do not show in the late still, the two rings in chapter 9 have no labels, and the tilted line in chapter 10 needs a name. The poster clearly suggests a charge's field changing and the change spreading outward in a circle, which fits the guide.",
+        "changes": [
+          "Chapter 1: make the hair read as a hair. Draw it thin, slightly curly and fixed to a small clamp or stand, not hanging from a gallows-like frame, and show it visibly tilting or swinging when the circle reaches it.",
+          "Chapter 1: space the balloon's minus signs evenly, or add a few more, so they read as charge and not as eyes and a mouth.",
+          "Chapter 3: make the ghost lines from where the charge was before the jump strong enough to see late in the chapter. At the moment the late still shows only one static charge with its lines.",
+          "Chapter 9: label the two rings ('gravity', 'light') and the far-off source (for example 'merging stars'). Without labels the gold dot, the gold ring and the purple ring cannot be told apart.",
+          "Chapter 10: name the tilted blue line (for example 'mover's now') and make it clearer that 'sent' sits above it. A beginner cannot tell what the blue line is or why 'heard?' then comes before 'sent'.",
+          "Chapter 12: add a small visual cue for what is still open (for example a short 'open?' tag), because the late still repeats chapter 7 exactly."
+        ],
+        "blocking_issues": []
+      },
+      "narration_review": {
+        "pass": false,
+        "score": 7,
+        "summary": "The script works well by ear. It opens on a felt puzzle, defines charge and field before using them, builds the circle-and-kink idea in clear steps, separates calculation from measurement, and states the main idea at the start and the end. Every line fits the 80-character and three-sentence limits. Two problems with flow need fixing first: chapter 3 asks the listener to guess something chapter 1 has already answered, and chapter 10 gives its conclusion with 'So' before the reason, and that conclusion does not follow from chapter 9. A few lines also use vague words ('the news', 'one crash', 'Moon and back') or phrasing that is awkward aloud ('of one').",
+        "changes": [
+          "Ch1 line 3: replace 'No: the news travels out through a field, at the speed of light.' with 'No: the news that it moved spreads out through a field, at the speed of light.' (says once what 'the news' is; later chapters rely on it)",
+          "Ch3 line 3: replace 'Make a guess before we watch: is that what happens?' with 'It feels instant, but watching one charge move shows what really happens.' (chapter 1 has already answered the guess, and the old line leans on the picture)",
+          "Ch4 line 2: replace 'Inside a growing circle, its lines point to where it is now.' with 'Inside a growing circle around it, the lines point to where the charge is now.' (says where the circle comes from and makes 'it' clear for someone listening without the picture)",
+          "Ch5 line 2: replace 'That's 300,000 kilometres each second, crossing a room in 30 billionths of one.' with 'That is 300,000 kilometres a second: across a room in 30 billionths of a second.' ('of one' is awkward aloud)",
+          "Ch7 line 3 (optional): replace 'These are electromagnetic waves: radio waves and, shaken faster, light itself.' with 'These are electromagnetic waves. Shaken slowly they are radio waves; shaken far faster, they are light.' This keeps three sentences only if line 2 is merged; otherwise leave it as is.",
+          "Ch8 line 3: replace 'It matched the measured speed of light, and by 1888 Hertz had made such waves.' with 'His answer matched light's measured speed, and in 1888 Hertz made such waves.' (the old 'It' could mean several things)",
+          "Ch9 line 1: replace 'Over long distances the delay is plain: Moon and back takes 2.5 seconds.' with 'Far away, the delay is plain: light to the Moon and back takes 2.5 seconds.' (the old line never says what makes the trip)",
+          "Ch9 line 2: replace 'In 2017, ripples of gravity and a flash of light left one crash far away.' with 'In 2017, two dead stars crashed far off, sending ripples of gravity and light.' (says what crashed; 'one crash' is vague by ear)",
+          "Ch10 line 1: replace 'So nothing carries news faster than light, whether through gravity or charge.' with 'Why can no news, from gravity or from charge, travel faster than light?' (asks the question first so the next two lines answer it, and drops one of two 'So' openings in the chapter)",
+          "Ch10 line 3: replace 'So news faster than light would arrive before it was sent, for some of them.' with 'For some of them, news faster than light would arrive before it was sent.'",
+          "Ch11 lines 1-2: replace 'That's why physicists treat fields as real things, not just bookkeeping. A field carries the news, and the energy of light, across empty space.' with 'The news takes time to travel, so something must carry it on the way: the field. So physicists treat fields as real, carrying light's energy across empty space.' (the old 'That's why' pointed back to the speed limit, but fields count as real because of the delay)"
+        ],
+        "blocking_issues": [
+          "Chapter 3 asks the listener to guess whether a moved charge redraws every line at once, but chapter 1 already said 'No: the news travels out through a field, at the speed of light.' Read as one script, the guess makes no sense. Replace chapter 3 line 3 as listed in the changes.",
+          "Chapter 10 starts with 'So nothing carries news faster than light', but chapter 9 only showed that light and gravity take time to arrive, not that nothing can go faster. The reason (observers disagree about which events happen at once) comes after the conclusion, and two lines open with 'So'. Reorder the chapter as question, reason, consequence, as listed in the changes."
+        ]
+      }
+    },
+    {
+      "number": 2,
+      "checks": [],
+      "accepted": false,
+      "frames": [
+        "drafts/20261206T192801-fieldnews/revision-2-0.png",
+        "drafts/20261206T192801-fieldnews/revision-2-1.png"
+      ],
+      "physics_review": {
+        "pass": true,
+        "score": 8,
+        "summary": "Both round-1 blocking issues are fixed. The jump pictures and the poster now move the charge at a peak of 0.42 c on the drawn scale (T = 1.5d/(0.42c)) and the wiggles at about 0.2 to 0.35 c, so no line folds back (frame-7, frame-11, frame-12, poster2). Chapter 12 now puts the strength of electric forces as the open question, not the value of c. The physics, dates and numbers check out against the sources, and measured, calculated and proposed are kept apart. What remains is small wording and one picture-timing mismatch, none of them blocking.",
+        "changes": [
+          "Round-1 status: (1) ch5 room numbers and label: FIXED. (2) Maxwell Q&A 'set' and ratio wording: FIXED as asked, but my round-1 wording was loose; see the Maxwell change below. (3) GW170817 bound and the gamma-ray delay, plus the check name: FIXED. (4) ch10 'So nothing carries news faster...' overreach: FIXED (removed). (5) Linking radio links to the field's news: FIXED. (6) 'same stuff as light' and the takeaway: FIXED. (7) Opening 'in principle' and the 'No:' in ch1: NOT FIXED; ch1 still answers 'No:' before ch3 asks the viewer to guess (minor). (8) ch2 'small positive charge': PARTLY FIXED (in the disclosure only; the subtitle still says 'a small charge'). (9) Disclosure overclaim: FIXED; the physics.js comment still opens with 'drawn the textbook way' (harmless). (10) Quantum field drawn differently: FIXED (purple dotted band, labelled 'a quantum field'). (11) Warm rings fading toward the shake axis: FIXED (cos² of the angle from the sideways direction, which matches sin² of the angle from the shake axis). (12) Wiggle peak speed: FIXED.",
+          "Q&A 'How did Maxwell get the speed...': 'the ratio of the two' constants would be eps0/mu0, which is not a speed. Replace 'travel at one over the square root of two constants' with 'travel at one over the square root of the product of two constants', and replace the last sentence with: 'Weber and Kohlrausch had measured the needed number in 1855 and 1856, comparing a charge's push when it sits still with its push when it flows as a current, and the speed it gave matched the measured speed of light.'",
+          "Ch9 subtitle and label: 1.7 s is rounded to '2 seconds', which conflicts with the Q&A and the disclosure. Replace 'they arrived just 2 seconds apart.' with 'they arrived under 2 seconds apart.' and change the label 'arrived 2 s apart' to 'arrived 1.7 s apart'.",
+          "Ch10 last line: relativity alone does not forbid effects before causes. It makes faster-than-light news imply them, and causality rules that out. Replace 'Effects before causes: relativity forbids that, and no test has ever seen it.' with 'Effects would come before causes, so relativity rules out faster news; no test has seen any.'",
+          "Ch2 last line: a negative test charge is pushed the other way. Replace 'We draw it as lines from the charge, showing which way a small charge is pushed.' with 'We draw it as lines showing which way a small positive charge is pushed.' (72 characters).",
+          "Ch1: drop the early answer so ch3's guess is real. Replace 'No: the news that it moved spreads through a field, at the speed of light.' with 'The news that it moved has to spread out through a field.'",
+          "Ch3 middle line: Newton's picture is the alternative to fields. Replace 'If fields worked that way, moving a charge would redraw every line at once.' with 'If electric pulls worked that way, moving a charge would redraw every line at once.'",
+          "Jump pictures (ch4 to ch6): because the jump is slow, the bend spans a thick shell (cT = 3.6d). Early in each loop the lines are curved almost all the way into the charge (frame-7, during 'Inside a growing circle, the lines point to where the charge is now'), and in mid-6 the loop has reset to a still charge with no circle while the subtitle says 'at the circle each line bends'. Time the loop so the 'inside' and 'at the circle' lines play when the inner straight region is clearly visible (tt well past T). Alternatively, use a smaller d with the same peak speed, which gives a thinner kink.",
+          "Q&A 'If I wave a charged balloon...': 'far beyond radio' is ambiguous. Replace it with 'longer than even the longest radio waves'."
+        ],
+        "blocking_issues": []
+      },
+      "visual_review": {
+        "pass": true,
+        "score": 8,
+        "summary": "The revision fixes the main faults from round 1. The kinks now bend smoothly at the dashed circle on desktop, on the phone and in the poster. The room label matches the narration (33 billionths), chapters 9 and 10 are labelled, the coil reads as a coil and the rope sits in its own faded band. What remains is polish, plus one timing slip: the jump loop restarts during the key line of chapter 6.",
+        "changes": [
+          "Round 1 point 1 (kinks overshoot the circle): fixed. Inside lines meet the dashed circle and join the outside lines with smooth bends (frames 7-11, mid-4, phone-4, phone-6, poster).",
+          "Round 1 point 2 (doubled dark segment on the horizontal line): fixed. None is visible in chapters 4-6 or in the poster.",
+          "Round 1 point 3 (33 vs 30 billionths): fixed. The label '10 m: 33 billionths s' matches the subtitle (mid-5, frame-10).",
+          "Round 1 point 4 (loop restarts mid-line): fixed in chapter 4 (frame-8 holds a large circle), but it now happens in chapter 6. At mid-6, during 'So at the circle each line bends, joining its old direction to its new one', the charge is back at its start with straight lines and no circle. mid-5 shows the same during '300,000 kilometres a second'. Fix: time the jump so the circle sits at 40-70% of stage height during the second subtitle line of chapters 5 and 6, or hold the last frame of the loop instead of restarting within a chapter.",
+          "Round 1 point 5 (rope crossing the field): fixed. The rope has its own faded band below about 0.67h and its label sits clear above the flat left end (frame-12, phone-6). Small extra: at frame-12 the highlighted orange line's kink has already left the top of the stage, so it is straight just as the narration says the bend races outward. Slow the circle in chapter 6, or reset it so the orange kink stays visible in the upper half during that line.",
+          "Round 1 point 6 (hair on a gallows-like bracket): partly fixed. The phone swing now starts as the circle reaches the hair (phone-1). The bracket is unchanged: a tall post with a top arm and a foot. Replace it with a small peg on a short stand, or a clip at the hair's top, no more than 40 px wide and about half the hair's height.",
+          "Round 1 point 7 (top-centre pills sitting on the vertical field line): mostly fine now. The pills sit between the two near-vertical lines, but the lines still run under the pill ends in chapters 4, 7, 11 and 12. Moving the pill 50 px right of centre would clear them completely.",
+          "Round 1 point 8 (coil reads as a sine wave, scene left-heavy): fixed. The coil is drawn as overlapping loops with straight leads, and the group starts centred (frame-15, mid-8).",
+          "Round 1 point 9 (chapter 9 labels): fixed. 'Earth', 'Moon', 'colliding stars', and 'gravity' and 'light' on the two rings are all present (frame-17, mid-9). Optional: keep the small 'gravity' and 'light' tags beside the rings as they reach Earth (frame-18, phone-9), where the rings overlap the disc and the viewer has to remember which is which.",
+          "Round 1 point 10 (spacetime diagram labels): mostly fixed. 'time', 'space', 'light's reach', 'sent' and 'heard?' are present, and the phone diagram is no longer cut off (phone-10). The blue line is still named only by the top-centre pill. Put a short tag ('a mover's now') along the blue line near its right end, and drop or shorten the top pill.",
+          "Round 1 point 11 (phone tick blips on the vertical line): fixed. None are visible in phone-7 or phone-12.",
+          "Round 1 point 12 (calmer ending): fixed. Chapter 12 uses a slower, longer wave (frames 23-24, mid-12).",
+          "Chapter 8 (frame-16): the '1888: Hertz makes the waves' pill sits on the third wave arc. Move it up to y of about 0.06h, or left over the spark so it clears the arcs.",
+          "Chapter 5 (frame-10): the dashed circle runs through the '10 m' scale bar. Move the bar and its label to the lower right (around x 0.82w), or inside the circle near the charge, so no line crosses it."
+        ],
+        "blocking_issues": []
+      },
+      "learner_review": {
+        "pass": true,
+        "score": 8,
+        "summary": "Easy to follow from start to finish, and by halfway I know it is heading to 'the ripple is light'. Both round-1 blockers are fixed: chapter 7 now explains the magnetic part, and chapter 10 gives the reason first, with labelled time and space axes, 'light's reach' and 'a mover's now: before sent'. In my own words: a field is a push waiting at every point; the news can't be instant because the old lines outside the circle haven't been told yet; the kink is where an old line has to join its new one without a break; shaking the charge sends out kink after kink, which is a wave of electric and magnetic push, and that is light; Maxwell got the speed from lab measurements of electric and magnetic forces, and Moon pulses and the 2017 crash confirm it; faster news would arrive before it was sent for some movers.",
+        "changes": [
+          "Round-1 points. Fixed: ch5 room numbers now agree (10 m, 33 billionths); the ch4/6 sawtooth is now smooth bends, and the phone rope sits on its own band with the lines faded; ch7 magnetic; ch8 Maxwell, Hertz and 'His result matched'; ch9 'two dead stars collided'; ch10 rewrite and picture labels; ch11 rewrite; ch12 'electric forces' wording; teaser 'its field'; the three new questions; plainer Maxwell constants. Partly fixed: ch1 balloon minus vs plus charge from ch2 (explained only in the disclosure); ch7 still gives no number for 'far faster'; ch12 still ends on a restatement with no bigger-picture image.",
+          "Ch6 timing: at 'So at the circle each line bends' (about 1:48 on desktop) there is no circle and no bend on screen, just one straight highlighted line between cycles. Keep a circle and a visible bend on screen through that line.",
+          "Ch10 first line: say which events, so the step follows: 'Observers moving differently disagree on which far-apart events happen at once.' (74 characters)",
+          "Ch10 third line: 'relativity forbids that' sounds circular. Try: 'Effects before causes: no test has ever seen one, so nothing outruns light.' (75)",
+          "Ch2 or ch4: the balloon was negative and the drawn charge is positive. Add the idea to a line, e.g. ch4: 'Here a charge, plus or minus alike, jumps a short way, then stops.' (66)",
+          "Ch4/5 picture: outside the circle the lines point to where the charge was, but that spot isn't marked. Add a faint ghost dot at the old position so 'where it was' can be seen.",
+          "Ch7 third line, add a number: 'These are electromagnetic waves: radio, and, shaken trillions of times a second, light.' is over 80 characters. Use 'They're electromagnetic waves: radio, or, shaken trillions of times a second, light.' (80)",
+          "Ch12 last line, for a wider ending: 'In short: move a charge, and its field passes on the news at the speed of light.' could be followed in the takeaway by 'Every star you see is news from charges shaken long ago.'",
+          "Ch9: '2 seconds' in the subtitle and '1.7 seconds' in the questions; consider 'under 2 seconds apart' in the subtitle."
+        ],
+        "blocking_issues": []
+      },
+      "blind_review": {
+        "pass": false,
+        "score": 7,
+        "summary": "Most chapters read well from the pictures alone: the circle of news with kinked lines (4, 5), the shaken charge's wavy lines (7, 12), Hertz's spark and loop (8), the merger rings reaching Earth (9) and the particle as a ripple (11). The poster clearly suggests news spreading outward from a charge that has moved. But three stills are missing the very thing their intent depends on: chapter 3 shows no ghost of the old lines, chapter 6's red line has no visible ringed bend because the bend falls off the top edge, and chapter 1's hair hangs straight, so it reads as a bare post.",
+        "changes": [
+          "Chapter 1: draw the hair visibly swung toward the balloon, or tilted with a small motion arc, so 'it swings' shows in the still. Mark the balloon's old spot (a faint outline at the centre of the dashed circle) so it is clear the balloon was moved and the ring came from where it was.",
+          "Chapter 3: make the ghost of the old lines and the old charge position clearly visible (for example a faint dashed outline at the old spot) so the jump and the question 'redrawn at once?' read without narration.",
+          "Chapter 4: add a faint marker at the charge's old position so a viewer can see the outside lines aim back at it. At the moment the bends are visible, but where the outside lines point is not.",
+          "Chapter 6: keep the highlighted red line's bend inside the frame (choose a line pointing sideways or downward, or keep the charge centred) and draw the ring around the bend that the intent describes.",
+          "Chapter 7: add a short up-and-down motion mark at the charge so the shaking that causes the waves can be seen in a still.",
+          "Chapter 8: show a small spark at the loop's gap so the picture says the wave was received, not only sent.",
+          "Chapter 9: keep short labels 'gravity' and 'light' on the two rings late in the chapter, so 'arrived 2 s apart' says which was which.",
+          "Chapter 10: keep 'light's reach' on the cone in the late frame. A beginner cannot tell what the gold cone means without it."
+        ],
+        "blocking_issues": [
+          "Chapter 3: the faint ghost of the old lines is not visible in the still, so the picture does not show the jump the chapter asks about.",
+          "Chapter 6: the ringed bend on the red line is not in frame (it is cut off at the top edge), so the picture does not show the kink it is named for."
+        ]
+      },
+      "narration_review": {
+        "pass": true,
+        "score": 8,
+        "summary": "Read with eyes closed, the script now holds together from start to finish. It opens on the balloon-and-hair puzzle, defines charge and field before it uses them, and builds the circle, the kink and the shaken charge one step at a time. It keeps calculation (Maxwell) apart from measurement (Hertz, Moon, 2017), and it gives the main idea in chapter 1 and again in the last line. Both round-1 blocking issues are fixed and most of the wording fixes landed. Three small things still jar aloud: chapter 5 still says 'of one', chapter 10 opens on 'the limit' though no limit has been named yet, and chapter 7's last line is choppy. Every line is within 80 characters and every chapter has three sentences. Round-1 status: Ch1 'the news that it moved' FIXED. Ch3 guess line FIXED (blocking issue resolved). Ch4 'growing circle around it' FIXED. Ch5 'of one' NOT FIXED. Ch7 radio/light wording NOT FIXED and still choppy (it was optional). Ch8 'His result matched light's speed' FIXED. Ch9 Moon line FIXED. Ch9 'two dead stars collided' FIXED. Ch10 reordering MOSTLY FIXED: the reason now comes before the consequence and only one line opens with 'So' (blocking issue resolved), but 'Why the limit' refers to a limit the script never stated. Ch10 line 3 FIXED. Ch11 'something has to carry it' FIXED.",
+        "changes": [
+          "Ch5 line 2: replace 'That's 300,000 kilometres a second: a 10-metre room in 33 billionths of one.' with 'That's 300,000 kilometres a second: ten metres in 33 billionths of a second.' ('of one' was flagged in round 1 and is still awkward aloud).",
+          "Ch10 line 1: replace 'Why the limit: observers moving differently disagree on what happens at once.' with 'Nothing can outrun light: moving observers disagree on what happens at once.' (no earlier line says there is a limit, so 'the limit' points at something the listener never heard; this states the limit, then gives the reason, and the next line's 'So' follows from it).",
+          "Ch7 line 3: replace 'These are electromagnetic waves: radio, and, shaken far faster, light itself.' with 'These are electromagnetic waves: shaken slowly, radio; shaken far faster, light.' (the run of commas around 'and' trips the voice)."
+        ],
+        "blocking_issues": []
+      }
+    },
+    {
+      "number": 3,
+      "checks": [
+        {
+          "name": "Light's speed comes out of two lab constants of electricity and magnetism: 1/sqrt(mu0 eps0) is 299,792,458 m/s",
+          "pass": true
+        },
+        {
+          "name": "Across a 10 m room the news takes about 33 billionths of a second",
+          "pass": true
+        },
+        {
+          "name": "Light to the Moon and back takes about 2.5 seconds; from the Sun about 8.3 minutes",
+          "pass": true
+        },
+        {
+          "name": "Gravity and light 1.7 s apart after 130 million years: even if all of it were the trip, their speeds differ by under a few parts in a million billion",
+          "pass": true
+        },
+        {
+          "name": "Outside the circle the news has reached, a jumped charge's lines still point at its old place",
+          "pass": true
+        },
+        {
+          "name": "Well inside it, they point at the new place",
+          "pass": true
+        },
+        {
+          "name": "Each line is unbroken: neighbouring points stay close, even across the kink",
+          "pass": true
+        },
+        {
+          "name": "A shaken charge sends out one kink per shake, a wavelength apart: c times the period",
+          "pass": true
+        },
+        {
+          "name": "Subtitles read at most 14.0 characters per second (limit 15)",
+          "pass": true
+        },
+        {
+          "name": "Each chapter has at most 3 subtitle sentences (most: 3)",
+          "pass": true
+        },
+        {
+          "name": "Each subtitle stays up at least 3.1 s (minimum 2.5)",
+          "pass": true
+        },
+        {
+          "name": "Every subtitle is at most 80 characters (longest: 80)",
+          "pass": true
+        },
+        {
+          "name": "Zero-mass control removes the modeled effect",
+          "pass": true
+        },
+        {
+          "name": "Mass control updates the rendered model",
+          "pass": true
+        },
+        {
+          "name": "No-mass step shows zero and restores the chosen mass afterward",
+          "pass": true
+        },
+        {
+          "name": "Seeking reproduces identical canvas pixels",
+          "pass": true
+        },
+        {
+          "name": "At most 12 words of labels on the stage at once (most: 11)",
+          "pass": true
+        },
+        {
+          "name": "Every stage label is at most 5 words (longest: 5)",
+          "pass": true
+        },
+        {
+          "name": "Mobile page fits viewport",
+          "pass": true
+        },
+        {
+          "name": "The end card hint is plain text",
+          "pass": true
+        },
+        {
+          "name": "Labels stay inside the picture and clear of each other at every stage size (10 sizes, 10220 moments)",
+          "pass": true
+        },
+        {
+          "name": "Renderer has no JavaScript errors",
+          "pass": true
+        }
+      ],
+      "accepted": true,
+      "frames": [
+        "drafts/20261206T192801-fieldnews/revision-3-0.png",
+        "drafts/20261206T192801-fieldnews/revision-3-1.png",
+        "drafts/20261206T192801-fieldnews/revision-3-2.png",
+        "drafts/20261206T192801-fieldnews/revision-3-3.png",
+        "drafts/20261206T192801-fieldnews/revision-3-4.png",
+        "drafts/20261206T192801-fieldnews/revision-3-5.png",
+        "drafts/20261206T192801-fieldnews/revision-3-6.png",
+        "drafts/20261206T192801-fieldnews/revision-3-7.png",
+        "drafts/20261206T192801-fieldnews/revision-3-8.png",
+        "drafts/20261206T192801-fieldnews/revision-3-9.png",
+        "drafts/20261206T192801-fieldnews/revision-3-10.png",
+        "drafts/20261206T192801-fieldnews/revision-3-11.png",
+        "drafts/20261206T192801-fieldnews/revision-3-12.png",
+        "drafts/20261206T192801-fieldnews/revision-3-13.png",
+        "drafts/20261206T192801-fieldnews/revision-3-14.png",
+        "drafts/20261206T192801-fieldnews/revision-3-15.png",
+        "drafts/20261206T192801-fieldnews/revision-3-16.png",
+        "drafts/20261206T192801-fieldnews/revision-3-17.png",
+        "drafts/20261206T192801-fieldnews/revision-3-18.png",
+        "drafts/20261206T192801-fieldnews/revision-3-19.png",
+        "drafts/20261206T192801-fieldnews/revision-3-20.png",
+        "drafts/20261206T192801-fieldnews/revision-3-21.png",
+        "drafts/20261206T192801-fieldnews/revision-3-22.png",
+        "drafts/20261206T192801-fieldnews/revision-3-23.png"
+      ],
+      "scene": {
+        "title": "Wiggle a charge, and wait",
+        "subtitle": "Jerk a charged balloon away and a hair across the room feels it, but not at once. The news has to travel out through its field, and the ripple it leaves is the same stuff as light.",
+        "why": "Field lines run unbroken from a charge, and a change in the charge spreads outward through its field at the speed of light; the kink that joins old lines to new ones travels out, and a shaken charge sends out a train of such kinks, an electromagnetic wave.",
+        "opening": "Wiggle a charge, and wait",
+        "takeaway": "Move a charge and its field passes the news outward at the speed of light. The kinks it leaves are electromagnetic waves: radio, and, shaken fast enough, light.",
+        "mass": 1,
+        "distance": 1,
+        "controls": "none",
+        "accent": "rose",
+        "kind": "fieldnews",
+        "show_reference": false,
+        "show_labels": true,
+        "line_width": 2,
+        "duration": 220,
+        "questions": [
+          {
+            "q": "How do we know the news isn't instant?",
+            "a": "We time it. Light is that news: in every radio link, electrons pushed in one antenna move electrons in another only after the distance divided by light's speed. Laser pulses sent to reflectors on the Moon come back about 2.5 seconds later, and sunlight is about eight minutes old when it arrives. Over a room the delay is tiny but measurable with fast electronics, about 33 billionths of a second for 10 metres."
+          },
+          {
+            "q": "What exactly is a field?",
+            "a": "Something with a value at every point in space. The electric field at a point is the push a tiny test charge would feel there, for each unit of its charge. Field lines are a way to draw it: they show the direction of the push, and where they crowd together the push is stronger."
+          },
+          {
+            "q": "Why must field lines be unbroken?",
+            "a": "Electric field lines start on positive charges and end on negative ones, or run off to great distances; they don't stop in empty space. That is why the old lines outside the circle and the new ones inside have to join up, and the join is the kink."
+          },
+          {
+            "q": "How did Maxwell get the speed without measuring light?",
+            "a": "His equations say waves of electric and magnetic fields travel at one over the square root of the product of two constants, which set how strongly charges push and how strongly currents push. Weber and Kohlrausch had measured the needed number in 1855 and 1856, comparing a charge's push when it sits still with its push when it flows as a current, and the speed it gave matched the measured speed of light."
+          },
+          {
+            "q": "Does gravity's news really travel at light speed too?",
+            "a": "General relativity says so, and in August 2017 two neutron stars merging about 130 million light years away sent gravitational waves and a burst of gamma rays that arrived 1.7 seconds apart. The gamma rays were probably given off a little after the merger, so much of that gap may not be the trip at all. Either way, any difference between the two speeds is at most a few parts in a million billion."
+          },
+          {
+            "q": "Why would faster-than-light news arrive before it was sent?",
+            "a": "Observers moving relative to each other slice spacetime into 'now' differently. For two events that light can't connect, some observers say one came first and others say the other did. If news could jump between such events, then for some observers it would arrive before it left, and effects could come before their causes."
+          },
+          {
+            "q": "Where is the magnetic part?",
+            "a": "A charge at rest has only an electric field; a moving charge also makes a magnetic one, which is what pushes on compass needles. In a ripple the two travel together, each changing as the other does, so the wave is called electromagnetic."
+          },
+          {
+            "q": "If I wave a charged balloon, am I making light?",
+            "a": "In a sense, yes: any charge that speeds up or slows down sends out electromagnetic waves. A balloon waved once a second makes an extremely weak wave hundreds of thousands of kilometres long, longer than even the longest radio waves. Light comes from charges, such as electrons in atoms, shaking hundreds of trillions of times a second."
+          },
+          {
+            "q": "How does this fit with light coming in lumps called photons?",
+            "a": "Quantum theory says the energy in these waves comes in small lumps, photons, whose energy grows with how fast the wave shakes. The wave picture here describes where light goes and how fast; the lumps show up when it is absorbed, one at a time."
+          },
+          {
+            "q": "Is the field just a way of doing the sums?",
+            "a": "If it were, nothing would be in the space between the charges while the news is on its way. But the ripple carries energy and momentum across that space: sunlight warms you eight minutes after it left the Sun. Something real is carrying it."
+          }
+        ],
+        "beats": [
+          {
+            "title": "A hair across the room",
+            "body": "Rub a balloon on your hair, and it tugs on a hair from a little way off. Now jerk the balloon away: does a hair across the room feel it at once? No: the news that it moved spreads through a field, at the speed of light."
+          },
+          {
+            "title": "What a field is",
+            "body": "Charge is what makes things push or pull electrically, like a rubbed balloon. Around every charge sits a field: a push waiting at every point in space. We draw it as lines from the charge, showing which way a small charge is pushed."
+          },
+          {
+            "title": "Instant, or not?",
+            "body": "Isaac Newton's gravity acted at once across any distance, with nothing between. If fields worked that way, moving a charge would redraw every line at once. It feels instant, but watching one charge move shows what really happens."
+          },
+          {
+            "title": "A circle of news",
+            "body": "Here a charge jumps a short way, then stops. Inside a growing circle around it, the lines point to where the charge is now. Outside, they still point to where it was: the news hasn't got there yet."
+          },
+          {
+            "title": "Light speed",
+            "body": "The circle's edge is the news, and it spreads at the speed of light. That's 300,000 kilometres a second: a 10-metre room in 33 billionths of one. Far too fast to notice, which is why the tug seems instant."
+          },
+          {
+            "title": "The kink",
+            "body": "Field lines never just break off: each runs on from its charge without a gap. So at the circle each line bends, joining its old direction to its new one. That bend, a kink, races outward, like a flick travelling down a rope."
+          },
+          {
+            "title": "Shake it",
+            "body": "Now shake the charge up and down, and kinks keep pouring out. Moving charges push magnets too, so each ripple is both electric and magnetic. These are electromagnetic waves: radio, and, shaken far faster, light itself."
+          },
+          {
+            "title": "How we know",
+            "body": "In the 1860s, James Clerk Maxwell worked out how fast such ripples should go. He used only lab measurements of electric and magnetic forces, not light. His result matched light's speed, and by 1888 Heinrich Hertz had made the waves."
+          },
+          {
+            "title": "Delays you can measure",
+            "body": "Far away, the delay is plain: light to the Moon and back takes 2.5 seconds. In 2017, two dead stars collided far off, sending ripples of gravity and light. After 130 million years on the way, they arrived just 2 seconds apart."
+          },
+          {
+            "title": "Why there's a limit",
+            "body": "Why the limit: observers moving differently disagree on what happens at once. So for some of them, news faster than light would arrive before it was sent. Effects before causes: relativity forbids that, and no test has ever seen it."
+          },
+          {
+            "title": "Fields are real",
+            "body": "While the news is on its way, something has to carry it across the gap. That something is the field: it carries light's energy across empty space. Today's best theories go further: every particle is a ripple in a field."
+          },
+          {
+            "title": "Still open",
+            "body": "Why electric forces have just the strength they do, no one knows. Nor what a field is made of, if it's made of anything at all. In short: move a charge, and its field passes on the news at the speed of light."
+          }
+        ]
+      },
+      "blind_review": {
+        "pass": true,
+        "score": 8,
+        "summary": "Looking only at the stills, I read the core story correctly before seeing the intent: a charge jumps, the field outside a spreading circle still points to where it was, the bend in each line travels out at light speed, shaking the charge makes waves, and Hertz, the neutron-star merger and the spacetime diagram are the evidence and the reason for the limit. Chapters 2, 4, 5, 6, 7 and 8 read as intended without help. Chapters 1, 3, 9, 10, 11 and 12 came across only partly: chapter 1's hair looks like a pendulum or gallows, the rings in chapter 9 look like they arrive together, and the late frames of 11 and 12 do not show 'energy' or 'still open'. The poster clearly suggests a field whose lines bend at a spreading front of news.",
+        "changes": [
+          "Ch1: the hair on its stand reads as a pendulum or needle on a gallows. Draw a thin wavy single hair with a small clip at the top, and show it leaning toward the old balloon spot (a faint ghost) before it hangs straight, so 'swings' has a direction.",
+          "Ch3: the ghost ring at the old spot and the dashed ghost lines are very faint and small. Make the ghost ring the same size as the charge and strengthen the ghost lines a little so the picture shows 'every line redrawn at once' even without the label.",
+          "Ch7: the up-down arrows beside the charge are thin and easy to miss. Make the double-headed arrow bolder, or show a faint ghost of the charge at the top and bottom of its swing.",
+          "Ch9: the gravity and light rings almost overlap at Earth while the label says 'arrived 2 s apart', which looks like a contradiction. Leave a small visible gap between the two rings, or catch the frame as the second ring is just reaching Earth.",
+          "Ch10: 'a mover's now: before sent' needs knowledge of simultaneity. Mark where the tilted blue line crosses the time axis below 'sent' with a small dot, so the viewer sees the mover's 'now' sitting before 'sent'.",
+          "Ch11: the late frame shows only the particle-as-ripple idea, not fields carrying energy. Keep a faint warm glow travelling with the ripple, or give it a small energy label.",
+          "Ch12: the late frame repeats ch7 and gives no sign of 'still open'. Add one quiet visual hint at the open questions, for example a soft question mark or an unlabeled fade at the edge of the lines."
+        ],
+        "blocking_issues": []
+      }
+    }
+  ]
+}
