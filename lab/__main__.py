@@ -65,13 +65,17 @@ def main():
         elif action=='test' and not rest:
             raise SystemExit(0 if push.notify('Intuition Lab','Notifications are working',SITE) else 1)
         elif action=='announce' and len(rest)==1:
-            # Notify about a guide published by hand, with the same title, line and link a daily run would send.
-            record=ROOT/'web'/'published'/rest[0]/'record.json'
-            if not rest[0].replace('-','').isalnum() or not record.is_file():
-                parser.exit(2,f'No published guide {rest[0]!r} in this checkout.\n')
+            # Notify about a guide published by hand, or one added to the owner's learning track, with the same title,
+            # line and link a daily run would send.
+            if not rest[0].replace('-','').isalnum():
+                parser.exit(2,f'No guide {rest[0]!r} in this checkout.\n')
+            record, link=ROOT/'web'/'published'/rest[0]/'record.json', f'{SITE}?guide={rest[0]}'
+            if not record.is_file():
+                record, link=ROOT/'web'/'drafts'/f'{rest[0]}.json', f'{SITE}?draft={rest[0]}'
+            if not record.is_file():
+                parser.exit(2,f'No published or learning-track guide {rest[0]!r} in this checkout.\n')
             scene=json.loads(record.read_text()).get('scene') or {}
-            raise SystemExit(0 if push.notify(scene.get('title','New guide').replace('\n',' '),scene.get('subtitle',''),
-                                              f'{SITE}?guide={rest[0]}') else 1)
+            raise SystemExit(0 if push.notify(scene.get('title','New guide').replace('\n',' '),scene.get('subtitle',''),link) else 1)
         else:
             parser.error("push needs: keys | inbox-keys | inbox | add '<code>' | test | announce <guide-id>")
         return
