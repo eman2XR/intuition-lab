@@ -1081,6 +1081,44 @@
         'A shaken charge sends out one kink per shake, a wavelength apart: c times the period': (() => { const w = { kind: 'wiggle', d: .3, T: 1 }, L = this.fnLine(w, Math.PI / 2, 6, 10, c, 600); const xs = L.map(p => p[0]); let cross = 0; for (let i = 1; i < xs.length; i++) if ((xs[i - 1] < 0) !== (xs[i] < 0)) cross++; return cross >= 9 && cross <= 13; })(),
       }).map(([name, pass]) => ({ name, pass }));
     },
+    // Electricity, seen on the move (kind mag): magnetism between currents as the electric force seen from a moving
+    // frame. A copper wire 2 mm across carrying 1 A: its free electrons (one per atom) drift slowly through the fixed
+    // positive ions. In the lab the wire is neutral. To a rider moving along with the electrons, the electrons are at
+    // rest, so their spacing relaxes to its own rest value (wider by gamma), while the ions move and their spacing
+    // shrinks by gamma: the wire carries a net positive charge per metre of lambda (gamma - 1/gamma), about
+    // lambda v^2 / c^2. Its electric pull is the magnetic force the lab sees. SI units.
+    magK: { e: 1.602176634e-19, c: 2.99792458e8, eps0: 8.8541878128e-12, mu0: 1.25663706212e-6, n: 8.5e28, r: 1e-3, I: 1,
+      G: 6.674e-11, earth: 5.9722e24, moonShare: .0123, moonDist: 3.85e8, snail: 1e-3 },
+    magPerMetre() { const K = this.magK; return K.n * Math.PI * K.r * K.r; },
+    magLambda() { return this.magPerMetre() * this.magK.e; },
+    magDrift(I = this.magK.I) { return I / this.magLambda(); },
+    magGamma(v) { return 1 / Math.sqrt(1 - (v / this.magK.c) ** 2); },
+    // Charge per metre the rider sees: ions (+lambda, moving at -v, contracted by gamma) and electrons (-lambda in the
+    // lab, moving at v there; at rest to the rider, their spacing relaxed by gamma). Exact, and its small-v form.
+    magRiderNet(v, lam = this.magLambda()) { const g = this.magGamma(v); return lam * g - lam / g; },
+    magRiderNetSmall(v, lam = this.magLambda()) { return lam * (v / this.magK.c) ** 2; },
+    // Spacing factors drawn for the rider's view: ions closer by 1/gamma, electrons wider by gamma.
+    magSpacing(v) { const g = this.magGamma(v); return { ions: 1 / g, electrons: g }; },
+    // Force per metre between two parallel line charges lam a distance d apart (Coulomb's law for lines).
+    magLineForce(lam, d) { return lam * lam / (2 * Math.PI * this.magK.eps0 * d); },
+    // Ampere's measured law: force per metre between parallel currents I a distance d apart.
+    magAmpere(I, d) { return this.magK.mu0 * I * I / (2 * Math.PI * d); },
+    magMoonPull() { const K = this.magK; return K.G * K.earth * K.earth * K.moonShare / K.moonDist ** 2; },
+    magChecks() {
+      const K = this.magK, lam = this.magLambda(), v = this.magDrift(), N = this.magPerMetre(), giant = this.magLineForce(lam, 1), amp = this.magAmpere(1, 1);
+      const relativistic = giant * (v / K.c) ** 2, fast = .6 * K.c, sp = this.magSpacing(fast);
+      return Object.entries({
+        'A metre of 2 mm copper wire holds about 270 thousand billion billion free electrons (2.67e23)': Math.abs(N / 2.67e23 - 1) < .01,
+        'One amp in that wire drifts at about 23 micrometres a second, a metre in about half a day, 40 times slower than a 1 mm/s snail': Math.abs(v / 2.34e-5 - 1) < .01 && Math.abs(1 / v / 3600 - 12) < .3 && Math.round(K.snail / v) >= 40 && Math.round(K.snail / v) <= 45,
+        'At that speed the rider sees the wire charged by about six parts in a billion billion billion': Math.abs((v / K.c) ** 2 / 6.08e-27 - 1) < .01 && Math.abs(this.magRiderNet(fast, 1) / (1.25 - .8) - 1) < 1e-9,
+        'The exact imbalance, lambda (gamma - 1/gamma), matches lambda v^2/c^2 to within a hundred-thousandth at a thousandth of light speed': Math.abs(this.magRiderNet(.001 * K.c) / this.magRiderNetSmall(.001 * K.c) - 1) < 1e-5,
+        'Riding at 0.6 c the ions crowd to 0.8 of their spacing and the electrons spread to 1.25 of theirs': Math.abs(sp.ions - .8) < 1e-9 && Math.abs(sp.electrons - 1.25) < 1e-9,
+        'At 0.8 c, the speed the rider\'s view is drawn for, the ions crowd to 0.6 and the electrons spread to 5/3': Math.abs(this.magSpacing(.8 * K.c).ions - .6) < 1e-9 && Math.abs(this.magSpacing(.8 * K.c).electrons - 5 / 3) < 1e-9,
+        'Unbalanced, two such wires a metre apart would push with about 3.3e19 newtons per metre, a sixth of the Earth-Moon pull': Math.abs(giant / 3.29e19 - 1) < .01 && Math.abs(giant / this.magMoonPull() - 1 / 6) < .01,
+        'The relativistic leftover of that giant equals Ampere\'s measured pull between 1 A wires a metre apart: 2e-7 N per metre': Math.abs(relativistic / amp - 1) < 2e-3 && Math.abs(amp / 2e-7 - 1) < 1e-3,
+        'The leftover is the giant times (v/c)^2 for any current: doubling the current quadruples it, as Ampere\'s law does': Math.abs(this.magLineForce(lam, 1) * (this.magDrift(2) / K.c) ** 2 / this.magAmpere(2, 1) - 1) < 2e-3,
+      }).map(([name, pass]) => ({ name, pass }));
+    },
     // A camera that sees nothing (kind iit): a toy of integrated information. Eight switches, each set at every tick to
     // the XOR (odd or even count of ons) of the switches that feed it, so each wiring is a matrix over 0 and 1 and every
     // information count is a rank. The whole's information is how many bits its next state carries about its last one;
@@ -1350,7 +1388,7 @@
     },
     checkSets() {
       return {'gravity-clocks':this.clockChecks,'spacetime':this.spacetimeChecks,'interference':this.waveChecks,
-        'two-slit-particles':this.waveChecks,'seasons':this.seasonChecks,'standing-waves':this.ropeChecks,'tunneling':this.tunnelChecks,'wave-packet':this.packetChecks,'quantum-well':this.wellChecks,'falling-time':this.fallChecks,'diffraction':this.gapChecks,'twin-trip':this.spacetimeChecks,'spacetime-paths':this.pathChecks,'light-clock':this.lightClockChecks,'river':this.riverChecks,'fall-views':this.viewsChecks,'tides':this.tidesChecks,'lift':this.liftChecks,'moon-tides':this.moonChecks,'attention':this.attentionChecks,'speed-limit':this.limitChecks,'birthdays':this.birthdayChecks,'sky-colour':this.skyChecks,'night-sky':this.nightChecks,'simultaneity':this.simulChecks,'eratosthenes':this.earthChecks,'monty-hall':this.montyChecks,'simpson':this.simpsonChecks,'doppler':this.dopplerChecks,'radio':this.radioChecks,'moon-phases':this.phaseChecks,'expansion':this.expansionChecks,'arrow-of-time':this.arrowChecks,'flame':this.flameChecks,'holography':this.holoChecks,'qft':this.qftChecks,'atoms':this.atomChecks,'nuclear':this.nucChecks,'mind':this.mindChecks,'quarks':this.quarkChecks,'confine':this.quarkChecks,'massgap':this.massGapChecks,'pci':this.pciChecks,'fieldnews':this.fieldNewsChecks,'iit':this.iitChecks,'learn':this.learnChecks,'quantum-gravity':this.qgChecks,
+        'two-slit-particles':this.waveChecks,'seasons':this.seasonChecks,'standing-waves':this.ropeChecks,'tunneling':this.tunnelChecks,'wave-packet':this.packetChecks,'quantum-well':this.wellChecks,'falling-time':this.fallChecks,'diffraction':this.gapChecks,'twin-trip':this.spacetimeChecks,'spacetime-paths':this.pathChecks,'light-clock':this.lightClockChecks,'river':this.riverChecks,'fall-views':this.viewsChecks,'tides':this.tidesChecks,'lift':this.liftChecks,'moon-tides':this.moonChecks,'attention':this.attentionChecks,'speed-limit':this.limitChecks,'birthdays':this.birthdayChecks,'sky-colour':this.skyChecks,'night-sky':this.nightChecks,'simultaneity':this.simulChecks,'eratosthenes':this.earthChecks,'monty-hall':this.montyChecks,'simpson':this.simpsonChecks,'doppler':this.dopplerChecks,'radio':this.radioChecks,'moon-phases':this.phaseChecks,'expansion':this.expansionChecks,'arrow-of-time':this.arrowChecks,'flame':this.flameChecks,'holography':this.holoChecks,'qft':this.qftChecks,'atoms':this.atomChecks,'nuclear':this.nucChecks,'mind':this.mindChecks,'quarks':this.quarkChecks,'confine':this.quarkChecks,'massgap':this.massGapChecks,'pci':this.pciChecks,'fieldnews':this.fieldNewsChecks,'iit':this.iitChecks,'mag':this.magChecks,'learn':this.learnChecks,'quantum-gravity':this.qgChecks,
         /* AGENT-ENGINES: checkSets. kind->checks entries for agent-built engines are spliced in above this line. */};
     },
     checksFor(kind) { return this.checkSets()[kind]?.call(this) || this.checks(); },

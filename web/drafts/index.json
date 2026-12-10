@@ -79,5 +79,14 @@
     "review_status": "passed",
     "poster": "drafts/20261210T043650-iit/poster.jpg",
     "curriculum": "12.3"
+  },
+  {
+    "id": "20261210T194353-mag",
+    "title": "Relativity at a snail's pace",
+    "created": "2026-12-10T19:43:53.821757+00:00",
+    "kind": "mag",
+    "review_status": "passed",
+    "poster": "drafts/20261210T194353-mag/poster.jpg",
+    "curriculum": "14.2"
   }
 ]

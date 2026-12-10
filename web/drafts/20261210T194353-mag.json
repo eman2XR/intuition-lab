@@ -1,0 +1,811 @@
+{
+  "id": "20261210T194353-mag",
+  "status": "draft",
+  "question": "Relativity at a snail's pace",
+  "topic": "mag",
+  "created": "2026-12-10T19:43:53.821757+00:00",
+  "research": {
+    "question": "Relativity at a snail's pace",
+    "claim": "The magnetic force between currents is the electric force seen from a moving frame. A copper wire 2 mm across carrying 1 A holds about 2.7e23 free electrons per metre (8.5e28 per cubic metre, one per atom), drifting at about 2.3e-5 m/s. In the lab it is neutral. In the frame of a charge moving with the electrons, the ions are length-contracted and the electrons take their wider rest spacing, so the wire carries a net charge of about v^2/c^2 of the electrons' charge, six parts in 1e27; its Coulomb pull is the magnetic force. The giant force it nearly cancels (two such unbalanced lines a metre apart, about 3.3e19 N/m, a sixth of the Earth-Moon pull) times v^2/c^2 gives 2e-7 N/m, Ampere's law for 1 A, which defined the ampere until 20 May 2019. Orsted found in 1820 that a current deflects a compass needle; Einstein's 1905 paper opens with the magnet-and-conductor asymmetry; the Feynman Lectures (vol. 2, ch. 13-6) derive the magnetic force on a charge moving parallel to a wire this way. Permanent magnets owe their magnetism to electron spin, which classical physics cannot explain (Bohr-van Leeuwen theorem). Gravity Probe B (2011) measured frame-dragging, gravity's magnetic-like effect of a spinning mass, at -37.2 +/- 7.2 mas/yr, agreeing with general relativity.",
+    "explanation": "Charge is invariant; densities transform with length contraction. Ions moving at -v in the rider's frame are contracted by gamma (density gamma*lambda); electrons at rest have their proper density, lambda/gamma, since in the lab they were moving and contracted to lambda. Net: lambda*(gamma - 1/gamma) = gamma*lambda*v^2/c^2. The electric field of this line pulls the outside electron in; the lab describes the same motion as the magnetic force qv x B.",
+    "assumptions": [
+      "One free electron per copper atom",
+      "A 2 mm copper wire carrying 1 A",
+      "The outside electron moves parallel to the wire at the drift speed",
+      "The circuit keeps the wire neutral in the lab frame"
+    ],
+    "prediction": "The force per metre between two parallel wires carrying 1 A each, a metre apart, is 2e-7 N, growing with the square of the current, as Ampere's law states and as measured.",
+    "falsifier": "A force between neutral current-carrying wires different from Ampere's law, or a moving charge beside a neutral current feeling no force.",
+    "limitations": [
+      "The argument with a charge at the drift speed parallel to the wire is the simplest case; other speeds and directions need the full field transformation",
+      "Magnetism of permanent magnets comes from spin and needs quantum mechanics",
+      "The drawn shrinking uses 0.6 c"
+    ],
+    "misconceptions": [
+      "Relativity matters only near light speed: here a tiny effect multiplies an enormous, almost cancelled force",
+      "Electrons in a wire move near light speed: they drift at micrometres a second; the signal travels fast, the electrons do not",
+      "Magnetism is a separate force from electricity"
+    ],
+    "questions": [],
+    "sources": [
+      {
+        "title": "Hans Christian Ørsted (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Hans_Christian_%C3%98rsted"
+      },
+      {
+        "title": "Ampère's force law (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Amp%C3%A8re%27s_force_law"
+      },
+      {
+        "title": "Drift velocity (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Drift_velocity"
+      },
+      {
+        "title": "Classical electromagnetism and special relativity (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Classical_electromagnetism_and_special_relativity"
+      },
+      {
+        "title": "Relativistic electromagnetism (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Relativistic_electromagnetism"
+      },
+      {
+        "title": "Moving magnet and conductor problem (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Moving_magnet_and_conductor_problem"
+      },
+      {
+        "title": "On the Electrodynamics of Moving Bodies (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/On_the_Electrodynamics_of_Moving_Bodies"
+      },
+      {
+        "title": "Length contraction (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Length_contraction"
+      },
+      {
+        "title": "Ferromagnetism (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Ferromagnetism"
+      },
+      {
+        "title": "Lorentz force (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Lorentz_force"
+      },
+      {
+        "title": "Electric charge (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Electric_charge"
+      },
+      {
+        "title": "Electromagnetism (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Electromagnetism"
+      },
+      {
+        "title": "Gravitoelectromagnetism (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Gravitoelectromagnetism"
+      },
+      {
+        "title": "Gravity Probe B (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Gravity_Probe_B"
+      },
+      {
+        "title": "Moon (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Moon"
+      },
+      {
+        "title": "Earth mass (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Earth_mass"
+      }
+    ]
+  },
+  "scene": {
+    "title": "Relativity at a snail's pace",
+    "subtitle": "The electrons in a wire crawl slower than a snail, yet their current swings a compass needle. Einstein's relativity explains why a current is magnetic.",
+    "why": "Ride along with a charge moving beside the wire's electrons, and a wire that is neutral in the lab holds a little more plus than minus. Its ordinary electric pull is what the lab calls magnetism.",
+    "opening": "Relativity at a snail's pace",
+    "takeaway": "A wire's magnetism is its electric force, seen by moving charges. A tiny shrinking from relativity, times a huge, nearly cancelled force, gives the pull we measure.",
+    "mass": 1,
+    "distance": 1,
+    "controls": "none",
+    "accent": "sky",
+    "kind": "mag",
+    "show_reference": false,
+    "show_labels": true,
+    "line_width": 2,
+    "duration": 280,
+    "theme": "sky",
+    "questions": [
+      {
+        "q": "How do we know this explanation is right, not just a neat story?",
+        "a": "Because the same sums reproduce Ampère's measured law exactly, for every current and every spacing: the pull grows with each wire's current and falls off with the distance between them, just as measured. And the length contraction it rests on shows up in experiments, from muons crossing the atmosphere to collisions of heavy nuclei."
+      },
+      {
+        "q": "What is a field?",
+        "a": "The push or pull a small test charge would feel at each place. The field is there even before any charge arrives to feel it. Electric and magnetic fields are two parts of one electromagnetic field: how much of each you find depends on how you are moving."
+      },
+      {
+        "q": "Is a fridge magnet's pull the same thing?",
+        "a": "It is the same electromagnetic field, but its source is different. Electron spin is a quantum property, and the length-contraction picture does not explain it. Quantum theory built to agree with relativity does, and it predicts the strength of each electron's magnetism very precisely."
+      },
+      {
+        "q": "Is length contraction real, or just a trick of measuring?",
+        "a": "Its effects are measured. Muons made high in the atmosphere live so briefly that they should decay long before reaching the ground, yet many arrive. From the ground, their clocks run slow; from the muon's point of view, the air above us is shortened instead, so there is less of it to cross. Particle collisions between heavy nuclei can also only be explained once the nuclei are squashed flat along their motion."
+      },
+      {
+        "q": "Why doesn't an electron sitting still beside the wire feel anything?",
+        "a": "In the lab the wire is neutral, so there is no electric pull, and a magnetic force acts only on a moving charge. Riding with a still electron is just staying in the lab, so there is nothing to explain: no motion, no force."
+      },
+      {
+        "q": "What if our electron moves at some other speed?",
+        "a": "The argument still works, though the sums are longer: the ions and the electrons are then both moving for the rider, by different amounts, and the wire again looks charged. The pull grows with the outside electron's speed and with the current, which is exactly how the magnetic force behaves. Moving across the wire, or toward it, needs the full transformation of the fields, and that too gives exactly the magnetic force."
+      },
+      {
+        "q": "Who is right, the lab or the rider?",
+        "a": "Both. Each describes the same events correctly in its own frame, and they agree on everything anyone can check, such as where the electron ends up. They split the one electromagnetic field into electric and magnetic parts differently, the way two people standing in different places split one direction into left and ahead."
+      },
+      {
+        "q": "What is an amp?",
+        "a": "A measure of how much charge flows past a point each second. One amp is about six billion billion electrons a second. Until 2019 the amp was defined by the pull between two long wires a metre apart: one amp in each gives two ten-millionths of a newton for each metre of wire."
+      },
+      {
+        "q": "Is the wire really neutral when a current flows?",
+        "a": "Very nearly, in the lab: the circuit keeps the number of electrons in each stretch of wire equal to the number of ions, which is why there is no strong electric field around a wire carrying a current. That balance is what lets the tiny relativistic imbalance show up at all."
+      }
+    ],
+    "beats": [
+      {
+        "title": "A needle swings",
+        "body": "Copenhagen, 1820: Hans Christian Ørsted sends a current through a wire. A compass needle lying beside it swings away from north. Yet the wire carries no overall charge, so what is pushing the needle?"
+      },
+      {
+        "title": "Wires that pull",
+        "body": "Lay two wires side by side, with currents running the same way. They pull together; with currents running opposite ways, they push apart. Here's the surprise: their pull is the electric force, seen by something moving."
+      },
+      {
+        "title": "Plus and minus",
+        "body": "Start with charge: it comes in two kinds, plus and minus. Like kinds push apart, unlike kinds pull together. In copper, each atom lets one electron roam free and is left a plus ion."
+      },
+      {
+        "title": "A slow crawl",
+        "body": "With plus and minus matched, the wire is neutral: their pushes cancel. A current is the free electrons drifting along, while the ions stay put. At one amp they crawl, slower than a snail: a metre takes them half a day."
+      },
+      {
+        "title": "Ride along",
+        "body": "Now send an electron outside the wire, the same way and speed as its electrons. The wire is neutral, yet our electron curves toward it: a magnetic pull. To see why, ride along with our electron and look at the wire again."
+      },
+      {
+        "title": "The rider's view",
+        "body": "To the rider, the wire's electrons stand still, and its ions slide backwards. Relativity says a moving thing is measured shorter along its motion. It goes with slowed clocks, and here it squeezes the moving ions closer."
+      },
+      {
+        "title": "More plus than minus",
+        "body": "In the lab, the drifting electrons are squeezed too, just to the ions' spacing. At rest for the rider, they relax to their own, slightly wider spacing. Each stretch of wire now holds more plus than minus, and pulls the rider in."
+      },
+      {
+        "title": "Two names, one pull",
+        "body": "The lab calls the pull magnetic; the rider calls it electric. Both watch the electron swerve in; they just disagree on what to call it. For currents, magnetism is the electric force seen by charges in motion."
+      },
+      {
+        "title": "Too slow to matter?",
+        "body": "But wait: relativity matters near light speed, and these electrons crawl. At their pace, the balance tips by just six parts in a billion billion billion. How could a change that small give a pull we can feel?"
+      },
+      {
+        "title": "A giant, nearly cancelled",
+        "body": "The electric force is enormous, and in a wire it's almost perfectly cancelled. A metre of this wire holds about 270 thousand billion billion free electrons. Unbalanced, two wires a metre apart would push with a sixth of the Moon's pull."
+      },
+      {
+        "title": "The pull we measure",
+        "body": "Electrons in a second wire, moving like our rider, feel the same pull. That wire's tug is the huge force times six parts in a billion billion billion. That's just what's measured between real wires; until 2019 it defined the amp."
+      },
+      {
+        "title": "One field, two faces",
+        "body": "In 1905, Einstein opened his relativity paper with a magnet and a wire. Move either one and the same current flows, yet the old theory told two stories. Relativity told one: one field, seen as electric or magnetic by how you move."
+      },
+      {
+        "title": "And the needle?",
+        "body": "But a compass needle, like a fridge magnet, has no current: what moves there? Each electron is itself a tiny magnet, from a quantum property called spin. Lined up in iron, they feel the wire's pull; only quantum theory explains them."
+      },
+      {
+        "title": "Still open",
+        "body": "In short: a current's magnetism is its electric force, seen by something moving. Gravity has a magnetic side: orbiting gyroscopes saw spinning Earth drag space. Still open: how gravity and the quantum world fit together in one theory."
+      }
+    ]
+  },
+  "checks": [
+    {
+      "name": "A metre of 2 mm copper wire holds about 270 thousand billion billion free electrons (2.67e23)",
+      "pass": true
+    },
+    {
+      "name": "One amp in that wire drifts at about 23 micrometres a second, a metre in about half a day, 40 times slower than a 1 mm/s snail",
+      "pass": true
+    },
+    {
+      "name": "At that speed the rider sees the wire charged by about six parts in a billion billion billion",
+      "pass": true
+    },
+    {
+      "name": "The exact imbalance, lambda (gamma - 1/gamma), matches lambda v^2/c^2 to within a hundred-thousandth at a thousandth of light speed",
+      "pass": true
+    },
+    {
+      "name": "Riding at 0.6 c the ions crowd to 0.8 of their spacing and the electrons spread to 1.25 of theirs",
+      "pass": true
+    },
+    {
+      "name": "At 0.8 c, the speed the rider's view is drawn for, the ions crowd to 0.6 and the electrons spread to 5/3",
+      "pass": true
+    },
+    {
+      "name": "Unbalanced, two such wires a metre apart would push with about 3.3e19 newtons per metre, a sixth of the Earth-Moon pull",
+      "pass": true
+    },
+    {
+      "name": "The relativistic leftover of that giant equals Ampere's measured pull between 1 A wires a metre apart: 2e-7 N per metre",
+      "pass": true
+    },
+    {
+      "name": "The leftover is the giant times (v/c)^2 for any current: doubling the current quadruples it, as Ampere's law does",
+      "pass": true
+    },
+    {
+      "name": "Subtitles read at most 13.8 characters per second (limit 15)",
+      "pass": true
+    },
+    {
+      "name": "Each chapter has at most 3 subtitle sentences (most: 3)",
+      "pass": true
+    },
+    {
+      "name": "Each subtitle stays up at least 3.6 s (minimum 2.5)",
+      "pass": true
+    },
+    {
+      "name": "Every subtitle is at most 80 characters (longest: 80)",
+      "pass": true
+    },
+    {
+      "name": "Zero-mass control removes the modeled effect",
+      "pass": true
+    },
+    {
+      "name": "Mass control updates the rendered model",
+      "pass": true
+    },
+    {
+      "name": "No-mass step shows zero and restores the chosen mass afterward",
+      "pass": true
+    },
+    {
+      "name": "Seeking reproduces identical canvas pixels",
+      "pass": true
+    },
+    {
+      "name": "At most 12 words of labels on the stage at once (most: 12)",
+      "pass": true
+    },
+    {
+      "name": "Every stage label is at most 5 words (longest: 5)",
+      "pass": true
+    },
+    {
+      "name": "Mobile page fits viewport",
+      "pass": true
+    },
+    {
+      "name": "The end card hint is plain text",
+      "pass": true
+    },
+    {
+      "name": "Labels stay inside the picture and clear of each other at every stage size (10 sizes, 11880 moments)",
+      "pass": true
+    },
+    {
+      "name": "Renderer has no JavaScript errors",
+      "pass": true
+    }
+  ],
+  "provider": "reviewed-agents",
+  "provenance": {
+    "sources_retrieved": true,
+    "retrieved_by": "coordinator",
+    "intro_note": "Made in a coding session for the daily round of 10 December 2026, filling the learning tree's idea of electric and magnetic interactions. The sources are Wikipedia pages retrieved in the session (Ørsted, Ampère's force law, drift velocity, classical electromagnetism and special relativity, length contraction, ferromagnetism, Gravity Probe B and others). The engine, its model of a current-carrying wire seen from a moving frame and the guide were written by hand, and passed the render and layout checks and five subagent reviews: the accuracy (9) and beginner (8) reviews in round 2, and the visual, blind-viewer and narration reviews in round 3 (8 each). The round 3 changes, read by the visual, blind-viewer and narration reviews but not by a new accuracy or beginner review, were to the pictures and to the wording: chapter 13 now answers the opening puzzle (a compass needle is lined-up electron spins feeling the wire's pull), and several lines were made clearer by ear. It is kept in the owner's learning track until the owner features it."
+  },
+  "revisions": [
+    {
+      "number": 1,
+      "checks": [],
+      "accepted": false,
+      "frames": [
+        "drafts/20261210T194353-mag/revision-1-0.png",
+        "drafts/20261210T194353-mag/revision-1-1.png"
+      ],
+      "physics_review": {
+        "pass": false,
+        "score": 7,
+        "summary": "The physics is sound and the numbers check out: 2.67e23 electrons per metre, 23 micrometres a second (about 12 hours a metre, about 43 times slower than a 1 mm/s snail), v^2/c^2 = 6.1e-27, 3.3e19 N/m (0.166 of the 1.98e20 N Earth-Moon pull), and 3.3e19 x 6.1e-27 = 2.0e-7 N/m, which is exactly mu0 I^2/(2 pi d), since mu0 eps0 = 1/c^2. The rider argument, the direction of the pull (attraction), Einstein 1905, spin and Bohr-van Leeuwen, Gravity Probe B and the muon and heavy-ion evidence are all right, and the model and pictures do not plant a still-charge or fast-electron misconception. One number is wrong by a factor of two: six parts in 1e27 is the plus-minus imbalance, not the change in spacing (each spacing changes by only about three parts). The repeated slogan that magnetism in general is the electric force seen by a moving charge overstates the case, and the guide itself shows this when it turns to fridge magnets.",
+        "changes": [
+          "Chapter 9, sentence 2: replace 'At their pace, the spacing changes by six parts in a billion billion billion.' with 'At their pace, the balance tips by six parts in a billion billion billion.' (each spacing changes by v^2/2c^2, about 3e-27; the net imbalance gamma - 1/gamma is about v^2/c^2 = 6e-27). In drawMag's 'slow' picture, change the label 'spacing change: 6 × 10⁻²⁷' to 'imbalance: 6 × 10⁻²⁷'.",
+          "Chapter 9, sentence 3: replace 'How could a change that small swing a compass needle?' with 'How could a change that small give a pull we can feel?' The rider argument explains the force on moving charges and currents (the wire-wire pull worked out next), but a compass needle is a spin magnet, and chapter 13 says that is a different, quantum story.",
+          "Chapter 2, sentence 3: replace 'Here's the surprise: magnetism is the electric force, seen by something moving.' with 'Here's the surprise: their pull is the electric force, seen by something moving.'",
+          "Chapter 8, sentence 3: replace 'Magnetism is how the electric force shows up between charges in motion.' with 'Between currents, magnetism is the electric force seen by charges in motion.'",
+          "Chapter 14, sentence 1: replace 'In short: magnetism is the electric force, seen by something on the move.' with 'In short: a current's magnetism is its electric force, seen by something moving.' Right after the spin chapter, the unqualified version contradicts the guide's own point that spin magnetism is not explained this way. The takeaway's 'A wire's magnetism' is already correctly scoped.",
+          "Chapter 10, sentence 3: replace 'Unbalanced, two such wires would push a sixth as hard as Earth pulls the Moon.' with 'Unbalanced, two such wires would push, per metre, a sixth of the Moon's pull.' (3.3e19 N is a force per metre of wire at 1 m spacing, compared with a total force of 2e20 N). Optionally move 'a metre apart' here from chapter 11.",
+          "Question 'Is length contraction real...': replace 'It is measured.' with 'Its effects are measured.' Length contraction is inferred from muon and heavy-ion results rather than measured directly with a rod, as the Length contraction source notes.",
+          "Question 'What if our electron moves at some other speed?': add at the end 'Moving across the wire, or toward it, needs the full transformation of the fields, and that too gives exactly the magnetic force.' This keeps the claim that the simple argument covers every case out of the answer.",
+          "Optional, chapter 5: the swerve is a prediction of the measured magnetic force law. A single electron at drift speed would be pulled far too weakly to see, and the picture exaggerates the bend. The disclosure could add: 'The outside electron's swerve is drawn hugely exaggerated; at the drift speed the pull is far too small to see.'"
+        ],
+        "blocking_issues": [
+          "Chapter 9 and its dial label say the spacing changes by six parts in a billion billion billion. That figure (v^2/c^2) is the net plus-minus imbalance. Each spacing changes by about half that. Reword to 'the balance tips by six parts...' and relabel 'imbalance: 6 × 10⁻²⁷'."
+        ]
+      },
+      "visual_review": {
+        "pass": false,
+        "score": 6,
+        "summary": "Chapters 1 to 8 work well: the copper band of ions and electrons, the snail, the curving outside electron, the rider's ring and the side-by-side panels read clearly and calmly, and the poster (snail on a charged wire, swung compass) hints at the subject even at card size. The second half is weaker. The 'unbalanced' wires show grey ghost electrons, the pull chapter is a 3 px sliver in an empty panel, the coil meter never moves while it says 'same current', and the spin arrows drawn through the minus signs turn the fridge zoom's electrons into plus signs.",
+        "changes": [
+          "giant (ch10, frame-20, phone-10): the lone electrons are drawn at x = wx0 + th*.62*(k+1), but the wire's own electrons sit at the th*.3 phase, so each faded original shows as a grey disc half-hidden behind a new one. Draw the overlay at the wire's electron phase (offset th*.3), or skip the wire's electrons once lone > 0.",
+          "giant (ch10, frame-19): the red down arrow and blue up arrow are offset sideways and read as two separate forces. Make each wire's cancellation explicit: on the top wire, a red arrow (pull from the other wire's ions) and a blue arrow (push from its electrons) of equal length, tail to tail at the same x, and the same on the bottom wire. Make them at least L = (wb-wa)*.4 long and 8 px wide, so they read as giant.",
+          "giant (ch10, frame-20): the gold push-apart arrows start inside the panel and cross its top and bottom edges. Grow the navy field by th*.9 above and below, or start the arrows at wa - th*.55 and cap them inside the field. The arrows should also be longer (L*1.2) so they match 'a sixth as hard as Earth pulls the Moon'.",
+          "measure (ch11, frames 21-22, mid-11, phone-11): after the shrink, a 3 px red tick sits alone in a 0.88w-wide empty pale panel and reads as nothing. Keep a dashed outline of the full bar (rgba(29,43,58,.25), same height) so the viewer sees what it shrank from. Draw the sliver at least 6 px wide with a short gold leader to a pill 'a gentle tug' beside it. Lengthen the shrink to about 3 s so frame 30% of the chapter catches it mid-way.",
+          "measure (ch11): the '1 metre' pill floats with no dimension line. Draw a thin vertical double-headed line (white, 2 px) at x = w*.2 from wy1 + lw to wy2 - lw, and put the pill beside it. Move the '2 × 10⁻⁷ newton per metre' pill down, next to the small gold arrows between the wires, instead of above the empty bar panel.",
+          "einstein (ch12, frames 23-24, mid-12, phone-12): the meter needle only deflects while something is moving, so every capture shows it at zero beside 'same current'. Ease the needle to 0.9 when motion starts and back to 0 over about 1.5 s after it stops, and hold it at 0.9 while the 'same current' pill shows. Also route the lead wire from the coil's last turn down to the meter (from coilX+cw*.75 at ccy+ch2 to the meter top) rather than diagonally across the inside of the last ring.",
+          "einstein (ch12): when the red-to-blue wash fades in, the pale field loses its bold-field look and turns muddy grey-mauve in the middle. Use a lighter wash (alpha .2) or two soft colour pools (coral left, blue right) over the pale field, so the coil and magnet keep their contrast.",
+          "fridge (ch13, frame-26, phone-13): the vertical spin arrow runs straight through each electron's white minus bar, so at phone size every electron reads as a plus sign, which contradicts the whole guide's colour and sign code. Put the arrow beside the disc (x + sp*.28), or draw spin as a small curved arrow ring round the disc, and leave the minus bar clear.",
+          "fridge (ch13, frame-25): the fridge door sits at w*.14 with the right half of the stage empty until the zoom arrives. Centre the door (dx = cx - dw/2) for the first line, then slide it to w*.14 as the zoom opens. Give the magnet a small highlight or N/S split so it reads as a magnet and not a red sticky note.",
+          "needle (ch1, frame-1, phone-1): the compass's top edge overlaps the light panel's bottom edge, and on the phone the battery sticks out past the panel's left edge. Either drop the compass to ccy = wy + R + panel half-height + 12, or put both wire and compass inside one taller panel. Start the battery at the panel's inner margin. Move the 'current' pill from above the panel to just over the wire, near its middle (y = wy - wireH - size).",
+          "wires (ch2, frame-4): when the wires bow apart, the gold current arrows lie on top of the copper and vanish. Keep each arrow a fixed gap (about 14 px) outside its wire's bowed midpoint, so it moves with the wire.",
+          "drift to open (ch4-8, ch14, frames 7-16, 27): the navy field runs flush to both canvas edges (0 to w) while every other panel is inset, and the charges are cut in half at the wire's rounded ends. Inset the field to w*.03 to w*.97 like the other panels, and clip the charges to the wire's rounded rectangle so no half discs show at the ends.",
+          "names (ch8, frames 15-16): the wire in each panel runs flush into the panel edges with clipped charges. Inset the wire by about 12 px inside each panel with rounded ends. The dashed path in the lab panel (rgba light blue on navy) is faint; raise its alpha to about .7.",
+          "slow (ch9, frame-17): the dial sits at cx - w*.1 with the right third empty until the compass appears. Centre the dial for the first line and slide it left when the compass fades in.",
+          "open (ch14, frame-28): nothing shows the Earth spinning, which is what the frame-dragging arcs mean. Add a short curved spin arrow over the north pole, or turn the continents visibly (t*.3 is too slow to notice). Optionally tilt the orbit to near-polar (a narrow vertical ellipse), which is Gravity Probe B's real orbit.",
+          "disclosure/aria: the aria promises 'a gold box round a stretch of wire' and 'huge opposing arrows', which no frame shows. Either draw the gold box in ch7 (a dashed gold rectangle round about 3 ions where 'each stretch of wire' is said), which would also help the subtitle, or remove it from the aria. Make the aria match the final arrows."
+        ],
+        "blocking_issues": [
+          "Fridge zoom (ch13): spin arrows through the minus bars make the electrons read as plus signs, especially on the phone.",
+          "Unbalanced wires (ch10): grey ghost electrons are drawn beside the real ones, a visible drawing bug.",
+          "Pull we measure (ch11): after the shrink, the picture is an empty panel with a 3 px tick, so it does not show what the subtitle says.",
+          "Magnet and conductor (ch12): the meter reads zero in every view while it is labelled 'same current'."
+        ]
+      },
+      "learner_review": {
+        "pass": false,
+        "score": 7,
+        "summary": "As a beginner I could follow this. It opens on a real puzzle, states the main idea in chapter 2 and again at the end, and chapters 9 to 11 (a tiny change times a huge, cancelled force gives the measured pull) are the best part: I finished knowing why a slow drift still matters. The crux in chapter 7 does not follow, though: nothing says why the electrons spread wider for the rider, or why they were not crowded in the lab to begin with. Smaller gaps: the jump from one electron to two wires, the undefined words amp, newton and field, and an ending whose fridge magnet and gravity steps feel loosely tied to the story.",
+        "changes": [
+          "'More plus than minus' (ch 7), sentence 1: replace 'The electrons were the moving ones in the lab; now they relax a touch wider.' with 'In the lab they were the moving ones, so squeezed; at rest, they spread wider.' (78). That gives the why: it is the same shrinking, undone.",
+          "Answer the obvious objection to ch 7: if moving electrons are squeezed, why is the wire neutral in the lab? Questions-and-answers item 6 answers it (the circuit keeps the counts matched), but the narration never does. Add a brief clause in ch 4 or ch 7, for example in ch 4: 'The circuit keeps their numbers matched, so the wire stays neutral.' (65)",
+          "'Plus and minus' (ch 3), sentence 3: replace 'Copper is plus ions, atoms short of one electron, among as many free electrons.' with 'A copper wire is plus ions, atoms missing an electron, among as many free ones.' (79). The current wording reads oddly aloud.",
+          "'A slow crawl' (ch 4), sentence 3: the teaser promises a snail, but the narration never mentions it, even though the picture shows one. Use 'And they crawl, slower than a snail: with one amp, a metre takes half a day.' (76). Amp is not defined in the narration: either define it in passing ('An amp measures how much charge flows past each second.', 55) or point to question 5.",
+          "'A giant, nearly cancelled' (ch 10), sentence 3: it is not clear that the Moon comparison is for a metre of each wire, a metre apart. Use 'Unbalanced, two metres of it would push a sixth as hard as Earth pulls the Moon.' (80), or say 'metre for metre' some other way.",
+          "'The pull we measure' (ch 11): the story switches from our one rider electron to two wires without saying why. Bridge it, for example 'Each electron in the second wire feels this pull, so the whole wire does.' (73), in place of or merged with sentence 1. Newton is never defined, so give the tug a size: 'It leaves two ten-millionths of a newton per metre, about a sand grain's weight.' (80; 2e-7 N is about 0.02 mg-weight, check before use).",
+          "'One field, two faces' (ch 12), sentence 3: 'a single field' is the first time 'field' appears, and the owner is shaky on fields. Use 'Relativity told one: a single field, split two ways by how you move.' (68), and have the picture or questions-and-answers say in one phrase what a field is (the push a charge would feel at each place).",
+          "'And a fridge magnet?' (ch 13): the guide says spin makes each electron a tiny magnet but does not link this to the main idea, so I am left asking whether a fridge magnet is also electric force seen from a moving frame. Add a tie, for example sentence 3: 'Spin is quantum, yet its magnetism belongs to the same electric-magnetic field.' (79), or add a question that answers this honestly.",
+          "'Still open' (ch 14), sentence 2: 'gravity's magnetic side' is unexplained and arrives suddenly. Use 'Gravity has a magnetic side: spinning Earth drags space, measured in 2011.' (74). Consider one more clause saying why it matters here (moving mass does to gravity what moving charge does to electricity).",
+          "Add a question 'How do we know this explanation is right, not just a neat story?': the same sums reproduce Ampère's measured law exactly for every current and spacing, and length contraction is measured (muons). The narration implies this in ch 11, but saying it plainly answers the owner's usual question.",
+          "Title, teaser, why line and takeaway read well and agree with the narration. The teaser's 'working at walking pace' clashes slightly with the snail (a snail is far slower than walking); try 'working at a crawl'."
+        ],
+        "blocking_issues": [
+          "Ch 7 ('More plus than minus') does not explain why the electrons spread wider in the rider's view, or answer the obvious objection that moving electrons should already be crowded in the lab. This is the key step of the whole argument, and a learner new to length contraction cannot rebuild it from 'relax a touch wider'."
+        ]
+      },
+      "blind_review": {
+        "pass": false,
+        "score": 7,
+        "summary": "Blind, most pictures read well. The compass swinging by a neutral wire, the copper lattice, the snail beating the drift, the electric pull from more plus than minus, the side-by-side lab/rider panels (one force, two names), the tiny-spacing dial and the fridge-magnet spins all came through. The poster (a snail on a charged wire beside a swung compass) says 'slow-moving charges in a wire make magnetism', which fits the guide. Two links in the argument did not carry without words: the length contraction in chapter 6 is not visible, and the shrunk-bar comparison in chapter 11 reads as a stray red tick. Chapters 2, 5, 10, 12 and 14 got across only part of what they mean. Per chapter: 1 yes, 2 partly, 3 yes, 4 yes, 5 partly, 6 no, 7 yes, 8 yes, 9 yes, 10 partly, 11 partly, 12 partly, 13 yes, 14 partly.",
+        "changes": [
+          "Ch 2: the late still shows only the opposite-currents case (bowing apart). Keep the same-direction case visible (for example a small pair bowing together beside it, or alternate within the late part) so both halves of the rule read, and move the 'electric, seen moving' label to a chapter where it is explained, or drop it.",
+          "Ch 3: point the 'ions' and 'free electrons' labels at one ion and one electron with short leaders; at the moment they float above the panel.",
+          "Ch 4: show that the ions stay put and the electrons drift, for example with a small drift arrow under the minus row, or by marking one electron and leaving a short trail.",
+          "Ch 5: show that the outside electron moves at the same speed as the wire's electrons (a matching arrow on it and on the minus row). The dashed trail does read as curving toward the wire.",
+          "Ch 6: make the crowding of the ions unmistakable. The plus row and the minus row look almost equally spaced. Exaggerate the change, put spacing tick marks or a bracket over five ions against five electrons, and add a backward arrow on the plus row to show the ions sliding.",
+          "Ch 9: label or remove the red band near light speed on the dial; blind, it reads as a danger zone with no meaning. Anchor the 'spacing change' label to the needle.",
+          "Ch 10: show that the forces almost cancel. Fade the ions in more slowly, or show two big opposing arrows (electrons' push, ions' pull) with a tiny leftover, then the unbalanced case. Add the 2.7 x 10^23 per metre count as a caption.",
+          "Ch 11: keep a ghost outline of the long giant-push bar beside the sliver so the shrink is visible in the late frame, and add current arrows on both wires (same direction) so the inward tug makes sense.",
+          "Ch 12: in the late frame the meter needle sits dead centre, which reads as no current. Let the needle deflect in the late frame (or show magnet-moving and coil-moving as two small cases with the same reading), and give the red-to-blue background a cue such as faint E and B field marks at either end, so it reads as one field rather than decoration.",
+          "Ch 13: give the fridge door a clearer cue (a second door edge or a magnet holding a note) so it reads as a fridge and not a blank card.",
+          "Ch 14: the yellow arcs around the spinning Earth do not read as gravity's magnetic side. Show the Earth spinning (a rotation arrow) and the satellite's orbit plane being dragged slightly, and keep the wire-and-electron recap visible in the late frame or in an inset."
+        ],
+        "blocking_issues": [
+          "Ch 6: the length contraction (moving ions crowd closer) is the mechanism of the whole guide, and the still does not show it: the two rows look equally spaced and nothing shows the ions sliding backwards.",
+          "Ch 11: the giant-push bar shrunk to a sliver shows only as a lone red tick in an empty panel, so the main point of the chapter (a huge force times a tiny factor gives a gentle tug) is lost without the subtitles."
+        ]
+      },
+      "narration_review": {
+        "pass": false,
+        "score": 7,
+        "summary": "The script tells a clear story: it opens on Oersted's puzzle, gives the main idea early in ch2, raises the obvious objection (too slow to matter) and answers it with real numbers, and it never refers to another guide. But the key step in ch7, why the rider sees more plus than minus, is a garbled line ('relax a touch wider') that does not say the lab's electrons were already squeezed to match the ions. Without that, a listener cannot say why the wire pulls. A few lines also point back, are clipped, or contradict each other on the card (snail versus walking pace).",
+        "changes": [
+          "Ch7 (blocking): the crux line 'The electrons were the moving ones in the lab; now they relax a touch wider.' does not say wider than what, or why the lab wire was balanced. Rewrite the chapter as three lines: 'In the lab, the moving electrons were squeezed just enough to match the ions.' / 'To the rider they are at rest, so they spread out a touch wider.' / 'Now each stretch holds more plus than minus; its electric pull draws the rider in.'",
+          "Ch3 line 3: 'Copper is plus ions, atoms short of one electron, among as many free electrons.' is clipped by ear. Replace with: 'In copper wire, each atom frees one electron, so plus ions match free electrons.'",
+          "Ch4 line 3: 'And they crawl' follows 'the ions stay put', so 'they' sounds like the ions. Replace with: 'And the electrons crawl: at one amp, a metre takes them about half a day.'",
+          "Ch2 line 1: 'Try two wires side by side...' tells a listener to do something they cannot do, and drops the story thread. Replace with: 'Weeks later, André-Marie Ampère laid two wires side by side, currents one way.' and make line 2 'They pulled together; with currents opposite, they pushed apart.'",
+          "Ch5 line 1: 'as fast as the drifting ones' points back. Replace with: 'Now send an electron along outside the wire, as fast as the wire's electrons.'",
+          "Ch6 line 2: 'a moving thing measures shorter' is awkward. Replace with: 'Relativity says a moving thing is measured shorter along its motion.'",
+          "Ch9 line 2: 'the spacing changes by six parts in a billion billion billion' is off. Each spacing changes by about half that, and six parts is the plus-minus mismatch, which ch11 then multiplies. Replace with: 'At their pace, the mismatch is six parts in a billion billion billion.'",
+          "Ch14 line 1: right after ch13 says fridge magnets need quantum theory, 'In short: magnetism is the electric force...' sounds like it overclaims. Replace with: 'In short: a current's magnetism is its electric force, seen by moving charges.'",
+          "Ch14 line 2: the gravity line arrives without a link. Replace with: 'Gravity follows suit: spinning mass gives it a magnetic side, measured in 2011.'",
+          "Teaser: 'slower than a snail' and then 'working at walking pace' contradict each other, and the title says snail. Replace the second sentence with: 'The reason is Einstein's relativity, working at a snail's pace.'",
+          "Takeaway: 'a huge balanced force' is unclear when heard. Use 'a huge, nearly cancelled force': 'A tiny shrinking from relativity, times a huge, nearly cancelled force, gives the pull we measure.'"
+        ],
+        "blocking_issues": [
+          "Ch7 does not explain by ear why the rider sees a net plus charge. It never says the moving electrons in the lab were contracted to match the ions and spread to their wider rest spacing in the rider's frame. 'Relax a touch wider' only makes sense with the picture. Rewrite as given in changes."
+        ]
+      }
+    },
+    {
+      "number": 2,
+      "checks": [],
+      "accepted": false,
+      "frames": [
+        "drafts/20261210T194353-mag/revision-2-0.png",
+        "drafts/20261210T194353-mag/revision-2-1.png"
+      ],
+      "physics_review": {
+        "pass": true,
+        "score": 9,
+        "summary": "Every round 1 fix is in: chapter 9 and the dial now say the balance tips (imbalance 6e-27), the magnetism slogans in chapters 2, 8 and 14 are scoped to currents, the muon answer says 'its effects are measured', and the other-speeds answer and disclosure point to the full field transformation. The numbers check again (2.67e23 per metre, 23.4 micrometres a second and 11.9 hours a metre, v^2/c^2 = 6.08e-27, 3.29e19 N/m against the 1.98e20 N Earth-Moon pull, product 2.0e-7 N/m = Ampere's law), the rider's frame argument and the direction of pull are right, the drawn 0.6 and 1.67 spacings match 0.8 c as disclosed, and chapter 11's 'electrons in a second wire feel the rider's pull' is correct in that frame (the electric and magnetic forces on its moving ions cancel to leading order). What remains is loose wording, none of it blocking.",
+        "changes": [
+          "Drift picture label: replace 'faster than the current' with 'faster than the electrons'. The current (the flow starting everywhere along the circuit) is not slow; only the electrons are, and the label invites that confusion.",
+          "Teaser (subtitle field): replace 'yet their current swings a compass needle. The reason is Einstein's relativity.' with 'yet their current swings a compass needle. Einstein's relativity explains why a current is magnetic.' The needle's own magnetism is spin (chapter 13); relativity explains the current's side, not the needle's.",
+          "Chapter 10, sentence 3: 'Unbalanced, two wires a metre apart would push with a sixth of the Moon's pull.' The 3.3e19 N is per metre of wire, and 'the Moon's pull' can be read as the Moon's pull on us. Suggested: 'Unbalanced, each metre of two wires a metre apart would push a sixth as hard as Earth and Moon pull.' (or keep 'metre for metre' wording that fits 80 characters).",
+          "Why line: replace 'Ride along with a moving charge,' with 'Ride along with a charge moving beside the wire's electrons,'. For a charge moving the other way the rider sees the wire net negative (and the charge is pushed away), so 'more plus than minus' holds only for the alongside case.",
+          "Chapter 5, sentence 1: replace 'Now send an electron along outside the wire, as fast as the wire's electrons.' with 'Now send an electron along outside the wire, the same way and as fast as its electrons.' Chapter 6 needs the same direction for the wire's electrons to stand still.",
+          "Question 'What is a field?': 'given there before any charge arrives' reads oddly. Suggested: 'The push or pull a small test charge would feel at each place. The field is there even before any charge arrives to feel it.'",
+          "Optional, disclosure: add 'The outside electron's swerve is drawn hugely exaggerated; at the drift speed the pull on one electron is far too small to see.' (repeated from round 1, still not added).",
+          "Optional, physics.js: the spacing check tests 0.6 c (0.8 and 1.25) while the picture and disclosure use 0.8 c (0.6 and 1.67); add a check at 0.8 c so the drawn amounts are what the model verifies."
+        ],
+        "blocking_issues": []
+      },
+      "visual_review": {
+        "pass": false,
+        "score": 7,
+        "summary": "All four round-1 blockers are fixed. The giant-push wires have no ghost electrons, the shrunk bar sits in its dashed outline, the coil meter swings while 'same current' shows, and the spin arrows sit beside the minus discs. The style is now consistent and calm across desktop and phone, and the poster (a snail on a charged wire beside a swung compass) reads at card size. One new drawing bug blocks: in chapter 7 the rider-view brackets from chapter 6 are still drawn under the gold box, and on the phone the electrons' bracket runs out of the navy field and off the right edge of the canvas.",
+        "changes": [
+          "net (ch7, frame-14, mid-7, phone-7): the two white brackets (br(xi,si*5,...) and br(xe,se*5,...), drawn for every !lab picture) stay on after the gold box appears. They cross its edges, and the electrons' bracket (se*5 = 8.3 s0 long) runs past the field's right edge and off the canvas on the phone. In 'net', draw the brackets with alpha 1 - k (k is the box fade, fi(at(1)+.3,1)), so they are gone by the time the box shows, and clip all wire overlays to the navy field rect (ctx.save(); ctx.rect(w*.03, wy-TH*1.25, w*.94, TH*2.5); ctx.clip()).",
+          "net (ch7): the 'electric pull' tag sits at the top of the stage, about 130 px above the three red arrows. Put it beside the arrows, at x = ex + r*5 and y = ey + r*2 + m*.035, left-aligned, so it names what it labels.",
+          "drift (ch4, frame-8): 'faster than the current' is centred at cx, far from the snail at about w*.28. Anchor it over the snail: x = the snail's x, y = wy - TH*1.6 - size - 6, clamped to w*.12 to w*.88.",
+          "giant (ch10, frame-19, mid-10, phone-10): the two red arrows meet tip to tip midway between the wires and read as one red bow-tie glyph. End each red arrow at the gap's midpoint minus 10 px, leaving a 20 px gap between the heads. During the first line the right 45% of the stage is empty: start the panel centred (x = cx - panelW/2) and slide it to its left position as the Earth and Moon fade in, the way the dial slides in ch9.",
+          "measure (ch11, frame-21): the full 'giant push' bar is red, but in ch10 the same giant push was drawn as gold arrows, and red there meant the ions' pull. Colour the bar and its sliver gold (MG.gold) to keep one colour per meaning. Move the '2 × 10⁻⁷ newton per metre' pill from the field's centre to just left of the small gold tug arrows (x of the arrows - 12 px, right-aligned), so it names them.",
+          "fridge (ch13, phone-13): on the phone, the dashed zoom leader runs diagonally through the sticky note and across the door. Start it at the magnet's bottom edge (mgx, magnet bottom + 4) and end it at the zoom circle's top (zx, zy - zr), so it clears the note. On desktop, end it at the circle's edge, not inside the navy disc.",
+          "open (ch14, frame-28, mid-14, mobile.png): the satellite (a 14 by 10 dark rectangle with sky-blue panels) passes in front of the Earth disc in most captures and reads as a mark on the planet. Give it a 2 px white outline and scale it by 1.4. Draw it before mgEarth (behind the planet) when sin(sa) < 0 on the far half of the orbit. Or start the orbit at sa = -PI/2 + t*.5, so it is above the Earth when the chapter opens.",
+          "aria and code comment: both say 'an arrow over its pole', but the picture draws the gold spin arrow round the equator (which matches the intent). Change the aria to 'an arrow round its equator', and the drawMag comment to match."
+        ],
+        "blocking_issues": [
+          "Rider view, more plus than minus (ch7): the chapter-6 brackets are still drawn under the gold box, and on the phone the electrons' bracket runs outside the navy field and off the right edge of the canvas, a visible drawing bug in the guide's key chapter."
+        ]
+      },
+      "learner_review": {
+        "pass": true,
+        "score": 8,
+        "summary": "As a learner new to length contraction I could follow this and knew from chapter 2 where it was going. The round-1 gap is fixed: chapter 7 now says the lab's moving electrons were squeezed just enough to match the ions, so at rest they spread wider, and with chapter 6 (shorter along the motion, the partner of slowed clocks) I can rebuild why the rider sees more plus than minus. Chapters 9 to 11 make the slow drift matter, and the questions now answer how we know, what a field and an amp are, and the fridge magnet. The rest is polish: the step from one rider to the second wire, an ambiguous Moon comparison, a tug with no felt size, and an abrupt gravity line at the end.",
+        "changes": [
+          "Chapter 8 title 'Two names, one push': the narration calls it a pull throughout and the picture shows the electron drawn in. Rename it 'Two names, one pull'.",
+          "'The pull we measure' (ch 11), sentence 1: 'feels our rider's pull' is confusing, since the second wire's electrons are riders themselves. Use 'Each moving electron in the second wire is a rider too, so the wire is tugged.' (78)",
+          "'The pull we measure' (ch 11), sentence 2: 'very gentle' gives me no size, and the on-picture label uses newton, which is never defined. Give a felt size, for example 'The tug is tiny, about a fine sand grain's weight per metre, just as measured.' (78; 2 × 10⁻⁷ N is about 0.02 milligram-weight, so check the sand-grain comparison before using it), and keep the 'until 2019 it defined the amp' sentence.",
+          "'A giant, nearly cancelled' (ch 10), sentence 3: 'a sixth of the Moon's pull' is still ambiguous (the Moon's pull on what?). Use 'Unbalanced, each metre would push a sixth as hard as Earth pulls the Moon.' (74). A beginner may also wonder why a giant push becomes a gentle pull; one phrase in ch 11 or a question saying the rider's leftover plus charge pulls where the electrons alone would push would settle it.",
+          "'One field, two faces' (ch 12), sentence 3: 'split two ways' leaves me guessing which two. Use 'Relativity told one: one field, seen as electric or magnetic by how you move.' (77). Field is defined only in the questions; acceptable, but this wording helps the narration stand alone.",
+          "'Still open' (ch 14), sentence 2: 'gravity has a magnetic side' arrives with no why, and 'measured in 2011' with no who. Use 'Moving mass gives gravity a magnetic side; a satellite saw Earth's in 2011.' (75), which echoes the main idea (motion turns one force into two faces).",
+          "'And a fridge magnet?' (ch 13), sentence 3: optional tie back to the story, as question 3 already does: 'Spin is quantum, yet its pull comes from the same electromagnetic field.' (72)",
+          "'More plus than minus' (ch 7), sentence 1: optional, to show who sets 'just enough' (the questions say it is the circuit): 'In the lab, the circuit keeps the moving electrons squeezed to match the ions.' (78)",
+          "Amp appears in ch 4 and in the picture labels but is defined only in question 8. Fine for the questions, but if a chapter is reworded, define it in passing, for example 'An amp counts how much charge flows past each second.'",
+          "Question 6 ('Who is right') uses 'frame' without defining it; add 'each viewpoint, or frame,' at its first use.",
+          "Title, teaser, why line and takeaway read well and agree with the narration; the teaser's snail now matches chapter 4 and the picture. All 42 subtitle sentences are at most 80 characters, three per chapter."
+        ],
+        "blocking_issues": []
+      },
+      "blind_review": {
+        "pass": true,
+        "score": 8,
+        "summary": "Before reading the intent, I correctly read most stills: the compass swinging under a neutral wire, the lattice, the snail-slow drift, the rider seeing crowded ions and a net plus charge, the two-panel 'one force, two names', the tiny imbalance against a huge cancelled push, and the spin-aligned fridge magnet. The poster (snail on a wire of matched charges beside a swung compass) clearly says slow charges in a wire make magnetism. Three stills only partly carry their idea: in chapter 11 the top bar is unreadable on its own, in chapter 12 the 'one field' glow reads as the magnet's pole colours, and in chapter 14 the frame-dragging point is invisible.",
+        "changes": [
+          "Ch11: label the dashed outline in the top bar (e.g. 'electrons' push') and the red sliver ('what is left'), and move 'defined the amp until 2019' next to the lower wire panel. Right now the bar reads as an empty progress bar and the amp label seems to belong to it.",
+          "Ch12: the soft red-to-blue background uses the same red and blue as the magnet's poles, so it reads as the poles' fields rather than one field. Use a single continuous tint or a short label on the backdrop such as 'one field', and draw the rings as one connected coil so they read as a coil.",
+          "Ch14: the polar-orbit satellite and the equator arrow do not say 'spinning Earth drags space'. Add a slight twist (a skewed dashed orbit or a few twisted grid lines near the Earth) or a short label like 'spin drags space' before the open-question label appears.",
+          "Ch5: the dashed path reads as a step down to the wire and then a straight run, not a curve pulled in by the wire. Make the late part of the path visibly bend toward the wire, and add a short label such as 'magnetic pull' near the bend so it matches the 'lab: magnetic' panel in ch8.",
+          "Ch2: 'electric, seen moving' is abstract over a picture of opposite currents pushing apart. Consider a plainer label such as 'opposite ways: apart', or keep the same-way pair visible beside it so the late still shows both cases.",
+          "Ch6: the two brackets are easy to miss. Make the ion bracket and the electron bracket the same colour as their charges, or add '5' above each, so the shorter span for five ions reads at a glance."
+        ],
+        "blocking_issues": []
+      },
+      "narration_review": {
+        "pass": false,
+        "score": 7,
+        "summary": "The script is clear, well paced and mostly self-contained: it states the main idea early (ch2), builds the rider argument step by step, raises the obvious objection (ch9) and answers it with a vivid number, and restates the idea at the end. But the opening puzzle (what pushes Orsted's compass needle?) is never answered by ear: the argument explains a wire pulling a moving charge, and the needle, which has no moving charge, is only reached indirectly through a fridge magnet in ch13. A few lines lean on words that only point back (\"the giant\", \"our rider's pull\") or are hard to follow by ear (ch7's past-tense \"were squeezed\", \"the Moon's pull\").",
+        "changes": [
+          "Ch13, replace sentence 1 with: \"But a compass needle, like a fridge magnet, has no current. What moves there?\" (77) and sentence 3 with: \"Lined up in iron, they feel the wire too; only quantum theory explains them.\" (76), so the opening needle is answered.",
+          "Ch5, replace sentence 1 with: \"Send an electron along beside the wire, the same way and speed as its electrons.\" (80): the direction matters for the rider seeing the wire's electrons at rest.",
+          "Ch6, replace sentence 3 with: \"It goes with moving clocks running slow, and here squeezes the moving ions closer.\" (\"the partner of slowed clocks\" is clipped by ear).",
+          "Ch7, replace all three sentences with: \"In the lab, the drifting electrons are squeezed too, just to the ions' spacing.\" (79) / \"At rest for the rider, they relax to their own, slightly wider spacing.\" (71) / \"Each stretch of wire now holds more plus than minus, and pulls the rider in.\" (76). Removes the past tense \"were squeezed\", the double \"so\", and the ambiguous \"its pull\".",
+          "Ch8, replace sentence 3 with: \"For currents, magnetism is the electric force seen by charges in motion.\" (\"Between currents\" sounds clipped).",
+          "Ch10, replace sentence 3 with: \"Unbalanced, two such wires would push a sixth as hard as Earth pulls the Moon.\" (\"the Moon's pull\" can be heard as the Moon's pull on a person).",
+          "Ch11, replace sentences 1 and 2 with: \"Electrons in a second wire, moving like our rider, feel the same pull.\" (70) / \"That wire's tug is the huge force times six parts in a billion billion billion.\" (79); keep sentence 3. \"Our rider's pull\" sounds as if the rider pulls, and \"the giant\" points back to a chapter title, not to anything said.",
+          "Ch12, replace sentence 3 with: \"Relativity told one: one field, seen as electric or magnetic by how you move.\" (77): \"split two ways\" never names the two ways.",
+          "Ch14, replace sentence 2 with: \"Gravity has a magnetic side: orbiting gyroscopes saw spinning Earth drag space.\" (79): says how it was measured rather than just \"measured in 2011\".",
+          "Card text: title, why and takeaway read well. The teaser's \"their current swings a compass needle. The reason is Einstein's relativity\" is only honest once ch13 links the needle to the wire's pull; with that change it can stay."
+        ],
+        "blocking_issues": [
+          "The opening question (what pushes Orsted's compass needle?) is never answered in the narration: the script explains a wire pulling a moving charge, then turns to fridge magnets, but never says that a compass needle is the same kind of magnet (lined-up electron spins) feeling the wire's pull. Fix ch13 as proposed so the story closes its own puzzle."
+        ]
+      }
+    },
+    {
+      "number": 3,
+      "checks": [
+        {
+          "name": "A metre of 2 mm copper wire holds about 270 thousand billion billion free electrons (2.67e23)",
+          "pass": true
+        },
+        {
+          "name": "One amp in that wire drifts at about 23 micrometres a second, a metre in about half a day, 40 times slower than a 1 mm/s snail",
+          "pass": true
+        },
+        {
+          "name": "At that speed the rider sees the wire charged by about six parts in a billion billion billion",
+          "pass": true
+        },
+        {
+          "name": "The exact imbalance, lambda (gamma - 1/gamma), matches lambda v^2/c^2 to within a hundred-thousandth at a thousandth of light speed",
+          "pass": true
+        },
+        {
+          "name": "Riding at 0.6 c the ions crowd to 0.8 of their spacing and the electrons spread to 1.25 of theirs",
+          "pass": true
+        },
+        {
+          "name": "At 0.8 c, the speed the rider's view is drawn for, the ions crowd to 0.6 and the electrons spread to 5/3",
+          "pass": true
+        },
+        {
+          "name": "Unbalanced, two such wires a metre apart would push with about 3.3e19 newtons per metre, a sixth of the Earth-Moon pull",
+          "pass": true
+        },
+        {
+          "name": "The relativistic leftover of that giant equals Ampere's measured pull between 1 A wires a metre apart: 2e-7 N per metre",
+          "pass": true
+        },
+        {
+          "name": "The leftover is the giant times (v/c)^2 for any current: doubling the current quadruples it, as Ampere's law does",
+          "pass": true
+        },
+        {
+          "name": "Subtitles read at most 13.8 characters per second (limit 15)",
+          "pass": true
+        },
+        {
+          "name": "Each chapter has at most 3 subtitle sentences (most: 3)",
+          "pass": true
+        },
+        {
+          "name": "Each subtitle stays up at least 3.6 s (minimum 2.5)",
+          "pass": true
+        },
+        {
+          "name": "Every subtitle is at most 80 characters (longest: 80)",
+          "pass": true
+        },
+        {
+          "name": "Zero-mass control removes the modeled effect",
+          "pass": true
+        },
+        {
+          "name": "Mass control updates the rendered model",
+          "pass": true
+        },
+        {
+          "name": "No-mass step shows zero and restores the chosen mass afterward",
+          "pass": true
+        },
+        {
+          "name": "Seeking reproduces identical canvas pixels",
+          "pass": true
+        },
+        {
+          "name": "At most 12 words of labels on the stage at once (most: 12)",
+          "pass": true
+        },
+        {
+          "name": "Every stage label is at most 5 words (longest: 5)",
+          "pass": true
+        },
+        {
+          "name": "Mobile page fits viewport",
+          "pass": true
+        },
+        {
+          "name": "The end card hint is plain text",
+          "pass": true
+        },
+        {
+          "name": "Labels stay inside the picture and clear of each other at every stage size (10 sizes, 11880 moments)",
+          "pass": true
+        },
+        {
+          "name": "Renderer has no JavaScript errors",
+          "pass": true
+        }
+      ],
+      "accepted": true,
+      "frames": [
+        "drafts/20261210T194353-mag/revision-3-0.png",
+        "drafts/20261210T194353-mag/revision-3-1.png",
+        "drafts/20261210T194353-mag/revision-3-2.png",
+        "drafts/20261210T194353-mag/revision-3-3.png",
+        "drafts/20261210T194353-mag/revision-3-4.png",
+        "drafts/20261210T194353-mag/revision-3-5.png",
+        "drafts/20261210T194353-mag/revision-3-6.png",
+        "drafts/20261210T194353-mag/revision-3-7.png",
+        "drafts/20261210T194353-mag/revision-3-8.png",
+        "drafts/20261210T194353-mag/revision-3-9.png",
+        "drafts/20261210T194353-mag/revision-3-10.png",
+        "drafts/20261210T194353-mag/revision-3-11.png",
+        "drafts/20261210T194353-mag/revision-3-12.png",
+        "drafts/20261210T194353-mag/revision-3-13.png",
+        "drafts/20261210T194353-mag/revision-3-14.png",
+        "drafts/20261210T194353-mag/revision-3-15.png",
+        "drafts/20261210T194353-mag/revision-3-16.png",
+        "drafts/20261210T194353-mag/revision-3-17.png",
+        "drafts/20261210T194353-mag/revision-3-18.png",
+        "drafts/20261210T194353-mag/revision-3-19.png",
+        "drafts/20261210T194353-mag/revision-3-20.png",
+        "drafts/20261210T194353-mag/revision-3-21.png",
+        "drafts/20261210T194353-mag/revision-3-22.png",
+        "drafts/20261210T194353-mag/revision-3-23.png",
+        "drafts/20261210T194353-mag/revision-3-24.png",
+        "drafts/20261210T194353-mag/revision-3-25.png",
+        "drafts/20261210T194353-mag/revision-3-26.png",
+        "drafts/20261210T194353-mag/revision-3-27.png"
+      ],
+      "scene": {
+        "title": "Relativity at a snail's pace",
+        "subtitle": "The electrons in a wire crawl slower than a snail, yet their current swings a compass needle. Einstein's relativity explains why a current is magnetic.",
+        "why": "Ride along with a charge moving beside the wire's electrons, and a wire that is neutral in the lab holds a little more plus than minus. Its ordinary electric pull is what the lab calls magnetism.",
+        "opening": "Relativity at a snail's pace",
+        "takeaway": "A wire's magnetism is its electric force, seen by moving charges. A tiny shrinking from relativity, times a huge, nearly cancelled force, gives the pull we measure.",
+        "mass": 1,
+        "distance": 1,
+        "controls": "none",
+        "accent": "sky",
+        "kind": "mag",
+        "show_reference": false,
+        "show_labels": true,
+        "line_width": 2,
+        "duration": 280,
+        "questions": [
+          {
+            "q": "How do we know this explanation is right, not just a neat story?",
+            "a": "Because the same sums reproduce Ampère's measured law exactly, for every current and every spacing: the pull grows with each wire's current and falls off with the distance between them, just as measured. And the length contraction it rests on shows up in experiments, from muons crossing the atmosphere to collisions of heavy nuclei."
+          },
+          {
+            "q": "What is a field?",
+            "a": "The push or pull a small test charge would feel at each place. The field is there even before any charge arrives to feel it. Electric and magnetic fields are two parts of one electromagnetic field: how much of each you find depends on how you are moving."
+          },
+          {
+            "q": "Is a fridge magnet's pull the same thing?",
+            "a": "It is the same electromagnetic field, but its source is different. Electron spin is a quantum property, and the length-contraction picture does not explain it. Quantum theory built to agree with relativity does, and it predicts the strength of each electron's magnetism very precisely."
+          },
+          {
+            "q": "Is length contraction real, or just a trick of measuring?",
+            "a": "Its effects are measured. Muons made high in the atmosphere live so briefly that they should decay long before reaching the ground, yet many arrive. From the ground, their clocks run slow; from the muon's point of view, the air above us is shortened instead, so there is less of it to cross. Particle collisions between heavy nuclei can also only be explained once the nuclei are squashed flat along their motion."
+          },
+          {
+            "q": "Why doesn't an electron sitting still beside the wire feel anything?",
+            "a": "In the lab the wire is neutral, so there is no electric pull, and a magnetic force acts only on a moving charge. Riding with a still electron is just staying in the lab, so there is nothing to explain: no motion, no force."
+          },
+          {
+            "q": "What if our electron moves at some other speed?",
+            "a": "The argument still works, though the sums are longer: the ions and the electrons are then both moving for the rider, by different amounts, and the wire again looks charged. The pull grows with the outside electron's speed and with the current, which is exactly how the magnetic force behaves. Moving across the wire, or toward it, needs the full transformation of the fields, and that too gives exactly the magnetic force."
+          },
+          {
+            "q": "Who is right, the lab or the rider?",
+            "a": "Both. Each describes the same events correctly in its own frame, and they agree on everything anyone can check, such as where the electron ends up. They split the one electromagnetic field into electric and magnetic parts differently, the way two people standing in different places split one direction into left and ahead."
+          },
+          {
+            "q": "What is an amp?",
+            "a": "A measure of how much charge flows past a point each second. One amp is about six billion billion electrons a second. Until 2019 the amp was defined by the pull between two long wires a metre apart: one amp in each gives two ten-millionths of a newton for each metre of wire."
+          },
+          {
+            "q": "Is the wire really neutral when a current flows?",
+            "a": "Very nearly, in the lab: the circuit keeps the number of electrons in each stretch of wire equal to the number of ions, which is why there is no strong electric field around a wire carrying a current. That balance is what lets the tiny relativistic imbalance show up at all."
+          }
+        ],
+        "beats": [
+          {
+            "title": "A needle swings",
+            "body": "Copenhagen, 1820: Hans Christian Ørsted sends a current through a wire. A compass needle lying beside it swings away from north. Yet the wire carries no overall charge, so what is pushing the needle?"
+          },
+          {
+            "title": "Wires that pull",
+            "body": "Lay two wires side by side, with currents running the same way. They pull together; with currents running opposite ways, they push apart. Here's the surprise: their pull is the electric force, seen by something moving."
+          },
+          {
+            "title": "Plus and minus",
+            "body": "Start with charge: it comes in two kinds, plus and minus. Like kinds push apart, unlike kinds pull together. In copper, each atom lets one electron roam free and is left a plus ion."
+          },
+          {
+            "title": "A slow crawl",
+            "body": "With plus and minus matched, the wire is neutral: their pushes cancel. A current is the free electrons drifting along, while the ions stay put. At one amp they crawl, slower than a snail: a metre takes them half a day."
+          },
+          {
+            "title": "Ride along",
+            "body": "Now send an electron outside the wire, the same way and speed as its electrons. The wire is neutral, yet our electron curves toward it: a magnetic pull. To see why, ride along with our electron and look at the wire again."
+          },
+          {
+            "title": "The rider's view",
+            "body": "To the rider, the wire's electrons stand still, and its ions slide backwards. Relativity says a moving thing is measured shorter along its motion. It goes with slowed clocks, and here it squeezes the moving ions closer."
+          },
+          {
+            "title": "More plus than minus",
+            "body": "In the lab, the drifting electrons are squeezed too, just to the ions' spacing. At rest for the rider, they relax to their own, slightly wider spacing. Each stretch of wire now holds more plus than minus, and pulls the rider in."
+          },
+          {
+            "title": "Two names, one pull",
+            "body": "The lab calls the pull magnetic; the rider calls it electric. Both watch the electron swerve in; they just disagree on what to call it. For currents, magnetism is the electric force seen by charges in motion."
+          },
+          {
+            "title": "Too slow to matter?",
+            "body": "But wait: relativity matters near light speed, and these electrons crawl. At their pace, the balance tips by just six parts in a billion billion billion. How could a change that small give a pull we can feel?"
+          },
+          {
+            "title": "A giant, nearly cancelled",
+            "body": "The electric force is enormous, and in a wire it's almost perfectly cancelled. A metre of this wire holds about 270 thousand billion billion free electrons. Unbalanced, two wires a metre apart would push with a sixth of the Moon's pull."
+          },
+          {
+            "title": "The pull we measure",
+            "body": "Electrons in a second wire, moving like our rider, feel the same pull. That wire's tug is the huge force times six parts in a billion billion billion. That's just what's measured between real wires; until 2019 it defined the amp."
+          },
+          {
+            "title": "One field, two faces",
+            "body": "In 1905, Einstein opened his relativity paper with a magnet and a wire. Move either one and the same current flows, yet the old theory told two stories. Relativity told one: one field, seen as electric or magnetic by how you move."
+          },
+          {
+            "title": "And the needle?",
+            "body": "But a compass needle, like a fridge magnet, has no current: what moves there? Each electron is itself a tiny magnet, from a quantum property called spin. Lined up in iron, they feel the wire's pull; only quantum theory explains them."
+          },
+          {
+            "title": "Still open",
+            "body": "In short: a current's magnetism is its electric force, seen by something moving. Gravity has a magnetic side: orbiting gyroscopes saw spinning Earth drag space. Still open: how gravity and the quantum world fit together in one theory."
+          }
+        ]
+      },
+      "visual_review": {
+        "pass": true,
+        "score": 8,
+        "summary": "The round-2 blocker is fixed. In chapter 7 the rider-view brackets are gone once the gold box shows, nothing leaves the navy field on desktop or phone, and 'electric pull' now sits beside the red arrows. The other round-2 fixes also landed: the snail tag is over the snail, the chapter-10 arrows have a gap, the giant bar is gold, the fridge leader ends at the zoom circle and the aria says 'round its equator'. Every chapter's picture shows its subtitle calmly with one moving thing, the bold-field style is consistent, and the poster (a snail on a charged wire beside a swung compass) reads at card size; what remains is polish.",
+        "changes": [
+          "net (ch7, frame-14, phone-7): the gold box's right edge runs through the centre of an ion, hiding the vertical stroke of its plus so it reads as a minus (desktop x of about 815). Snap both box edges to the midpoint between two neighbouring ions (x = ion_i + si/2), or draw the ions after the box.",
+          "giant (ch10, frame-19 and frame-20): in the first line the electrons' push apart is drawn as blue arrows; in the second the same push is gold. Use one colour for the electrons' push in both lines (gold, to match ch11's giant-push bar), and keep red for the ions' pull.",
+          "measure (ch11, frame-22): the '2 x 10^-7 newton per metre' pill is still about 75 px left of the small gold tug arrows, in mid-field. Move it to x = arrow x - 12 px, right-aligned, at the gap's midpoint, so it clearly names those arrows.",
+          "hook (ch1, phone-1): on the phone one yellow current dot is drawn over the battery's dark end (x of about 160). Clip the dots to the wire's rounded rect, or start their loop at the wire's left end plus one dot radius.",
+          "fridge (ch13, phone-13): on the phone the dashed leader still starts at the magnet's right corner and crosses the sticky note. Start it at the magnet's bottom-centre, or route it down the right of the note (x = note right + 8).",
+          "induction (ch12, frame-24): the bar magnet is drawn over every loop, so it sits in front of the coil, not inside it. Draw each loop's back half, then the magnet, then each loop's front half, so the magnet reads as passing through the coil."
+        ],
+        "blocking_issues": []
+      },
+      "blind_review": {
+        "pass": true,
+        "score": 8,
+        "summary": "Looking blind, I could follow the main argument from the stills alone: a neutral wire swings a compass, the electrons crawl slower than a snail, the rider sees ions crowd closer so the wire holds more plus than minus, and the lab's magnetic pull is the rider's electric pull. Chapters 1-4 and 6-10 and 13 read as intended or close to it; 5, 11, 12 and 14 only partly did, with 11's top panel and 14's gravity picture the weakest. The poster (wire of plus and minus charges, a snail on it, a swung compass) suggests slow electrons in a wire move a compass needle, which fits the guide, though nothing in it hints at relativity.",
+        "changes": [
+          "Ch 11: the top panel (an empty dashed outline with a yellow sliver at its left end) did not read as the giant push shrunk to the tug; add a two-word label on the outline (e.g. 'electrons alone') and one on the sliver (e.g. 'the tug'), or keep a faint full bar visible late in the chapter so the shrink can be seen.",
+          "Ch 14: the late still shows only a spinning Earth with a polar satellite and 'gravity + quantum: open'; nothing says that spinning Earth drags space. Add a short label such as 'spin drags space' near the equator arrow, or a slight twist in the satellite's orbit, so gravity's magnetic side reads before the open question.",
+          "Ch 5: the electron's dashed path dips toward the wire, but I read it as an approach rather than a pull; a small arrow toward the wire or a label like 'pulled in' would make the magnetic pull visible.",
+          "Ch 4: the arrow under the wire does not say whether the electrons or the ions move; tint it electron-blue and set it beside the minus row so only the electrons are seen drifting.",
+          "Ch 13: the zoom ties the fridge magnet to lined-up spins, but nothing links it back to the compass; a small compass needle next to the fridge magnet, or a label like 'a compass needle too', would close the loop.",
+          "Ch 12: late in the chapter only the field gradient and a swung meter show; keep a faint motion arrow on the magnet (or the coil) so it is clear the motion is what makes the current."
+        ],
+        "blocking_issues": []
+      },
+      "narration_review": {
+        "pass": true,
+        "score": 8,
+        "summary": "Read with eyes closed, the script now holds together: it opens on Orsted's needle, says the main idea early (ch2), builds the rider argument in clear steps, raises the obvious objection (ch9) and answers it with a vivid number, closes its own puzzle (ch13: the needle is lined-up electron spins feeling the wire), and restates the idea at the end. Every subtitle is within 80 characters and three per chapter, and it never refers to another guide. A few lines still jar by ear: a pronoun with nothing clear behind it (ch6 'It goes with', ch13 'explains them'), the ambiguous 'the Moon's pull' (ch10), and an abrupt gravity line in ch14.",
+        "changes": [
+          "Ch6, sentence 3: replace \"It goes with slowed clocks, and here it squeezes the moving ions closer.\" with \"This shrinking goes with slowed clocks; here it squeezes the moving ions closer.\" (80). By ear, 'It' has no clear antecedent.",
+          "Ch10, sentence 3: replace \"Unbalanced, two wires a metre apart would push with a sixth of the Moon's pull.\" with \"Unbalanced, wires a metre apart would push with a sixth of the Earth-Moon pull.\" (79). Heard aloud, 'the Moon's pull' can mean the Moon's pull on you.",
+          "Ch13, sentence 3: replace \"Lined up in iron, they feel the wire's pull; only quantum theory explains them.\" with \"Lined up in iron, they feel the wire's pull; spin itself needs quantum theory.\" (78). 'Them' could mean the electrons, the iron or the lining up; this keeps the established-versus-unexplained split clear.",
+          "Ch14, sentence 2: replace \"Gravity has a magnetic side: orbiting gyroscopes saw spinning Earth drag space.\" with \"Gravity has a magnetism too: orbiting gyroscopes saw spinning Earth drag space.\" (79). The 'too' ties gravity to the magnetism just restated, so the line no longer jumps to a new topic.",
+          "Optional, ch2 sentence 1: the jump from the needle to two wires has no bridge. Consider \"The same puzzle, bigger: two wires side by side, currents running the same way.\" (79), keeping sentences 2 and 3.",
+          "Card text: the title, teaser, why and takeaway read well aloud and match the script; no change needed."
+        ],
+        "blocking_issues": []
+      }
+    }
+  ]
+}

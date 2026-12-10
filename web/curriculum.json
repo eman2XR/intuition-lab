@@ -281,6 +281,11 @@
           "id": "14.1",
           "question": "Wiggle a charge, and wait",
           "model": "fieldnews"
+        },
+        {
+          "id": "14.2",
+          "question": "Relativity at a snail's pace",
+          "model": "mag"
         }
       ]
     }

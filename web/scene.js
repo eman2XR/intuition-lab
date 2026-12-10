@@ -7332,6 +7332,219 @@ function drawIit(ctx,w,h,spec,st){
   ctx.restore();const lab=sv*(t<at(2)?1:0);tag('fully agree',bx+cs*2.5,by-size-4,lab);tag('not at all',bx+cs*54,by-size-4,lab);tag('in between',bx+cs*26,by+h*.08+size+8,lab);
   tag('phi is experience: untested',bx+bw/2,by+h*.08+size+10,fi(at(2)));}
 }
+// Relativity at a snail's pace (kind mag): bold colour fields on a light stage. Charges are flat discs (plus in
+// vermilion, minus in blue), wires copper bands seen from the side, ions on the upper row and free electrons on the
+// lower one.
+const MG={ink:'#1d2b3a',plus:'#e4572e',minus:'#2f6fd6',copper:'#d98b3a',copperDk:'#a35a22',navy:'#16324f',cream:'#fbf4e6',gold:'#f7c948',teal:'#2a9d8f',slate:'#5d6b78',pale:'#e6f0f7',sky:'#9fd0ee'};
+function mgEase(u){u=clamp(u);return u*u*(3-2*u);}
+function mgCharge(ctx,x,y,r,sign,a=1){if(a<=0)return;ctx.save();ctx.globalAlpha*=a;ctx.fillStyle=sign>0?MG.plus:MG.minus;ctx.beginPath();ctx.arc(x,y,r,0,TAU);ctx.fill();
+ ctx.strokeStyle='#fff';ctx.lineWidth=Math.max(1.4,r*.24);ctx.lineCap='round';ctx.beginPath();ctx.moveTo(x-r*.48,y);ctx.lineTo(x+r*.48,y);if(sign>0){ctx.moveTo(x,y-r*.48);ctx.lineTo(x,y+r*.48);}ctx.stroke();ctx.restore();}
+function mgArrow(ctx,x0,y0,x1,y1,col,lw=3,a=1){if(a<=0)return;const L=Math.hypot(x1-x0,y1-y0);if(L<1)return;const an=Math.atan2(y1-y0,x1-x0), hs=Math.min(L*.6,Math.max(7,lw*3));ctx.save();ctx.globalAlpha*=a;ctx.strokeStyle=col;ctx.fillStyle=col;ctx.lineWidth=lw;ctx.lineCap='round';
+ ctx.beginPath();ctx.moveTo(x0,y0);ctx.lineTo(x1-Math.cos(an)*hs*.6,y1-Math.sin(an)*hs*.6);ctx.stroke();ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x1-Math.cos(an-.45)*hs,y1-Math.sin(an-.45)*hs);ctx.lineTo(x1-Math.cos(an+.45)*hs,y1-Math.sin(an+.45)*hs);ctx.closePath();ctx.fill();ctx.restore();}
+// A wire from the side: a copper band from x0 to x1 centred on y, th thick; ions spaced si and shifted by oi on the
+// upper row, free electrons spaced se and shifted by oe on the lower row (shown with strength show).
+function mgWire(ctx,x0,x1,y,th,si,oi,se,oe,r,a=1,show=1){if(a<=0)return;ctx.save();ctx.globalAlpha*=a;
+ const g=ctx.createLinearGradient(0,y-th/2,0,y+th/2);g.addColorStop(0,'#eaa75c');g.addColorStop(.55,MG.copper);g.addColorStop(1,MG.copperDk);ctx.fillStyle=g;ctx.beginPath();ctx.roundRect(x0,y-th/2,x1-x0,th,th*.2);ctx.fill();
+ if(show>0){ctx.save();ctx.beginPath();ctx.roundRect(x0,y-th/2,x1-x0,th,th*.2);ctx.clip();
+  const row=(sp,off,yy,sign)=>{const k0=Math.floor((x0-off)/sp)-1;for(let k=k0;off+k*sp<x1+sp;k++){const x=off+k*sp;if(x-r<x0+th*.12||x+r>x1-th*.12)continue;mgCharge(ctx,x,yy,r,sign,show);}};
+  row(si,oi,y-th*.23,1);row(se,oe,y+th*.23,-1);ctx.restore();}
+ ctx.restore();}
+// A wire seen as a bent copper stroke from x0 to x1 at y, its middle bowed by b.
+function mgBent(ctx,x0,x1,y,lw,b,a=1){if(a<=0)return;ctx.save();ctx.globalAlpha*=a;ctx.lineCap='round';ctx.strokeStyle=MG.copperDk;ctx.lineWidth=lw+3;ctx.beginPath();ctx.moveTo(x0,y);ctx.quadraticCurveTo((x0+x1)/2,y+b*2,x1,y);ctx.stroke();
+ ctx.strokeStyle=MG.copper;ctx.lineWidth=lw;ctx.beginPath();ctx.moveTo(x0,y);ctx.quadraticCurveTo((x0+x1)/2,y+b*2,x1,y);ctx.stroke();ctx.restore();}
+function mgCompass(ctx,x,y,R,an,a=1){if(a<=0)return;ctx.save();ctx.globalAlpha*=a;ctx.fillStyle='rgba(29,43,58,.14)';ctx.beginPath();ctx.arc(x+3,y+5,R,0,TAU);ctx.fill();
+ ctx.fillStyle='#fff';ctx.strokeStyle=MG.ink;ctx.lineWidth=Math.max(2,R*.08);ctx.beginPath();ctx.arc(x,y,R,0,TAU);ctx.fill();ctx.stroke();
+ ctx.strokeStyle='rgba(29,43,58,.35)';ctx.lineWidth=Math.max(1,R*.03);for(let q=0;q<8;q++){const a2=q*TAU/8;ctx.beginPath();ctx.moveTo(x+Math.sin(a2)*R*.82,y-Math.cos(a2)*R*.82);ctx.lineTo(x+Math.sin(a2)*R*.92,y-Math.cos(a2)*R*.92);ctx.stroke();}
+ ctx.fillStyle=MG.ink;ctx.beginPath();ctx.moveTo(x,y-R*.96);ctx.lineTo(x+R*.08,y-R*.8);ctx.lineTo(x-R*.08,y-R*.8);ctx.closePath();ctx.fill();
+ ctx.translate(x,y);ctx.rotate(an);ctx.fillStyle=MG.plus;ctx.beginPath();ctx.moveTo(0,-R*.66);ctx.lineTo(R*.13,0);ctx.lineTo(-R*.13,0);ctx.closePath();ctx.fill();
+ ctx.fillStyle=MG.slate;ctx.beginPath();ctx.moveTo(0,R*.66);ctx.lineTo(R*.13,0);ctx.lineTo(-R*.13,0);ctx.closePath();ctx.fill();ctx.fillStyle=MG.ink;ctx.beginPath();ctx.arc(0,0,R*.07,0,TAU);ctx.fill();ctx.restore();}
+function mgBattery(ctx,x,y,s,a=1){if(a<=0)return;ctx.save();ctx.globalAlpha*=a;ctx.fillStyle=MG.ink;ctx.beginPath();ctx.roundRect(x-s*.5,y-s*.3,s,s*.6,s*.1);ctx.fill();ctx.fillStyle=MG.gold;ctx.beginPath();ctx.roundRect(x-s*.5,y-s*.3,s*.34,s*.6,[s*.1,0,0,s*.1]);ctx.fill();ctx.fillStyle=MG.ink;ctx.fillRect(x+s*.5,y-s*.1,s*.1,s*.2);ctx.restore();}
+function mgSnail(ctx,x,y,s,t,a=1){if(a<=0)return;ctx.save();ctx.globalAlpha*=a;const sq=1+.04*Math.sin(t*3);
+ ctx.fillStyle='#cdb88f';ctx.beginPath();ctx.ellipse(x+s*.05,y-s*.1,s*.95*sq,s*.14,0,0,TAU);ctx.fill();
+ ctx.strokeStyle='#cdb88f';ctx.lineWidth=s*.06;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(x+s*.78,y-s*.18);ctx.lineTo(x+s*.98,y-s*.55);ctx.moveTo(x+s*.68,y-s*.18);ctx.lineTo(x+s*.76,y-s*.58);ctx.stroke();
+ ctx.fillStyle=MG.ink;for(const [px,py] of [[s*.98,-s*.55],[s*.76,-s*.58]]){ctx.beginPath();ctx.arc(x+px,y+py,s*.045,0,TAU);ctx.fill();}
+ ctx.fillStyle='#8c4f2a';ctx.beginPath();ctx.arc(x-s*.12,y-s*.5,s*.42,0,TAU);ctx.fill();ctx.strokeStyle='#e7b47a';ctx.lineWidth=s*.06;ctx.beginPath();
+ for(let q=0;q<=70;q++){const an=q*.2, rr=s*.36*(1-q/76);const px=x-s*.12+Math.cos(an)*rr, py=y-s*.5+Math.sin(an)*rr;q?ctx.lineTo(px,py):ctx.moveTo(px,py);}ctx.stroke();ctx.restore();}
+function mgDisc(ctx,x,y,r,c0,c1,a=1){if(a<=0)return;ctx.save();ctx.globalAlpha*=a;const g=ctx.createRadialGradient(x-r*.35,y-r*.35,r*.1,x,y,r);g.addColorStop(0,c0);g.addColorStop(1,c1);ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,r,0,TAU);ctx.fill();ctx.restore();}
+function mgEarth(ctx,x,y,r,spin=0,a=1){if(a<=0)return;mgDisc(ctx,x,y,r,'#6fb7e9','#1f5d9a',a);ctx.save();ctx.globalAlpha*=a;ctx.beginPath();ctx.arc(x,y,r,0,TAU);ctx.clip();ctx.fillStyle='#5aa469';
+ for(const [u,v,s] of [[.2,-.3,.38],[-.35,.1,.3],[.3,.35,.25]]){const xx=x+((u*r+spin*r*.6)%(2.2*r)+2.2*r)%(2.2*r)-1.1*r;ctx.beginPath();ctx.ellipse(xx,y+v*r,s*r,s*r*.6,.4,0,TAU);ctx.fill();}ctx.restore();}
+function mgMagnet(ctx,x,y,w,h,a=1){if(a<=0)return;ctx.save();ctx.globalAlpha*=a;ctx.fillStyle=MG.plus;ctx.beginPath();ctx.roundRect(x-w/2,y-h/2,w/2,h,[h*.15,0,0,h*.15]);ctx.fill();ctx.fillStyle=MG.minus;ctx.beginPath();ctx.roundRect(x,y-h/2,w/2,h,[0,h*.15,h*.15,0]);ctx.fill();ctx.restore();}
+function mgCoil(ctx,x,y,rw,rh,front,a=1){if(a<=0)return;ctx.save();ctx.globalAlpha*=a;ctx.strokeStyle=front?MG.copper:MG.copperDk;ctx.lineWidth=Math.max(3,rh*.12);
+ for(let k=0;k<4;k++){ctx.beginPath();ctx.ellipse(x+(k-1.5)*rw*.5,y,rw*.28,rh,0,front?-Math.PI/2:Math.PI/2,front?Math.PI/2:Math.PI*1.5);ctx.stroke();}ctx.restore();}
+function mgMeter(ctx,x,y,R,k,a=1){if(a<=0)return;ctx.save();ctx.globalAlpha*=a;ctx.fillStyle='#fff';ctx.strokeStyle=MG.ink;ctx.lineWidth=2;ctx.beginPath();ctx.arc(x,y,R,Math.PI,TAU);ctx.closePath();ctx.fill();ctx.stroke();
+ const an=-Math.PI/2+k*.9;ctx.strokeStyle=MG.plus;ctx.lineWidth=3;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+Math.cos(an)*R*.85,y+Math.sin(an)*R*.85);ctx.stroke();ctx.restore();}
+function drawMag(ctx,w,h,spec,st){
+ const still=!!st.live&&!st.touched&&st.since!==undefined;
+ if(still||st.live){const c=st.chapters?.at(-1);st={...st,live:false,stage:(st.chapters?.length||14)-1,since:c?c.end-c.start:14};}
+ const small=w<520, tall=h>w*1.05, labels=st.labels, size=small?11:13;
+ const preview=st.since===undefined, last=(st.chapters?.length||14)-1, stage=preview?0:Math.min(st.stage,last), since=preview?3:Math.max(0,st.since);
+ const ch=st.chapters?.[stage], at=i=>ch?.lines?.[i]?ch.lines[i].start-ch.start:1+4.5*i, t=since, fi=(t0,d=.7)=>clamp((t-t0)/d);
+ const T=themeOf(spec), bg=ctx.createLinearGradient(0,0,0,h);bg.addColorStop(0,T.top);bg.addColorStop(1,T.bottom);ctx.fillStyle=bg;ctx.fillRect(0,0,w,h);
+ const tag=(s,x,y,a=1)=>{if(!labels||!s||a<=.02)return;ctx.save();ctx.globalAlpha=Math.min(1,a*1.4);ctx.font=`700 ${size}px ${FONT}`;const hw=ctx.measureText(s).width/2+8;pill(ctx,s,clamp(x,hw,w-hw),clamp(y,size+10,h-size-6),{align:'center',size,weight:700,color:'rgba(29,43,58,.94)'});ctx.restore();};
+ const field=(x,y,fw,fh,col,a=1)=>{if(a<=0)return;ctx.save();ctx.globalAlpha*=a;ctx.fillStyle='rgba(20,40,60,.12)';ctx.beginPath();ctx.roundRect(x+3,y+5,fw,fh,Math.min(fw,fh)*.06);ctx.fill();ctx.fillStyle=col;ctx.beginPath();ctx.roundRect(x,y,fw,fh,Math.min(fw,fh)*.06);ctx.fill();ctx.restore();};
+ const cx=w/2, cy=h*.5, m=Math.min(w,h);
+ const pic=['needle','wires','charges','drift','ride','rider','net','names','slow','giant','measure','einstein','fridge','open'][stage]||'open';
+ // The shared wire: a band across the stage, its charges spaced s0; the drawn drift speed vp.
+ const TH=clamp(m*.17,38,104), r=TH*.15, s0=TH*.62, vp=s0*.45, WX0=w*.04, WX1=w*.96;
+ // The poster: a copper wire across a deep field, its charges inside, a snail crawling along its top and a compass
+ // whose needle has swung.
+ if(preview){ctx.fillStyle=MG.navy;ctx.fillRect(0,0,w,h);ctx.save();ctx.translate(w*.5,h*.55);ctx.rotate(-.12);const th=h*.22;mgWire(ctx,-w*.7,w*.7,0,th,th*.62,0,th*.62,th*.31,th*.15,1,1);mgSnail(ctx,-w*.12,-th/2,th*.62,0,1);ctx.restore();
+  mgCompass(ctx,w*.8,h*.22,h*.14,1.05,1);return;}
+ if(pic==='needle'){
+  // From above: a wire from a battery passes just above a compass; the current comes on and the needle swings.
+  const wy=tall?h*.3:cy-m*.2, R=Math.min(m*.17,w*.2), ccy=wy+TH*.9+R+16, on=fi(at(0)+1.6,.5), sw=mgEase(fi(at(1)+.2,1.8));
+  field(w*.06,wy-TH*.9,w*.88,TH*1.8,MG.pale,1);mgBattery(ctx,w*.06+TH*.62,wy,TH*.9,1);
+  ctx.save();ctx.lineCap='round';ctx.strokeStyle=MG.copperDk;ctx.lineWidth=TH*.32+3;ctx.beginPath();ctx.moveTo(w*.06+TH*1.1,wy);ctx.lineTo(w*.9,wy);ctx.stroke();ctx.strokeStyle=MG.copper;ctx.lineWidth=TH*.32;ctx.stroke();ctx.restore();
+  if(on>0){ctx.save();ctx.globalAlpha=on;ctx.fillStyle=MG.gold;for(let k=0;k<14;k++){const x=w*.2+((k*w*.06+t*w*.05)%(w*.7));ctx.beginPath();ctx.arc(x,wy,TH*.06,0,TAU);ctx.fill();}ctx.restore();}
+  mgCompass(ctx,cx,ccy,R,sw*1.05+Math.sin(t*5)*.05*sw*(1-fi(at(1)+2,1.5)),1);
+  tag('current',w*.6,wy-TH*.16-size,on*(t<at(2)?1:0));tag('compass',cx,ccy+R+size+10,fi(.8)*(t<at(2)?1:0));tag('no overall charge',w*.6,wy-TH*.16-size,fi(at(2)));}
+ else if(pic==='wires'){
+  // Two wires side by side: currents the same way pull them together; opposite ways push them apart.
+  const g=m*.13, y1=cy-g, y2=cy+g, x0=w*.12, x1=w*.88, lw=Math.max(8,TH*.28), same=t<at(1), k=same?mgEase(fi(at(0)+1.2,1.4)):1-2*mgEase(fi(at(1)+.3,1.4)), b=m*.05*k;
+  field(w*.06,cy-g*2.3,w*.88,g*4.6,MG.pale,1);mgBent(ctx,x0,x1,y1,lw,b,1);mgBent(ctx,x0,x1,y2,lw,-b,1);
+  const ar=fi(at(0)+.5), dir2=t<at(1)+.3?1:-1;mgArrow(ctx,cx-w*.08,y1+b-lw/2-14,cx+w*.08,y1+b-lw/2-14,MG.gold,4,ar);mgArrow(ctx,cx-w*.08*dir2,y2-b+lw/2+14,cx+w*.08*dir2,y2-b+lw/2+14,MG.gold,4,ar);
+  tag('same way: pull',cx,cy-g*2.3-size-6,fi(at(0)+2)*(t<at(1)?1:0));tag('opposite ways: push',cx,cy-g*2.3-size-6,fi(at(1)+1.2)*(t<at(2)?1:0));tag('electric, seen moving',cx,cy-g*2.3-size-6,fi(at(2)));}
+ else if(pic==='charges'){
+  // Two kinds of charge; like kinds push, unlike kinds pull; then copper: a lattice of ions among free electrons.
+  const lat=fi(at(2),1), pr=Math.max(12,m*.05), pa=1-lat;
+  if(pa>0){const yA=tall?cy-m*.22:cy-m*.15, yB=tall?cy+m*.22:cy+m*.15, d1=m*.14+m*.05*mgEase(fi(at(1)+.4,1.2)), d2=m*.14-m*.05*mgEase(fi(at(1)+1.4,1.2)), show2=fi(at(1));
+   field(w*.1,cy-m*.34,w*.8,m*.68,MG.pale,pa);
+   if(t<at(1)){mgCharge(ctx,cx-m*.14,cy,pr,1,fi(.3)*pa);mgCharge(ctx,cx+m*.14,cy,pr,-1,fi(1)*pa);}
+   else{mgCharge(ctx,cx-d1,yA,pr,1,pa);mgCharge(ctx,cx+d1,yA,pr,1,pa);mgArrow(ctx,cx-d1-pr*1.3,yA,cx-d1-pr*3,yA,MG.ink,3,show2*pa);mgArrow(ctx,cx+d1+pr*1.3,yA,cx+d1+pr*3,yA,MG.ink,3,show2*pa);
+    mgCharge(ctx,cx-d2,yB,pr,1,fi(at(1)+1)*pa);mgCharge(ctx,cx+d2,yB,pr,-1,fi(at(1)+1)*pa);mgArrow(ctx,cx-d2+pr*1.3,yB,cx-d2+pr*2.4,yB,MG.ink,3,fi(at(1)+1.2)*pa);mgArrow(ctx,cx+d2-pr*1.3,yB,cx+d2-pr*2.4,yB,MG.ink,3,fi(at(1)+1.2)*pa);}
+   tag('plus',cx-m*.14,cy+pr+size+8,fi(.5)*(t<at(1)?1:0));tag('minus',cx+m*.14,cy+pr+size+8,fi(1.2)*(t<at(1)?1:0));
+   tag('like: push apart',cx,yA-pr-size-8,show2*(t<at(2)?1:0));tag('unlike: pull together',cx,yB+pr+size+10,fi(at(1)+1.2)*(t<at(2)?1:0));}
+  if(lat>0){const fw=tall?w*.86:w*.7, fh=tall?h*.5:h*.56, fx=cx-fw/2, fy=cy-fh/2, nx=small?6:9, ny=4, ir=Math.max(9,Math.min(fw/nx,fh/ny)*.2);field(fx,fy,fw,fh,MG.navy,lat);
+   for(let i=0;i<nx;i++)for(let j=0;j<ny;j++){const x=fx+fw*(i+.5)/nx, y=fy+fh*(j+.5)/ny;mgCharge(ctx,x,y,ir,1,lat);
+    const ex=x+fw/nx*.5+Math.sin(t*1.7+i*2.1+j*1.3)*fw/nx*.18, ey=y+fh/ny*.5+Math.cos(t*1.3+i*1.1+j*2.7)*fh/ny*.16;if(ex<fx+fw-ir&&ey<fy+fh-ir)mgCharge(ctx,ex,ey,ir*.62,-1,lat);}
+   tag('ions',cx-fw*.25,fy-size-8,lat);tag('free electrons',cx+fw*.25,fy-size-8,lat);}}
+ else if(pic==='drift'){
+  // A close-up of the wire: matched charges; the electrons drift slowly while the ions stay; a snail outpaces them.
+  const wy=tall?cy+m*.05:cy+m*.06, go=fi(at(1),.8), oe=go>0?vp*.5*(t-at(1))*go:0, sn=fi(at(2),.8);
+  field(w*.03,wy-TH*1.6,w*.94,TH*3.2,MG.navy,1);mgWire(ctx,WX0+w*.02,WX1-w*.02,wy,TH,s0,s0*.3,s0,s0*.8+oe,r,1,1);
+  if(go>0)mgArrow(ctx,cx-w*.08,wy+TH*.9,cx+w*.08,wy+TH*.9,MG.sky,4,go);
+  if(sn>0)mgSnail(ctx,w*.12+(t-at(2))*vp*1.4,wy-TH/2,TH*.55,t,sn);
+  tag('plus and minus matched',cx,wy-TH*1.6-size-6,fi(.6)*(t<at(1)?1:0));tag('electrons drift',cx,wy+TH*1.6+size+8,go*(t<at(2)?1:0));tag('ions stay put',cx,wy-TH*1.6-size-6,go*(t<at(2)?1:0));
+  tag('a metre: half a day',cx,wy+TH*1.6+size+8,sn);tag('faster than the electrons',clamp(w*.12+(t-at(2))*vp*1.4,w*.12,w*.88),wy-TH*1.6-size-6,fi(at(2)+1.5));}
+ else if(pic==='ride'||pic==='rider'||pic==='net'){
+  // The lab: electrons drift right and an electron outside keeps pace, then curves in. The rider: camera on the
+  // outside electron, so the wire's electrons stand still and its ions slide left; the ions' spacing shrinks, then
+  // the electrons' spacing relaxes wider; a stretch shows more plus; the electron is pulled in.
+  const wy=tall?cy+m*.16:cy+m*.14, ey0=tall?cy-m*.3:cy-m*.24, lab=pic==='ride';
+  field(w*.03,wy-TH*1.25,w*.94,TH*2.5,MG.navy,1);
+  const si=pic==='rider'?s0*(1-.4*mgEase(fi(at(1)+.6,1.6))):pic==='net'?s0*.6:s0, se=pic==='net'?s0*(1+.667*mgEase(fi(at(0)+.8,1.8))):s0;
+  const vl=lab?Math.min(vp,w*.64/Math.max(8,ch?ch.end-ch.start:16)):vp, oi=lab?s0*.3:s0*.3-vp*t, oe=lab?s0*.8+vl*t:s0*.8;
+  mgWire(ctx,WX0+w*.02,WX1-w*.02,wy,TH,si,oi,se,oe,r,1,1);
+  let ex, ey, trail=null;
+  if(lab){ex=w*.14+vl*t;const pull=mgEase(fi(at(1),3.2));ey=ey0+(wy-TH*.9-ey0)*.55*pull;trail=[w*.14,ey0];}
+  else{ex=cx;ey=ey0;if(pic==='net'){ey=ey0+(wy-TH*.9-ey0)*.55*mgEase(fi(at(2)+.4,2.6));}}
+  if(trail&&t>.5){ctx.save();ctx.strokeStyle='rgba(47,111,214,.55)';ctx.lineWidth=2;ctx.setLineDash([5,6]);ctx.beginPath();const n=30;for(let q=0;q<=n;q++){const tt=t*q/n, xx=w*.14+vl*tt, yy=ey0+(wy-TH*.9-ey0)*.55*mgEase(clamp((tt-at(1))/3.2));q?ctx.lineTo(xx,yy):ctx.moveTo(xx,yy);}ctx.stroke();ctx.restore();}
+  mgCharge(ctx,ex,ey,r*1.3,-1,1);
+  if(lab){mgArrow(ctx,ex+r*1.8,ey,ex+r*1.8+w*.06,ey,MG.sky,3,fi(.5));mgArrow(ctx,cx-w*.03,wy+TH*.85,cx+w*.03,wy+TH*.85,MG.sky,3,fi(.5));}
+  const fk=pic==='net'?1-fi(at(1)+.3,1):1;
+  if(!lab&&fk>0){ctx.save();ctx.beginPath();ctx.rect(w*.03,wy-TH*1.25,w*.94,TH*2.5);ctx.clip();ctx.globalAlpha*=fk;const br=(x0,len,y,up,col)=>{ctx.save();ctx.strokeStyle=col;ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(x0,y+(up?5:-5));ctx.lineTo(x0,y);ctx.lineTo(x0+len,y);ctx.lineTo(x0+len,y+(up?5:-5));ctx.stroke();ctx.restore();};
+   const xi=(Math.ceil((cx-w*.18-oi)/si))*si+oi, xe=(Math.ceil((cx-w*.18-oe)/se))*se+oe;br(xi,si*5,wy-TH*.62,true,'#fff');br(xe,se*5,wy+TH*.62,false,'#fff');ctx.restore();}
+  if(lab&&fi(at(2))>0){ctx.save();ctx.globalAlpha=fi(at(2));ctx.strokeStyle=MG.gold;ctx.lineWidth=3;ctx.setLineDash([6,5]);ctx.beginPath();ctx.arc(ex,ey,r*3,0,TAU);ctx.stroke();ctx.restore();}
+  if(!lab){ctx.save();ctx.strokeStyle=MG.gold;ctx.lineWidth=3;ctx.setLineDash([6,5]);ctx.beginPath();ctx.arc(ex,ey,r*3,0,TAU);ctx.stroke();ctx.restore();}
+  if(pic==='rider')mgArrow(ctx,cx+w*.1,wy-TH*1.05,cx-w*.1,wy-TH*1.05,'#fff',3,fi(.8)*.9);
+  if(pic==='net'){const k=fi(at(1)+.3,1), bx0=cx-s0*3.2, bx1=cx+s0*3.2;if(k>0){ctx.save();ctx.globalAlpha=k;ctx.strokeStyle=MG.gold;ctx.lineWidth=3;ctx.strokeRect(bx0,wy-TH*.62,bx1-bx0,TH*1.24);ctx.restore();}
+   const pa=fi(at(2),.8);if(pa>0)for(let q=-1;q<=1;q++)mgArrow(ctx,ex+q*r*3.4,ey+r*2,ex+q*r*1.6,ey+r*2+m*.07,MG.plus,3,pa*.9);}
+  const top=ey0-r*3-size-6, bot=wy+TH*1.25+size+8;
+  if(lab){tag('our electron',ex,top,fi(.6)*(t<at(1)?1:0));tag('neutral wire',cx,bot,fi(.8));tag('pulled in',clamp(ex,w*.2,w*.8),top,fi(at(1)+1.2)*(t<at(2)?1:0));tag('ride along',clamp(ex,w*.2,w*.8),top,fi(at(2)));}
+  if(pic==='rider'){tag('the rider',cx,top,fi(.4));tag('ions slide back',cx,bot,fi(.9)*(t<at(1)?1:0));tag('moving: measures shorter',cx,bot,fi(at(1)+.4)*(t<at(2)?1:0));tag('ions crowd closer',cx,bot,fi(at(2)));}
+  if(pic==='net'){tag('electrons spread',cx,bot,fi(at(0)+.8)*(t<at(1)?1:0));tag('more plus than minus',cx,bot,fi(at(1)+.4));tag('electric pull',ex+r*5+50,ey+r*2+m*.035,fi(at(2)+.4));}}
+ else if(pic==='names'){
+  // The lab's view and the rider's side by side: the same swerve, named magnetic and electric.
+  const pw=tall?w*.9:w*.44, ph=tall?h*.4:h*.62, gx=tall?0:w*.04, gy=tall?h*.06:0, Ax=tall?cx-pw/2:cx-pw-gx/2, Ay=tall?h*.06:cy-ph/2, Bx=tall?Ax:cx+gx/2, By=tall?Ay+ph+h*.06:Ay;
+  const k=mgEase(fi(at(1)+.2,2.4));
+  [[Ax,Ay,1],[Bx,By,0]].forEach(([px,py,isLab])=>{field(px,py,pw,ph,MG.navy,1);ctx.save();ctx.beginPath();ctx.roundRect(px,py,pw,ph,Math.min(pw,ph)*.06);ctx.clip();
+   const wy=py+ph*.72, th=Math.min(TH,ph*.26), rr=th*.15, ss=th*.62;mgWire(ctx,px+12,px+pw-12,wy,th,isLab?ss:ss*.6,isLab?ss*.3:ss*.3-vp*.6*t,isLab?ss:ss*1.667,isLab?ss*.8+vp*.6*t:ss*.8,rr,1,1);
+   const e0x=px+pw*(isLab?.2:.5), e0y=py+ph*.28, ex=isLab?e0x+pw*.5*k:e0x, ey=e0y+(wy-th*.9-e0y)*.5*k;
+   ctx.strokeStyle='rgba(159,208,238,.9)';ctx.lineWidth=2.5;ctx.setLineDash([5,6]);ctx.beginPath();for(let q=0;q<=20;q++){const u=k*q/20;const xx=isLab?e0x+pw*.5*u:e0x, yy=e0y+(wy-th*.9-e0y)*.5*u;q?ctx.lineTo(xx,yy):ctx.moveTo(xx,yy);}ctx.stroke();ctx.setLineDash([]);
+   mgCharge(ctx,ex,ey,rr*1.3,-1,1);ctx.restore();});
+  tag('lab: magnetic',Ax+pw/2,Ay-size-6+(tall?size+20:0),fi(.4));tag('rider: electric',Bx+pw/2,By-size-6+(tall?size+20:0),fi(1.2));tag('one force, two names',cx,tall?h-size*2:Ay+ph+size+12,fi(at(2)));}
+ else if(pic==='slow'){
+  // A speed dial from standing still to light speed, its needle at the drift speed, with the tiny imbalance at the
+  // needle; then the dial moves aside for two wires that pull: can a change that small give a pull we can feel?
+  const R=Math.min(m*.34,w*.32), side=mgEase(fi(at(2),1)), gx=tall?cx:cx-w*.16*side, gy=tall?cy-m*.08*side+m*.02:cy+m*.2;
+  field(gx-R*1.25,gy-R*1.2,R*2.5,R*1.5,MG.pale,1);
+  ctx.save();ctx.lineCap='round';ctx.lineWidth=R*.12;ctx.strokeStyle=MG.sky;ctx.beginPath();ctx.arc(gx,gy,R*.9,Math.PI,TAU);ctx.stroke();ctx.restore();
+  ctx.save();ctx.strokeStyle=MG.ink;ctx.lineWidth=4;ctx.lineCap='round';const an=Math.PI+.002;ctx.beginPath();ctx.moveTo(gx,gy);ctx.lineTo(gx+Math.cos(an)*R*.8,gy+Math.sin(an)*R*.8);ctx.stroke();ctx.fillStyle=MG.ink;ctx.beginPath();ctx.arc(gx,gy,6,0,TAU);ctx.fill();ctx.restore();
+  tag('drift speed',gx-R*.9,gy+size+10,fi(.6));tag('light speed',gx+R*.9,gy+size+10,fi(1.2));
+  tag('imbalance: 6 × 10⁻²⁷',gx-R*.35,gy-R*.42,fi(at(1)+.3));
+  const ca=fi(at(2)+.4,.8);if(ca>0){const px=tall?cx:w*.8, py=tall?gy+R*.95:gy-R*.45, hw=tall?w*.36:w*.14, lw=Math.max(6,TH*.18), k=mgEase(fi(at(2)+1,1.4))*m*.012;
+   mgBent(ctx,px-hw,px+hw,py-m*.05,lw,k,ca);mgBent(ctx,px-hw,px+hw,py+m*.05,lw,-k,ca);tag('a pull we can feel?',px,py+m*.05+lw+size+12,fi(at(2)+1));}}
+ else if(pic==='giant'){
+  // Two wires. On each, the other wire's ions pull and its electrons push, equal and opposite (two big arrows tail to
+  // tail); the count of electrons; then, unbalanced, electrons alone push the wires apart, beside the Earth and Moon.
+  const lone=fi(at(2),1), sl=tall?0:(1-mgEase(fi(at(2),1)))*(w*.5-w*.285), wx0=tall?w*.08:w*.07+sl, wx1=tall?w*.92:w*.5+sl, th=Math.min(TH,m*.15), rr=th*.15, L=tall?Math.min(m*.1,h*.08):Math.min(m*.13,h*.12);
+  const wa=tall?h*.06+L+th/2+12:cy-m*.17, wb=tall?wa+th+L*1.6:cy+m*.17;
+  field(wx0-w*.03,wa-th/2-L-12,wx1-wx0+w*.06,wb-wa+th+2*L+24,MG.navy,1);
+  for(const y of [wa,wb]){mgWire(ctx,wx0,wx1,y,th,th*.62,th*.3,th*.62,th*.62,rr,1,0);ctx.save();ctx.beginPath();ctx.roundRect(wx0,y-th/2,wx1-wx0,th,th*.2);ctx.clip();
+   for(let k=0;k<60;k++){const x=wx0+th*.3+k*th*.62;if(x+rr>wx1-th*.12)break;if(x-rr<wx0+th*.12)continue;mgCharge(ctx,x,y-th*.23,rr,1,1-lone);if(x+th*.31+rr<wx1-th*.12)mgCharge(ctx,x+th*.31,y+th*.23,rr,-1,1);}ctx.restore();}
+  const big=fi(at(0)+1,1), mx=(wx0+wx1)/2;
+  if(t<at(2)){const gapL=Math.min(L*.9,(wb-wa-th)/2-10);for(const [y,s] of [[wa,1],[wb,-1]]){mgArrow(ctx,mx,y+s*th*.55,mx,y+s*(th*.55+gapL),MG.plus,8,big);mgArrow(ctx,mx,y-s*th*.55,mx,y-s*(th*.55+L*.9),MG.minus,8,big);}}
+  else{mgArrow(ctx,mx,wa-th*.55,mx,wa-th*.55-L*.95,MG.gold,9,lone);mgArrow(ctx,mx,wb+th*.55,mx,wb+th*.55+L*.95,MG.gold,9,lone);}
+  const lt=wa-th/2-L-12-size-6;tag('huge, almost cancelled',mx,lt,big*(t<at(1)?1:0));tag('2.7 × 10²³ electrons per metre',mx,lt,fi(at(1)+.3)*(t<at(2)?1:0));tag('electrons alone: push apart',mx,lt,fi(at(2)+.4));
+  if(lone>0){const er=Math.min(m*.12,w*.09), ex=tall?cx-m*.2:w*.66, ey=tall?wb+th/2+L+28+er:cy, mxp=tall?cx+m*.3:w*.9;mgEarth(ctx,ex,ey,er,t*.1,lone);mgDisc(ctx,mxp,ey,er*.27,'#e9e6dc','#9a978c',lone);mgArrow(ctx,mxp-er*.4,ey,ex+er*1.2,ey,MG.gold,4,fi(at(2)+.8));
+   tag('a sixth of Earth–Moon pull',(ex+mxp)/2,ey+er+size+12,fi(at(2)+1));}}
+ else if(pic==='measure'){
+  // Two wires a metre apart, tugged gently together; above them the giant push as a long bar with its outline kept,
+  // shrinking to a sliver: the tug; then the tug's size, which once defined the amp.
+  const bx=w*.1, bw=w*.8, by=tall?h*.2:cy-m*.24, bh=Math.max(14,m*.06), sh=mgEase(fi(at(1)+.3,3)), len=bw*(1-sh)+8*sh;
+  field(w*.06,by-bh*1.6,w*.88,bh*3.2,MG.pale,1);
+  ctx.save();ctx.strokeStyle='rgba(29,43,58,.3)';ctx.lineWidth=2;ctx.setLineDash([6,5]);ctx.beginPath();ctx.roundRect(bx,by-bh/2,bw,bh,bh*.3);ctx.stroke();ctx.restore();
+  ctx.save();ctx.fillStyle=MG.gold;ctx.beginPath();ctx.roundRect(bx,by-bh/2,len,bh,Math.min(bh*.3,len/2));ctx.fill();ctx.restore();
+  const wy1=tall?h*.46:cy+m*.04, wy2=tall?h*.76:cy+m*.34, lw=Math.max(7,TH*.2), tw=fi(.3,1), dx=w*.2;
+  field(w*.06,wy1-m*.07,w*.88,wy2-wy1+m*.14,MG.navy,tw);mgBent(ctx,w*.3,w*.88,wy1,lw,m*.004,tw);mgBent(ctx,w*.3,w*.88,wy2,lw,-m*.004,tw);
+  for(const [y,s] of [[wy1,1],[wy2,-1]])mgArrow(ctx,w*.48,y-s*(lw/2+10),w*.68,y-s*(lw/2+10),MG.gold,3,tw*.9);
+  mgArrow(ctx,w*.78,wy1+lw,w*.78,wy1+lw+m*.04,MG.gold,3,tw);mgArrow(ctx,w*.78,wy2-lw,w*.78,wy2-lw-m*.04,MG.gold,3,tw);
+  ctx.save();ctx.globalAlpha=tw;ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(dx,wy1+6);ctx.lineTo(dx,wy2-6);ctx.stroke();for(const [y,s] of [[wy1+6,1],[wy2-6,-1]]){ctx.beginPath();ctx.moveTo(dx-6,y+s*8);ctx.lineTo(dx,y);ctx.lineTo(dx+6,y+s*8);ctx.stroke();}ctx.restore();
+  tag('1 metre',dx,(wy1+wy2)/2,tw);tag('giant push',cx,by-bh*1.6-size-6,fi(.4)*(t<at(1)+.3?1:0));tag('× 6 × 10⁻²⁷',cx,by-bh*1.6-size-6,fi(at(1)+.3)*(t<at(2)?1:0));
+  tag('2 × 10⁻⁷ newton per metre',w*.72,(wy1+wy2)/2,fi(at(1)+2.6));tag('defined the amp until 2019',cx,by-bh*1.6-size-6,fi(at(2)+.3));}
+ else if(pic==='einstein'){
+  // A bar magnet and a coil with a meter: the magnet moves in, then the coil moves on, and the meter swings each
+  // time; then the magnet rocks in and out while one field, shaded from electric to magnetic, lies behind them.
+  const fy=tall?h*.16:cy-m*.32, fh=tall?h*.6:m*.64, ccy=fy+fh*.45, cw=Math.min(w*.26,m*.4), ch2=Math.min(fh*.26,m*.15), half=(at(2)-at(1))/2;
+  const one=fi(at(2),1.2);field(w*.06,fy,w*.88,fh,MG.pale,1);
+  if(one>0){ctx.save();ctx.globalAlpha=one;for(const [x,c] of [[w*.2,'rgba(228,87,46,.22)'],[w*.8,'rgba(47,111,214,.22)']]){const g=ctx.createRadialGradient(x,ccy,0,x,ccy,w*.4);g.addColorStop(0,c);g.addColorStop(1,'rgba(255,255,255,0)');ctx.fillStyle=g;ctx.beginPath();ctx.roundRect(w*.06,fy,w*.88,fh,m*.04);ctx.fill();}ctx.restore();}
+  const p1=mgEase(fi(at(1)+.2,half*.7)), p2=mgEase(fi(at(1)+half+.2,half*.7)), rock=t>at(2)?Math.sin((t-at(2))*1.6):0;
+  const coilX=cx+w*.12-cw*.9*p2, magX=cx-w*.3+cw*.95*p1+(t>at(2)?cw*.4*rock-cw*.4:0);
+  const v1=fi(at(1)+.2,half*.7)>0&&fi(at(1)+.2,half*.7)<1, v2=fi(at(1)+half+.2,half*.7)>0&&fi(at(1)+half+.2,half*.7)<1;
+  const tEnd1=at(1)+.2+half*.7, tEnd2=at(1)+half+.2+half*.7, fade=tt=>Math.max(0,1-Math.max(0,t-tt)/1.5);
+  const k=t>at(2)?.9*Math.cos((t-at(2))*1.6):v1||v2?.9:Math.max(t>tEnd1&&t<at(1)+half+.2?.9*fade(tEnd1):0,t>tEnd2?.9*fade(tEnd2):0);
+  mgCoil(ctx,coilX,ccy,cw,ch2,false,1);mgMagnet(ctx,magX,ccy,cw*.9,ch2*.7,1);mgCoil(ctx,coilX,ccy,cw,ch2,true,1);
+  const mr=Math.min(m*.08,fh*.14), mx=coilX+cw*.75, my=fy+fh*.9;ctx.save();ctx.strokeStyle=MG.copperDk;ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(coilX+cw*.75,ccy+ch2);ctx.lineTo(mx,my-mr-4);ctx.stroke();ctx.restore();mgMeter(ctx,mx,my,mr,k,1);
+  tag('magnet and wire',cx,fy-size-6,fi(.6)*(t<at(1)?1:0));tag('magnet moves',cx,fy-size-6,fi(at(1)+.2)*(t<at(1)+half?1:0));tag('wire moves',cx,fy-size-6,fi(at(1)+half+.2)*(t<at(2)?1:0));tag('same current',mx+mr+w*.08,my-mr*.4,fi(at(1)+1.2)*(t<at(2)?1:0));
+  tag('one field, split by motion',cx,fy-size-6,fi(at(2)+.4));}
+ else if(pic==='fridge'){
+  // A fridge door, its handle and a magnet holding a note; then the door slides aside for a zoom into the magnet:
+  // electrons, each with its spin arrow beside it, all lined up.
+  const z=fi(at(1),1), dw=tall?w*.5:Math.min(w*.3,h*.55), dh=tall?h*.42:h*.78, dx=tall?cx-dw/2:cx-dw/2+(w*.14-(cx-dw/2))*mgEase(z), dy=tall?h*.05:cy-dh/2, mgx=dx+dw*.5, mgy=dy+dh*.36, mw=dw*.36, mh=dw*.18;
+  field(dx,dy,dw,dh,'#f4f6f8',1);ctx.save();ctx.fillStyle='#c9d3dc';ctx.fillRect(dx+dw*.86,dy+dh*.2,dw*.05,dh*.25);ctx.strokeStyle='#d5dde4';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(dx,dy+dh*.62);ctx.lineTo(dx+dw,dy+dh*.62);ctx.stroke();
+  ctx.fillStyle='#fff3c4';ctx.translate(mgx,mgy+mh*.9);ctx.rotate(-.06);ctx.fillRect(-dw*.24,-mh*.4,dw*.48,dw*.4);ctx.fillStyle='rgba(29,43,58,.25)';for(let q=0;q<3;q++)ctx.fillRect(-dw*.18,q*dw*.08,dw*.3,2);ctx.restore();
+  mgMagnet(ctx,mgx,mgy,mw,mh,1);
+  if(z>0){const zr=tall?Math.min(w*.36,h*.2):Math.min(w*.24,h*.36), zx=tall?cx:w*.64, zy=tall?h*.73:cy;ctx.save();ctx.globalAlpha=z;ctx.strokeStyle=MG.ink;ctx.lineWidth=2;ctx.setLineDash([5,5]);{const ax=mgx+mw*.5+4, ay=mgy, dxz=ax-zx, dyz=ay-zy, dl=Math.hypot(dxz,dyz)||1;ctx.beginPath();ctx.moveTo(ax,ay);ctx.lineTo(zx+dxz/dl*zr,zy+dyz/dl*zr);ctx.stroke();}ctx.setLineDash([]);
+   ctx.fillStyle=MG.navy;ctx.beginPath();ctx.arc(zx,zy,zr,0,TAU);ctx.fill();ctx.clip();const n=4, sp=zr*2/n;
+   for(let i=0;i<n;i++)for(let j=0;j<n;j++){const x=zx-zr+sp*(i+.42), y=zy-zr+sp*(j+.5), wob=Math.sin(t*2+i*1.7+j*2.3)*.12;mgCharge(ctx,x,y,sp*.2,-1,1);ctx.save();ctx.translate(x+sp*.34,y);ctx.rotate(wob);mgArrow(ctx,0,sp*.3,0,-sp*.32,MG.gold,3,1);ctx.restore();}
+   ctx.restore();ctx.save();ctx.strokeStyle=MG.ink;ctx.lineWidth=3;ctx.globalAlpha=z;ctx.beginPath();ctx.arc(zx,zy,zr,0,TAU);ctx.stroke();ctx.restore();
+   tag('spin: tiny magnets',zx,zy+zr+size+10,fi(at(1)+.6)*(t<at(2)?1:0));tag('quantum, not classical',zx,zy+zr+size+10,fi(at(2)+.3));}
+  tag('no current',mgx,dy+dh+size+10,fi(.6)*(t<at(1)?1:0));}
+ else{
+  // The main idea again, then the spinning Earth (a spin arrow round its equator, turning continents) with a satellite on
+  // a polar orbit, then the open question.
+  const sp=fi(at(1),1);
+  if(t<at(1)+1){const a=1-fi(at(1),1), wy=tall?cy+m*.1:cy+m*.12;field(w*.03,wy-TH*1.25,w*.94,TH*2.5,MG.navy,a);mgWire(ctx,WX0+w*.02,WX1-w*.02,wy,TH,s0,s0*.3,s0,s0*.8+vp*t,r,a,1);
+   const k=mgEase(fi(.6,3));mgCharge(ctx,w*.2+vp*t,cy-m*.24+(wy-TH-cy+m*.24)*.5*k,r*1.3,-1,a);tag('a current\'s pull: electric, moving',cx,cy-m*.24-r*3-size,fi(.5)*a);}
+  if(sp>0){const er=Math.min(m*.19,w*.2), ex=cx, ey=tall?cy-m*.05:cy+m*.02, sa=-Math.PI/2+t*.5, sx=ex+Math.cos(sa)*er*.5, sy=ey+Math.sin(sa)*er*1.75;
+   const sat=()=>{ctx.save();ctx.globalAlpha=sp;ctx.translate(sx,sy);ctx.scale(1.4,1.4);ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.fillStyle=MG.ink;ctx.strokeRect(-7,-5,14,10);ctx.fillRect(-7,-5,14,10);ctx.fillStyle=MG.sky;ctx.strokeRect(-19,-3,10,6);ctx.fillRect(-19,-3,10,6);ctx.strokeRect(9,-3,10,6);ctx.fillRect(9,-3,10,6);ctx.restore();};
+   if(Math.cos(sa)<0)sat();mgEarth(ctx,ex,ey,er,t*.9,sp);
+   ctx.save();ctx.globalAlpha=sp;ctx.strokeStyle='rgba(29,43,58,.4)';ctx.lineWidth=2;ctx.setLineDash([4,6]);ctx.beginPath();ctx.ellipse(ex,ey,er*.5,er*1.75,0,0,TAU);ctx.stroke();ctx.setLineDash([]);
+   ctx.strokeStyle=MG.gold;ctx.lineWidth=4;ctx.lineCap='round';ctx.beginPath();ctx.ellipse(ex,ey+er*.15,er*1.18,er*.3,0,.12*Math.PI,.8*Math.PI);ctx.stroke();ctx.restore();
+   {const a1=.12*Math.PI, a0=.18*Math.PI, p=u=>[ex+Math.cos(u)*er*1.18,ey+er*.15+Math.sin(u)*er*.3];const [x0,y0]=p(a0),[x1,y1]=p(a1);mgArrow(ctx,x0,y0,x1+(x1-x0)*.6,y1+(y1-y0)*.6,MG.gold,4,sp);}
+   if(Math.cos(sa)>=0)sat();
+   tag('spinning Earth drags space',ex,ey+er*1.75+size+12,fi(at(1)+.6)*(t<at(2)?1:0));tag('gravity + quantum: open',ex,ey+er*1.75+size+12,fi(at(2)+.3));}}
+}
 /* AGENT-ENGINES: scene. Draw functions and helpers for engines the daily run builds from a research brief are
    spliced in above this line (lab/build_engine.py); they are top-level declarations in this closure. */
 
@@ -7538,6 +7751,12 @@ const ENGINES={
   effect:a=>clamp(a)*Physics.quarkStringGeV(1),
   disclosure:'Quarks are drawn as shaded balls inside a glassy sphere; they are not little balls, and a proton has no sharp edge. An antiquark is drawn blue. The scattering picture shows a few electrons bouncing back; the experiments at the Stanford Linear Accelerator Center from 1968 measured how often electrons scattered at large angles, far more often than a smooth proton would allow, and won the 1990 Nobel Prize. The gluon field between quarks is drawn as beads that bunch into a glowing string; the real field is a quantum field, and its narrow flux tube is seen in supercomputer calculations of the theory (lattice QCD). The string pulls the same at any length once the quarks are more than about a femtometre (roughly a proton\u2019s radius) apart, until it breaks; closer in, the pull is stronger. Its pull, about 0.9 billion electronvolts of energy per femtometre (roughly a proton\u2019s radius), comes from a string tension of about 0.18 GeV squared, inferred from the energy levels of particles made of heavy quarks and from lattice calculations, and equals about 150,000 newtons, the weight of some fifteen tonnes, acting only over the size of a proton. The magnets\u2019 arrows shrink with the square of the distance, as between two single poles; two small magnets far apart weaken even faster. When the string snaps, one new quark and antiquark come from its stored energy and each joins one end; real string breaking in a collision makes many particles, seen as jets. The quarks\u2019 own masses (up about 2.2 and down about 4.7 MeV) add to about 1% of the proton\u2019s 938 MeV; the rest is the energy of the moving quarks and the gluon field. That quarks always stay confined is supported by every experiment and by lattice calculations, but has no mathematical proof; the related Yang-Mills mass gap question is a Millennium Prize problem.',
   try:'',aria:'A warm stage with soft shaded spheres. A glassy proton holding three red balls, the quarks. Two protons fly together, flash and burst into a spray of small balls. Two quarks joined by a glowing gold string. Small blue electrons dart through a proton; a few bounce back where three hidden stones then show. Two magnets drift apart while the arrows between them shrink; below, two quarks drift apart on a string while their arrows stay the same length, and a fifteen-tonne weight hangs from the string. Gold beads flowing between two quarks bunch into a narrow glowing string. The string stretches as the quarks are pulled apart and an energy bar fills. The string snaps in a flash; a new red quark and blue antiquark appear at the break and two pairs drift apart. From a collision point two narrow sprays fly out, a quark racing ahead of each. A glowing proton beside a bar, a thin red sliver for the quarks and the rest gold. A proton held together by three glowing strings.'},
+ 'mag':{draw:drawMag,demo:false,a:['Unused','',''],b:['Unused','',''],
+  fa:a=>'',fb:b=>'',
+  // The modelled effect for the render checks: the pull between two 1 A wires a metre apart, in ten-millionths of a newton per metre.
+  effect:a=>clamp(a)*Physics.magAmpere(1,1)*1e7,
+  disclosure:'The wire is copper, 2 mm across, carrying 1 amp: with one free electron per atom it holds about 2.7 × 10²³ free electrons per metre, which drift at about 23 micrometres a second. In the lab the wire is neutral. To a rider moving with the electrons, the ions move and their spacing shrinks by the Lorentz factor, while the electrons, at rest, take their own spacing, wider by the same factor, so the wire carries a net positive charge per metre of the electrons\' charge times (γ − 1/γ), about v²/c² of it: six parts in a billion billion billion at the drift speed. The rider\'s view draws the ions crowding to 0.6 of their spacing and the electrons spreading to 1.67, the amounts for a speed of 0.8 c. The giant push is Coulomb\'s law for two lines carrying the electrons\' charge a metre apart (about 3.3 × 10¹⁹ newtons per metre, a sixth of the Earth–Moon pull); times v²/c² it gives 2 × 10⁻⁷ newtons per metre, Ampère\'s law for 1 amp in each wire, the amp\'s definition until 2019. The argument shown is for an outside electron moving at the drift speed, alongside; other speeds and directions need the full transformation of the fields. Fridge magnets and compass needles owe their magnetism to electron spin, a quantum property. The satellite is Gravity Probe B, which in 2011 reported frame-dragging of 37.2 ± 7.2 milliarcseconds a year, agreeing with general relativity.',
+  try:'',aria:'A light stage with bold colour fields. A battery and a copper wire above a compass whose needle swings. Two wires bowing together, then apart. Plus and minus discs pushing and pulling; a lattice of plus ions among minus electrons. A copper band with a row of plus ions and a row of minus electrons, the electrons drifting slowly and a snail crawling faster along the top. An electron outside the wire moving alongside and curving toward it. The same scene riding with the electron: the ions slide back and crowd closer, the electrons spread, brackets over five of each, a gold box round a stretch of wire, arrows pulling the electron in. Two panels side by side, the same swerve in each. A speed dial with its needle at zero; two wires bowing together. Two wires, each with a big red arrow and a big blue arrow tail to tail; then electrons alone, gold arrows pushing the wires apart, beside the Earth and the Moon. A long bar inside its dashed outline shrinking to a sliver; two wires a metre apart with small arrows and a measuring line. A bar magnet and a coil with a meter that swings, soft red and blue behind. A fridge door, a note held by a magnet, and a zoom showing electrons with arrows beside them all pointing one way. The Earth spinning, an arrow round its equator, with a satellite on a polar orbit.'},
  'iit':{draw:drawIit,demo:false,a:['Unused','',''],b:['Unused','',''],
   fa:a=>'',fb:b=>'',
   // The modelled effect for the render checks: the toy web's phi, in bits.
