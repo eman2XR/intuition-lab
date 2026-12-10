@@ -1,0 +1,771 @@
+{
+  "id": "20261210T043650-iit",
+  "status": "draft",
+  "question": "A camera that sees nothing",
+  "topic": "iit",
+  "created": "2026-12-10T04:36:50.452312+00:00",
+  "research": {
+    "question": "A camera that sees nothing",
+    "claim": "Integrated information theory (IIT), proposed by Giulio Tononi in 2004 (BMC Neuroscience 5:42), holds that a system is conscious to the degree that it integrates information: it has a large repertoire of states (information) and cannot be decomposed into causally independent parts (integration). Its measure, phi, is the effective information across the system's weakest link, the minimum information bipartition. Tononi's examples: a photodiode distinguishes two states (1 bit); an idealized one-megapixel camera distinguishes 2^1,000,000 states but is a collection of independent photodiodes, so it integrates nothing. The cerebellum, with more neurons than the rest of the brain together (about 3.6 times as many as the neocortex), contributes little to experience; Tononi attributes this to its modular organization (patches activated independently), against the thalamocortical system's integrated, specialized connectivity. IIT starts from axioms about experience (it exists intrinsically, is specific, unitary, definite and structured) and infers postulates for its physical substrate (IIT 4.0, Albantakis et al. 2023). Exact phi is computationally intractable for large systems (the number of partitions grows super-exponentially), so tests use proxies. The Cogitate adversarial collaboration (Nature, 30 April 2025; 256 participants; fMRI, MEG and intracranial EEG) found content-specific information sustained in posterior cortex in line with IIT, but no sustained synchronization within posterior cortex, which challenges IIT; the rival global neuronal workspace theory was challenged by the lack of ignition at stimulus offset. Aaronson (2014) showed that by IIT's own formula large grids or expanders of inactive logic gates could be unboundedly more conscious than humans; Tononi accepted the conclusion. IIT holds that a conventional computer simulating a brain would have negligible consciousness because of its architecture (Findlay et al., 2024 preprint). In September 2023 a letter signed by 124 scholars called IIT pseudoscience until empirically testable; of 60 researchers surveyed, 8% fully agreed and 20% did not agree at all.",
+    "explanation": "Toy model: 8 binary switches, each updated to the XOR of its inputs, so information counts are GF(2) ranks. Whole information = rank of the wiring matrix (bits the next state carries about the last, uniform prior). A bipartition A|B loses rank(M) - [rank(M_A) - rank(M_A restricted to B's columns)] - [same for B]. Phi = the loss at the cut minimizing loss/min(|A|,|B|) (Tononi 2004's normalization to find the minimum information bipartition, reporting its unnormalized value). Camera (self-loops) 0; ring (copy predecessor) 2 bits at the halves; two separate 4-rings 0; all-copy-one: whole 1 bit, phi 0; web (inputs i-1, i+1, i+4) 6 bits. Bell numbers B4 = 15, B8 = 4,140, B20 = 51,724,158,235,372. 2^1,000,000 has 301,030 digits, against about 10^80 atoms in the observable universe.",
+    "assumptions": [
+      "The switches and their phi are a toy relative of IIT's measure, exact for this toy, not IIT 4.0's measure.",
+      "The cortex and cerebellum panels show the kind of wiring, not real cells.",
+      "The brain is drawn from the side, its folds drawn, not mapped."
+    ],
+    "prediction": "By IIT: the posterior cortex should hold conscious content and stay synchronized while a percept lasts; modular structures such as the cerebellum contribute little; feed-forward or conventionally architected computers have negligible phi whatever they compute; large grid-like networks could have high phi.",
+    "falsifier": "Consciousness tracking a structure with low integration (for example the cerebellum or a purely feed-forward circuit) while integrated structures are inactive; or, for the theory's test predictions, posterior cortex failing to hold or synchronize conscious content (the synchronization prediction failed in Cogitate).",
+    "limitations": [
+      "Exact phi cannot be computed for real brains, so the identity of phi with experience has not been tested directly.",
+      "Only one rival theory is mentioned, and only in one line.",
+      "The pseudoscience dispute and the panpsychist implications are given briefly."
+    ],
+    "misconceptions": [
+      "More information, or more cells, means more consciousness (the camera and the cerebellum).",
+      "Integration alone suffices: switches all copying one are linked but carry almost no information.",
+      "A computer that behaves exactly like a person must, by IIT, be conscious.",
+      "IIT has been confirmed by experiment (it is partly supported and partly challenged)."
+    ],
+    "questions": [
+      "Why does a camera chip have no integrated information, though it holds a million bits?",
+      "Why do two separate rings have phi zero, though each is linked inside?",
+      "Why does the cerebellum, with most of the brain's cells, add little to experience by this theory?",
+      "Why can't phi be computed for a real brain?",
+      "What does IIT say about a computer running an exact simulation of your brain, and why?"
+    ],
+    "sources": [
+      {
+        "title": "Tononi G (2004). An information integration theory of consciousness. BMC Neuroscience 5:42 (full text, Europe PMC)",
+        "url": "https://europepmc.org/article/PMC/PMC543470"
+      },
+      {
+        "title": "Albantakis L et al. (2023). Integrated information theory (IIT) 4.0. PLoS Computational Biology 19(10): e1011465 (full text, Europe PMC)",
+        "url": "https://europepmc.org/article/PMC/PMC10581496"
+      },
+      {
+        "title": "Cogitate Consortium (2025). Adversarial testing of global neuronal workspace and integrated information theories of consciousness. Nature 642:133-142 (full text, Europe PMC)",
+        "url": "https://europepmc.org/article/PMC/PMC12137136"
+      },
+      {
+        "title": "Fleming SM et al. (2023). The Integrated Information Theory of Consciousness as Pseudoscience. PsyArXiv (record, Europe PMC)",
+        "url": "https://doi.org/10.31234/osf.io/zsr78"
+      },
+      {
+        "title": "Integrated information theory (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Integrated_information_theory"
+      },
+      {
+        "title": "Cerebellum (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Cerebellum"
+      },
+      {
+        "title": "Bell number (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Bell_number"
+      },
+      {
+        "title": "Giulio Tononi (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Giulio_Tononi"
+      },
+      {
+        "title": "Casali AG et al. (2013). A theoretically based index of consciousness independent of sensory processing and behavior. Science Translational Medicine 5:198ra105 (abstract, Europe PMC)",
+        "url": "https://europepmc.org/article/MED/23946194"
+      }
+    ]
+  },
+  "scene": {
+    "title": "A camera that sees nothing",
+    "subtitle": "Your phone's camera stores a sunset in perfect detail, yet almost no one thinks it sees anything. One bold theory says what's missing, and even puts a number on it.",
+    "why": "Integrated information theory says a system is aware to the degree its parts act as one whole: cut it anywhere and something is lost. A camera's dots never affect each other, so nothing is.",
+    "opening": "A camera that sees nothing",
+    "takeaway": "By integrated information theory, you're aware to the degree your parts act as one whole. It's bold and partly tested; whether it's right is still open.",
+    "mass": 1,
+    "distance": 1,
+    "controls": "none",
+    "accent": "sage",
+    "kind": "iit",
+    "show_reference": false,
+    "show_labels": true,
+    "line_width": 2,
+    "duration": 300,
+    "theme": "sage",
+    "questions": [
+      {
+        "q": "What is the magnetic knock?",
+        "a": "A brief magnetic pulse from a coil held on the scalp sets off a wave of activity in the cortex, which electrodes on the scalp record. A score of how complex that echo is, the perturbational complexity index, is high in people awake or dreaming and low in deep sleep and under anaesthesia, and it has helped tell which unresponsive patients are still aware (Casali and colleagues, 2013). That is measured, but it is a stand-in inspired by the theory, not phi itself, and rival theories can explain it too."
+      },
+      {
+        "q": "Is the phi in the pictures the theory's real measure?",
+        "a": "No, a much simplified relative of it. The eight switches each take the odd-or-even count of the switches feeding them (with one input, that is just a copy), so every count of information is exact and easy to work out. Each cut's loss is judged for the size of its smaller part, as in Tononi's 2004 paper: snipping off one switch always loses a little, so a cut is not the weakest just because it is small. That is why the ring's and the web's weakest cuts are into halves. The theory's latest version, from 2023, measures cause and effect within a system in a more elaborate way, but the idea of a weakest cut and what it loses is the same."
+      },
+      {
+        "q": "What is a bit?",
+        "a": "The answer to one yes-or-no question. A light sensor that is either on or off gives one bit; eight such switches give eight bits, enough to tell apart 256 patterns. Each extra bit doubles the number of possibilities."
+      },
+      {
+        "q": "How do we know the cerebellum adds little to awareness?",
+        "a": "From injuries and surgery. Damage to the cerebellum makes movement clumsy and can affect speech and thinking, but people stay aware and their experience stays whole, while damage to parts of the cortex can remove whole kinds of experience, like colour. The cerebellum holds more nerve cells than the rest of the brain together, about 3.6 times as many as the cortex."
+      },
+      {
+        "q": "Does the theory say simple things feel a little?",
+        "a": "Any system that forms a whole with phi above zero has some experience by this theory, however faint, which is why critics say it leans toward panpsychism, the view that feeling is widespread in nature. A camera chip as a whole, whose phi is zero, has none."
+      },
+      {
+        "q": "Could a machine ever be aware, by this theory?",
+        "a": "Yes, but only if its hardware itself were wired as one richly linked whole. What counts is the physical wiring, not the program it runs, so ordinary computers would have next to no awareness however clever their programs, while chips built more like a brain might not. This conclusion comes from the theory's own authors and holds only if the theory is right."
+      },
+      {
+        "q": "What did the 2025 test find?",
+        "a": "The teams behind this theory and a rival, which says awareness is information broadcast widely across the brain, agreed in advance what results would count for or against each. Recordings from 256 people seeing pictures supported some predictions of both and challenged key ones of both: for this theory, the back of the brain did not stay synchronised as it expected."
+      }
+    ],
+    "beats": [
+      {
+        "title": "A sunset, stored",
+        "body": "Point your phone at a sunset, and its camera catches every shade of orange. It stores millions of coloured dots, in fine detail. Yet almost no one thinks the camera sees the sunset, so what's missing?"
+      },
+      {
+        "title": "One answer",
+        "body": "In 2004, the neuroscientist Giulio Tononi proposed an answer. His theory says you're aware to the degree that your parts act as one. It calls that oneness integrated information, and it even puts a number on it."
+      },
+      {
+        "title": "Start from experience",
+        "body": "Unusually, the theory starts not from the brain but from experience itself. Right now, what you see, hear and feel arrives as one scene: that's integration. It's also one of countless scenes you might be having: that's information."
+      },
+      {
+        "title": "A light sensor",
+        "body": "Compare a light sensor, like the one that turns a porch lamp on at dusk. It tells light from dark, nothing more: one yes-or-no answer, called a bit. When you see a dark room, you rule out far more: a red wall, a face, a beach."
+      },
+      {
+        "title": "A million sensors",
+        "body": "A camera's chip is a million or more such sensors, side by side. Together they can tell apart more pictures than there are atoms in the universe. It holds plenty of information; what it lacks, says the theory, is integration."
+      },
+      {
+        "title": "Cut it in two",
+        "body": "Here's the theory's test: cut a system in two, and see what's lost. Slice a camera's chip down the middle, and each half works just as before. No dot ever affected another, so nothing is lost: the camera is many, not one."
+      },
+      {
+        "title": "Switches that talk",
+        "body": "Now take eight switches in a ring: each copies the one before it, tick by tick. Cut the ring in two, and each half loses the news that came across the cut. What a cut loses is integrated information; the theory's number for it is phi."
+      },
+      {
+        "title": "The weakest cut",
+        "body": "But there are many ways to cut, and the theory looks for the weakest one. Two rings that never touch come apart losing nothing: as a pair, phi is zero. Any cut of our ring breaks at least two links: two bits lost, so its phi is two."
+      },
+      {
+        "title": "Linked and varied",
+        "body": "Wiring alone isn't enough: let every switch copy the same one, and all agree. Then the whole holds one bit, and a single switch holds it too: phi is zero. Let each listen to three others, near and far: varied yet linked, phi is six."
+      },
+      {
+        "title": "Most cells, little awareness",
+        "body": "Now your brain: the cerebellum, tucked low at the back, holds most nerve cells. Yet people who lose much of it move clumsily, while seeing and feeling go on. Why would the part with the most cells add so little to experience?"
+      },
+      {
+        "title": "Patches and webs",
+        "body": "Its cells sit in small patches, side by side, that barely affect one another. The cortex, the brain's wrinkled outer layer, is wired more like a web. So the cortex is one big whole; the cerebellum, many small ones with little phi."
+      },
+      {
+        "title": "Can phi be measured?",
+        "body": "We can't compute a brain's phi: 20 switches can be cut over 50 trillion ways. So tests use stand-ins, such as scoring the brain's echo to a magnetic knock. The echo is rich and varied when we're awake or dreaming, plain in deep sleep."
+      },
+      {
+        "title": "A test agreed in advance",
+        "body": "In 2025, this theory and a rival faced one test, designed together in advance. In 256 people, signs of what they saw lasted at the brain's back, as predicted. But it said the back would stay in sync, and it didn't; its rival slipped too."
+      },
+      {
+        "title": "A grid that feels?",
+        "body": "The theory also makes strange predictions, and its critics seize on them. A big grid of idle switches, each tied to its neighbours, has no weak cut. Its phi could beat your brain's, and Tononi accepts it would feel something."
+      },
+      {
+        "title": "A copy of you",
+        "body": "By this theory, a computer simulating your brain exactly feels next to nothing. It acts like you, but its chips pass everything through a few narrow links. So acting aware and being aware come apart, a claim many researchers doubt."
+      },
+      {
+        "title": "Science, or not?",
+        "body": "In 2023, 124 researchers signed a letter calling the theory pseudoscience. Others defended it; of 60 researchers polled, few fully backed the letter. Its heart, that phi simply is experience, can't yet be tested directly."
+      },
+      {
+        "title": "Still open",
+        "body": "In short: by this theory, you're aware because your parts act as one whole. If it's right, experience is part of physics, with an amount, like mass. Whether it's right, and why a whole should feel like anything, is still open."
+      }
+    ]
+  },
+  "checks": [
+    {
+      "name": "The camera's eight sensors carry 8 bits, and every cut loses nothing: phi is 0",
+      "pass": true
+    },
+    {
+      "name": "The ring of copying switches carries 8 bits; its weakest cut, into two halves, loses 2: phi is 2 bits",
+      "pass": true
+    },
+    {
+      "name": "Cutting the ring into alternate switches cuts every link and loses all 8 bits",
+      "pass": true
+    },
+    {
+      "name": "Two separate rings of four: the cut between them loses nothing, so phi is 0",
+      "pass": true
+    },
+    {
+      "name": "Every switch copying one: the whole carries just 1 bit and phi is 0",
+      "pass": true
+    },
+    {
+      "name": "The web, linked near and far, has phi 6 bits, three times the ring's",
+      "pass": true
+    },
+    {
+      "name": "In the ring the pattern moves on by one switch each tick, and after eight ticks it is back",
+      "pass": true
+    },
+    {
+      "name": "Ways to split into groups: 4 things 15, 8 things 4,140, 20 things over 51 trillion (51,724,158,235,372)",
+      "pass": true
+    },
+    {
+      "name": "A million on-or-off sensors can show 2 to the millionth pictures, a number of 301,030 digits, far more than about 10^80 atoms",
+      "pass": true
+    },
+    {
+      "name": "Survey of 60 researchers: about 5 fully agreed with the letter, 12 not at all, the rest in between",
+      "pass": true
+    },
+    {
+      "name": "Subtitles read at most 14.0 characters per second (limit 15)",
+      "pass": true
+    },
+    {
+      "name": "Each chapter has at most 3 subtitle sentences (most: 3)",
+      "pass": true
+    },
+    {
+      "name": "Each subtitle stays up at least 3.7 s (minimum 2.5)",
+      "pass": true
+    },
+    {
+      "name": "Every subtitle is at most 80 characters (longest: 80)",
+      "pass": true
+    },
+    {
+      "name": "Zero-mass control removes the modeled effect",
+      "pass": true
+    },
+    {
+      "name": "Mass control updates the rendered model",
+      "pass": true
+    },
+    {
+      "name": "No-mass step shows zero and restores the chosen mass afterward",
+      "pass": true
+    },
+    {
+      "name": "Seeking reproduces identical canvas pixels",
+      "pass": true
+    },
+    {
+      "name": "At most 12 words of labels on the stage at once (most: 11)",
+      "pass": true
+    },
+    {
+      "name": "Every stage label is at most 5 words (longest: 5)",
+      "pass": true
+    },
+    {
+      "name": "Mobile page fits viewport",
+      "pass": true
+    },
+    {
+      "name": "The end card hint is plain text",
+      "pass": true
+    },
+    {
+      "name": "Labels stay inside the picture and clear of each other at every stage size (10 sizes, 14480 moments)",
+      "pass": true
+    },
+    {
+      "name": "Renderer has no JavaScript errors",
+      "pass": true
+    }
+  ],
+  "provider": "reviewed-agents",
+  "provenance": {
+    "sources_retrieved": true,
+    "retrieved_by": "coordinator",
+    "intro_note": "Made in a coding session for the daily round of 9 December 2026 (begun on 7 December), answering the owner's own question: what is integrated information theory, and how would we know if it is right? The sources are Tononi's 2004 paper, the IIT 4.0 paper, the 2025 adversarial collaboration in Nature, the 2023 letter and the survey that followed, the abstract of Casali and colleagues (2013) on the perturbational complexity index, and Wikipedia pages, all retrieved in the session. The engine, its switch-network model and the guide were written by hand, and passed the render and layout checks and five subagent reviews: the accuracy and beginner reviews in round 1 (8 each), and the narration, blind-viewer and visual reviews in round 3 (8 each). After round 1 the words changed, mostly as the accuracy, beginner and narration reviewers asked (a line on what the magnetic-echo stand-in found, sourced from Casali and colleagues, among them); the narration review read the final script, but the accuracy and beginner reviews did not re-read it. It is kept in the owner's learning track until the owner features it."
+  },
+  "revisions": [
+    {
+      "number": 1,
+      "checks": [],
+      "accepted": false,
+      "frames": [
+        "drafts/20261210T043650-iit/revision-1-0.png",
+        "drafts/20261210T043650-iit/revision-1-1.png"
+      ],
+      "physics_review": {
+        "pass": true,
+        "score": 8,
+        "summary": "The science is sound and matches the sources: Tononi 2004's photodiode and camera, the cerebellum (more neurons than the rest of the brain, about 3.6 times the neocortex), Bell(20) = 51,724,158,235,372, Cogitate (Nature 2025, 256 people, posterior content sustained but no sustained posterior synchronisation, GNWT's missing offset ignition), Aaronson's grid and Tononi's acceptance, Findlay et al. on computers, and the 124-signature letter with the 60-person survey. All ten iitChecks pass, and the toy values (camera 0, ring 2, two rings 0, all-copy-one 0, web 6) are exact for this GF(2) model. A few lines overstate or blur things: the computer chapter says 'copy' and 'feels nothing' where IIT says a simulation has negligible phi; the web's phi of 6 depends on the size normalisation, which the narration never mentions; and the PCI stand-in is named but nothing it found is said.",
+        "changes": [
+          "Beat 15, sentence 1: replace 'By this theory, a computer running an exact copy of your brain feels nothing.' with 'By this theory, a computer simulating your brain in every detail feels next to nothing.' (By IIT a physical copy of your brain would be conscious. Findlay et al. 2024 conclude 'negligible' consciousness, and the on-picture label already says 'phi near zero'.)",
+          "Beat 15, sentence 3: replace 'So acting aware and being aware come apart, which many researchers doubt.' with 'So acting aware and being aware come apart, a claim many researchers doubt.' (As written, it is unclear what is doubted.)",
+          "Beat 15, sentence 2 (optional, ties back to the main idea): 'It acts like you, but its chips pass everything through a few bottlenecks, so its parts barely act as one.' Check the length; if it runs over 80 characters, keep the current line.",
+          "Q&A 'Could a machine ever be aware': replace 'so ordinary computers would stay unaware however clever their programs' with 'so ordinary computers would have next to no awareness however clever their programs'. Add at the end: 'This conclusion comes from the theory's own authors and holds only if the theory is right.'",
+          "Q&A 'Is the phi in the pictures the theory's real measure?': add after the first sentence: 'The weakest cut is judged for the size of its smaller part, as in Tononi's 2004 paper: snipping off one switch always loses a little, so a cut is not the weakest just because it is small. That is why the web's weakest cut is into halves, losing 6 bits.' (In the model, cutting a single switch off the web loses only 2 bits, so a viewer who takes 'weakest = loses least' at face value would expect the web's phi to be 2.)",
+          "Beat 7, sentence 3: 'The bits a cut loses are called integrated information, or phi for short.' defines phi as the loss at any cut. Replace with 'What a cut loses is integrated information; the theory's number for it is phi.' and change the label 'phi: bits a cut loses' to 'what a cut loses'. Beat 8 then brings in the weakest cut.",
+          "Beat 12, sentence 3: say what the stand-in found (measured). For example: 'So tests use stand-ins: the brain's echo to a magnetic knock, rich awake, simple asleep.' Shorten if needed to fit 80 characters. Or keep the line and add a Q&A: 'What is the magnetic knock? A brief magnetic pulse from a coil on the scalp sets off a wave of activity that scalp electrodes record. A score of how complex that echo is, the perturbational complexity index, is high in people awake or dreaming and low in deep sleep and anaesthesia. That is measured, but it is a stand-in inspired by the theory, not phi, and rival theories can explain it too.'",
+          "Beat 16, sentence 2: 'in a later survey most researchers fell in between' does not say in between what, and makes 60 self-selected respondents sound like the whole field. Replace with 'Others defended it; in a survey of 60 researchers, most only partly agreed with the letter.'",
+          "Beat 16, sentence 1 (optional, closer to the letter): 'In 2023, 124 scholars signed a letter calling the theory pseudoscience until it can be tested.' Check the length; if it runs over 80 characters, keep the current line.",
+          "Q&A 'Does the theory say simple things feel a little?': replace 'A camera chip, whose phi is zero, has none.' with 'A camera chip as a whole, whose phi is zero, has none.' (Tononi treats the chip as a million separate photodiodes, not as nothing at all.) Also replace 'Anything with phi above zero' with 'Any system that forms a whole with phi above zero', because by IIT only a maximum of phi, not every part, is a subject.",
+          "Beat 5, sentence 1: replace 'A camera's chip is a million such sensors, side by side.' with 'A camera's chip is millions of such sensors, side by side.' so it matches beat 1's 'millions of coloured dots' and real phone cameras. The atoms comparison only gets stronger.",
+          "Beat 1, sentence 2: 'every one of them exactly right' overstates what a camera does. Use 'It stores millions of coloured dots, in fine detail.'",
+          "Chapter 12 picture: the bars for 4 to 20 switches are drawn on a hidden log scale (they grow by about the same step each time, while the true counts go 15, 4,140, about 4 million, about 10 billion, 51 trillion). Either add a small label such as 'each step: ~1,000x more' or put the count on each bar, so the picture does not suggest steady, linear growth.",
+          "Beat 8 (optional): to tie the toy to the cerebellum, replace 'Two rings that never touch come apart losing nothing, so their phi is zero.' with 'Two rings that never touch come apart losing nothing: as a pair, phi is zero.'"
+        ],
+        "blocking_issues": []
+      },
+      "visual_review": {
+        "pass": false,
+        "score": 7,
+        "summary": "A calm, consistent and mostly well-matched set of pictures: the sunset and the pixel phone, the switch rings with their dashed cuts, the web against the cerebellum's patches, the idle grid and the poster (a sunset grid melting into a web, which reads well at card size) all show what the subtitles say, one change at a time. The brain is believably proportioned and shaded, not cartoonish in outline, but its folds are drawn as dozens of thin random squiggles that read as worms, not gyri. Three pictures mislead or spill over: chapter 10 puts 'damaged: clumsy, still aware' over the cortex, chapter 3's fanned scenes run off the stage, and chapter 4's ruled-out scenes don't show a red wall, a face or a beach.",
+        "changes": [
+          "Ch10 (cerebellum, scene.js line ~7233): move 'damaged: clumsy, still aware' from above the cortex (bx, by-s*.95) to just under the cerebellum (about bx+s*.68, by+s*.8, so it sits between the cerebellum and 'cerebellum: most nerve cells'). As it is, it says the cortex is the damaged part. Show the damage too: at at(1), fade the right third of the cerebellum to a paler, desaturated tint, or draw a soft notch out of it.",
+          "Ch10: 'why so little?' floats in empty space left of the brainstem (bx-s*.6, by+s*.8). Put it under the cerebellum label, or replace it by letting the gold cerebellum pulse once at at(2) with no label (that also frees words).",
+          "Ch10: the gold highlight (source-atop at alpha .8) washes out the cerebellum's folia, so it reads as a smooth yellow egg, while in ch13 the same organ is finely ribbed. Drop the highlight to about .45 alpha and redraw the folia strokes over it so the ribs stay visible in gold.",
+          "Brain folds (itBrain, ch10 and ch13): replace the 70 thin, evenly scattered squiggles with about 30 to 35 broader, smoother folds (line width about s*.016, each with a lighter stroke beside it so the gyri look rounded), keep them roughly parallel to the outline, and leave a little bare surface between them. Give the temporal lobe its own shape: a lower lobe under the lateral groove, its front tip bulging forward and down, and a slight concave line where it meets the brainstem. Make the central groove a little shorter and gentler. The outline, proportions, brainstem and cerebellum size are fine; keep them.",
+          "Ch3 (frame 6, 'one of countless'): the fanned scene cards run past the top and left/right edges of the stage, so they're cut off and crowded. Scale the fan to about 0.7, cap its rotation at about +/-18 degrees, and keep every card at least 24 px inside the stage. Fan in one card at a time over about 1 s, not all at once.",
+          "Ch4 (frame 8 and phone-4): the ruled-out cards are plain colour fields with a diagonal slash, so they don't read as 'a red wall, a face, a beach'. Draw each one simply: a red card with faint brick lines, a pale card with a plain face (oval, two eyes, a mouth line), and a blue sky over a sand band with a wave line for the beach. Bring them in in that order, in time with the words. Give the black 'dark room' card a faint door outline so it reads as a room, not a blank screen.",
+          "Ch4: the porch scene reads as a lamp indoors under a window. Add a short wall bracket under the lamp and a few faint stars in the window so it reads as an outdoor porch at dusk. For the first two subtitle lines, either centre the porch panel or fade in an empty frame for the dark room on the right, so the right half of the stage isn't empty for 12 s.",
+          "Ch12 (frame 24): the pink area with a beaded wave reads as a hill, not a head. Draw a pale scalp curve or skull outline over it with the coil resting on it, and run the echo as a separate trace that spreads outward after the knock, so the knock and then the echo is the one thing that moves.",
+          "Ch13 phone (phone-13): the 256 dots squash into 16 tall, thin columns that read as stripes. Use a square 16x16 block (about w*.5 wide, centred under the brain) and move '256 people' below the block, clear of the brainstem tip it now touches.",
+          "Ch15 (computer): it reads as an abstract circuit, not a computer running a copy of you. Add a simple monitor frame or a small brain silhouette on the gold hub, so 'an exact brain copy' has something to name. On phone, move 'a few bottlenecks' below the lower wires; it now sits on the two lower wires.",
+          "Ch16: 'phi is experience: untested' floats above the survey bar with nothing to name (desktop at by-h*.18; on phone it sits almost touching 'in between'). Fade the bar and the letter to about 40% at at(2) and put the label alone in the middle of the stage, or attach it to a small question-marked circle. On phone, leave at least 16 px between it and 'in between'.",
+          "Ch16: the letter's signature rows are drawn as little arcs that look like eyebrows or birds. Use short, varied, slanted pen strokes (signature scribbles) instead.",
+          "Ch17 (frame 34): 'still open' sits on the hub where all eight spokes meet, so lines cross its pill. Move it below 'an amount, like mass?', or fade the spokes to 30% around the label.",
+          "Labels hugging the top edge: 'acting as one' (ch2), 'news lost at the cut' (ch7), 'all copy one' (ch9) and 'one whole' (ch17) sit at y about 20 to 23, touching the panel's top edge. Shrink those ring panels by about 6% or move them down about 10 px, so each label has at least 10 px of clear space above and below."
+        ],
+        "blocking_issues": [
+          "Ch10: 'damaged: clumsy, still aware' is placed over the cortex, so the picture says the wrong part of the brain is damaged, and the cerebellum is never shown damaged.",
+          "Ch3: the fanned scene cards run past the stage edges and are cut off.",
+          "Ch4: the ruled-out scenes don't show what the subtitle names (a red wall, a face, a beach), so the picture doesn't show the comparison it is there to make."
+        ]
+      },
+      "learner_review": {
+        "pass": true,
+        "score": 8,
+        "summary": "A clear, well-paced story: the camera puzzle, the bit, the cut, the weakest cut and the ring, all-copy and web examples build phi step by step, and I could say why a camera has no phi and why the cerebellum matters; halfway through I knew we were heading from a number toward the brain and then to tests and objections. The gaps are in the 'how do we know' and 'why' steps late on: the stand-in chapter never says what the magnetic-echo score found, the idle grid's high phi and the computer copy's zero phi are asserted rather than explained through cuts, and chapter 3 never names its two observations as integration and information. In my own words: the theory says you are aware to the degree your parts act as one whole, measured by phi, the bits lost when the system is split at its weakest cut; a camera's dots never affect each other so any cut loses nothing; the cerebellum has most nerve cells but is many small independent patches, so low phi, matching injuries that leave experience whole; tests use stand-ins and a 2025 pre-agreed test that half-supported and half-challenged it; critics call it unscientific because its core claim, that phi is experience, cannot be tested directly and it predicts feeling grids.",
+        "changes": [
+          "Chapter 3: name the two features so chapter 4 and 5 connect. Sentence 2: 'Right now, what you see, hear and feel arrives as one scene: that's integration.' (80) Sentence 3: 'It's also one of countless scenes you might be having: that's information.' (74)",
+          "Chapter 12 (how do we know): say what the stand-in showed, folding the cut count into one line. 'We can't work out a brain's phi: even 20 switches split 50 trillion ways.' / 'So tests use stand-ins, such as scoring the brain's echo to a magnetic knock.' / 'The echo is rich and varied when we're awake or dreaming, plain in deep sleep.' (supported by the Wikipedia page's PCI and wake/sleep/anaesthesia paragraph).",
+          "Chapter 12 picture: the bars for 4, 8, 12, 16, 20 switches rise almost evenly, which hides the explosion (15, 4,140, ... 51 trillion). Either label it as each step multiplying, or make each bar visibly dwarf the last (for example a count label per bar or a log-scale note in words such as 'each bar: thousands more').",
+          "Chapter 14: explain why the plain grid scores high, in terms of cuts. Sentence 2: 'A big grid of idle switches, each tied to its neighbours, has no cheap cut.' (75) Sentence 3: 'So its phi can beat your brain's; Tononi says it would feel like blank space.' (77)",
+          "Chapter 15: link the bottleneck to the cut idea and remove the ambiguous 'which many researchers doubt'. Sentence 2: 'It acts like you, but its chips pass everything through a few narrow links.' (75) Sentence 3: 'So acting aware and being aware come apart, a claim many researchers doubt.' (75). If room, the picture label could say 'cheap cut: phi near zero'.",
+          "Chapter 11: make the conclusion explicit, since 'one big whole' only means more awareness if phi is tied back in: 'So the cortex is one big whole; the cerebellum, many small ones with little phi.' (80)",
+          "Chapter 16: 'fell in between' has no stated ends. 'Others defended it; in a later survey, most neither fully agreed nor disagreed.' (79)",
+          "Chapter 11 picture: the two panels are labelled 'one big whole' and 'many small ones' but not cortex and cerebellum; at phone size the link to the brain is lost. Suggest labels 'cortex: one big whole' and 'cerebellum: many small ones' (each 4 words or fewer if trimmed to 'cerebellum: many small').",
+          "Chapter 8 opening picture ('many ways to cut'): the overlapping dashed star of cuts at 30% is busy and hard to read as separate cuts; show two or three cuts one after another instead.",
+          "Chapter 10 and 13 brain: proportions are fine, but the cerebellum in chapter 10 is a smooth flat yellow ellipse that reads as cartoonish next to the shaded cortex; give it the fine folia lines used in chapter 13, with the highlight colour as a tint.",
+          "Chapter 9 sentence 3 and question 1: the narration says switches 'copy' while the questions say each takes the odd-or-even count of the switches feeding it; for the web of three inputs a learner cannot picture 'copy three'. Either say 'Wire each to listen to three others, near and far...' or add a line in the first answer noting that in the ring, odd-or-even of one input is just a copy.",
+          "Chapter 7 sentence 3 slightly overstates before chapter 8 refines it; consider 'What a cut loses, counted in bits, is the theory's yardstick, called phi.' or leave as is, since chapter 8 immediately adds the weakest cut.",
+          "Title, teaser, takeaway and questions read well; the takeaway's 'partly tested' is honest. Consider adding a question 'Why is a plain grid's phi so high?' if chapter 14 is not changed."
+        ],
+        "blocking_issues": []
+      },
+      "blind_review": {
+        "pass": false,
+        "score": 7,
+        "summary": "Before reading the intent, I read nine of the seventeen pictures as intended (1, 2, 5, 6, 7, 9, 11, 15, 17), and the camera-versus-ring story carries well. Eight read only partly (3, 4, 8, 10, 12, 13, 14, 16), mostly because the label does the work the drawing should do. Chapter 8 looks exactly like chapter 7, so the weakest-cut idea never appears. The poster, a sunset-coloured sensor grid turning into a linked network, suggests separate parts becoming one connected whole: a good hint at integration, but nothing in it points to awareness.",
+        "changes": [
+          "Ch8: make it look different from ch7. Show several possible cuts (faint dashed lines at different angles, each with its count of crossing arrows), then pick out the one that crosses the fewest arrows. Show the two halves pulled slightly apart and give the 2 crossing arrows a visible count, so 'weakest' and 'two bits' can be seen.",
+          "Ch3: remove or explain the curved arcs over the front sunset card. Without narration they read as sound waves or a signal, not as 'this one scene'. Making the fanned scenes behind clearly varied (a beach, a face, a forest) would make 'one of countless' easier to see.",
+          "Ch4: the porch light sensor reads as a lamp in a beige box. Draw a small sensor with one output that is clearly on or off. On the dark side, make the faded scenes behind clearly a face, a beach and walls being struck out, so 'rules out many scenes' reads without the label.",
+          "Ch10: 'why so little?' floats in empty space at the lower left, attached to nothing. Put it next to the cerebellum, or give the cerebellum a visible damage mark (a dimmed or cut-out patch) while the cortex stays lit, so 'damaged, still aware' can be seen.",
+          "Ch12: there is no head, only a strip of tissue, so the figure-eight coil is hard to recognise as a magnetic coil knocking the brain. Draw a head or skull outline, and draw the echo as a wave spreading outward over time from the knock point, so knock-then-echo reads in order.",
+          "Ch13: the 256-dot crowd and the brain look unrelated. Group the dots as volunteers (head-and-shoulders shapes, or a link to the brain), and show the back of the brain lighting up but the two traces drifting out of step, perhaps with a tick on one side and a cross on the other, so 'partly confirmed, partly not' can be seen.",
+          "Ch14: the plain grid reads as a dull lattice, and 'feels like blank space?' suggests it feels nothing, which is the opposite of the intent. Put a faint glow or a phi meter on the grid that rises above a small brain icon for comparison, so 'more phi than you' can be seen.",
+          "Ch15: fine overall. Making the central bottleneck look more like a narrow funnel, with the single lit dot passing through it, would strengthen the reading.",
+          "Ch16: the document reads as a generic paper. Add a row of signature scribbles at the bottom so it reads as a signed letter, and place it nearer the 'not at all' end of the spectrum so the dispute between them is visible.",
+          "Labels: in ch5 'integration: none?' and in ch17 'still open' sit over the busiest part of the picture. Move them off the grid and off the hub."
+        ],
+        "blocking_issues": [
+          "Chapter 8's still is identical to chapter 7's. The chapter's key idea (phi is the loss across the weakest of all possible cuts) has no picture of its own, and a viewer sees the same frame twice."
+        ]
+      },
+      "narration_review": {
+        "pass": true,
+        "score": 8,
+        "summary": "Heard as one script, the narration is coherent and well paced. It opens on a real puzzle (the camera that stores a sunset), states the main idea in chapter 2, builds phi step by step from a light sensor to a camera chip to a ring of switches, uses the cerebellum as its payoff, moves from tests to strange predictions to the dispute, and restates the claim at the end with a fitting physics comparison. Every line is 80 characters or fewer, every chapter has three sentences, and nothing refers to another guide. A few lines are vague or can be misheard by ear: why the ring loses exactly two bits, why the copy-one wiring loses nothing, what the magnetic stand-in shows, and who the 'rival' is in the 2025 test.",
+        "changes": [
+          "Ch8 line 3: 'Our single ring's weakest cut, into two halves, loses two bits: its phi is two.' -> 'Cut the ring in half and just two links break: two bits lost, so its phi is two.' (80 chars; says why it is two, and avoids the listener's worry that snipping off one switch, which loses only one bit, would be a weaker cut)",
+          "Ch9 line 2: 'Then the whole knows just one bit, and no cut loses anything: phi is zero.' -> 'Then the whole knows just one bit, held by one switch alone: phi is zero.' (73 chars; by ear 'no cut loses anything' seems to contradict chapter 7, where cutting a link loses the news that crossed it)",
+          "Ch12 line 3: 'So tests use stand-ins, such as scoring the brain's echo to a magnetic knock.' -> 'Tests use stand-ins: a magnet's tap echoes richly awake, simply in deep sleep.' (78 chars; as written, the listener learns a stand-in exists but not what it shows, so the 'how do we know' question goes unanswered. The awake vs deep-sleep result (Massimini 2005, Casali 2013) is not among the saved sources, so add a source to iit-research.json, or keep the original line)",
+          "Ch13 line 1: 'In 2025, rival teams reported a test they had designed together, in advance.' -> 'In 2025, this theory and a rival faced one test, designed together in advance.' (78 chars; the line now says a rival theory exists, so 'its rival' in line 3 makes sense by ear)",
+          "Ch13 line 3: 'But the back didn't stay in step as the theory expected; its rival stumbled too.' -> 'Yet the back fell out of step, against the theory; its rival slipped too.' (73 chars; the original can be heard as 'didn't stay in step, which is what the theory expected', the opposite of what it means)",
+          "Ch14 line 3: 'Tononi agrees, and says such a grid would feel something, like blank space.' -> 'Tononi accepts it: such a grid would feel something, perhaps like empty space.' (78 chars; 'agrees' has no clear object after 'critics seize on them', and 'perhaps' marks this as his proposal, not a finding)",
+          "Ch16 line 2: 'Others defended it, and in a later survey most researchers fell in between.' -> 'Others defended it; in a later survey, most only partly agreed with the letter.' (79 chars; 'fell in between' leaves the listener asking between what)",
+          "Optional, ch15 line 1: 'feels nothing' -> 'feels next to nothing' ('By this theory, a computer simulating your brain exactly feels next to nothing.', 79 chars), which matches the research note's 'negligible consciousness' and is easier to follow than 'running an exact copy of your brain'"
+        ],
+        "blocking_issues": []
+      }
+    },
+    {
+      "number": 2,
+      "checks": [],
+      "accepted": false,
+      "frames": [
+        "drafts/20261210T043650-iit/revision-2-0.png",
+        "drafts/20261210T043650-iit/revision-2-1.png"
+      ],
+      "visual_review": {
+        "pass": false,
+        "score": 7,
+        "summary": "Round 1's three blocking issues are fixed: the fanned scenes now sit inside the stage, the ruled-out cards are a brick wall, a face and a beach over a dark room with a door, and the cerebellum now fades as it is damaged, with the label moved off the cortex. Most pictures are calm, show what the subtitle says and use one consistent style, and the poster (camera dots melting into a web) hints at the subject at card size. One thing still blocks: on the phone, chapter 1's phone drawing runs off the bottom of the stage under its label. The brain's folds are still thin random squiggles that read as cracks or veins, which is risky given the owner's dislike of a cartoonish brain, and a few labels float away from what they name.",
+        "changes": [
+          "Ch1 phone (phone-1, scene.js sunset branch): with tall, ph=pw*1.9=w*.72 from py=h*.5 runs past the stage bottom, so the phone is cut off and 'millions of dots' sits on its screen. Use pw=Math.min(w*.38,h*.42/1.9) and py=h*.52, so the whole phone plus its label fits with at least 16 px clear above the subtitle band.",
+          "Ch10 (scene.js line ~7246): 'cerebellum: most nerve cells' and 'damaged: clumsy, still aware' sit at by+s*1.15, about 120 px below the cerebellum in empty space. On phone they also nearly touch the right edge (x about 762 of 780). Move both to about by+s*.78, centred under the cerebellum, and clamp x to w-label width/2-16. Lower 'cortex: seeing goes on' (bx-s*.2, by-s*.95) by about 12 px so it is clear of the top edge.",
+          "Brain folds (itBrain, ch10 and ch13, desktop and phone): the folds are still about 60 thin squiggles of uneven darkness, and the central and lateral grooves are drawn as dark straight strokes that look like cracks. Replace them with about 30 broader, smoother gyri outlines (line width about s*.014, colour about 12% darker than the surface, alpha about .55, each with a 1 px lighter highlight stroke on its upper side), roughly parallel to the outline, with bare surface between them. Draw the lateral groove as a gentle S-curve rising toward the back rather than a straight diagonal, and taper both main grooves at their ends. Give the temporal lobe a visible lower front bulge under that groove, and smooth the small notch on the frontal underside (about x=490, y=340 on desktop). Keep the outline, size, brainstem and cerebellum proportions, which are believable.",
+          "Ch10 vs ch13: the cerebellum is a smooth gold egg with thin lines in ch10 and finely ribbed pink in ch13. In ch10 keep the pink ribbed cerebellum of ch13 and apply the gold as a .4 alpha tint over it, so it is the same organ, highlighted.",
+          "Ch8 (frame 15, 'many ways to cut'): the dashed petal loops around every node form a starburst that reads as a flower, not as cuts. Show three or four straight dashed cut lines through the ring one after another (each about 0.8 s, fading as the next comes), ending on the vertical half cut.",
+          "Ch14 (mid-14): 'has no cheap cut' has nothing to show it, and 'more phi than you?' appears during line 2, before the subtitle says it. At line 2, sweep one dashed red cut line across the grid's middle and briefly brighten every link it crosses (16 or so), labelled 'no cheap cut'. Bring in 'more phi than you?' only at line 3.",
+          "Ch16 phone (phone-16): 'phi is experience: untested' sits just under the faded letter (h*.62), so it reads as the letter's caption. On phone put it between the letter and the bar but at least 40 px from each, or under the bar (by+h*.08+size+16). On desktop (h*.8 under the bar's empty middle) attach it to the bar by placing it at by+h*.08+size+10, where 'in between' was.",
+          "Ch4 phone (phone-4): 'you rule out countless scenes' sits inside the dark room panel over the door outline, and the panel's bottom touches the subtitle band. Shrink the dark room on tall to dw=w*.6 and place the label below the panel, outside it.",
+          "Ch12 (mid-12): during the first two lines only the top strip is drawn, so the lower half of the stage is empty for about 10 s. Centre the single strip vertically (at about cy-strip height/2) until the sleep strip fades in, then slide it up over about 0.8 s.",
+          "Ch12 bars (frame 23): the numbers under the bars (4, 12, 20) are unexplained, and the second and fourth bars have no labels. Add one small axis label 'switches' under the row of numbers, and leave the unlabelled bars as they are."
+        ],
+        "blocking_issues": [
+          "Ch1 phone view: the phone drawing runs past the bottom of the stage and is cut off, with its label on top of the screen."
+        ]
+      },
+      "blind_review": {
+        "pass": true,
+        "score": 8,
+        "summary": "Without any text I could follow the story. A camera records a sunset without seeing it; awareness is parts acting as one whole; phi is what a cut loses; the cortex is one big web and the cerebellum many small patches; the theory makes odd predictions for a grid and a simulated brain; and the question is left open. Chapters 1-7, 11, 14, 15 and 17 came through clearly. Chapters 8, 9, 10, 12 and 16 came through only in part, and chapter 13 was the weakest: the '256 people' crowd and its link to the glowing back of the brain did not read as a pre-agreed test. The poster (a flat grid of separate squares beside a linked web of balls, both holding the same sunset) suggests the guide compares a camera's separate dots with a connected, brain-like whole, which fits.",
+        "changes": [
+          "Ch13: make the crowd read as a test agreed in advance, for example by drawing a sealed envelope or a ticked prediction card between the 256 dots and the brain, with one prediction ticked and one crossed; the bare grid of dots reads as a pattern, not as people.",
+          "Ch12: in deep sleep, show a short plain echo (a few beads of one colour that die out quickly) rather than no beads at all; at present it reads as 'no echo', not 'a plain echo'.",
+          "Ch10: make the damage visible in the cerebellum itself (a faded or greyed patch inside it, not only a soft glow), and give the highlight more contrast so the lower back of the brain is clearly the subject before the label is read.",
+          "Ch9: keep the all-copy-one wiring (phi zero) on screen beside the high-phi ring late in the chapter, so 'phi 6' has something to be compared with.",
+          "Ch8: late in the chapter the still looks almost the same as chapter 7; leave a faint trace of the cuts already tried (for example a small 'phi 0' for the two separate rings) so the reader can see this is the weakest of several cuts.",
+          "Ch16: make the survey bar read as people's answers, with small end labels such as 'agree' and 'not at all' or tiny person marks, and dim the letter and the bar clearly when 'phi is experience: untested' takes over.",
+          "Ch4: make the left scene read as a porch lamp outdoors at dusk (a door frame or a house wall behind it); at present it reads as a lamp inside a room."
+        ],
+        "blocking_issues": []
+      },
+      "narration_review": {
+        "pass": true,
+        "score": 8,
+        "summary": "Read with eyes closed, the script is coherent and well paced: it opens on a real puzzle (the camera), states the main idea in chapter 2, builds phi from switches through the weakest cut, applies it to the cerebellum, then moves through testing, strange predictions and the dispute, and restates the idea at the end with a link to physics. Every subtitle is within 80 characters and every chapter has three sentences, with no reference to other guides. A few lines jar by ear or leave a small logical gap (the weakest cut of the ring, the 2025 result, the survey, the switch count), and fixing them would make the script clearer.",
+        "changes": [
+          "Ch8, line 3: 'Cut our ring in half and just two links break: two bits lost, so its phi is two.' -> 'Any cut of our ring breaks at least two links: two bits lost, so its phi is two.' (the previous line says the theory looks for the weakest cut, so the listener needs to hear why halving the ring gives that cut)",
+          "Ch13, line 3: 'Yet the back fell out of step, against the theory; its rival slipped too.' -> 'But it said the back would stay in sync, and it didn't; its rival slipped too.' ('fell out of step, against the theory' is hard to parse by ear, and this is the key line on how we would know if the theory is right)",
+          "Ch16, line 2: 'Others defended it; in a survey of 60 researchers, most only partly agreed.' -> 'Others defended it; of 60 researchers polled, few fully backed the letter.' (by ear it is unclear who or what 'most only partly agreed' with; research notes: 8% fully agreed, 20% not at all)",
+          "Ch12, line 1: 'We can't compute a brain's phi: just 20 switches split over 50 trillion ways.' -> 'We can't compute a brain's phi: 20 switches can be cut over 50 trillion ways.' ('split over' sounds like 'divided across', and 'cut' reuses the script's own word)",
+          "Ch12, line 2 (optional): 'So tests use stand-ins, such as scoring the brain's echo to a magnetic knock.' -> 'So tests use stand-ins: tap the head with a magnet, and score the brain's echo.' (easier to picture by ear)",
+          "Ch14, line 2: 'has no cheap cut' -> 'has no weak cut': 'A big grid of idle switches, each tied to its neighbours, has no weak cut.' (keeps the term the script defined in chapter 8)",
+          "Ch14, line 3 (optional): 'Its phi could beat your brain's; Tononi accepts it might feel like empty space.' -> 'Its phi could beat your brain's, and Tononi accepts it would feel something.' ('feel like empty space' can be heard as 'feel nothing', the opposite of the point)",
+          "Ch9, line 2 (optional): 'Then the whole holds just one bit, which one switch alone carries: phi is zero.' -> 'Then the whole holds one bit, and a single switch holds it too: phi is zero.' (the 'which one switch alone carries' clause is clipped aloud)",
+          "Ch10, line 1 (optional): 'In your brain, the cerebellum, ...' -> 'Now your brain: the cerebellum, tucked low at the back, holds most nerve cells.' (marks the turn from toy switches to the real brain)"
+        ],
+        "blocking_issues": []
+      }
+    },
+    {
+      "number": 3,
+      "checks": [
+        {
+          "name": "The camera's eight sensors carry 8 bits, and every cut loses nothing: phi is 0",
+          "pass": true
+        },
+        {
+          "name": "The ring of copying switches carries 8 bits; its weakest cut, into two halves, loses 2: phi is 2 bits",
+          "pass": true
+        },
+        {
+          "name": "Cutting the ring into alternate switches cuts every link and loses all 8 bits",
+          "pass": true
+        },
+        {
+          "name": "Two separate rings of four: the cut between them loses nothing, so phi is 0",
+          "pass": true
+        },
+        {
+          "name": "Every switch copying one: the whole carries just 1 bit and phi is 0",
+          "pass": true
+        },
+        {
+          "name": "The web, linked near and far, has phi 6 bits, three times the ring's",
+          "pass": true
+        },
+        {
+          "name": "In the ring the pattern moves on by one switch each tick, and after eight ticks it is back",
+          "pass": true
+        },
+        {
+          "name": "Ways to split into groups: 4 things 15, 8 things 4,140, 20 things over 51 trillion (51,724,158,235,372)",
+          "pass": true
+        },
+        {
+          "name": "A million on-or-off sensors can show 2 to the millionth pictures, a number of 301,030 digits, far more than about 10^80 atoms",
+          "pass": true
+        },
+        {
+          "name": "Survey of 60 researchers: about 5 fully agreed with the letter, 12 not at all, the rest in between",
+          "pass": true
+        },
+        {
+          "name": "Subtitles read at most 14.0 characters per second (limit 15)",
+          "pass": true
+        },
+        {
+          "name": "Each chapter has at most 3 subtitle sentences (most: 3)",
+          "pass": true
+        },
+        {
+          "name": "Each subtitle stays up at least 3.7 s (minimum 2.5)",
+          "pass": true
+        },
+        {
+          "name": "Every subtitle is at most 80 characters (longest: 80)",
+          "pass": true
+        },
+        {
+          "name": "Zero-mass control removes the modeled effect",
+          "pass": true
+        },
+        {
+          "name": "Mass control updates the rendered model",
+          "pass": true
+        },
+        {
+          "name": "No-mass step shows zero and restores the chosen mass afterward",
+          "pass": true
+        },
+        {
+          "name": "Seeking reproduces identical canvas pixels",
+          "pass": true
+        },
+        {
+          "name": "At most 12 words of labels on the stage at once (most: 11)",
+          "pass": true
+        },
+        {
+          "name": "Every stage label is at most 5 words (longest: 5)",
+          "pass": true
+        },
+        {
+          "name": "Mobile page fits viewport",
+          "pass": true
+        },
+        {
+          "name": "The end card hint is plain text",
+          "pass": true
+        },
+        {
+          "name": "Labels stay inside the picture and clear of each other at every stage size (10 sizes, 14480 moments)",
+          "pass": true
+        },
+        {
+          "name": "Renderer has no JavaScript errors",
+          "pass": true
+        }
+      ],
+      "accepted": true,
+      "frames": [
+        "drafts/20261210T043650-iit/revision-3-0.png",
+        "drafts/20261210T043650-iit/revision-3-1.png",
+        "drafts/20261210T043650-iit/revision-3-2.png",
+        "drafts/20261210T043650-iit/revision-3-3.png",
+        "drafts/20261210T043650-iit/revision-3-4.png",
+        "drafts/20261210T043650-iit/revision-3-5.png",
+        "drafts/20261210T043650-iit/revision-3-6.png",
+        "drafts/20261210T043650-iit/revision-3-7.png",
+        "drafts/20261210T043650-iit/revision-3-8.png",
+        "drafts/20261210T043650-iit/revision-3-9.png",
+        "drafts/20261210T043650-iit/revision-3-10.png",
+        "drafts/20261210T043650-iit/revision-3-11.png",
+        "drafts/20261210T043650-iit/revision-3-12.png",
+        "drafts/20261210T043650-iit/revision-3-13.png",
+        "drafts/20261210T043650-iit/revision-3-14.png",
+        "drafts/20261210T043650-iit/revision-3-15.png",
+        "drafts/20261210T043650-iit/revision-3-16.png",
+        "drafts/20261210T043650-iit/revision-3-17.png",
+        "drafts/20261210T043650-iit/revision-3-18.png",
+        "drafts/20261210T043650-iit/revision-3-19.png",
+        "drafts/20261210T043650-iit/revision-3-20.png",
+        "drafts/20261210T043650-iit/revision-3-21.png",
+        "drafts/20261210T043650-iit/revision-3-22.png",
+        "drafts/20261210T043650-iit/revision-3-23.png",
+        "drafts/20261210T043650-iit/revision-3-24.png",
+        "drafts/20261210T043650-iit/revision-3-25.png",
+        "drafts/20261210T043650-iit/revision-3-26.png",
+        "drafts/20261210T043650-iit/revision-3-27.png",
+        "drafts/20261210T043650-iit/revision-3-28.png",
+        "drafts/20261210T043650-iit/revision-3-29.png",
+        "drafts/20261210T043650-iit/revision-3-30.png",
+        "drafts/20261210T043650-iit/revision-3-31.png",
+        "drafts/20261210T043650-iit/revision-3-32.png",
+        "drafts/20261210T043650-iit/revision-3-33.png"
+      ],
+      "scene": {
+        "title": "A camera that sees nothing",
+        "subtitle": "Your phone's camera stores a sunset in perfect detail, yet almost no one thinks it sees anything. One bold theory says what's missing, and even puts a number on it.",
+        "why": "Integrated information theory says a system is aware to the degree its parts act as one whole: cut it anywhere and something is lost. A camera's dots never affect each other, so nothing is.",
+        "opening": "A camera that sees nothing",
+        "takeaway": "By integrated information theory, you're aware to the degree your parts act as one whole. It's bold and partly tested; whether it's right is still open.",
+        "mass": 1,
+        "distance": 1,
+        "controls": "none",
+        "accent": "sage",
+        "kind": "iit",
+        "show_reference": false,
+        "show_labels": true,
+        "line_width": 2,
+        "duration": 300,
+        "questions": [
+          {
+            "q": "What is the magnetic knock?",
+            "a": "A brief magnetic pulse from a coil held on the scalp sets off a wave of activity in the cortex, which electrodes on the scalp record. A score of how complex that echo is, the perturbational complexity index, is high in people awake or dreaming and low in deep sleep and under anaesthesia, and it has helped tell which unresponsive patients are still aware (Casali and colleagues, 2013). That is measured, but it is a stand-in inspired by the theory, not phi itself, and rival theories can explain it too."
+          },
+          {
+            "q": "Is the phi in the pictures the theory's real measure?",
+            "a": "No, a much simplified relative of it. The eight switches each take the odd-or-even count of the switches feeding them (with one input, that is just a copy), so every count of information is exact and easy to work out. Each cut's loss is judged for the size of its smaller part, as in Tononi's 2004 paper: snipping off one switch always loses a little, so a cut is not the weakest just because it is small. That is why the ring's and the web's weakest cuts are into halves. The theory's latest version, from 2023, measures cause and effect within a system in a more elaborate way, but the idea of a weakest cut and what it loses is the same."
+          },
+          {
+            "q": "What is a bit?",
+            "a": "The answer to one yes-or-no question. A light sensor that is either on or off gives one bit; eight such switches give eight bits, enough to tell apart 256 patterns. Each extra bit doubles the number of possibilities."
+          },
+          {
+            "q": "How do we know the cerebellum adds little to awareness?",
+            "a": "From injuries and surgery. Damage to the cerebellum makes movement clumsy and can affect speech and thinking, but people stay aware and their experience stays whole, while damage to parts of the cortex can remove whole kinds of experience, like colour. The cerebellum holds more nerve cells than the rest of the brain together, about 3.6 times as many as the cortex."
+          },
+          {
+            "q": "Does the theory say simple things feel a little?",
+            "a": "Any system that forms a whole with phi above zero has some experience by this theory, however faint, which is why critics say it leans toward panpsychism, the view that feeling is widespread in nature. A camera chip as a whole, whose phi is zero, has none."
+          },
+          {
+            "q": "Could a machine ever be aware, by this theory?",
+            "a": "Yes, but only if its hardware itself were wired as one richly linked whole. What counts is the physical wiring, not the program it runs, so ordinary computers would have next to no awareness however clever their programs, while chips built more like a brain might not. This conclusion comes from the theory's own authors and holds only if the theory is right."
+          },
+          {
+            "q": "What did the 2025 test find?",
+            "a": "The teams behind this theory and a rival, which says awareness is information broadcast widely across the brain, agreed in advance what results would count for or against each. Recordings from 256 people seeing pictures supported some predictions of both and challenged key ones of both: for this theory, the back of the brain did not stay synchronised as it expected."
+          }
+        ],
+        "beats": [
+          {
+            "title": "A sunset, stored",
+            "body": "Point your phone at a sunset, and its camera catches every shade of orange. It stores millions of coloured dots, in fine detail. Yet almost no one thinks the camera sees the sunset, so what's missing?"
+          },
+          {
+            "title": "One answer",
+            "body": "In 2004, the neuroscientist Giulio Tononi proposed an answer. His theory says you're aware to the degree that your parts act as one. It calls that oneness integrated information, and it even puts a number on it."
+          },
+          {
+            "title": "Start from experience",
+            "body": "Unusually, the theory starts not from the brain but from experience itself. Right now, what you see, hear and feel arrives as one scene: that's integration. It's also one of countless scenes you might be having: that's information."
+          },
+          {
+            "title": "A light sensor",
+            "body": "Compare a light sensor, like the one that turns a porch lamp on at dusk. It tells light from dark, nothing more: one yes-or-no answer, called a bit. When you see a dark room, you rule out far more: a red wall, a face, a beach."
+          },
+          {
+            "title": "A million sensors",
+            "body": "A camera's chip is a million or more such sensors, side by side. Together they can tell apart more pictures than there are atoms in the universe. It holds plenty of information; what it lacks, says the theory, is integration."
+          },
+          {
+            "title": "Cut it in two",
+            "body": "Here's the theory's test: cut a system in two, and see what's lost. Slice a camera's chip down the middle, and each half works just as before. No dot ever affected another, so nothing is lost: the camera is many, not one."
+          },
+          {
+            "title": "Switches that talk",
+            "body": "Now take eight switches in a ring: each copies the one before it, tick by tick. Cut the ring in two, and each half loses the news that came across the cut. What a cut loses is integrated information; the theory's number for it is phi."
+          },
+          {
+            "title": "The weakest cut",
+            "body": "But there are many ways to cut, and the theory looks for the weakest one. Two rings that never touch come apart losing nothing: as a pair, phi is zero. Any cut of our ring breaks at least two links: two bits lost, so its phi is two."
+          },
+          {
+            "title": "Linked and varied",
+            "body": "Wiring alone isn't enough: let every switch copy the same one, and all agree. Then the whole holds one bit, and a single switch holds it too: phi is zero. Let each listen to three others, near and far: varied yet linked, phi is six."
+          },
+          {
+            "title": "Most cells, little awareness",
+            "body": "Now your brain: the cerebellum, tucked low at the back, holds most nerve cells. Yet people who lose much of it move clumsily, while seeing and feeling go on. Why would the part with the most cells add so little to experience?"
+          },
+          {
+            "title": "Patches and webs",
+            "body": "Its cells sit in small patches, side by side, that barely affect one another. The cortex, the brain's wrinkled outer layer, is wired more like a web. So the cortex is one big whole; the cerebellum, many small ones with little phi."
+          },
+          {
+            "title": "Can phi be measured?",
+            "body": "We can't compute a brain's phi: 20 switches can be cut over 50 trillion ways. So tests use stand-ins, such as scoring the brain's echo to a magnetic knock. The echo is rich and varied when we're awake or dreaming, plain in deep sleep."
+          },
+          {
+            "title": "A test agreed in advance",
+            "body": "In 2025, this theory and a rival faced one test, designed together in advance. In 256 people, signs of what they saw lasted at the brain's back, as predicted. But it said the back would stay in sync, and it didn't; its rival slipped too."
+          },
+          {
+            "title": "A grid that feels?",
+            "body": "The theory also makes strange predictions, and its critics seize on them. A big grid of idle switches, each tied to its neighbours, has no weak cut. Its phi could beat your brain's, and Tononi accepts it would feel something."
+          },
+          {
+            "title": "A copy of you",
+            "body": "By this theory, a computer simulating your brain exactly feels next to nothing. It acts like you, but its chips pass everything through a few narrow links. So acting aware and being aware come apart, a claim many researchers doubt."
+          },
+          {
+            "title": "Science, or not?",
+            "body": "In 2023, 124 researchers signed a letter calling the theory pseudoscience. Others defended it; of 60 researchers polled, few fully backed the letter. Its heart, that phi simply is experience, can't yet be tested directly."
+          },
+          {
+            "title": "Still open",
+            "body": "In short: by this theory, you're aware because your parts act as one whole. If it's right, experience is part of physics, with an amount, like mass. Whether it's right, and why a whole should feel like anything, is still open."
+          }
+        ]
+      },
+      "visual_review": {
+        "pass": true,
+        "score": 8,
+        "summary": "Round 2's blocking issue is fixed: on the phone, chapter 1's phone and its label now fit inside the stage. Most of the requested changes landed too: straight cut lines in ch8, the swept cut in ch14, the ribbed and fading cerebellum in ch10, the damage label under the cerebellum, a square block of 256 on the phone, the brain on the computer's hub, and signature scribbles on the letter. Every picture now shows its subtitle calmly, in one consistent style, and the poster reads at card size. What is left is polish. The most important item is the brain's folds, which still read as thin cracks rather than rounded gyri, and that matters because the owner has complained about cartoonish brains before.",
+        "changes": [
+          "Brain grooves (scene.js itBrain, line ~7121, groove()): each main groove is drawn as overlapping 5-point segments at alpha .5, so the overlaps stack and the lateral and central grooves look beaded or dashed (ch10 desktop at about x 500-700, y 230-320; ch13; phone-10; phone-13). Draw each groove as one continuous path: stroke the whole point list once with the highlight, then once with the dark line. Get the taper from 3 passes of decreasing width (lw*1.6, lw*1.1, lw*.6), each over the middle 100%, 80% and 50% of the points, instead of separate segments.",
+          "Brain folds (scene.js line ~7117): the 30 folds are isolated thin strokes with large bare gaps between them, so they look like cracks or veins rather than a folded surface. Raise the count to about 45 and the length to L=.3+.15*rand so they nearly tile the surface. Make the dark stroke a little softer (rgba(150,88,78,.38)) and the light highlight wider (lw*2.6 at .5 alpha, offset about lw*1 up and left), so each fold reads as a rounded ridge beside a soft groove. Keep the outline, the proportions, the brainstem and the cerebellum, which are believable.",
+          "Ch16 (scene.js line ~7333): 'phi is experience: untested' sits right under the survey bar (desktop y about 331, phone y about 860), so it reads as a caption for the poll. At at(2), fade the bar to the same 40% as the letter and move the label to the empty middle of the stage, between the letter and the bar (desktop about x 420, y 470; phone about y 660). Or put a small question-marked circle beside it so the label names something.",
+          "Ch12 (mid-12): during the first two subtitle lines only the 'awake' strip is drawn, in the top half, so the lower half of the stage is empty. Centre that single strip vertically until the sleep strip fades in, then slide it up over about 0.8 s.",
+          "Ch10 (line ~7247): 'damaged: clumsy, still aware' at by+s*.8 touches the tip of the brainstem (desktop: label left edge at x about 675, stem tip at x about 665-705, y about 478). On the phone it also ends about 35 px from the right edge. Move it to bx+s*.72, by+s*.74, so it sits under the cerebellum and clear of the stem, and clamp its x to at most w - (label width)/2 - 20.",
+          "Ch10 phone (phone-10): the brain fills the top half and the lower 300 px are empty. On tall stages, centre the brain vertically, at about cy = stage height * .45.",
+          "Ch14 phone (phone-14): the grid panel runs to within about 5 px of both screen edges, and its shadow runs past the right edge. Inset it to at least 16 px from each side.",
+          "Ch1 (first-1, phone-1): the yellow ticks along the top and bottom of the phone read as chip pins or film sprockets, so the phone looks like a chip before chapter 5 has introduced chips. Remove the ticks from the phone in ch1, or replace them with a small camera dot and a home bar, so it reads as a phone.",
+          "Ch12 bars (frame 23): the numbers under the bars (4, 12, 20) are still unexplained. Add one small axis tag 'switches' under the row of numbers."
+        ],
+        "blocking_issues": []
+      },
+      "blind_review": {
+        "pass": true,
+        "score": 8,
+        "summary": "Blind, the pictures carry the main line of the argument. A camera stores a sunset as dots but may not see it. Awareness is parts acting as one whole. Cutting the camera loses nothing, while cutting a ring loses links, and that loss is phi. Cortex is one web and the cerebellum many patches, the magnetic-coil echo is rich when awake and plain in deep sleep, and the lattice and the simulated brain are objections. Chapters 1-3, 5-8, 11, 12, 14, 15 and 17 read as intended. Chapters 4, 9, 10, 13 and 16 read only partly and lean on their labels. The poster (sunset pixels on a grid becoming a linked web of beads) suggests a guide about a picture stored as separate dots versus the same picture held as one connected whole.",
+        "changes": [
+          "Ch16: late in the chapter, visibly dim the letter and the survey bar and leave one bright marker standing alone, so 'untested' is shown and not only labelled. At the moment the bar is fully bright and reads as the thing that is untested. A faint mark under the letter that hints at many signatures (a column of tiny scribbles) would help it read as a petition and not just a page.",
+          "Ch13: show the 'partly confirms, partly not' outcome in the picture, for example the back region lighting up steadily while the two waves visibly drift out of phase, or a small tick next to a small cross. Right now only the 'no steady sync' label carries the mixed result, and the pre-agreed test does not come through.",
+          "Ch10: make the damage visible on the cerebellum itself (a patch that fades or goes grey) and not only through the label. Optionally make it clear that the cerebellum holds most of the nerve cells, for example a dense speckle of dots in it, because that is the reason the result is surprising.",
+          "Ch9: keep a small faint 'all copy one' ring at phi 0 beside the phi 6 ring late in the chapter. The comparison is the point, and in the late still only the high-phi ring is left.",
+          "Ch4: make the outline in the dark room read as a door (add a knob or a sliver of light under it). Blind, it reads as an unexplained rectangle on a black screen. The struck-out brick wall, face and beach read well.",
+          "Ch1: the device reads as a chip or a phone. A small lens bump or a camera notch would make 'phone camera' unmistakable, though this is minor."
+        ],
+        "blocking_issues": []
+      },
+      "narration_review": {
+        "pass": true,
+        "score": 8,
+        "summary": "Read aloud on its own, the script is coherent and flows well: it opens on the camera puzzle, states the main idea in chapter 2, builds phi step by step from a light sensor to switch rings and the weakest cut, applies it to the cerebellum, then covers testing, strange predictions and the dispute, and restates the idea at the end with a link to physics. Every subtitle is within 80 characters, every chapter has three sentences, there is no reference to other guides, and the round 2 fixes read well. The remaining issues are small: the theory's name is never said aloud, one line in chapter 13 is hard to parse by ear and its 'it' is ambiguous, and the switch-count line in chapter 12 is slightly clipped.",
+        "changes": [
+          "Ch2, line 1: 'In 2004, the neuroscientist Giulio Tononi proposed an answer.' -> 'In 2004, Giulio Tononi proposed an answer: integrated information theory.' (the script never says the theory's name, so a listener cannot connect what they heard to 'integrated information theory'; Tononi's field is clear from the brain chapters)",
+          "Ch13, line 2: 'In 256 people, signs of what they saw lasted at the brain's back, as predicted.' -> 'In 256 people, the back of the brain held on to what they saw, as predicted.' ('signs ... lasted at the brain's back' is garbled by ear)",
+          "Ch13, line 3: 'But it said the back would stay in sync, and it didn't; its rival slipped too.' -> 'But its other bet, that the back stays in sync, failed; its rival slipped too.' (after a sentence naming two theories, 'it said ... it didn't' leaves the listener unsure which 'it' is meant; this is the key line on how we would know whether the theory is right)",
+          "Ch12, line 1: 'We can't compute a brain's phi: 20 switches can be cut over 50 trillion ways.' -> 'No one can compute a brain's phi: even 20 switches have 50 trillion cuts.' ('can be cut over ... ways' is clipped aloud, and 'even' makes clear why a brain is hopeless)",
+          "Ch6, line 1 (optional): 'Here's the theory's test: cut a system in two, and see what's lost.' -> 'Here is the theory's yardstick: cut a system in two, and see what's lost.' ('test' is used again in chapters 12 and 13 for real experiments; a different word keeps the measure and the experiments apart)"
+        ],
+        "blocking_issues": []
+      }
+    }
+  ]
+}

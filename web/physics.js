@@ -1081,6 +1081,63 @@
         'A shaken charge sends out one kink per shake, a wavelength apart: c times the period': (() => { const w = { kind: 'wiggle', d: .3, T: 1 }, L = this.fnLine(w, Math.PI / 2, 6, 10, c, 600); const xs = L.map(p => p[0]); let cross = 0; for (let i = 1; i < xs.length; i++) if ((xs[i - 1] < 0) !== (xs[i] < 0)) cross++; return cross >= 9 && cross <= 13; })(),
       }).map(([name, pass]) => ({ name, pass }));
     },
+    // A camera that sees nothing (kind iit): a toy of integrated information. Eight switches, each set at every tick to
+    // the XOR (odd or even count of ons) of the switches that feed it, so each wiring is a matrix over 0 and 1 and every
+    // information count is a rank. The whole's information is how many bits its next state carries about its last one;
+    // a cut into two parts replaces the links that cross it with noise, and loses whatever the parts can no longer
+    // carry alone. Phi is the loss at the weakest cut (the cut with the least loss for the size of its smaller part,
+    // as in Tononi 2004). A much simplified relative of the theory's measure, not IIT 4.0's.
+    iitK: { cerebRatio: 3.6, cogitate: 256, letter: 124, survey: { n: 60, full: .08, none: .20 }, pixels: 1e6 },
+    iitNet(name) {
+      const n = 8, R = f => Array.from({ length: n }, (_, i) => f(i).map(j => ((j % n) + n) % n));
+      if (name === 'camera') return R(i => [i]);
+      if (name === 'ring') return R(i => [i - 1]);
+      if (name === 'pair') return R(i => [i < 4 ? (i + 3) % 4 : 4 + (i + 3) % 4]);
+      if (name === 'alike') return R(() => [0]);
+      return R(i => [i - 1, i + 1, i + 4]);
+    },
+    iitRows(net) { return net.map(inp => inp.reduce((m, j) => m ^ (1 << j), 0)); },
+    iitRank(rows) {
+      const basis = [];
+      for (let x of rows) { for (const b of basis) x = Math.min(x, x ^ b); if (x) basis.push(x); }
+      return basis.length;
+    },
+    iitWhole(net) { return this.iitRank(this.iitRows(net)); },
+    // Bits lost by cutting net into the units in mask A and the rest.
+    iitCut(net, A) {
+      const M = this.iitRows(net), n = net.length, B = ((1 << n) - 1) ^ A;
+      const part = (S, T) => { const rs = M.filter((_, i) => S >> i & 1); return this.iitRank(rs) - this.iitRank(rs.map(r => r & T)); };
+      return this.iitWhole(net) - part(A, B) - part(B, A);
+    },
+    iitPhi(net) {
+      const n = net.length; let best = null;
+      for (let A = 1; A < 1 << (n - 1); A++) {
+        const k = Math.min(this.iitOnes(A), n - this.iitOnes(A)), loss = this.iitCut(net, A), key = loss / k;
+        if (!best || key < best.key - 1e-12 || (Math.abs(key - best.key) < 1e-12 && k > best.k)) best = { key, k, loss, A };
+      }
+      return best;
+    },
+    iitOnes(m) { let c = 0; while (m) { c += m & 1; m >>= 1; } return c; },
+    // The next state of every switch: the XOR of its inputs.
+    iitStep(net, s) { return net.map(inp => inp.reduce((v, j) => v ^ s[j], 0)); },
+    iitRun(net, s, k) { for (let i = 0; i < k; i++) s = this.iitStep(net, s); return s; },
+    // Ways to split n things into groups of any number and size (Bell numbers, by the Bell triangle).
+    iitBell(n) { let row = [1]; for (let i = 1; i <= n; i++) { const next = [row[row.length - 1]]; for (const v of row) next.push(next[next.length - 1] + v); row = next; } return row[0]; },
+    iitChecks() {
+      const N = k => this.iitNet(k), P = k => this.iitPhi(N(k)), half = 0b1111, alt = 0b01010101, K = this.iitK;
+      return Object.entries({
+        'The camera\'s eight sensors carry 8 bits, and every cut loses nothing: phi is 0': this.iitWhole(N('camera')) === 8 && P('camera').loss === 0 && this.iitCut(N('camera'), half) === 0,
+        'The ring of copying switches carries 8 bits; its weakest cut, into two halves, loses 2: phi is 2 bits': this.iitWhole(N('ring')) === 8 && P('ring').loss === 2 && this.iitCut(N('ring'), half) === 2,
+        'Cutting the ring into alternate switches cuts every link and loses all 8 bits': this.iitCut(N('ring'), alt) === 8,
+        'Two separate rings of four: the cut between them loses nothing, so phi is 0': P('pair').loss === 0 && this.iitCut(N('pair'), half) === 0 && this.iitWhole(N('pair')) === 8,
+        'Every switch copying one: the whole carries just 1 bit and phi is 0': this.iitWhole(N('alike')) === 1 && P('alike').loss === 0,
+        'The web, linked near and far, has phi 6 bits, three times the ring\'s': P('web').loss === 6 && P('web').loss === 3 * P('ring').loss,
+        'In the ring the pattern moves on by one switch each tick, and after eight ticks it is back': this.iitStep(N('ring'), [1, 0, 1, 1, 0, 0, 0, 0]).join('') === '01011000' && this.iitRun(N('ring'), [1, 0, 1, 1, 0, 0, 0, 0], 8).join('') === '10110000',
+        'Ways to split into groups: 4 things 15, 8 things 4,140, 20 things over 51 trillion (51,724,158,235,372)': this.iitBell(4) === 15 && this.iitBell(8) === 4140 && this.iitBell(20) === 51724158235372,
+        'A million on-or-off sensors can show 2 to the millionth pictures, a number of 301,030 digits, far more than about 10^80 atoms': Math.floor(K.pixels * Math.log10(2)) + 1 === 301030,
+        'Survey of 60 researchers: about 5 fully agreed with the letter, 12 not at all, the rest in between': Math.round(K.survey.n * K.survey.full) === 5 && Math.round(K.survey.n * K.survey.none) === 12,
+      }).map(([name, pass]) => ({ name, pass }));
+    },
     massGapChecks() {
       const K = this.mgK, e1k = this.mgPhotonEV(1e3);
       return Object.entries({
@@ -1293,7 +1350,7 @@
     },
     checkSets() {
       return {'gravity-clocks':this.clockChecks,'spacetime':this.spacetimeChecks,'interference':this.waveChecks,
-        'two-slit-particles':this.waveChecks,'seasons':this.seasonChecks,'standing-waves':this.ropeChecks,'tunneling':this.tunnelChecks,'wave-packet':this.packetChecks,'quantum-well':this.wellChecks,'falling-time':this.fallChecks,'diffraction':this.gapChecks,'twin-trip':this.spacetimeChecks,'spacetime-paths':this.pathChecks,'light-clock':this.lightClockChecks,'river':this.riverChecks,'fall-views':this.viewsChecks,'tides':this.tidesChecks,'lift':this.liftChecks,'moon-tides':this.moonChecks,'attention':this.attentionChecks,'speed-limit':this.limitChecks,'birthdays':this.birthdayChecks,'sky-colour':this.skyChecks,'night-sky':this.nightChecks,'simultaneity':this.simulChecks,'eratosthenes':this.earthChecks,'monty-hall':this.montyChecks,'simpson':this.simpsonChecks,'doppler':this.dopplerChecks,'radio':this.radioChecks,'moon-phases':this.phaseChecks,'expansion':this.expansionChecks,'arrow-of-time':this.arrowChecks,'flame':this.flameChecks,'holography':this.holoChecks,'qft':this.qftChecks,'atoms':this.atomChecks,'nuclear':this.nucChecks,'mind':this.mindChecks,'quarks':this.quarkChecks,'confine':this.quarkChecks,'massgap':this.massGapChecks,'pci':this.pciChecks,'fieldnews':this.fieldNewsChecks,'learn':this.learnChecks,'quantum-gravity':this.qgChecks,
+        'two-slit-particles':this.waveChecks,'seasons':this.seasonChecks,'standing-waves':this.ropeChecks,'tunneling':this.tunnelChecks,'wave-packet':this.packetChecks,'quantum-well':this.wellChecks,'falling-time':this.fallChecks,'diffraction':this.gapChecks,'twin-trip':this.spacetimeChecks,'spacetime-paths':this.pathChecks,'light-clock':this.lightClockChecks,'river':this.riverChecks,'fall-views':this.viewsChecks,'tides':this.tidesChecks,'lift':this.liftChecks,'moon-tides':this.moonChecks,'attention':this.attentionChecks,'speed-limit':this.limitChecks,'birthdays':this.birthdayChecks,'sky-colour':this.skyChecks,'night-sky':this.nightChecks,'simultaneity':this.simulChecks,'eratosthenes':this.earthChecks,'monty-hall':this.montyChecks,'simpson':this.simpsonChecks,'doppler':this.dopplerChecks,'radio':this.radioChecks,'moon-phases':this.phaseChecks,'expansion':this.expansionChecks,'arrow-of-time':this.arrowChecks,'flame':this.flameChecks,'holography':this.holoChecks,'qft':this.qftChecks,'atoms':this.atomChecks,'nuclear':this.nucChecks,'mind':this.mindChecks,'quarks':this.quarkChecks,'confine':this.quarkChecks,'massgap':this.massGapChecks,'pci':this.pciChecks,'fieldnews':this.fieldNewsChecks,'iit':this.iitChecks,'learn':this.learnChecks,'quantum-gravity':this.qgChecks,
         /* AGENT-ENGINES: checkSets. kind->checks entries for agent-built engines are spliced in above this line. */};
     },
     checksFor(kind) { return this.checkSets()[kind]?.call(this) || this.checks(); },

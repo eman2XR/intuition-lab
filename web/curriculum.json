@@ -254,6 +254,11 @@
           "id": "12.2",
           "question": "Is anyone in there?",
           "model": "pci"
+        },
+        {
+          "id": "12.3",
+          "question": "A camera that sees nothing",
+          "model": "iit"
         }
       ]
     },

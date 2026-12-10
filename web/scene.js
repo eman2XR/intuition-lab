@@ -7004,6 +7004,334 @@ words.push(['a particle: a ripple',xp,y0-h*.12-34]);words.push(['a quantum field
 function fnLight(ctx,x,y){ctx.save();const g=ctx.createRadialGradient(x,y,0,x,y,14);g.addColorStop(0,'rgba(224,161,0,.9)');g.addColorStop(1,'rgba(224,161,0,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,14,0,TAU);ctx.fill();ctx.fillStyle=FN.gold;ctx.beginPath();ctx.arc(x,y,4,0,TAU);ctx.fill();ctx.restore();}
 function fnDot(ctx,x,y,col){ctx.save();ctx.fillStyle=col;ctx.beginPath();ctx.arc(x,y,6,0,TAU);ctx.fill();ctx.restore();}
 
+// A camera that sees nothing (kind iit): bold colour fields on a light stage, with switches drawn as soft shaded
+// spheres. A sunset and a phone whose screen is a grid of coloured dots; one scene made of sight, sound and touch
+// against a fan of other scenes; a porch lamp's light sensor; a camera chip cut in two; eight switches in a ring
+// copying each other (Physics.iitNet, iitStep), a cut and what it loses (Physics.iitCut, iitPhi); a brain seen from the
+// side with its cerebellum; patches against a web; the count of cuts (Physics.iitBell); a magnetic coil's knock; a grid
+// of idle switches; a computer's bottleneck; a survey bar; the ring glowing as one.
+const IT={ink:'#1d2b3a',teal:'#0f766e',deep:'#123c3a',coral:'#ef6f5e',gold:'#f2b134',plum:'#6b4c9a',cream:'#fbf4e6',slate:'#5d6b78',navy:'#1c2a4a',mint:'#9fd3c0'};
+function itMix(a,b,u){return a.map((v,i)=>v+(b[i]-v)*u);}
+function itRgb(c,a=1){return `rgba(${c[0]|0},${c[1]|0},${c[2]|0},${a})`;}
+// The sunset's colour at (u, v) in a unit panel: sky above the horizon at v = .62, sea below, the Sun on the horizon.
+function itSunCol(u,v){
+ const hz=.62, sx=.58;
+ if(v<hz){const k=v/hz, stops=[[31,46,96],[96,62,130],[214,98,96],[246,170,80]];const f=k*3, i=Math.min(2,Math.floor(f));let c=itMix(stops[i],stops[i+1],f-i);
+  const d=Math.hypot((u-sx)*1.4,(v-hz)*2.2), g=Math.exp(-d*d*18);c=itMix(c,[255,226,150],g*.9);return c;}
+ const k=(v-hz)/(1-hz);let c=itMix([120,60,92],[34,32,64],Math.min(1,k*1.3));
+ const col=Math.exp(-Math.pow((u-sx)/(.05+.12*k),2));c=itMix(c,[250,180,100],col*.75*(1-k*.6));return c;}
+// The other scenes in the fan of everything you might be seeing instead: flat colour fields with a horizon.
+const IT_SCENES=[
+ {sky:[34,92,64],ground:[18,52,36],mark:'trees'},{sky:[18,24,58],ground:[10,14,34],mark:'stars'},
+ {sky:[176,52,48],ground:[120,34,32],mark:'door'},{sky:[120,190,222],ground:[226,196,140],mark:'sea'},
+ {sky:[214,226,236],ground:[244,248,252],mark:'hills'},{sky:[92,70,120],ground:[46,36,64],mark:'moon'}];
+function itScene(ctx,x,y,w,h,sc,a=1){if(a<=0)return;ctx.save();ctx.globalAlpha*=a;ctx.beginPath();ctx.roundRect(x,y,w,h,Math.min(w,h)*.06);ctx.clip();
+ ctx.fillStyle=itRgb(sc.sky);ctx.fillRect(x,y,w,h);ctx.fillStyle=itRgb(sc.ground);ctx.fillRect(x,y+h*.66,w,h*.34);
+ ctx.fillStyle=itRgb(itMix(sc.ground,[0,0,0],.3));
+ if(sc.mark==='trees')for(let i=0;i<6;i++){const tx=x+w*(.1+i*.16),th=h*(.22+.08*Math.sin(i*2.1));ctx.beginPath();ctx.moveTo(tx-w*.05,y+h*.67);ctx.lineTo(tx,y+h*.67-th);ctx.lineTo(tx+w*.05,y+h*.67);ctx.fill();}
+ if(sc.mark==='stars'){ctx.fillStyle='rgba(255,255,240,.9)';for(let i=0;i<14;i++){const sx=x+w*((i*.377)%1),sy=y+h*((i*.613)%.6);ctx.beginPath();ctx.arc(sx,sy,Math.max(.8,w*.008),0,TAU);ctx.fill();}}
+ if(sc.mark==='door'){ctx.fillStyle=itRgb([70,22,22]);ctx.fillRect(x+w*.62,y+h*.3,w*.16,h*.36);ctx.fillStyle=itRgb([150,44,40]);ctx.fillRect(x,y+h*.64,w,h*.04);}
+ if(sc.mark==='sea'){ctx.fillStyle=itRgb([40,120,170]);ctx.fillRect(x,y+h*.52,w,h*.14);}
+ if(sc.mark==='hills'){ctx.fillStyle=itRgb([190,206,222]);ctx.beginPath();ctx.moveTo(x,y+h*.7);ctx.quadraticCurveTo(x+w*.3,y+h*.42,x+w*.6,y+h*.66);ctx.quadraticCurveTo(x+w*.8,y+h*.5,x+w,y+h*.62);ctx.lineTo(x+w,y+h);ctx.lineTo(x,y+h);ctx.fill();}
+ if(sc.mark==='moon'){ctx.fillStyle='rgba(250,240,210,.95)';ctx.beginPath();ctx.arc(x+w*.7,y+h*.28,Math.min(w,h)*.09,0,TAU);ctx.fill();}
+ ctx.restore();}
+// A sunset drawn richly: banded sky, a glowing Sun on the horizon, soft cloud streaks and a shimmering path on the sea.
+// The scenes a dark room rules out, drawn simply: 'wall' (red bricks), 'face' (an oval face), 'beach' (sky, sea, sand).
+function itRuled(ctx,x,y,w,h,kind,a=1){if(a<=0)return;ctx.save();ctx.globalAlpha*=a;ctx.beginPath();ctx.roundRect(x,y,w,h,Math.min(w,h)*.06);ctx.clip();
+ if(kind==='wall'){ctx.fillStyle='#b4433a';ctx.fillRect(x,y,w,h);ctx.strokeStyle='rgba(250,226,210,.55)';ctx.lineWidth=Math.max(1,h*.02);const bh=h/6;
+  for(let j=0;j<6;j++){ctx.beginPath();ctx.moveTo(x,y+j*bh);ctx.lineTo(x+w,y+j*bh);ctx.stroke();for(let i=0;i<5;i++){const bx=x+w*(i+(j%2?.5:0))/4;ctx.beginPath();ctx.moveTo(bx,y+j*bh);ctx.lineTo(bx,y+(j+1)*bh);ctx.stroke();}}}
+ if(kind==='face'){ctx.fillStyle='#dfe6ec';ctx.fillRect(x,y,w,h);const fx=x+w/2, fy=y+h*.52, fr=h*.34;ctx.fillStyle='#e8b996';ctx.beginPath();ctx.ellipse(fx,fy,fr*.78,fr,0,0,TAU);ctx.fill();
+  ctx.fillStyle='#4a3428';ctx.beginPath();ctx.ellipse(fx,fy-fr*.72,fr*.8,fr*.36,0,Math.PI,TAU);ctx.fill();
+  ctx.fillStyle='#2b2f36';for(const sx of [-1,1]){ctx.beginPath();ctx.arc(fx+sx*fr*.3,fy-fr*.08,Math.max(1.2,fr*.08),0,TAU);ctx.fill();}
+  ctx.strokeStyle='#9a5a4a';ctx.lineWidth=Math.max(1,fr*.06);ctx.lineCap='round';ctx.beginPath();ctx.arc(fx,fy+fr*.22,fr*.3,.25*Math.PI,.75*Math.PI);ctx.stroke();}
+ if(kind==='beach'){ctx.fillStyle='#8fcbe8';ctx.fillRect(x,y,w,h*.5);ctx.fillStyle='#2e86b8';ctx.fillRect(x,y+h*.5,w,h*.2);ctx.fillStyle='#ecd29a';ctx.fillRect(x,y+h*.7,w,h*.3);
+  ctx.strokeStyle='rgba(255,255,255,.85)';ctx.lineWidth=Math.max(1,h*.025);ctx.beginPath();for(let q=0;q<=20;q++){const xx=x+w*q/20, yy=y+h*.7+Math.sin(q*1.3)*h*.02;q?ctx.lineTo(xx,yy):ctx.moveTo(xx,yy);}ctx.stroke();
+  ctx.fillStyle='#ffe08a';ctx.beginPath();ctx.arc(x+w*.78,y+h*.2,h*.09,0,TAU);ctx.fill();}
+ ctx.restore();}
+function itSunset(ctx,x,y,w,h,t,a=1){if(a<=0)return;ctx.save();ctx.globalAlpha*=a;ctx.beginPath();ctx.roundRect(x,y,w,h,Math.min(w,h)*.04);ctx.clip();
+ const hz=y+h*.62, sx=x+w*.58, sky=ctx.createLinearGradient(0,y,0,hz);
+ [[0,[31,46,96]],[.34,[96,62,130]],[.68,[214,98,96]],[1,[246,170,80]]].forEach(([k,c])=>sky.addColorStop(k,itRgb(c)));ctx.fillStyle=sky;ctx.fillRect(x,y,w,hz-y);
+ const sea=ctx.createLinearGradient(0,hz,0,y+h);sea.addColorStop(0,'rgb(120,60,92)');sea.addColorStop(1,'rgb(34,32,64)');ctx.fillStyle=sea;ctx.fillRect(x,hz,w,y+h-hz);
+ ctx.globalCompositeOperation='screen';
+ const glow=ctx.createRadialGradient(sx,hz,0,sx,hz,w*.42);glow.addColorStop(0,'rgba(255,214,140,.95)');glow.addColorStop(.25,'rgba(255,160,90,.45)');glow.addColorStop(1,'rgba(255,120,80,0)');ctx.fillStyle=glow;ctx.fillRect(x,y,w,h);
+ ctx.globalCompositeOperation='source-over';
+ for(let i=0;i<5;i++){const cy=y+h*(.18+i*.085), cw=w*(.28+.1*Math.sin(i*1.7)), cx=x+w*((.2+i*.23+t*.004)%1.1)-w*.05;
+  ctx.fillStyle=`rgba(${i<2?'120,80,140':'250,150,110'},${.28-.03*i})`;ctx.beginPath();ctx.ellipse(cx,cy,cw/2,h*.012+h*.006*(i%2),0,0,TAU);ctx.fill();}
+ ctx.fillStyle='rgba(255,236,190,1)';ctx.beginPath();ctx.arc(sx,hz,Math.min(w,h)*.07,Math.PI,TAU);ctx.fill();
+ for(let k=0;k<16;k++){const v=k/16, yy=hz+(y+h-hz)*(v*v*.9+.02), half=w*(.03+.12*v)*(.7+.3*Math.sin(t*1.3+k*1.9));
+  ctx.fillStyle=`rgba(255,196,120,${.75-.6*v})`;ctx.fillRect(sx-half,yy,half*2,Math.max(1,h*.006*(1+v)));}
+ ctx.restore();}
+// A switch as a soft shaded sphere: warm and glowing when on, slate when off.
+function itNode(ctx,x,y,r,on,a=1,col){if(a<=0)return;ctx.save();ctx.globalAlpha*=a;const base=col||(on?[239,111,94]:[93,107,120]);
+ if(on){const g=ctx.createRadialGradient(x,y,r*.4,x,y,r*2.4);g.addColorStop(0,'rgba(255,170,120,.55)');g.addColorStop(1,'rgba(255,170,120,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,r*2.4,0,TAU);ctx.fill();}
+ const s=ctx.createRadialGradient(x-r*.35,y-r*.4,r*.1,x,y,r);s.addColorStop(0,itRgb(itMix(base,[255,255,255],.55)));s.addColorStop(.55,itRgb(base));s.addColorStop(1,itRgb(itMix(base,[0,0,0],.38)));
+ ctx.fillStyle=s;ctx.beginPath();ctx.arc(x,y,r,0,TAU);ctx.fill();ctx.restore();}
+// A link from (x0, y0) to (x1, y1), bent by bend (a fraction of its length), with a small arrowhead short of the target.
+function itLink(ctx,x0,y0,x1,y1,r,col='rgba(251,244,230,.7)',lw=2,a=1,bend=0,dash=null){if(a<=0)return;
+ const dx=x1-x0, dy=y1-y0, L=Math.hypot(dx,dy)||1, mx=(x0+x1)/2-dy*bend, my=(y0+y1)/2+dx*bend;
+ const q=(u)=>[(1-u)*(1-u)*x0+2*(1-u)*u*mx+u*u*x1,(1-u)*(1-u)*y0+2*(1-u)*u*my+u*u*y1], u1=1-(r*1.35)/L, u0=(r*1.15)/L;
+ ctx.save();ctx.globalAlpha*=a;ctx.strokeStyle=col;ctx.fillStyle=col;ctx.lineWidth=lw;ctx.lineCap='round';if(dash)ctx.setLineDash(dash);
+ ctx.beginPath();for(let k=0;k<=24;k++){const u=u0+(u1-u0)*k/24,[px,py]=q(u);k?ctx.lineTo(px,py):ctx.moveTo(px,py);}ctx.stroke();ctx.setLineDash([]);
+ const [ax,ay]=q(u1),[bx,by]=q(u1-.04), an=Math.atan2(ay-by,ax-bx), hs=Math.max(5,lw*3);
+ ctx.beginPath();ctx.moveTo(ax,ay);ctx.lineTo(ax-Math.cos(an-.5)*hs,ay-Math.sin(an-.5)*hs);ctx.lineTo(ax-Math.cos(an+.5)*hs,ay-Math.sin(an+.5)*hs);ctx.closePath();ctx.fill();ctx.restore();}
+function itPanel(ctx,x,y,w,h,col,a=1,r){if(a<=0)return;ctx.save();ctx.globalAlpha*=a;ctx.fillStyle='rgba(20,40,36,.12)';ctx.beginPath();ctx.roundRect(x+3,y+5,w,h,r??Math.min(w,h)*.06);ctx.fill();
+ ctx.fillStyle=col;ctx.beginPath();ctx.roundRect(x,y,w,h,r??Math.min(w,h)*.06);ctx.fill();ctx.restore();}
+// Eight switches on a ring, numbered so switches 0 to 3 sit on the right half and 4 to 7 on the left.
+function itRingPos(cx,cy,R,n=8){return Array.from({length:n},(_,i)=>{const an=-Math.PI/2+Math.PI/n+i*TAU/n;return [cx+R*Math.cos(an),cy+R*Math.sin(an)];});}
+// A wiring drawn on positions P: each switch's inputs as links into it; links crossing the cut mask in coral.
+function itWiring(ctx,net,P,r,a=1,cut=null,cutA=1,lw=2){if(a<=0)return;net.forEach((inp,i)=>inp.forEach(j=>{if(j===i)return;
+ const crosses=cut!==null&&((cut>>i&1)!==(cut>>j&1));const [x0,y0]=P[j],[x1,y1]=P[i];const near=inp.length===1||Math.abs(i-j)===1||Math.abs(i-j)===net.length-1;
+ itLink(ctx,x0,y0,x1,y1,r,crosses?`rgba(239,111,94,${.35+.65*cutA})`:'rgba(251,244,230,.72)',crosses?lw+1:lw,a,near?.12:0,crosses&&cutA>.5?[5,5]:null);}));}
+// A brain seen from the left side, front to the left, s pixels to a unit (it spans about 2 by 1.7 units): the cerebrum
+// with its folds, the cerebellum tucked under the back, the brainstem. hl names a part to light: 'cerebellum', 'back'
+// or 'cortex', with strength k.
+const IT_BRAIN=[[-1.0,.02],[-.93,-.36],[-.66,-.62],[-.28,-.78],[.12,-.8],[.5,-.68],[.8,-.44],[.97,-.12],[.98,.14],[.86,.3],[.6,.32],[.34,.36],[.12,.46],[-.16,.48],[-.42,.4],[-.56,.26],[-.7,.3],[-.9,.24]];
+function itBrainPath(ctx,cx,cy,s){const P=IT_BRAIN.map(([x,y])=>[cx+x*s,cy+y*s]);ctx.beginPath();const n=P.length;
+ for(let i=0;i<n;i++){const p0=P[(i-1+n)%n],p1=P[i],p2=P[(i+1)%n],p3=P[(i+2)%n];if(!i)ctx.moveTo(p1[0],p1[1]);
+  ctx.bezierCurveTo(p1[0]+(p2[0]-p0[0])/6,p1[1]+(p2[1]-p0[1])/6,p2[0]-(p3[0]-p1[0])/6,p2[1]-(p3[1]-p1[1])/6,p2[0],p2[1]);}ctx.closePath();}
+function itInBrain(x,y){let c=false;const P=IT_BRAIN;for(let i=0,j=P.length-1;i<P.length;j=i++){const [xi,yi]=P[i],[xj,yj]=P[j];if((yi>y)!==(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)c=!c;}return c;}
+// The direction the folds run at (x, y) in brain units: round the brain's middle, like the outline, except along the
+// central groove (top to bottom) and in the temporal lobe below the lateral groove (parallel to it).
+function itFoldDir(x,y){const temporal=y>.16-(x+.5)*.38&&x>-.62&&x<.62, cs=Math.abs(x-(.06-(y+.8)*.26))<.1&&y<.05;
+ if(temporal)return -.36;if(cs)return Math.PI/2-.26;return Math.atan2(y-.12,x+.02)+Math.PI/2;}
+function itSulcus(ctx,pts,cx,cy,s,lw){if(pts.length<3)return;const path=()=>{ctx.beginPath();pts.forEach(([x,y],i)=>i?ctx.lineTo(cx+x*s,cy+y*s):ctx.moveTo(cx+x*s,cy+y*s));};
+ ctx.lineCap='round';ctx.lineJoin='round';path();ctx.strokeStyle='rgba(255,238,228,.42)';ctx.lineWidth=lw*1.9;ctx.save();ctx.translate(-lw*.5,-lw*.8);ctx.stroke();ctx.restore();
+ path();ctx.strokeStyle='rgba(150,88,78,.5)';ctx.lineWidth=lw;ctx.stroke();}
+function itBrain(ctx,cx,cy,s,hl,k=0,a=1,dmg=0){if(a<=0)return;ctx.save();ctx.globalAlpha*=a;
+ // Brainstem behind, short and tapering forward-down; then the cerebellum tucked under the back.
+ const stem=ctx.createLinearGradient(cx+.2*s,0,cx+.44*s,0);stem.addColorStop(0,'#b98a80');stem.addColorStop(.5,'#d6aca1');stem.addColorStop(1,'#b07e74');ctx.fillStyle=stem;
+ ctx.beginPath();ctx.moveTo(cx+.16*s,cy+.36*s);ctx.bezierCurveTo(cx+.2*s,cy+.56*s,cx+.2*s,cy+.7*s,cx+.17*s,cy+.84*s);ctx.quadraticCurveTo(cx+.26*s,cy+.9*s,cx+.34*s,cy+.85*s);ctx.bezierCurveTo(cx+.36*s,cy+.7*s,cx+.42*s,cy+.56*s,cx+.5*s,cy+.38*s);ctx.fill();
+ const kc=hl==='cerebellum'?k:0, ex=cx+.66*s, ey=cy+.44*s, rx=.3*s, ry=.19*s;ctx.save();ctx.beginPath();ctx.ellipse(ex,ey,rx,ry,-.18,0,TAU);
+ const cg=ctx.createRadialGradient(ex-rx*.3,ey-ry*.5,0,ex,ey,rx*1.1);cg.addColorStop(0,'#ecc8bc');cg.addColorStop(1,'#b8887e');ctx.fillStyle=cg;ctx.fill();ctx.clip();
+ if(kc>0){const hg=ctx.createRadialGradient(ex,ey,0,ex,ey,rx*1.2);hg.addColorStop(0,`rgba(242,177,52,${.4*kc})`);hg.addColorStop(1,`rgba(242,177,52,${.22*kc})`);ctx.fillStyle=hg;ctx.fillRect(ex-rx*1.3,ey-ry*1.4,rx*2.6,ry*2.8);}
+ for(let i=0;i<20;i++){const yy=ey-ry+i*ry*.105;ctx.beginPath();for(let q=0;q<=36;q++){const xx=ex-rx*1.05+q*rx*.06, bow=-Math.pow((xx-ex)/rx,2)*ry*.25;q?ctx.lineTo(xx,yy+bow+Math.sin(q*.9+i)*s*.003):ctx.moveTo(xx,yy+bow);}
+  ctx.strokeStyle='rgba(255,236,226,.35)';ctx.lineWidth=Math.max(.8,s*.006);ctx.stroke();ctx.save();ctx.translate(0,Math.max(1,s*.006));ctx.strokeStyle='rgba(120,70,62,.5)';ctx.lineWidth=Math.max(.7,s*.005);ctx.stroke();ctx.restore();}
+ if(dmg>0){const dg=ctx.createLinearGradient(ex,0,ex+rx,0);dg.addColorStop(0,'rgba(236,232,226,0)');dg.addColorStop(.35,`rgba(236,232,226,${.85*dmg})`);dg.addColorStop(1,`rgba(236,232,226,${.9*dmg})`);ctx.fillStyle=dg;ctx.fillRect(ex-rx*.2,ey-ry*1.4,rx*1.5,ry*2.8);}
+ ctx.restore();
+ if(kc>0){ctx.save();ctx.globalCompositeOperation='screen';const gg=ctx.createRadialGradient(ex,ey,rx*.5,ex,ey,rx*1.7);gg.addColorStop(0,`rgba(242,177,52,${.35*kc})`);gg.addColorStop(1,'rgba(242,177,52,0)');ctx.fillStyle=gg;ctx.beginPath();ctx.arc(ex,ey,rx*1.7,0,TAU);ctx.fill();ctx.restore();}
+ // The cerebrum: shaded from above and the front, folds that follow its layout, then its two main grooves.
+ itBrainPath(ctx,cx,cy,s);const g=ctx.createRadialGradient(cx-.35*s,cy-.45*s,.1*s,cx,cy,1.25*s);g.addColorStop(0,'#f4dcd2');g.addColorStop(.55,'#e4b9ab');g.addColorStop(1,'#c18b7d');ctx.fillStyle=g;ctx.fill();
+ ctx.save();itBrainPath(ctx,cx,cy,s);ctx.clip();
+ if(hl==='back'||hl==='cortex'){const gx=hl==='back'?cx+.72*s:cx, gy=cy-.12*s, rr=hl==='back'?.5*s:1.3*s;const hg=ctx.createRadialGradient(gx,gy,0,gx,gy,rr);hg.addColorStop(0,`rgba(15,150,130,${.7*k})`);hg.addColorStop(1,'rgba(15,150,130,0)');ctx.fillStyle=hg;ctx.fillRect(cx-1.1*s,cy-.9*s,2.2*s,1.5*s);}
+ const lw=Math.max(1.1,s*.014);
+ for(let i=0;i<30;i++){let x=-.92+((.5+i*.7548777)%1)*1.86, y=-.74+((.5+i*.5698403)%1)*1.2;if(!itInBrain(x,y))continue;
+  const L=.2+.16*((i*.381)%1), pts=[[x,y]];let arc=0;
+  for(const dir of [1,-1]){let px=x, py=y;for(let q=0;q<26&&arc<L*2;q++){const an=itFoldDir(px,py)+.32*Math.sin(arc*18+i*1.9);px+=dir*Math.cos(an)*.011;py+=dir*Math.sin(an)*.011;arc+=.011;if(!itInBrain(px,py))break;dir>0?pts.push([px,py]):pts.unshift([px,py]);}}
+  itSulcus(ctx,pts,cx,cy,s,lw*(.75+.5*((i*.27)%1)));}
+ const groove=(pts)=>{const n=pts.length;for(let q=0;q+1<n;q+=3){const u=(q+1.5)/n;itSulcus(ctx,pts.slice(q,Math.min(n,q+5)),cx,cy,s,lw*(.5+1.1*Math.sin(Math.PI*u)));}};
+ groove(Array.from({length:30},(_,q)=>{const u=q/29;return [-.54+u*.84,.2-u*.27+Math.sin(u*TAU)*.035-Math.pow(u,3)*.08];}));
+ groove(Array.from({length:30},(_,q)=>{const u=q/29;return [.09-u*.26+Math.sin(u*12)*.018,-.79+u*.82];}));
+ const sh=ctx.createLinearGradient(0,cy+.05*s,0,cy+.5*s);sh.addColorStop(0,'rgba(80,40,40,0)');sh.addColorStop(1,'rgba(80,40,40,.22)');ctx.fillStyle=sh;ctx.fillRect(cx-1.1*s,cy-.9*s,2.2*s,1.5*s);
+ ctx.restore();itBrainPath(ctx,cx,cy,s);ctx.strokeStyle='rgba(120,74,66,.55)';ctx.lineWidth=Math.max(1,s*.009);ctx.stroke();ctx.restore();}
+// A figure-eight magnetic coil with its handle, seen from the side, above (x, y).
+function itCoil(ctx,x,y,s,flash=0){ctx.save();
+ if(flash>0){const g=ctx.createRadialGradient(x,y+s*.25,0,x,y+s*.25,s*1.1);g.addColorStop(0,`rgba(255,220,140,${.85*flash})`);g.addColorStop(1,'rgba(255,220,140,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y+s*.25,s*1.1,0,TAU);ctx.fill();}
+ ctx.fillStyle='#46607a';ctx.beginPath();ctx.moveTo(x-s*.1,y-s*.05);ctx.lineTo(x+s*.55,y-s*1.0);ctx.lineTo(x+s*.75,y-s*.92);ctx.lineTo(x+s*.12,y);ctx.closePath();ctx.fill();
+ for(const sx of [-1,1]){const ex=x+sx*s*.44;const g=ctx.createLinearGradient(0,y-s*.2,0,y+s*.2);g.addColorStop(0,'#6f8aa6');g.addColorStop(1,'#34495e');ctx.fillStyle=g;ctx.beginPath();ctx.ellipse(ex,y,s*.46,s*.17,0,0,TAU);ctx.fill();
+  ctx.strokeStyle='rgba(222,160,90,.85)';ctx.lineWidth=Math.max(1,s*.025);for(const k of [.8,.6,.4]){ctx.beginPath();ctx.ellipse(ex,y-s*.01,s*.46*k,s*.17*k,0,0,TAU);ctx.stroke();}}
+ ctx.restore();}
+function drawIit(ctx,w,h,spec,st){
+ const still=!!st.live&&!st.touched&&st.since!==undefined;
+ if(still||st.live){const c=st.chapters?.at(-1);st={...st,live:false,stage:(st.chapters?.length||17)-1,since:c?c.end-c.start:14};}
+ const small=w<520, tall=h>w*1.05, labels=st.labels, size=small?11:13;
+ const preview=st.since===undefined, last=(st.chapters?.length||17)-1, stage=preview?0:Math.min(st.stage,last), since=preview?3:Math.max(0,st.since);
+ const ch=st.chapters?.[stage], at=i=>ch?.lines?.[i]?ch.lines[i].start-ch.start:1+4.5*i, t=since, fi=(t0,d=.7)=>clamp((t-t0)/d);
+ const T=themeOf(spec), bg=ctx.createLinearGradient(0,0,0,h);bg.addColorStop(0,T.top);bg.addColorStop(1,T.bottom);ctx.fillStyle=bg;ctx.fillRect(0,0,w,h);
+ const tag=(s,x,y,a=1)=>{if(!labels||!s||a<=.02)return;ctx.save();ctx.globalAlpha=Math.min(1,a*1.4);ctx.font=`700 ${size}px ${FONT}`;const hw=ctx.measureText(s).width/2+8;pill(ctx,s,clamp(x,hw,w-hw),clamp(y,size+10,h-size-6),{align:'center',size,weight:700,color:'rgba(29,43,58,.94)'});ctx.restore();};
+ const cx=w/2, cy=h*.5, m=Math.min(w,h), r=Math.max(7,Math.min(17,m*.034));
+ const pic=['sunset','claim','experience','sensor','chip','cut','ring','weakest','varied','cerebellum','wiring','count','test','grid','computer','debate','open'][stage]||'open';
+ const tick=Math.floor(t/.8), seed=[1,0,1,1,0,0,0,0];
+ const chip=(x,y,cw,chh,nx,ny,img,a=1,shift=0)=>{if(a<=0)return;ctx.save();ctx.globalAlpha*=a;itPanel(ctx,x,y,cw,chh,'#20262e',1,Math.min(cw,chh)*.05);
+  ctx.fillStyle=IT.gold;const pins=Math.max(4,Math.round(nx/1.5));for(let k=0;k<pins;k++){const px=x+cw*(k+.5)/pins;ctx.fillRect(px-2,y-5,4,5);ctx.fillRect(px-2,y+chh,4,5);}
+  const pad=Math.min(cw,chh)*.07, gw=(cw-2*pad)/nx, gh=(chh-2*pad)/ny, cell=Math.min(gw,gh);
+  for(let i=0;i<nx;i++)for(let j=0;j<ny;j++){const u=(i+.5)/nx, v=(j+.5)/ny, c=img(u,v), px=x+pad+i*gw+(i>=nx/2?shift:0), py=y+pad+j*gh;
+   const g=ctx.createLinearGradient(px,py,px,py+gh);g.addColorStop(0,itRgb(itMix(c,[255,255,255],.18)));g.addColorStop(1,itRgb(itMix(c,[0,0,0],.18)));ctx.fillStyle=g;ctx.beginPath();ctx.roundRect(px+cell*.08,py+cell*.08,gw-cell*.16,gh-cell*.16,cell*.18);ctx.fill();}
+  ctx.restore();};
+ const sceneImg=k=>(u,v)=>{if(k<0)return itSunCol(u,v);const sc=IT_SCENES[k%IT_SCENES.length];if(v>.66)return sc.ground;
+  if(sc.mark==='stars'&&((Math.floor(u*14)*7+Math.floor(v*9)*3)%11===0))return [240,240,220];
+  if(sc.mark==='moon'&&Math.hypot(u-.7,v-.28)<.1)return [250,240,210];if(sc.mark==='door'&&u>.62&&u<.78&&v>.3)return [70,22,22];
+  if(sc.mark==='sea'&&v>.52)return [40,120,170];if(sc.mark==='trees'&&v>.46&&Math.abs(((u*6.2)%1)-.5)<(v-.46)*1.2)return [14,40,28];return sc.sky;};
+ // The poster: a camera chip's separate coloured dots on the left melting into one linked, glowing web on the right.
+ if(preview){ctx.fillStyle=IT.deep;ctx.fillRect(0,0,w,h);const nx=22, ny=12, gw=w/nx*.9, gy=h/ny*.82, ox=w*.05, oy=h*.09, P=[];
+  for(let i=0;i<nx;i++)for(let j=0;j<ny;j++){const u=i/(nx-1), c=itSunCol((i+.5)/nx,(j+.5)/ny), x=ox+i*gw+gw/2, y=oy+j*gy+gy/2;
+   if(u<.45){ctx.fillStyle=itRgb(c);ctx.beginPath();ctx.roundRect(x-gw*.38,y-gy*.38,gw*.76,gy*.76,gw*.14);ctx.fill();}
+   else{const jit=(u-.45)*1.6, jx=x+Math.sin(i*3.1+j*1.7)*gw*.45*jit, jy=y+Math.cos(i*1.3+j*2.9)*gy*.45*jit;P.push([jx,jy,c,u]);}}
+  ctx.globalCompositeOperation='screen';
+  P.forEach(([x,y,c,u],k)=>{for(const q of [k+1,k+ny,k+ny+1,k+3*ny-2]){const o=P[q];if(!o)continue;const d=Math.hypot(o[0]-x,o[1]-y);if(d>gw*3.2)continue;ctx.strokeStyle=itRgb(itMix(c,[255,230,190],.4),.18+.5*(u-.45));ctx.lineWidth=1.4;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(o[0],o[1]);ctx.stroke();}});
+  ctx.globalCompositeOperation='source-over';P.forEach(([x,y,c,u])=>itNode(ctx,x,y,Math.min(gw,gy)*(.26+.12*(u-.45)),false,1,c));return;}
+ if(pic==='sunset'){
+  // A sunset and, held up to it, a phone whose screen is the same sunset as a grid of dots; the dots come into focus
+  // on the second line.
+  const sw=tall?w*.86:w*.5, sh=tall?h*.4:h*.66, sx=tall?w*.07:w*.06, sy=tall?h*.07:h*.17;itSunset(ctx,sx,sy,sw,sh,t);
+  const pw=tall?Math.min(w*.38,h*.42/1.9):Math.min(w*.22,h*.4), ph=pw*1.9, px=tall?cx-pw/2:w*.68, py=tall?h*.5:cy-ph/2, k=fi(.3,1.2);
+  ctx.save();ctx.globalAlpha=k;itPanel(ctx,px,py,pw,ph,'#14181e',1,pw*.14);ctx.restore();
+  const z=fi(at(1),1.2);chip(px+pw*.07,py+ph*.06,pw*.86,ph*.88,Math.round(10+6*z),Math.round(18+12*z),itSunCol,k);
+  tag('millions of dots',px+pw/2,py+ph+size+6,fi(at(1)));tag('does it see?',tall?cx:sx+sw/2,tall?sy-size:sy+sh+size+8,fi(at(2)));}
+ else if(pic==='claim'||pic==='open'){
+  // The ring of switches glowing as one, then an outline round them all.
+  const R=Math.min(m*.26,w*.26), P=itRingPos(cx,cy,R), net=Physics.iitNet(pic==='open'?'web':'ring'), s=Physics.iitRun(net,seed,tick%8);
+  itPanel(ctx,cx-R*1.6,cy-R*1.5,R*3.2,R*3,IT.deep,1,R*.3);
+  const one=pic==='claim'?fi(at(1),1.2):fi(.3,1.5);ctx.save();ctx.globalAlpha=one;const g=ctx.createRadialGradient(cx,cy,R*.2,cx,cy,R*1.35);g.addColorStop(0,'rgba(242,177,52,.0)');g.addColorStop(.8,'rgba(242,177,52,.22)');g.addColorStop(1,'rgba(242,177,52,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(cx,cy,R*1.35,0,TAU);ctx.fill();
+  ctx.strokeStyle='rgba(242,177,52,.85)';ctx.lineWidth=2.5;ctx.setLineDash([8,7]);ctx.beginPath();ctx.arc(cx,cy,R*1.28,0,TAU);ctx.stroke();ctx.restore();
+  itWiring(ctx,net,P,r,fi(.2,1));P.forEach(([x,y],i)=>itNode(ctx,x,y,r,!!s[i],fi(.1*i,.6)));
+  if(pic==='claim'){tag('acting as one',cx,cy-R*1.5-size,fi(at(1)));tag('integrated information',cx,cy+R*1.5+size+4,fi(at(2)));}
+  else{tag('one whole',cx,cy-R*1.5-size,fi(.5));tag('an amount, like mass?',cx,cy+R*1.5+size+4,fi(at(1))*(t<at(2)?1:0));tag('still open',cx,cy+R*1.5+size+4,fi(at(2)));}}
+ else if(pic==='experience'){
+  // One scene that holds sight, sound and touch at once; then a fan of the other scenes it might have been.
+  const fw=tall?w*.74:Math.min(w*.42,h*.7*1.5), fh=fw/1.5, fx=cx-fw/2, fy=cy-fh/2+fh*.12, k=fi(at(2),1.6);
+  for(let i=0;i<6;i++){const ki=fi(at(2)+i*.2,.7), an=(i-2.5)*.12*ki, ox=(i-2.5)*fw*(tall?.07:.13)*ki, oy=Math.abs(i-2.5)*fh*.03*ki-fh*.16*ki, sc=.66;ctx.save();ctx.translate(cx+ox,cy+oy);ctx.rotate(an);itScene(ctx,-fw*sc/2,-fh*sc/2,fw*sc,fh*sc,IT_SCENES[i],ki*.95);ctx.restore();}
+  ctx.save();ctx.translate(cx,cy+fh*.16*k);ctx.scale(1-.24*k,1-.24*k);ctx.translate(-cx,-cy);itSunset(ctx,fx,fy,fw,fh,t,1);
+  const s1=fi(at(0)+1.2);ctx.save();ctx.beginPath();ctx.roundRect(fx,fy,fw,fh,fh*.04);ctx.clip();ctx.strokeStyle=`rgba(251,244,230,${.55*s1})`;ctx.lineWidth=2;
+  const warm=ctx.createLinearGradient(0,fy+fh*.82,0,fy+fh);warm.addColorStop(0,'rgba(242,177,52,0)');warm.addColorStop(1,`rgba(242,177,52,${.55*s1})`);ctx.fillStyle=warm;ctx.fillRect(fx,fy+fh*.8,fw,fh*.2);ctx.restore();
+  ctx.save();ctx.strokeStyle=IT.cream;ctx.lineWidth=4;ctx.globalAlpha=fi(at(1));ctx.beginPath();ctx.roundRect(fx-4,fy-4,fw+8,fh+8,fh*.05);ctx.stroke();ctx.restore();
+  ctx.restore();
+  tag('one scene',cx,fy-size-8,fi(at(1))*(t<at(2)?1:0));tag('one of countless',cx,fy+fh+size+16,k);}
+ else if(pic==='sensor'){
+  // A porch lamp with a light sensor under a sky that darkens; the lamp comes on. Then a dark room, and the scenes it
+  // rules out.
+  const k=fi(.6,4), left=fi(at(2),1.2), wx=tall?w*.08:w*.08+(w*.28-w*.08)*(1-left), ww=tall?w*.84:w*.44, wy=tall?h*.04:h*.14, wh=tall?h*.36:h*.72;
+  itPanel(ctx,wx,wy,ww,wh,'#e9dcc4',1);const sky=ctx.createLinearGradient(0,wy,0,wy+wh*.6);sky.addColorStop(0,itRgb(itMix([110,170,220],[22,30,62],k)));sky.addColorStop(1,itRgb(itMix([190,220,240],[96,62,110],k)));
+  ctx.fillStyle=sky;ctx.beginPath();ctx.roundRect(wx+ww*.1,wy+wh*.08,ww*.8,wh*.48,8);ctx.fill();if(k>.4){ctx.fillStyle=`rgba(255,250,230,${(k-.4)*1.4})`;for(let q=0;q<9;q++){ctx.beginPath();ctx.arc(wx+ww*(.16+((q*.377)%1)*.68),wy+wh*(.12+((q*.613)%1)*.3),Math.max(1,ww*.006),0,TAU);ctx.fill();}}ctx.fillStyle='#c9b48f';ctx.fillRect(wx,wy+wh*.62,ww,wh*.38);
+  const lx=wx+ww*.5, ly=wy+wh*.66, on=k>.7?1:0, lr=ww*.06;
+  if(on){const g=ctx.createRadialGradient(lx,ly+lr,0,lx,ly+lr,ww*.45);g.addColorStop(0,'rgba(255,214,120,.75)');g.addColorStop(1,'rgba(255,214,120,0)');ctx.fillStyle=g;ctx.fillRect(wx,wy,ww,wh);}
+  ctx.fillStyle='#3b3f46';ctx.fillRect(lx-lr*.2,ly-lr*1.4,lr*.4,lr*1.1);ctx.fillRect(lx-lr*.9,ly-lr*1.6,lr*1.8,lr*.3);ctx.fillRect(lx-lr*1.2,ly-lr*.4,lr*2.4,lr*.4);ctx.fillStyle=on?'#ffe3a0':'#d8d2c4';ctx.beginPath();ctx.roundRect(lx-lr,ly,lr*2,lr*2.4,lr*.3);ctx.fill();ctx.strokeStyle='#3b3f46';ctx.lineWidth=2;ctx.stroke();
+  const ex=lx+ww*.2, ey=ly+lr*.4;ctx.fillStyle='#3b3f46';ctx.beginPath();ctx.roundRect(ex-lr*.7,ey,lr*1.4,lr*.9,4);ctx.fill();ctx.fillStyle=on?'#7d8a99':'#f6f1e4';ctx.beginPath();ctx.arc(ex,ey,lr*.5,Math.PI,TAU);ctx.fill();
+  tag('a light sensor',ex,ey+lr*2.2,fi(at(0)+.4)*(t<at(1)?1:0));tag('light or dark: one bit',wx+ww/2,wy+wh+size+6,fi(at(1)));
+  const dx=tall?w*.2:w*.6, dw=tall?w*.6:w*.32, dh=dw/1.5, dy=tall?h*.6:cy-dh/2;
+  itPanel(ctx,dx,dy+dh*.1,dw,dh,'#0d1016',left);ctx.save();ctx.globalAlpha=left;ctx.strokeStyle='rgba(120,130,150,.55)';ctx.lineWidth=2;ctx.strokeRect(dx+dw*.62,dy+dh*.4,dw*.18,dh*.62);ctx.restore();
+  ['wall','face','beach'].forEach((kind,i)=>{const a=fi(at(2)+1+i*.9,.6), cw2=dw*.36, ch2=cw2/1.3, ox=dx+dw*(.18+i*.32)-cw2/2, oy=dy-ch2*.55-(i===1?ch2*.12:0);if(a<=0)return;
+   ctx.save();ctx.translate(ox+cw2/2,oy+ch2/2);ctx.rotate((i-1)*.1);itRuled(ctx,-cw2/2,-ch2/2,cw2,ch2,kind,a);ctx.strokeStyle=`rgba(29,43,58,${.85*a})`;ctx.lineWidth=3;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(-cw2*.42,-ch2*.42);ctx.lineTo(cw2*.42,ch2*.42);ctx.stroke();ctx.restore();});tag('you rule out countless scenes',dx+dw/2,dy+dh*1.1+size+10,left);}
+ else if(pic==='chip'||pic==='cut'){
+  // A camera chip: a grid of sensors showing the sunset (then, on the second line of the chip chapter, other pictures
+  // in turn); cut down the middle, its halves part and each still shows its half.
+  const cw=tall?w*.84:Math.min(w*.6,h*.75*1.5), chh=cw/1.5, x0=cx-cw/2, y0=cy-chh/2-(tall?h*.03:0);
+  const flip=pic==='chip'&&t>at(1)+.4&&t<at(2)?Math.floor((t-at(1)-.4)/1.1)%IT_SCENES.length:-1;
+  const part=pic==='cut'?fi(at(1),1.2)*cw*.08:0, nx=small?14:20, ny=small?9:13;
+  if(pic==='cut'){const img=sceneImg(-1), hw=cw/2-2;chip(x0-part,y0,hw,chh,nx/2,ny,(u,v)=>img(u/2,v),1);chip(cx+2+part,y0,hw,chh,nx/2,ny,(u,v)=>img(.5+u/2,v),1);}
+  else chip(x0,y0,cw,chh,nx,ny,sceneImg(flip),1);
+  if(pic==='chip'){tag('a million sensors',cx,y0-size-10,fi(at(0)+.3));tag('more pictures than atoms',cx,y0+chh+size+14,fi(at(1))*(t<at(2)?1:0));tag('integration: none?',cx,y0+chh+size+14,fi(at(2)));}
+  else{const a=fi(at(0)+.6,1)*(1-fi(at(1),.8));if(a>0){ctx.save();ctx.strokeStyle=IT.coral;ctx.lineWidth=3;ctx.setLineDash([9,7]);ctx.globalAlpha=a;const yy=y0-14+(chh+28)*fi(at(0)+.6,1.6);ctx.beginPath();ctx.moveTo(cx,y0-14);ctx.lineTo(cx,yy);ctx.stroke();ctx.restore();}
+   tag('cut in two',cx,y0-size-10,fi(at(0)+.6)*(t<at(1)?1:0));tag('each half: same as before',cx,y0-size-10,fi(at(1)));tag('nothing lost',cx,y0+chh+size+14,fi(at(2)));}}
+ else if(pic==='ring'||pic==='weakest'||pic==='varied'){
+  // Eight switches on a ring. Ring: each copies the one before, the pattern moving on round the ring; a cut into two
+  // halves, its two crossing links in coral. Weakest: cuts sweep through; two separate rings of four; the ring's
+  // weakest cut. Varied: every switch copying one; then a web, each switch fed by three others.
+  const R=Math.min(m*(tall?.28:.25),w*.25), oy=tall?-h*.02:0;itPanel(ctx,cx-R*1.75,cy+oy-R*1.55,R*3.5,R*3.1,IT.deep,1,R*.3);
+  let net=Physics.iitNet('ring'), P=itRingPos(cx,cy+oy,R), cut=null, cutA=0, cutLine=null;
+  if(pic==='ring'){cutA=fi(at(1),1);if(cutA>0){cut=0b1111;cutLine=1;}}
+  if(pic==='weakest'){const sweep=t>at(0)+.6&&t<at(1);const pair=t>=at(1)&&t<at(2), fin=t>=at(2);
+   if(sweep){const k=[2,3,1][Math.floor((t-at(0)-.6)/1.1)%3];cut=((0b1111<<k)|(0b1111>>(8-k)))&255;cutA=1;cutLine={an:-Math.PI/2+Math.PI/8+(k+1.5)*Math.PI/4+Math.PI/2};}
+   if(pair){net=Physics.iitNet('pair');const q=R*.62;P=[...itRingPos(cx+R*.92,cy+oy,q,4),...itRingPos(cx-R*.92,cy+oy,q,4)];cut=0b1111;cutA=fi(at(1)+.6);cutLine=2;}
+   if(fin){cut=0b1111;cutA=1;cutLine=1;const sp=fi(at(2),1.2)*R*.3;P=P.map(([x,y],i)=>[x+(i<4?sp:-sp),y]);}}
+  if(pic==='varied'){if(t<at(2)){net=Physics.iitNet('alike');}else net=Physics.iitNet('web');}
+  let s=pic==='varied'&&t<at(2)?Array(8).fill(tick%2):Physics.iitRun(net,seed,tick%8);
+  if(pic==='varied'&&t>=at(2))s=Physics.iitRun(net,seed,Math.floor((t-at(2))/.8));
+  if(pic==='varied'&&t<at(2)){const hub=P[0];P.forEach(([x,y],i)=>{if(i)itLink(ctx,hub[0],hub[1],x,y,r,'rgba(251,244,230,.72)',2,1,0);});}
+  else itWiring(ctx,net,P,r,1,cut,cutA);
+  if(cutLine&&cutA>0){ctx.save();ctx.strokeStyle=IT.coral;ctx.lineWidth=3;ctx.setLineDash([9,7]);ctx.globalAlpha=cutA;ctx.beginPath();
+   if(cutLine.an!==undefined){const an=cutLine.an;ctx.moveTo(cx-Math.cos(an)*R*1.4,cy+oy-Math.sin(an)*R*1.4);ctx.lineTo(cx+Math.cos(an)*R*1.4,cy+oy+Math.sin(an)*R*1.4);}
+   else if(cutLine===1||cutLine===2){ctx.moveTo(cx,cy+oy-R*1.4);ctx.lineTo(cx,cy+oy+R*1.4);}
+   else if(cutLine==='weave'){for(let q=0;q<=40;q++){const an=-Math.PI/2+q/40*TAU, rr=R*(1+.32*Math.cos(an*8-Math.PI/8*8+Math.PI));q?ctx.lineTo(cx+rr*Math.cos(an),cy+oy+rr*Math.sin(an)):ctx.moveTo(cx+rr*Math.cos(an),cy+oy+rr*Math.sin(an));}}
+   else{const an=cutLine==='tilt0'?Math.PI/4:-Math.PI/8+Math.PI/2;ctx.moveTo(cx-Math.cos(an)*R*1.4,cy+oy-Math.sin(an)*R*1.4);ctx.lineTo(cx+Math.cos(an)*R*1.4,cy+oy+Math.sin(an)*R*1.4);}
+   ctx.stroke();ctx.restore();}
+  P.forEach(([x,y],i)=>itNode(ctx,x,y,r,!!s[i],fi(pic==='ring'?.12*i:0,.5)));
+  const top=cy+oy-R*1.55-size-6, bot=cy+oy+R*1.55+size+8;
+  if(pic==='ring'){tag('each copies the one before',cx,top,fi(.6)*(t<at(1)?1:0));tag('news lost at the cut',cx,top,fi(at(1))*(t<at(2)?1:0));tag('what a cut loses: phi',cx,bot,fi(at(2)));}
+  if(pic==='weakest'){const ph=Physics.iitPhi(Physics.iitNet('ring')).loss;tag('many ways to cut',cx,top,fi(at(0)+.4)*(t<at(1)?1:0));tag('never touching: phi 0',cx,bot,fi(at(1)+.6)*(t<at(2)?1:0));tag('two links cut',cx,top,fi(at(2)+.8));tag(`weakest cut: phi ${ph}`,cx,bot,fi(at(2)));}
+  if(pic==='varied'){const ph=Physics.iitPhi(Physics.iitNet('web')).loss;tag('all copy one',cx,top,fi(.4)*(t<at(2)?1:0));tag('phi 0',cx,bot,fi(at(1))*(t<at(2)?1:0));tag(`linked and varied: phi ${ph}`,cx,bot,fi(at(2)));}}
+ else if(pic==='cerebellum'||pic==='test'){
+  // The brain from the side. Cerebellum: it lights gold. Test: 256 dots for the people, the back of the brain lit,
+  // then two spots there whose rhythms drift out of step.
+  const s=tall?w*.38:Math.min(w*.26,h*.42), bx=tall?cx:(pic==='test'?w*.6:cx), by=tall?(pic==='test'?h*.3:h*.42):cy-s*.08;
+  itBrain(ctx,bx,by,s,pic==='cerebellum'?'cerebellum':'back',pic==='cerebellum'?fi(.4,1.2):fi(at(1),1.2),1,pic==='cerebellum'?fi(at(1)+.4,1.4)*.8:0);
+  if(pic==='cerebellum'){tag('cerebellum: most nerve cells',bx+s*.62,by+s*.8,fi(.6)*(t<at(1)?1:0));tag('damaged: clumsy, still aware',bx+s*.62,by+s*.8,fi(at(1)));tag('cortex: seeing goes on',bx-s*.2,by-s*.95+12,fi(at(1)+1.4)*(t<at(2)?1:0));}
+  else{const sq=tall?Math.min(w*.4,h*.3):Math.min(w*.24,h*.6), g=tall?{x:cx-sq/2,y:h-sq-size*2-18,w:sq,h:sq}:{x:w*.06,y:cy-sq/2,w:sq,h:sq}, n=16;
+   for(let i=0;i<256;i++){const a=fi(i/256*1.4,.3), u=(i%n+.5)/n, v=(Math.floor(i/n)+.5)/n;itNode(ctx,g.x+u*g.w,g.y+v*g.h,Math.max(1.6,Math.min(g.w,g.h)/n*.32),false,a,[15,118,110]);}
+   tag('256 people',g.x+g.w/2,g.y+g.h+size+10,fi(.6));tag('back: held what they saw',bx+s*.4,by-s*.95,fi(at(1))*(t<at(2)?1:0));
+   const k=fi(at(2),1);if(k>0){const p1=[bx+s*.62,by-s*.42],p2=[bx+s*.78,by+s*.02];ctx.save();ctx.globalAlpha=k;
+    for(const [p,ph] of [[p1,0],[p2,1]]){ctx.strokeStyle=ph?IT.coral:IT.gold;ctx.lineWidth=2.4;ctx.beginPath();for(let q=0;q<=40;q++){const xx=p[0]-s*.2+q*s*.01, yy=p[1]-s*.08+Math.sin(q*.5+t*4+ph*t*1.3)*s*.035;q?ctx.lineTo(xx,yy):ctx.moveTo(xx,yy);}ctx.stroke();}
+    ctx.restore();}
+   tag('but no steady sync',bx+s*.4,by-s*.95,k);}}
+ else if(pic==='wiring'){
+  // Two panels: the cortex's web of cells linked near and far, and the cerebellum's small patches side by side, each
+  // linked only inside itself; then one outline round the web and a small one round each patch.
+  const pw=tall?w*.84:w*.4, ph=tall?h*.38:h*.62, gap=tall?h*.05:w*.06, ax=tall?cx-pw/2:cx-pw-gap/2, ay=tall?h*.06:cy-ph/2, bx=tall?ax:cx+gap/2, by=tall?ay+ph+gap:ay;
+  itPanel(ctx,ax,ay,pw,ph,IT.deep,1);itPanel(ctx,bx,by,pw,ph,'#3d2f55',1);const rr=Math.max(4,r*.6), web=[], A=fi(at(1),1), B=fi(.4,1), O=fi(at(2),1.2);
+  for(let i=0;i<30;i++)web.push([ax+pw*(.1+.8*((.5+i*.7548777)%1)),ay+ph*(.12+.76*((.5+i*.5698403)%1))]);
+  ctx.save();ctx.globalAlpha=.35+.65*A;web.forEach((p,i)=>{for(const j of [(i*7+3)%30,(i*11+5)%30,(i+13)%30]){const q=web[j];ctx.strokeStyle='rgba(159,211,192,.55)';ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(p[0],p[1]);ctx.lineTo(q[0],q[1]);ctx.stroke();}});ctx.restore();
+  web.forEach(([x,y],i)=>itNode(ctx,x,y,rr,(i+tick)%3===0,.35+.65*A));
+  const rows=4, cols=6;for(let q=0;q<rows;q++)for(let c=0;c<cols;c++){const px=bx+pw*(.1+.8*(c+.5)/cols), py=by+ph*(.16+.68*(q+.5)/rows), pr=Math.min(pw/cols,ph/rows)*.3;
+   ctx.save();ctx.globalAlpha=.35+.65*B;ctx.strokeStyle='rgba(214,196,240,.7)';ctx.lineWidth=1.2;const pts=[[px-pr,py-pr*.4],[px,py-pr*.6],[px+pr,py-pr*.3],[px-pr*.4,py+pr*.5],[px+pr*.5,py+pr*.5]];
+   pts.forEach((p,i)=>pts.slice(i+1).forEach(o=>{ctx.beginPath();ctx.moveTo(p[0],p[1]);ctx.lineTo(o[0],o[1]);ctx.stroke();}));ctx.restore();
+   pts.forEach(([x,y],i)=>itNode(ctx,x,y,rr*.8,(i+q+c+tick)%4===0,.35+.65*B,[150,120,200]));
+   if(O>0){ctx.save();ctx.globalAlpha=O;ctx.strokeStyle=IT.gold;ctx.lineWidth=1.6;ctx.setLineDash([4,4]);ctx.beginPath();ctx.ellipse(px,py,pr*1.45,pr*1.1,0,0,TAU);ctx.stroke();ctx.restore();}}
+  if(O>0){ctx.save();ctx.globalAlpha=O;ctx.strokeStyle=IT.gold;ctx.lineWidth=3;ctx.setLineDash([8,6]);ctx.beginPath();ctx.ellipse(ax+pw/2,ay+ph/2,pw*.46,ph*.45,0,0,TAU);ctx.stroke();ctx.restore();}
+  tag('cerebellum: separate patches',bx+pw/2,by-size-6,B*(t<at(2)?1:0));tag('cortex: a web',ax+pw/2,ay-size-6,A*(t<at(2)?1:0));
+  tag('cortex: one big whole',ax+pw/2,ay-size-6,O);tag('cerebellum: many small',bx+pw/2,by-size-6,O);}
+ else if(pic==='count'){
+  // Cuts flicker through the ring; bars for the ways to split 4, 8, 12, 16 and 20 things, on a scale of powers of ten,
+  // three with their counts; then a magnetic coil knocks the head and the echo spreads through the cortex below the
+  // scalp, and, on the last line, the same knock in deep sleep, whose echo stays small and plain.
+  const stand=fi(at(1),1), b0=at(0)+2.2, bars=fi(b0,1)*(1-stand);
+  if(t<b0+.6){const R=Math.min(m*.26,w*.26), P=itRingPos(cx,cy,R), a=1-fi(b0,.6);itPanel(ctx,cx-R*1.7,cy-R*1.55,R*3.4,R*3.1,IT.deep,a,R*.3);itWiring(ctx,Physics.iitNet('ring'),P,r,a);P.forEach(([x,y])=>itNode(ctx,x,y,r,false,a));
+   ctx.save();ctx.globalAlpha=a;ctx.strokeStyle=IT.coral;ctx.lineWidth=2;ctx.setLineDash([6,6]);for(let q=0;q<6;q++){const an=(Math.floor(t*2.5)*.77+q*1.31)%Math.PI, o=R*.5*Math.sin(q*2.3+Math.floor(t*2.5));ctx.beginPath();ctx.moveTo(cx-Math.cos(an)*R*1.4-Math.sin(an)*o,cy-Math.sin(an)*R*1.4+Math.cos(an)*o);ctx.lineTo(cx+Math.cos(an)*R*1.4-Math.sin(an)*o,cy+Math.sin(an)*R*1.4+Math.cos(an)*o);ctx.globalAlpha=a*(.25+.12*q);ctx.stroke();}ctx.restore();
+   tag('far too many cuts',cx,cy-R*1.55-size-6,fi(.6)*a*(t<b0?1:0));}
+  if(bars>0){const N=[4,8,12,16,20], C={0:'15',2:'4 million',4:'51 trillion'}, gx=w*(tall?.14:.24), gw=w*(tall?.72:.52), gy=h*.24, gh=h*.52, top=Math.log10(Physics.iitBell(20));
+   itPanel(ctx,gx-w*.04,gy-h*.1,gw+w*.08,gh+h*.2,IT.deep,bars);
+   N.forEach((n,i)=>{const v=Math.log10(Physics.iitBell(n))/top, bw=gw/N.length*.56, x=gx+gw*(i+.5)/N.length, gr=fi(b0+.2*i,.8), hh=gh*v*gr;ctx.save();ctx.globalAlpha=bars;
+    const g=ctx.createLinearGradient(0,gy+gh-hh,0,gy+gh);g.addColorStop(0,IT.gold);g.addColorStop(1,IT.coral);ctx.fillStyle=g;ctx.beginPath();ctx.roundRect(x-bw/2,gy+gh-hh,bw,hh,4);ctx.fill();ctx.restore();
+    const lb=bars*(t<at(1)?1:0);if(C[i])tag(String(n),x,gy+gh+size+4,lb);if(C[i])tag(C[i],x,gy+gh-gh*v-size-2,lb*fi(b0+.2*i+.6));});
+   tag('ways to split',gx+gw*.5,gy-h*.1-size-4,bars*(t<at(1)?1:0));}
+  if(stand>0){const sw=tall?w*.86:w*.62, sx=cx-sw/2, amp=h*.035, sl=fi(at(2),1), cs=Math.min(w,h)*.09, ys=[cy+h*.02-h*.12*fi(at(2),1),cy+h*.2];
+   itPanel(ctx,sx-w*.02,ys[0]-h*.2,sw+w*.04,h*.36+h*.3*sl,'#f3e6dc',stand);
+   ys.forEach((sy,k)=>{const a=k?sl:stand;if(a<=0)return;ctx.save();ctx.globalAlpha*=a;
+    const surf=u=>sy+Math.sin(u*28+k)*amp*.35+Math.sin(u*9+1)*amp*.25, line=(off)=>{ctx.beginPath();for(let q=0;q<=120;q++){const u=q/120;q?ctx.lineTo(sx+u*sw,surf(u)+off):ctx.moveTo(sx,surf(0)+off);}};
+    ctx.beginPath();ctx.moveTo(sx,sy+h*.08);for(let q=0;q<=120;q++){const u=q/120;ctx.lineTo(sx+u*sw,surf(u));}ctx.lineTo(sx+sw,sy+h*.08);ctx.closePath();
+    const g=ctx.createLinearGradient(0,sy-amp,0,sy+h*.08);g.addColorStop(0,'#e7bcae');g.addColorStop(1,'#b88276');ctx.fillStyle=g;ctx.fill();
+    line(-amp*1.3);ctx.strokeStyle='#f0dccb';ctx.lineWidth=amp*.9;ctx.stroke();line(-amp*1.8);ctx.strokeStyle='#c9a28c';ctx.lineWidth=1.5;ctx.stroke();
+    const t0=k?at(2)+.6:at(1)+.8, tt=Math.max(0,t-t0), hit=.45;
+    for(let q=0;q<=60;q++){const u=q/60, d=Math.abs(u-hit);let e, col;
+     if(!k){if(d>tt*.18)continue;const ph=Math.sin(tt*6-d*30+u*17)*.5+.5;e=Math.exp(-d*1.5);col=itMix([15,118,110],[239,111,94],ph);}
+     else{if(d>Math.min(.08,tt*.18))continue;e=(.4+.6*Math.exp(-tt*.8))*Math.exp(-d*8);col=[15,118,110];}
+     itNode(ctx,sx+u*sw,surf(u)+amp*.6,Math.max(2.2,r*.38),false,e*.95,col);}
+    itCoil(ctx,sx+hit*sw,sy-amp*2.6,cs,Math.max(0,1-Math.abs(t-t0+.1)*2.2));ctx.restore();});
+   tag('knock, then score the echo',cx,ys[0]-h*.2-size,stand*(t<at(2)?1:0));tag('awake: a rich echo',cx,ys[0]-h*.2-size,sl);tag('deep sleep: a plain echo',cx,ys[1]+h*.08+size+10,sl);}}
+ else if(pic==='grid'){
+  // A big, plain grid of idle switches, each linked to its neighbours; then a pale, even light across it.
+  const nx=small?9:16, ny=small?11:9, gw=tall?w*.84:w*.74, gh=tall?h*.6:h*.62, gx=cx-gw/2, gy=cy-gh/2+(tall?-h*.04:0), dx=gw/(nx-1), dy=gh/(ny-1), a=fi(.3,1.6), wash=fi(at(2),1.5);
+  itPanel(ctx,gx-dx*.7,gy-dy*.7,gw+dx*1.4,gh+dy*1.4,'#2a3440',1);
+  if(wash>0){ctx.save();ctx.globalAlpha=wash*.5;const g=ctx.createRadialGradient(cx,cy,0,cx,cy,gw*.7);g.addColorStop(0,'rgba(240,236,220,.9)');g.addColorStop(1,'rgba(240,236,220,.25)');ctx.fillStyle=g;ctx.fillRect(gx-dx*.6,gy-dy*.6,gw+dx*1.2,gh+dy*1.2);ctx.restore();}
+  ctx.save();ctx.globalAlpha=a*.6;ctx.strokeStyle='rgba(200,210,220,.6)';ctx.lineWidth=1.3;for(let i=0;i<nx;i++){ctx.beginPath();ctx.moveTo(gx+i*dx,gy);ctx.lineTo(gx+i*dx,gy+gh);ctx.stroke();}for(let j=0;j<ny;j++){ctx.beginPath();ctx.moveTo(gx,gy+j*dy);ctx.lineTo(gx+gw,gy+j*dy);ctx.stroke();}ctx.restore();
+  const cu=fi(at(1)+.3,1)*(1-fi(at(2),.8)), mid=Math.floor((nx-1)/2);if(cu>0){ctx.save();ctx.globalAlpha=cu;ctx.strokeStyle=IT.coral;ctx.lineWidth=3;
+   for(let j=0;j<ny;j++){ctx.beginPath();ctx.moveTo(gx+mid*dx,gy+j*dy);ctx.lineTo(gx+(mid+1)*dx,gy+j*dy);ctx.stroke();}
+   ctx.setLineDash([9,7]);ctx.beginPath();ctx.moveTo(gx+(mid+.5)*dx,gy-dy*.6);ctx.lineTo(gx+(mid+.5)*dx,gy-dy*.6+(gh+dy*1.2)*fi(at(1)+.3,1));ctx.stroke();ctx.restore();}
+  for(let i=0;i<nx;i++)for(let j=0;j<ny;j++)itNode(ctx,gx+i*dx,gy+j*dy,Math.max(3,Math.min(dx,dy)*.2),false,fi(.3+(i+j)*.04,.5));
+  tag('a grid of idle switches',cx,gy-dy*.7-size-6,fi(.8)*(t<at(1)?1:0));tag('no weak cut',cx,gy-dy*.7-size-6,fi(at(1)+.6)*(t<at(2)?1:0));tag('more phi than you?',cx,gy-dy*.7-size-6,fi(at(2)));tag('would it feel something?',cx,gy+gh+dy*.7+size+8,wash);}
+ else if(pic==='computer'){
+  // A computer: banks of memory cells holding the copied brain's cells, and a small processor in the middle that
+  // every message must pass through, one at a time.
+  const cw=tall?w*.86:Math.min(w*.62,h*.8*1.4), chh=cw/1.4, x0=cx-cw/2, y0=cy-chh/2;itPanel(ctx,x0,y0,cw,chh,'#20262e',1,cw*.04);
+  const banks=[[.06,.1],[.06,.58],[.66,.1],[.66,.58]], bw=cw*.28, bh=chh*.32, pc=[cx,cy], ps=cw*.1, hot=fi(at(1),1);
+  banks.forEach(([u,v],b)=>{const bx=x0+cw*u, by=y0+chh*v;ctx.fillStyle='#2f3946';ctx.beginPath();ctx.roundRect(bx,by,bw,bh,6);ctx.fill();
+   for(let i=0;i<8;i++)for(let j=0;j<4;j++){const on=((i*3+j*5+b*7+tick)%9)===0;ctx.fillStyle=on?IT.coral:'#4a5868';ctx.fillRect(bx+bw*(.06+i*.115),by+bh*(.12+j*.21),bw*.08,bh*.14);}
+   ctx.strokeStyle='rgba(242,177,52,.5)';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(bx+(u<.5?bw:0),by+bh/2);ctx.lineTo(pc[0]+(u<.5?-ps/2:ps/2),pc[1]);ctx.stroke();});
+  const k=Math.floor(t/.45)%4, f=(t/.45)%1, [u,v]=banks[k], bx=x0+cw*u+(u<.5?bw:0), byy=y0+chh*v+bh/2, ex=pc[0]+(u<.5?-ps/2:ps/2), px=bx+(ex-bx)*f, py=byy+(pc[1]-byy)*f;
+  itNode(ctx,px,py,Math.max(3,r*.4),true,1);
+  ctx.fillStyle=itRgb(itMix([60,72,88],[242,177,52],hot*.8));ctx.beginPath();ctx.roundRect(pc[0]-ps/2,pc[1]-ps/2,ps,ps,6);ctx.fill();ctx.strokeStyle=IT.gold;ctx.lineWidth=2;ctx.stroke();
+  itBrainPath(ctx,pc[0],pc[1]-ps*.04,ps*.36);ctx.fillStyle='#ecc6b8';ctx.fill();ctx.strokeStyle='rgba(120,74,66,.7)';ctx.lineWidth=1;ctx.stroke();
+  tag('simulating your brain',cx,y0-size-8,fi(.6)*(t<at(2)?1:0));tag('a few narrow links',cx,y0+chh+size+10,hot);tag('acts aware, phi near zero',cx,y0-size-8,fi(at(2)));}
+ else if(pic==='debate'){
+  // A letter with 124 signatures; then a survey of 60 researchers as a bar of 60 squares: 5 fully agreeing, 12 not
+  // at all, the rest in between.
+  const lw=tall?w*.5:Math.min(w*.2,h*.5), lh=lw*1.3, lx=tall?cx-lw/2:w*.1, ly=tall?h*.08:cy-lh/2, sv=fi(at(1),1), dim=1-.7*fi(at(2),1);ctx.save();ctx.globalAlpha*=dim;
+  itPanel(ctx,lx,ly,lw,lh,IT.cream,1,6);ctx.fillStyle='rgba(29,43,58,.75)';ctx.fillRect(lx+lw*.12,ly+lh*.08,lw*.6,lh*.03);for(let q=0;q<5;q++)ctx.fillRect(lx+lw*.12,ly+lh*(.16+q*.05),lw*(.76-.1*(q%2)),lh*.012);
+  ctx.strokeStyle='rgba(29,43,58,.6)';ctx.lineWidth=1;for(let i=0;i<124;i++){const c=i%8, q=Math.floor(i/8), sx=lx+lw*(.1+c*.1), sy=ly+lh*(.46+q*.033);if(fi(.3+i*.012,.2)<=0)continue;const sl=.4+.3*((i*.618)%1);ctx.beginPath();ctx.moveTo(sx,sy+lh*.006);ctx.lineTo(sx+lw*.02,sy-lh*.01*sl*2);ctx.lineTo(sx+lw*.035,sy+lh*.006);ctx.lineTo(sx+lw*.05,sy-lh*.008);ctx.lineTo(sx+lw*.075*sl+lw*.02,sy+lh*.002);ctx.stroke();}
+  tag('124 signatures',lx+lw/2,ly+lh+size+8,fi(.6)*(t<at(1)?1:0));
+  const bx=tall?w*.08:w*.38, bw=tall?w*.84:w*.54, by=tall?h*.76:cy-h*.05, n=60, cs=bw/n;
+  for(let i=0;i<n;i++){const col=i<5?[239,111,94]:i>=48?[15,118,110]:[242,177,52];ctx.save();ctx.globalAlpha=sv*fi(at(1)+i*.02,.3);ctx.fillStyle=itRgb(col);ctx.beginPath();ctx.roundRect(bx+i*cs+1,by,cs-2,h*.08,2);ctx.fill();ctx.restore();}
+  ctx.restore();const lab=sv*(t<at(2)?1:0);tag('fully agree',bx+cs*2.5,by-size-4,lab);tag('not at all',bx+cs*54,by-size-4,lab);tag('in between',bx+cs*26,by+h*.08+size+8,lab);
+  tag('phi is experience: untested',bx+bw/2,by+h*.08+size+10,fi(at(2)));}
+}
 /* AGENT-ENGINES: scene. Draw functions and helpers for engines the daily run builds from a research brief are
    spliced in above this line (lab/build_engine.py); they are top-level declarations in this closure. */
 
@@ -7210,6 +7538,12 @@ const ENGINES={
   effect:a=>clamp(a)*Physics.quarkStringGeV(1),
   disclosure:'Quarks are drawn as shaded balls inside a glassy sphere; they are not little balls, and a proton has no sharp edge. An antiquark is drawn blue. The scattering picture shows a few electrons bouncing back; the experiments at the Stanford Linear Accelerator Center from 1968 measured how often electrons scattered at large angles, far more often than a smooth proton would allow, and won the 1990 Nobel Prize. The gluon field between quarks is drawn as beads that bunch into a glowing string; the real field is a quantum field, and its narrow flux tube is seen in supercomputer calculations of the theory (lattice QCD). The string pulls the same at any length once the quarks are more than about a femtometre (roughly a proton\u2019s radius) apart, until it breaks; closer in, the pull is stronger. Its pull, about 0.9 billion electronvolts of energy per femtometre (roughly a proton\u2019s radius), comes from a string tension of about 0.18 GeV squared, inferred from the energy levels of particles made of heavy quarks and from lattice calculations, and equals about 150,000 newtons, the weight of some fifteen tonnes, acting only over the size of a proton. The magnets\u2019 arrows shrink with the square of the distance, as between two single poles; two small magnets far apart weaken even faster. When the string snaps, one new quark and antiquark come from its stored energy and each joins one end; real string breaking in a collision makes many particles, seen as jets. The quarks\u2019 own masses (up about 2.2 and down about 4.7 MeV) add to about 1% of the proton\u2019s 938 MeV; the rest is the energy of the moving quarks and the gluon field. That quarks always stay confined is supported by every experiment and by lattice calculations, but has no mathematical proof; the related Yang-Mills mass gap question is a Millennium Prize problem.',
   try:'',aria:'A warm stage with soft shaded spheres. A glassy proton holding three red balls, the quarks. Two protons fly together, flash and burst into a spray of small balls. Two quarks joined by a glowing gold string. Small blue electrons dart through a proton; a few bounce back where three hidden stones then show. Two magnets drift apart while the arrows between them shrink; below, two quarks drift apart on a string while their arrows stay the same length, and a fifteen-tonne weight hangs from the string. Gold beads flowing between two quarks bunch into a narrow glowing string. The string stretches as the quarks are pulled apart and an energy bar fills. The string snaps in a flash; a new red quark and blue antiquark appear at the break and two pairs drift apart. From a collision point two narrow sprays fly out, a quark racing ahead of each. A glowing proton beside a bar, a thin red sliver for the quarks and the rest gold. A proton held together by three glowing strings.'},
+ 'iit':{draw:drawIit,demo:false,a:['Unused','',''],b:['Unused','',''],
+  fa:a=>'',fb:b=>'',
+  // The modelled effect for the render checks: the toy web's phi, in bits.
+  effect:a=>clamp(a)*Physics.iitPhi(Physics.iitNet('web')).loss,
+  disclosure:'The switches are a toy, not a model of the brain. Each of eight switches takes, at every tick, the odd-or-even count of the switches that feed it, so every count of information can be worked out exactly: the whole carries as many bits as its next state tells about its last one, and a cut into two parts loses whatever the parts can no longer carry once the links across the cut are replaced by noise. Phi here is the loss at the weakest cut, the one that loses least for the size of its smaller part, as in Tononi\'s 2004 paper; the theory\'s current version (IIT 4.0, 2023) measures cause and effect within a system in a more elaborate way. The ring loses 2 bits at its weakest cut, the web (each switch fed by its two neighbours and the switch opposite) 6, and the camera, two separate rings and switches that all copy one lose nothing. The brain is drawn from the left side, front to the left, with the cerebellum under the back; its folds are drawn, not mapped. The cortex and cerebellum panels show the kind of wiring, not real cells. The ways to split 20 things into groups are the Bell number, 51,724,158,235,372. The 2025 test is the Cogitate Consortium\'s, published in Nature; the survey is of 60 researchers asked about the 2023 letter.',
+  try:'',aria:'A light stage with bold colour panels. A sunset over the sea beside a phone whose screen shows it as a grid of coloured dots. Eight soft spheres on a ring, linked, glowing as one inside a dashed circle. A sunset scene with sound ripples and a warm band, then a fan of other scenes behind it. A porch lamp and its light sensor as the sky darkens; a dark room and crossed-out scenes. A camera chip of coloured sensors showing the sunset and other pictures, then cut down the middle into halves. The ring of switches passing a pattern round, cut in two with the crossing links in coral; other cuts; two separate small rings; switches all copying one; a web with links across. A brain from the side with the cerebellum lit gold. A web panel and a panel of small separate patches. Bars rising for the ways to split; a magnetic coil knocking a strip of cortex, an echo spreading. 256 dots and the back of the brain lit, two rhythms out of step. A grid of grey switches washed in pale light. A computer chip with memory banks and one processor. A letter with signatures and a bar of 60 squares in three colours. The web glowing as one.'},
  'fieldnews':{draw:drawFieldNews,demo:false,a:['Unused','',''],b:['Unused','',''],
   fa:a=>'',fb:b=>'',
   // The modelled effect for the render checks: light's speed from the two lab constants, in hundreds of thousands of km/s.

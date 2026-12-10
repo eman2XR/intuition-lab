@@ -70,5 +70,14 @@
     "review_status": "passed",
     "poster": "drafts/20261206T192801-fieldnews/poster.jpg",
     "curriculum": "14.1"
+  },
+  {
+    "id": "20261210T043650-iit",
+    "title": "A camera that sees nothing",
+    "created": "2026-12-10T04:36:50.452312+00:00",
+    "kind": "iit",
+    "review_status": "passed",
+    "poster": "drafts/20261210T043650-iit/poster.jpg",
+    "curriculum": "12.3"
   }
 ]
