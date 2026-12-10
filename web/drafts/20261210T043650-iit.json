@@ -75,9 +75,9 @@
   "scene": {
     "title": "A camera that sees nothing",
     "subtitle": "Your phone's camera stores a sunset in perfect detail, yet almost no one thinks it sees anything. One bold theory says what's missing, and even puts a number on it.",
-    "why": "Integrated information theory says a system is aware to the degree its parts act as one whole: cut it anywhere and something is lost. A camera's dots never affect each other, so nothing is.",
+    "why": "The theory says you're aware to the degree your parts work as one whole, so any split loses something. Split a camera's chip and each half works as before: by this theory, it sees nothing.",
     "opening": "A camera that sees nothing",
-    "takeaway": "By integrated information theory, you're aware to the degree your parts act as one whole. It's bold and partly tested; whether it's right is still open.",
+    "takeaway": "Integrated information theory says you're aware to the degree your parts work as one. It's bold and partly tested, and whether it's right is still open.",
     "mass": 1,
     "distance": 1,
     "controls": "none",
@@ -609,9 +609,9 @@
       "scene": {
         "title": "A camera that sees nothing",
         "subtitle": "Your phone's camera stores a sunset in perfect detail, yet almost no one thinks it sees anything. One bold theory says what's missing, and even puts a number on it.",
-        "why": "Integrated information theory says a system is aware to the degree its parts act as one whole: cut it anywhere and something is lost. A camera's dots never affect each other, so nothing is.",
+        "why": "The theory says you're aware to the degree your parts work as one whole, so any split loses something. Split a camera's chip and each half works as before: by this theory, it sees nothing.",
         "opening": "A camera that sees nothing",
-        "takeaway": "By integrated information theory, you're aware to the degree your parts act as one whole. It's bold and partly tested; whether it's right is still open.",
+        "takeaway": "Integrated information theory says you're aware to the degree your parts work as one. It's bold and partly tested, and whether it's right is still open.",
         "mass": 1,
         "distance": 1,
         "controls": "none",
