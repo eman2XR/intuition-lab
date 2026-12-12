@@ -50,6 +50,12 @@ def published(root=ROOT):
     return {e['id'] for e in json.loads(path.read_text()) if not e.get('archived')} if path.exists() else set()
 
 
+def watchable(root=ROOT):
+    """Ids of the guides the owner can watch: those on the site and those in the learning track (web/drafts)."""
+    path = root / 'web' / 'drafts' / 'index.json'
+    return published(root) | ({e['id'] for e in json.loads(path.read_text())} if path.exists() else set())
+
+
 def next_pick(doc):
     """What the next investigation should aim at, with a reason a person can read."""
     asks = doc.get('asks') or []
@@ -201,10 +207,10 @@ def watched_ids(body, known):
 
 
 def sync(doc, runner=subprocess.run, root=ROOT, close=True):
-    """Record guides the owner's devices reported as watched (lab:watched issues) and close those issues."""
+    """Record guides the owner's devices reported as watched (lab:watched issues), learning-track ones included, and close those issues."""
     result = runner(['gh', 'issue', 'list', '--repo', REPO, '--author', OWNER, '--label', 'lab:watched', '--state', 'open',
                      '--json', 'number,body,createdAt', '--limit', '100'], capture_output=True, text=True, check=True)
-    known, have = published(root), {w['guide'] for w in doc.get('watched', [])}
+    known, have = watchable(root), {w['guide'] for w in doc.get('watched', [])}
     added, done = [], []
     for issue in json.loads(result.stdout or '[]'):
         for g in watched_ids(issue.get('body'), known):
