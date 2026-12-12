@@ -47,6 +47,17 @@ Updated 2026-11-13, night (America/Los_Angeles).
 - Copy-edit every title and sentence before publishing, hand edits included (use a fresh copy-editor subagent); disclose hand edits in `provenance.intro_note` and set `updated`.
 - Hand-made guides are published only when the owner asks, after the render checks, model checks and a final accuracy, visual and beginner review.
 
+**Guide quality rules** (owner, 2026-12-11: "the quality has gone down, the last one barely made sense to me", about "Relativity at a snail's pace" and "A camera that sees nothing"; both passed five reviews at 8 or more). Both guides rested on ideas the owner does not have yet (length contraction, information theory), gave the hardest step one line, chased many side topics (gravitomagnetism, quantum gravity, a pseudoscience letter), and were patched line by line until the reviewers scored 8. Since then:
+- Plan before code: write `plan.md` in the round folder with the question, the answer in one sentence, the chain of reasons (at most about seven steps), the crux (the step a newcomer is most likely to lose), a prerequisite map (every idea each step needs, with its level in `web/learning.json`), the side topics sent to the questions, and a teach-back key (three to five questions with the answers a viewer should give after watching).
+- Build only on what the tree marks good. An idea marked new or gap is taught on screen, in its own chapter and from something the owner knows, before any step uses it; otherwise take another route.
+- The crux gets room: at least two chapters (a concrete scene, then the reason) and the obvious objection to it, answered in the narration.
+- One chain: every chapter is a step of it; nothing new in the last two chapters; the bigger picture is a line or two that links, not a new topic; the owner's usual questions are answered for the main claim, the rest in the questions.
+- At most two big numbers spoken, each as a comparison. Length comes from depth on the crux, not from breadth.
+- Reviews: the beginner review is a teach-back (template in `.lab-state/review-templates/`): it knows only the ideas the tree marks good or partial, reads the narration alone first, lists every sentence it must take on faith and where it would get lost, and answers the teach-back questions; it fails if any answer is wrong or "not explained", or if a step of the chain is taken on faith, whatever the score. The narration review also reads the title, teaser, why line and takeaway aloud.
+- No unreviewed wording: after any change to the words, the beginner and narration reviews read it again, and accuracy reads any changed fact. A chapter flagged twice is restructured (more room, another example), not reworded.
+- Last gate: read the narration start to finish as the owner and write the one-sentence answer and the crux from it alone; if that is not possible, it is not done. Model reviews are proxies; after the owner watches, ask what still puzzles them.
+- "Relativity at a snail's pace" and "A camera that sees nothing" are candidates for a rebuild under these rules when the owner wants.
+
 **Open issues**
 - Four older guides (`61589ffe`, `550db489`, `e017fbe8`, `3e5bd32e`) have chapters of four or five subtitle sentences, over the newer three-sentence render check.
 - The non-ready engines spacetime, falling-time, tunneling and two-slit-particles fail the label checks with their fixture scenes.
