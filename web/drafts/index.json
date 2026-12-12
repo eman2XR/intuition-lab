@@ -88,5 +88,14 @@
     "review_status": "passed",
     "poster": "drafts/20261210T194353-mag/poster.jpg",
     "curriculum": "14.2"
+  },
+  {
+    "id": "20261212T072200-photon",
+    "title": "Brighter isn't stronger",
+    "created": "2026-12-12T07:22:00.235015+00:00",
+    "kind": "photon",
+    "review_status": "passed",
+    "poster": "drafts/20261212T072200-photon/poster.jpg",
+    "curriculum": "4.4"
   }
 ]

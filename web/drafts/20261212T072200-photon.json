@@ -1,0 +1,837 @@
+{
+  "id": "20261212T072200-photon",
+  "status": "draft",
+  "question": "Brighter isn't stronger",
+  "topic": "photon",
+  "created": "2026-12-12T07:22:00.235015+00:00",
+  "research": {
+    "question": "Brighter isn't stronger",
+    "claim": "Light gives up its energy in photons, each carrying h f (hc/wavelength), whatever the brightness. The photoelectric effect shows it: electrons leave a metal only above a threshold frequency, regardless of the light's intensity or duration; the emission comes within less than 1e-9 s even in dim light; the rate rises with intensity while the electrons' maximum kinetic energy, h(f - f0), rises linearly with frequency and not with intensity (Lenard 1902; Einstein 1905; Millikan's measurements, published 1914, confirmed it in every detail though he had expected it to be wrong). Work functions of clean metals run from about 2 eV (caesium) to about 6 eV; a red photon at 700 nm carries 1.77 eV, so red frees no electrons from any clean metal. Two photons can add only if absorbed simultaneously (two-photon absorption, probability proportional to the square of the intensity, first seen with lasers about 1961). Sunburn comes from ultraviolet: UVB disrupts chemical bonds in skin-cell molecules; UVA, with less energy per photon, is 1,000 to 2,000 times less effective at causing sunburn. Einstein won the 1921 Nobel Prize for the law of the photoelectric effect; the word photon was popularised in 1926.",
+    "explanation": "Each absorption takes one whole photon. A photon with less energy than the work function cannot free an electron; its energy is shared out among the metal's atoms (warmth) long before another photon reaches the same electron in ordinary light, so many weak photons free none. A photon with more frees one electron at once, the rest becoming the electron's energy of motion. Brighter light delivers more photons, so more electrons, each with the same energy.",
+    "assumptions": [
+      "A clean caesium surface, work function about 2 eV",
+      "The jiggle from a sub-threshold kick fades in an assumed picosecond",
+      "Ordinary (non-laser) light"
+    ],
+    "prediction": "For any metal, no electrons below a threshold frequency at any brightness; above it, electrons at once even in dim light, their maximum energy rising linearly with frequency with slope h, and their number rising with brightness.",
+    "falsifier": "Electrons freed by bright enough light below the threshold frequency (without laser intensities), a delay in emission under dim light, or electron energies that rise with brightness.",
+    "limitations": [
+      "With very intense laser light two or more photons can be absorbed together",
+      "Sunburn biology is simplified to bond-breaking in skin-cell molecules",
+      "Ultraviolet is drawn violet"
+    ],
+    "misconceptions": [
+      "Brighter light means more energetic light",
+      "Enough weak light eventually adds up to a strong effect",
+      "Light is either a wave or a particle"
+    ],
+    "questions": [],
+    "sources": [
+      {
+        "title": "Photoelectric effect (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Photoelectric_effect"
+      },
+      {
+        "title": "Photon (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Photon"
+      },
+      {
+        "title": "Robert Andrews Millikan (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Robert_Andrews_Millikan"
+      },
+      {
+        "title": "Sunburn (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Sunburn"
+      },
+      {
+        "title": "Ultraviolet (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Ultraviolet"
+      },
+      {
+        "title": "Two-photon absorption (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Two-photon_absorption"
+      },
+      {
+        "title": "Black-body radiation (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Black-body_radiation"
+      },
+      {
+        "title": "Frequency (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Frequency"
+      },
+      {
+        "title": "Safelight (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Safelight"
+      },
+      {
+        "title": "Visible spectrum (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Visible_spectrum"
+      },
+      {
+        "title": "Planck relation (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Planck_relation"
+      },
+      {
+        "title": "Work function (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Work_function"
+      },
+      {
+        "title": "Philipp Lenard (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Philipp_Lenard"
+      }
+    ]
+  },
+  "scene": {
+    "title": "Brighter isn't stronger",
+    "subtitle": "The brightest red lamp can't sunburn you, but a tanning bed's ultraviolet can. What does colour have that brightness doesn't?",
+    "why": "Light hands over its energy one lump at a time, and its colour sets each lump's size. A red lump is too weak to break what ultraviolet breaks, and red lumps add up only as warmth.",
+    "opening": "Brighter isn't stronger",
+    "takeaway": "Light delivers its energy in lumps called photons, sized by colour, not brightness. That is why ultraviolet can sunburn you and red light only warms.",
+    "mass": 1,
+    "distance": 1,
+    "controls": "none",
+    "accent": "sand",
+    "kind": "photon",
+    "show_reference": false,
+    "show_labels": true,
+    "line_width": 2,
+    "duration": 250,
+    "theme": "sand",
+    "questions": [
+      {
+        "q": "How sure are we that light comes in photons?",
+        "a": "Very sure, though not from this experiment alone: a smooth wave acting on electrons that follow quantum rules can mimic much of it. Experiments that count single photons, from the 1970s and 1980s, settled that light itself comes in lumps."
+      },
+      {
+        "q": "What exactly is a photon?",
+        "a": "The smallest amount of light of a given colour: one lump of energy. A photon of a given colour always carries the same energy, set by its frequency, and light is absorbed and given out only in whole photons. Einstein proposed the idea in 1905; the name photon came in 1926."
+      },
+      {
+        "q": "Can two photons ever add up?",
+        "a": "Yes, but in a metal or in skin only when they arrive at almost exactly the same instant, which needs extremely bright light. Maria Goeppert-Mayer predicted it in 1931, and it was first seen thirty years later, once lasers existed. In sunlight or a lamp, the chance is far too small to matter."
+      },
+      {
+        "q": "Where does a too-small kick go?",
+        "a": "Into the metal itself: the electron passes its little extra energy on to the atoms around it within a tiny fraction of a second, and the plate warms very slightly. That is why red light on metal, or on skin, only warms it."
+      },
+      {
+        "q": "Doesn't fire burn skin too?",
+        "a": "Yes, by heat: anything hot enough scorches skin, and so can very bright light of any colour. A sunburn is different: single ultraviolet photons snap links between atoms in molecules inside skin cells. No red or infrared photon from a fire is strong enough to do that, so a fire can scorch you but never sunburn you."
+      },
+      {
+        "q": "Is all ultraviolet the same?",
+        "a": "No. The sun's ultraviolet that reaches us comes in two bands, UVA and the shorter-waved UVB. UVA's photons carry less energy, and the molecules that matter barely take them in, so UVA is about 1,000 to 2,000 times less effective at causing sunburn."
+      },
+      {
+        "q": "So is light a wave or a particle?",
+        "a": "It travels like a wave, spreading, bending and interfering, and it is absorbed and emitted in whole photons. Quantum physics describes both at once and fits every experiment so far; how best to picture one thing doing both is still debated."
+      }
+    ],
+    "beats": [
+      {
+        "title": "Warm, not burnt",
+        "body": "Stand under the brightest red lamp you can find, and your skin just warms. A short session under a tanning bed's ultraviolet lamps can leave it sunburnt. Ultraviolet is light just past violet, its waves too short for our eyes to see."
+      },
+      {
+        "title": "The obvious guess",
+        "body": "Light is a wave, and bigger waves carry more energy, as breakers on a beach do. Brighter means bigger waves, so bright red should sunburn too; it never does. The answer: light comes in lumps, and colour, not brightness, sets their size."
+      },
+      {
+        "title": "Colour and frequency",
+        "body": "Colour is wavelength: red waves are long, ultraviolet ones about half as long. All light travels at the same speed, so shorter waves pass by more often. How many pass each second is the frequency, about twice as high for ultraviolet."
+      },
+      {
+        "title": "A sharper test",
+        "body": "There's a sharper test than skin: shine light on a clean metal plate. Light can knock electrons, the tiny charged specks in atoms, out of a metal. Each is held like a ball in a hollow: it takes a hard enough kick to get it out."
+      },
+      {
+        "title": "What they saw",
+        "body": "Red light frees no electrons, however bright it is and however long it shines. Even dim ultraviolet frees some, the moment it arrives. And brighter ultraviolet frees more of them, but each flies off no faster."
+      },
+      {
+        "title": "Not like a wave",
+        "body": "A wave can't explain that: it pushes nonstop, so even small waves should add up. And dim ultraviolet should take a while to build up a kick, not work at once. It's as if light arrives in lumps, each with a kick fixed by its colour."
+      },
+      {
+        "title": "Lumps of light",
+        "body": "In 1905, Einstein proposed just that: light comes in lumps, now called photons. Brighter light sends more photons, not bigger ones: more electrons, none faster. Each photon's energy, how hard it can kick, rises in step with its frequency."
+      },
+      {
+        "title": "One photon, one electron",
+        "body": "An electron takes in one photon at a time, and all of that photon's energy. A red photon's kick is too weak to free it, so even a flood of red frees none. Ultraviolet frees it at once, and whatever kick is left over sets its speed."
+      },
+      {
+        "title": "Kicks don't add up",
+        "body": "But why can't two red kicks add up, one after the other? A kick too small just makes the electron jiggle, and that fades in an instant. Lumps don't push nonstop like a wave: they land one by one, with gaps between."
+      },
+      {
+        "title": "Far apart",
+        "body": "Even a flood of red is shared by countless electrons: each is hit now and then. Its next kick lands long after the last has faded, so the two never add up. Two would have to land together, and only the brightest lasers manage that."
+      },
+      {
+        "title": "How we know",
+        "body": "Robert Millikan was sure the lumps were wrong, and spent ten years testing them. The leftover kick rose with frequency in a straight line, as Einstein predicted. That rule won Einstein his Nobel Prize, though Millikan still doubted the lumps."
+      },
+      {
+        "title": "Back to your skin",
+        "body": "Your skin is the same: a sunburn takes one photon with a hard enough kick. One ultraviolet photon can snap a link between atoms inside a skin cell. No red photon can, however many arrive; together their jiggles just warm you."
+      },
+      {
+        "title": "Lumps, sized by colour",
+        "body": "So light gives up its energy in photons: lumps sized by colour, not brightness. This cracked the smooth-wave picture of light and helped found quantum physics. Yet light still travels like a wave; how it can be both is a deeper puzzle."
+      }
+    ]
+  },
+  "checks": [
+    {
+      "name": "A red photon (700 nm) carries 1.77 eV, less than even caesium's 2 eV, so red frees no electrons from any clean metal",
+      "pass": true
+    },
+    {
+      "name": "Ultraviolet at 350 nm has half red's wavelength, twice its frequency and twice its photon energy",
+      "pass": true
+    },
+    {
+      "name": "Red's frequency, about 428 THz, lies in the visible band of about 400 to 790 THz",
+      "pass": true
+    },
+    {
+      "name": "Caesium's threshold is 620 nm, orange: red lies beyond it, ultraviolet well within",
+      "pass": true
+    },
+    {
+      "name": "Brighter light frees more electrons, not faster ones: doubling the photons doubles the count, not the energy",
+      "pass": true
+    },
+    {
+      "name": "The leftover energy rises in a straight line with frequency, its slope Planck's constant",
+      "pass": true
+    },
+    {
+      "name": "Red kicks a microsecond apart, fading in a picosecond, never add up to an escape, however many arrive",
+      "pass": true
+    },
+    {
+      "name": "Two red kicks landing together (3.54 eV) would free a caesium electron; one alone would not",
+      "pass": true
+    },
+    {
+      "name": "A UVB photon (300 nm, 4.13 eV) carries more energy than a UVA one (350 nm, 3.54 eV)",
+      "pass": true
+    },
+    {
+      "name": "Subtitles read at most 14.0 characters per second (limit 15)",
+      "pass": true
+    },
+    {
+      "name": "Each chapter has at most 3 subtitle sentences (most: 3)",
+      "pass": true
+    },
+    {
+      "name": "Each subtitle stays up at least 3.9 s (minimum 2.5)",
+      "pass": true
+    },
+    {
+      "name": "Every subtitle is at most 80 characters (longest: 80)",
+      "pass": true
+    },
+    {
+      "name": "Zero-mass control removes the modeled effect",
+      "pass": true
+    },
+    {
+      "name": "Mass control updates the rendered model",
+      "pass": true
+    },
+    {
+      "name": "No-mass step shows zero and restores the chosen mass afterward",
+      "pass": true
+    },
+    {
+      "name": "Seeking reproduces identical canvas pixels",
+      "pass": true
+    },
+    {
+      "name": "At most 12 words of labels on the stage at once (most: 8)",
+      "pass": true
+    },
+    {
+      "name": "Every stage label is at most 5 words (longest: 5)",
+      "pass": true
+    },
+    {
+      "name": "Mobile page fits viewport",
+      "pass": true
+    },
+    {
+      "name": "The end card hint is plain text",
+      "pass": true
+    },
+    {
+      "name": "Labels stay inside the picture and clear of each other at every stage size (10 sizes, 11370 moments)",
+      "pass": true
+    },
+    {
+      "name": "Renderer has no JavaScript errors",
+      "pass": true
+    }
+  ],
+  "provider": "reviewed-agents",
+  "provenance": {
+    "sources_retrieved": true,
+    "retrieved_by": "coordinator",
+    "intro_note": "Made in a coding session for the daily round of 11 December 2026, the first under the owner's guide quality rules of that day, filling the learning tree's idea of frequency and photon energy. It was planned before any code (one-sentence answer, chain of reasons, crux, prerequisite map, teach-back key). The sources are Wikipedia pages retrieved in the session (the photoelectric effect, photon, Millikan, sunburn, ultraviolet, two-photon absorption, work function and others). The engine, its photon model and the guide were written by hand, and passed the render and layout checks and five subagent reviews: the accuracy (9), teach-back beginner (8, its answers graded against the key) and narration (8) reviews in round 2, and the visual and blind-viewer reviews in round 3 (8 each). The round 3 changes were to the pictures only; the words are as the round 2 reviews read them. It is kept in the owner's learning track until the owner features it."
+  },
+  "revisions": [
+    {
+      "number": 1,
+      "checks": [],
+      "accepted": false,
+      "frames": [
+        "drafts/20261212T072200-photon/revision-1-0.png",
+        "drafts/20261212T072200-photon/revision-1-1.png"
+      ],
+      "physics_review": {
+        "pass": false,
+        "score": 6,
+        "summary": "The core physics is right and well modelled: the photon energies (1.77, 3.54 and 4.13 eV), caesium's 2 eV work function and 620 nm threshold, brightness setting the number of electrons but not their energy, the straight line with slope h, two-photon absorption and the UVA/UVB figure all match the sources, and the disclosure is mostly honest about what is assumed. Four things must be fixed before publishing: the close says quantum physics began here (it began with Planck in 1900), chapter 10 says the lump idea won Einstein the Nobel Prize (the prize was for the law of the photoelectric effect, and Millikan still doubted the lumps), chapter 11 and the why line say no amount of red light can do harm or add up (enough red light heats skin to a burn), and the final picture puts one photon on every crest, which ties the number of photons to frequency. Smaller fixes to the pictures, answers and disclosure would keep measured, calculated and proposed apart.",
+        "changes": [
+          "Chapter 12, line 2: replace \"It cracked the old picture of light as a smooth wave, and quantum physics began.\" with \"This cracked the smooth-wave picture of light and helped found quantum physics.\" (79 characters). Quantum theory began with Planck's 1900 energy elements for black-body radiation (Photon and Black-body radiation sources: 'Quantum theory owes its origin to the study of thermal radiation'). What started in 1905 was Einstein's claim that light itself comes in lumps.",
+          "Chapter 10, lines 2 and 3: replace \"The bluer the light, the faster the electrons flew, just as the lumps predicted.\" with \"Bluer light gave faster electrons, on just the straight line Einstein predicted.\" (80), and replace \"His results matched in every detail, and the idea won Einstein his Nobel Prize.\" with \"That rule won Einstein his Nobel Prize, though Millikan still doubted the lumps.\" (80). By 1905 it was already known that bluer light frees faster electrons (Photoelectric effect source); the new prediction Millikan confirmed was the exact straight line. The 1921 prize cited 'the law of the photoelectric effect', and Millikan 'was not convinced of Einstein's interpretation' even in 1916 (Millikan source); photons were widely accepted only after Compton's experiment.",
+          "Chapter 11, line 1: replace \"Your skin works the same way: harm takes one photon with a hard enough kick.\" with \"Your skin is the same: a sunburn takes one photon with a hard enough kick.\" (74). Line 3: replace \"Red photons can't, however many arrive: they only add a little warmth.\" with \"No red photon can, however many arrive; together they only warm your skin.\" (74). Heat does harm skin: enough red or infrared light scorches it (the guide's own fire answer says so), and infrared surgical lasers cut tissue with photons far weaker than red ones. What red light can never do is the one-photon bond-breaking of a sunburn. 'A little warmth' is also wrong for a very bright lamp.",
+          "Why line: replace \"One red lump is too small to break anything, and no number of them adds up.\" with \"One red lump is too weak to break the bonds ultraviolet breaks, and red lumps add up only as warmth.\" Red photons do drive chemistry elsewhere, such as the retinal switch in vision and photosynthesis (the Photon source covers photochemistry). Many red lumps do add up, as heat.",
+          "Chapter 12 picture, last line: do not ride one photon on every crest. Spacing photons one wavelength apart says ultraviolet sends twice as many photons as red, which contradicts the guide's own point that brightness, not colour, sets how many arrive. It also suggests that photons sit at the crests. Instead, let a smooth wave travel to a plate or screen and land there as single flashes at scattered places and irregular times. Keep 'travels like a wave' on the wave, put 'arrives in lumps' by the flashes, and update the aria ('a wave with lumps riding on it').",
+          "Chapter 10 tube picture: the ultraviolet wave reaches the back of the left plate, and the electrons come out of its far face, as if the light pushed them through the metal. Electrons leave the lit face. Shine the lamp onto the face of the plate that looks toward the collector (from above, past the collector), so that electrons leave the side the light strikes.",
+          "Chapter 10 graph: the 700 nm red point is drawn as a filled point at zero electron energy, which reads as red freeing electrons that have no energy. Red frees none, so it has no point to plot. Drop it, or draw it as a hollow ring on the axis with a 'none freed' label. The points come from the model for caesium, not from Millikan's data, so change the label 'Millikan, 1914' to 'predicted: a straight line'. Then 'matched in every detail' stays as the measured result.",
+          "Chapter 2 labels: 'ultraviolet lumps: bigger' (with the ultraviolet dots drawn at twice the radius) can be read as ultraviolet photons being physically larger. A photon has no size in that sense, and if anything ultraviolet's wavelength is shorter. Change the labels to 'red lumps: small kicks' and 'ultraviolet lumps: bigger kicks', and add the disclosure note below.",
+          "Chapter 3 picture: the crest counters are drawn as glowing photon dots, so a viewer can take each crest for a photon (ultraviolet: twice as many photons). Draw the counters as plain white ticks instead.",
+          "Chapter 9 picture: after the two kicks land together and the trace crosses the escape line, it decays back to zero, as if the electron had stayed. End the trace at the crossing and show the electron leaving.",
+          "Disclosure: replace \"An electron that takes in a photon with more than that leaves with the rest, which rises in a straight line with frequency, its slope Planck's constant.\" with \"The most loosely held electrons leave with the rest of the photon's energy (others lose a little more on the way out), and that largest energy rises in a straight line with frequency, its slope Planck's constant.\" Freed electrons leave with a range of energies, and the straight line is for the maximum (Photoelectric effect source).",
+          "Disclosure, add: \"Most other metals, such as zinc or copper, hold their electrons harder (about 4.3 to 5 electronvolts) and free them only under ultraviolet shorter than about 290 nm. The graph of electron energy against frequency is drawn from the model for caesium; Millikan measured other metals and found the same straight line. Ultraviolet photons are drawn bigger only to show their larger energy; a photon has no size in that sense.\" This stops viewers concluding that all ultraviolet frees electrons from every metal.",
+          "Disclosure, recommended for honest status: \"On its own, the photoelectric effect is strong but not final evidence: a smooth wave acting on electrons that obey quantum rules can mimic much of it. Experiments counting single photons, in the 1970s and 1980s, settled that light itself comes in photons.\" (Photon source, on semiclassical models and photon-correlation experiments.)",
+          "Question 'What exactly is a photon?': replace \"The smallest amount of light there can be: one lump of energy.\" with \"The smallest amount of light of a given colour: one lump of energy.\" Radio photons are far smaller than red ones, so there is no single smallest amount. Also replace \"light is absorbed and given out one whole photon at a time\" with \"light is absorbed and given out only in whole photons\", which the next answer, on two photons absorbed together, does not contradict.",
+          "Question 'Can two photons ever add up?': replace \"Yes, but only when they arrive at almost exactly the same instant, which needs extremely bright light.\" with \"Yes, but in a metal or in skin only when they arrive at almost exactly the same instant, which needs extremely bright light.\" Where a molecule has a long-lived in-between state, two photons can add one after the other (Two-photon absorption source).",
+          "Question 'Doesn't fire burn skin too?': replace the last two sentences with \"A sunburn is different: single ultraviolet photons break bonds in molecules inside skin cells. No red or infrared photon from a fire is strong enough to do that, so a fire can scorch you but never sunburn you.\" A fire's heat close up does break molecules; what its light cannot do is break them one photon at a time.",
+          "Question 'Is all ultraviolet the same?': replace \"UVA's photons carry less energy, and it is about 1,000 to 2,000 times less effective at causing sunburn, just as the lump picture expects.\" with \"UVA's photons carry less energy, and the molecules that matter barely absorb them, so UVA is about 1,000 to 2,000 times less effective at causing sunburn.\" UVA photons carry only about 15 to 30 percent less energy than UVB ones, so the lump picture explains the direction of the gap but not its thousandfold size, which comes from how weakly DNA and RNA absorb UVA.",
+          "Question 'So is light a wave or a particle?': replace \"Every experiment fits both descriptions together;\" with \"Quantum physics describes both at once and fits every experiment so far;\". As written, it can be read as saying that either description alone explains every experiment.",
+          "Chapter 4, line 1 (optional): \"Physicists found a cleaner test than skin\" suggests that physicists came to metals from studying skin. \"There's a cleaner test than skin: shine light on a clean metal plate.\" (69) avoids implying that history."
+        ],
+        "blocking_issues": [
+          "Chapter 12 says quantum physics began with this discovery; it began with Planck's 1900 work on black-body radiation (the guide's own sources). Use \"This cracked the smooth-wave picture of light and helped found quantum physics.\"",
+          "Chapter 10 says 'the idea won Einstein his Nobel Prize' right after 'His results matched in every detail'. This implies that Millikan's data confirmed the lumps and that the lumps were rewarded. In fact the prize cited the law of the photoelectric effect, and Millikan rejected the lump interpretation even after his results. Replace with the two lines given in the changes.",
+          "Chapter 11 ('harm takes one photon', 'Red photons can't, however many arrive: they only add a little warmth') and the why line ('too small to break anything, and no number of them adds up') are universal claims that are false: enough red or infrared light heats skin to a burn (the guide's own fire answer concedes it), and red photons do drive some chemistry. Narrow them to sunburn and to one photon at a time, using the wording in the changes.",
+          "The final picture rides one photon on every wave crest, a wavelength apart. This plants the misconception that photons sit on crests, and it ties the number of photons to frequency, which contradicts the guide's central point that brightness, not colour, sets how many photons arrive. Replace it with a wave that lands as scattered single flashes on a plate."
+        ]
+      },
+      "visual_review": {
+        "pass": false,
+        "score": 6,
+        "summary": "Most chapters read well and stay calm: the lamps and sunburn, the spectrum with its hatched ultraviolet band, the plate with electrons in hollows, the one-hollow close-up, the energy bars and the Millikan line are clear, the glows look like light, and the labels are short and legible on desktop and phone. Three pictures work against the text. The beach in chapter 2 is an upright tan slab hit by glowing light-style lines. The crest counter in chapter 3 uses the photon glyph. And in chapter 9 the double-kick trace crosses the escape line and then sinks back as if the electron stayed, with its tip running into a label. Several chapters also end on an empty, finished scene, and the bright-ultraviolet shot is crowded.",
+        "changes": [
+          "Chapter 2 (guess), beach: replace the upright tan quadrilateral (sx..w*.95, h*.16..h*.84) with a side-view shore, a low sand wedge along the bottom right rising from (w*.66,h*.86) to (w*.96,h*.62), fill #c9b48a with a lighter #e2d2a8 top edge. Draw the two sea waves as water (a filled teal body rgba(70,150,200,.5) under a wavy top edge, small swell then big swell) so they cannot be mistaken for the glowing light waves used everywhere else. Replace the white radial blob at (sx,y2) with 8 to 12 small white foam dots that burst where the big wave meets the sand and fade in 0.6 s, repeating with each crest.",
+          "Chapter 2 (guess), skin: the crease arcs in ptSkin spill outside the tall skin tile (half-width h*.2, about 46 px, against 26 px spacing), drawing faint hairlines over the dark stage at x of about 960 and 1210. Clip the creases to the rounded rect and size their half-width as min(h,(x1-x0)/7)*.4. Make the tile a horizontal band (about w*.13 by h*.22, centred on cy) so it does not read as a thumb, and move its warm glow from the top edge to the left edge where the red wave lands (x=sk, y=cy).",
+          "Chapter 3 (freq): draw the crest tally with plain marks in each wave's colour (short vertical ticks 2 px wide, m*.03 tall, or hollow rings), not with ptPhoton. Glowing lumps counting crests tell the viewer that each crest is a photon, so ultraviolet's 'twice as often' reads as twice as many photons, which is what the guide later calls brightness. Optionally add one bright bead riding a crest on each wave, both moving rightward at the same speed, so 'same speed' shows in a still.",
+          "Chapter 4 (metal): move 'a hard enough kick' from (cx, P.y-h*.2) to just above the dashed lip of the marked hollow (x=P.xs[i+1], y=P.y-size-12). Replace the glow drawn at the hollow's bottom, which makes that electron look excited, with a thin dashed upward arrow (rgba(255,230,140,.9)) from the electron's top to the lip line, showing the height a kick must lift it.",
+          "Chapter 5 (results): draw ultraviolet photons on the plate at pr*1.8 (red stays at pr). Chapters 2, 7 and 12 draw ultraviolet lumps bigger, but here they are the same size as red and easy to miss: no ultraviolet photon is visible in mid-5, so electrons seem to pop out unprompted. Lengthen fall from 0.7 s to 1.0 s for the dim-ultraviolet segment so each photon is seen before it lands.",
+          "Chapter 5 (results), bright ultraviolet: about 17 glowing electrons are on screen and almost every hollow is empty, so it reads as a crowded scene of a plate that has run out of electrons. Lower the rate from 9 to 5, refill a hollow 0.3 s after its electron leaves (back=fi(lastHit+.3,.3) instead of .9/.5), and give every freed electron the same short fading trail (length m*.06 behind it) in both ultraviolet segments, so 'none faster' shows as equal trails in a still. On phone, photons appear from behind the top label: start them below it (top = lt+size*2).",
+          "Chapter 6 (notwave): fire the ultraviolet photon into hollow 1 again every 3 s from at(1)+.6, refilling the hollow 0.5 s after each escape, so the 'out at once' event is visible while the second line is read (in mid-6 it is already over and only an empty hollow remains). Move 'seen: out at once' to sit above that hollow (x=P.xs[1], y=P.y-h*.22). Freeze the build-up bar and fade it to 40% once the wave breaks into pieces (at at(2)); it currently keeps rising, still labelled 'a wave: slow build-up', after the wave has gone.",
+          "Chapter 8 (one): the last third of the chapter is an empty hollow under 'ultraviolet: out' (frame-16, phone-8). Slow the freed electron (upward speed m*.12 instead of m*.22), keep it visible to uvT+4 with a short trail as it leaves top-right, then refill the hollow and repeat one ultraviolet hit every 3.5 s until the chapter ends.",
+          "Chapter 9 (adding): when the double kick crosses the escape line, the trace must end there with an electron leaving, not decay back to zero as if it stayed. Stop the trace at the crossing point, draw ptElectron (radius er) at that point, and send it up and right over 1.5 s with a short trail. Cap the overshoot so the line never rises more than gh*.12 above Wy. This also clears the collision in frame-18 and phone-9, where the spike's tip runs into the 'only if together' pill: move that label to (spike x + m*.14, Wy-size*2).",
+          "Chapter 9 (adding): label the vertical axis 'jiggle' at (gx, top-size-6) so the viewer knows what rises. Instead of red photons floating at the top of the graph, drop each one from top to the trace's base at its spike's x over 0.4 s, so each spike visibly has a cause. Optionally draw the jiggle as a decaying oscillation (the same envelope times |cos|) so it reads as a jiggle and not a sawtooth.",
+          "Chapter 10 (millikan), tube: the ultraviolet wave lands on the outer (left) face of the emitter while electrons leave from its right face, and the lamp at upper left points down while its wave runs horizontally from below it. Put the lamp above the tube at (tx-tw*.22, ty-th2*.95) and slant the wave down through the glass onto the emitter's right, collector-facing face. Give the glass a faint fill rgba(200,220,255,.06) and a curved highlight arc on the upper left so the ellipse reads as a glass bulb and not an outline.",
+          "Chapter 11 (skin): the cell reads as a grey lens because rgba(233,184,150,.12) turns muddy on navy. Use a warmer fill rgba(233,170,140,.22), add a darker nucleus ellipse (about cellW*.16 wide) in a free area, and give the membrane a slightly thicker 3 px stroke. At the ultraviolet hit, flash a bright violet spark (ptGlow radius s*.6, alpha 1, fading over 0.8 s) and push the broken ends apart to gap*s*.4 so the break reads in mid-11. The current faint purple smudge looks like dirt.",
+          "Chapter 12 (close): the 'cracking' wave is a static dashed line, so nothing breaks. Over 2 s from at(1)+.8, widen the dash gaps from 10 to 40 px and shrink each segment into a dot that drifts up to join the lump rows. In the final picture, place the lumps at irregular spacing along the wave (hash-based, about 1 per 1.5 wavelengths) rather than exactly one per crest, so the closing image does not say one photon per crest. Shift 'travels like a wave' to y-amp-size-26, clear of the crest glow at x of about 540.",
+          "Poster: at card size the single ultraviolet photon is about 6 px and floats beside the freed electron, so its cause is not readable. Draw it 1.5 times larger (r*2.4) with a fading violet trail descending into the emptied hollow (from (w*.74,h*.2) to xs[4]), and start the blue electron streak from that hollow. Give the red photons short faint downward streaks (length h*.03, alpha .3) so the flood reads as light raining on the plate and not as bokeh.",
+          "Stage richness (optional): chapters 3, 7 and 12 are rows of dots on a flat navy gradient. Add a very faint radial haze behind the subject (radius m*.6, rgba(120,140,220,.06), lighter composite) and a soft vignette at the edges, as docs/PICTURES.md suggests, so the dark stage feels deep rather than empty."
+        ],
+        "blocking_issues": [
+          "Chapter 2: the beach does not read as a beach. An upright tan slab is hit by glowing sine lines styled exactly like the light waves, and a white blob sits where they meet, so the 'breakers on a beach' comparison is not shown.",
+          "Chapter 3: the crest counter uses the same glowing photon glyph as the lumps, so the picture says that more crests per second means more photons. That contradicts the guide's central distinction (brightness is how many photons; colour is each photon's size).",
+          "Chapter 9 (the crux): the double-kick trace crosses the escape line and then decays back to rest, which shows the electron staying put. That contradicts 'two would have to land together' to free it. The spike's tip also runs into the 'only if together' label on desktop and phone."
+        ]
+      },
+      "learner_review": {
+        "pass": false,
+        "score": 7,
+        "summary": "A clear, calm story: the warm-versus-burnt opening is a real puzzle, the ball-in-a-hollow picture works, and I could retell most of the chain from the narration alone. But the step the title rests on, why a flood of weak red kicks can never add up, is carried by 'in ordinary light that hardly ever happens' with no reason given, and Millikan's 'just as the lumps predicted' points back to a prediction the narration never made. So two main-chain steps are taken on faith. The disclosure, the model's checks and the questions hold the missing reasons; the subtitles do not.",
+        "faith": [
+          "'Two would have to land together, and in ordinary light that hardly ever happens.' (ch9): no reason is given for why it is so rare, and chapter 8 has just called bright red 'a flood'. A flood sounds like many lumps landing at once. What is missing is that the flood is shared among countless electrons, so any one electron is hit only now and then, long after its last jiggle has died away. This is the heart of 'brighter isn't stronger', so it is a main-chain step. The disclosure ('far shorter than the gap between photons reaching one electron') and the model check ('kicks a microsecond apart, fading in a picosecond') both say it; the narration doesn't. The ch9 trace shows well-spaced kicks but not why they are spaced.",
+          "'A kick too small just makes the electron jiggle, and that fades in an instant.' (ch9): the narration doesn't say where the jiggle goes, which is into warmth (only question 3 says so). It also raises an obvious objection: if a jiggle fades, why did chapter 6 say small waves 'should add up, given time'? The difference (a wave pushes nonstop, while lumps land one by one with gaps) is never stated.",
+          "'The bluer the light, the faster the electrons flew, just as the lumps predicted.' (ch10): the narration never says the lumps predict this. It needs the link that whatever kick is left after the electron escapes becomes its speed. That same link would explain chapter 5's 'each flies off no faster', which the narration also leaves for me to work out. This is the 'how we know' step of the main chain.",
+          "'His results matched in every detail' (ch10): it doesn't say which details, so it sounds like an appeal to authority. The graph shows what it means (energy rising evenly with frequency above a threshold); the words don't.",
+          "'One ultraviolet photon can break a bond in a molecule inside a skin cell.' (ch11): 'molecule' and 'bond' are new to me and never explained, and nothing says why one broken bond counts as a burn. The ch11 picture (atoms joined by links, one link snapping) fills the first part for a viewer.",
+          "'Yet light still travels like a wave' (ch12): after several chapters showing the wave picture failing, this gives no reason why light still is a wave. It is only mild for me because I partly know wave-particle duality and the double slit, and question 6 covers it."
+        ],
+        "lost_at": "Chapter 9, 'Kicks don't add up'. Here the guide asks the hardest question (why can't many small kicks do what one big one does?) and answers it in three lines. A newcomer has just heard 'even a flood of red frees none' and chapter 6's 'given time, enough small waves should add up'. Being told the jiggle fades and that two landing together 'hardly ever happens' then raises two objections the narration never answers: in a flood, surely two often land together? And why doesn't the same fading stop a wave too? The step needs more room: each electron is hit only now and then, long after its last jiggle has faded, and lumps come with gaps while a wave pushes nonstop.",
+        "teachback": [
+          {
+            "q": "1. Why doesn't making red light brighter ever free an electron from the metal?",
+            "a": "An electron sits in a hollow and needs one hard enough kick to get out. Light kicks in lumps, an electron takes one lump at a time, and a red lump's kick is too weak. Brighter red only means more of the same weak lumps each second, not bigger ones, so no single kick is ever enough."
+          },
+          {
+            "q": "2. Why can't two small kicks add up to one big kick?",
+            "a": "A kick that is too small just makes the electron jiggle, and the jiggle dies away almost at once. To add up, a second kick would have to land at practically the same moment, and in ordinary light that hardly ever happens. (Partly explained: the narration doesn't say why it is so rare when a bright lamp sends a flood of lumps.)"
+          },
+          {
+            "q": "3. What does a light's colour have to do with how hard its lumps kick?",
+            "a": "Colour is wavelength. Because all light moves at the same speed, shorter waves pass by more often, which means a higher frequency. Each lump's kick is set by its frequency, so ultraviolet, at about twice red's frequency, kicks about twice as hard."
+          },
+          {
+            "q": "4. How do we know light comes in lumps?",
+            "a": "From light on a metal plate. Red frees no electrons however bright it is, dim ultraviolet frees some the instant it arrives, and brighter ultraviolet frees more but none faster. A smooth wave would let brightness help and would need time to build up, so it can't explain this, but lumps of a set size can. Millikan expected Einstein to be wrong and spent ten years testing it: bluer light gave faster electrons, as the lump idea predicted (though I couldn't have said beforehand why it predicts that)."
+          },
+          {
+            "q": "5. Why does the sun's ultraviolet burn skin while red light only warms it?",
+            "a": "Skin works like the metal: harm needs a single lump with a hard enough kick. One ultraviolet lump can break a bond in a molecule inside a skin cell. Red lumps can't, however many arrive, so all they do is warm. (I don't know what a bond or a molecule is; the narration doesn't say.)"
+          }
+        ],
+        "changes": [
+          "BLOCKING FIX, ch9: give the hardest step two chapters. Ch9 'Kicks don't add up': 'But why can't two red kicks add up, one after the other?' / 'A kick too small just makes the electron jiggle, and that fades in an instant.' / 'Lumps don't push nonstop like a wave: they land one by one, with gaps between.' (56/78/78 chars). New ch9b, e.g. 'Far apart': 'Even a flood of red is shared by countless electrons: each is hit now and then.' / 'Its next kick lands long after the last has faded, so the two never add up.' / 'Two would have to land together, and only the brightest lasers manage that.' (79/75/75). The existing fading-trace picture fits both; the 'only if together' spike belongs in ch9b.",
+          "BLOCKING FIX, ch8 line 3: set up Millikan's prediction and explain 'no faster'. Replace 'An ultraviolet photon kicks about twice as hard, enough to free it at once.' with 'Ultraviolet frees it at once, and whatever kick is left over sets its speed.' (76). Ch10 line 2 ('just as the lumps predicted') then points back to something the listener has actually heard.",
+          "ch7 line 3: make the frequency rule explicit, since the 'twice as hard' leaves ch8 above. 'Each photon's energy, how hard it can kick, rises in step with its frequency.' (77)",
+          "ch7 line 2: link brightness back to ch5's 'no faster'. 'Brighter light sends more photons, not bigger ones: more electrons, none faster.' (80)",
+          "ch10 line 3: replace the vague 'in every detail' with 'Each colour matched the prediction exactly; the idea won Einstein his Nobel.' (76)",
+          "ch6 line 1: plant the wave-versus-lumps contrast that ch9 needs. 'A wave can't do that: it pushes nonstop, so even small waves should add up.' (75)",
+          "ch6 line 3: keep one word for the idea. 'pieces' becomes 'lumps': 'It's as if light arrives in lumps, each with a set kick fixed by its colour.' (76). Change the ch6 label 'pieces of light' to 'lumps of light' to match.",
+          "ch11 line 2: avoid two undefined words. 'One ultraviolet photon can snap the link between two atoms in a skin cell.' (74). Relabel the picture 'ultraviolet: a broken link', or keep 'bond' and define it once.",
+          "ch11 line 3: tie back to ch9's jiggle and ch1's warmth. 'Red photons can't, however many arrive: their jiggles just fade into warmth.' (76)",
+          "ch2 line 2: 'should burn' becomes 'should sunburn', because very bright red can scorch by heat (question 4 says so). 'Brighter means bigger waves, so bright red should sunburn too; it never does.' (77)",
+          "ch4 line 1: drop the clean/cleaner echo when read aloud. 'Physicists found a cleaner test than skin: shine light on a bare metal plate.' (77)",
+          "ch12 line 2: the 'It' has no clear subject after line 1. 'That cracked the old picture of light as a smooth wave; quantum physics began.' (78)",
+          "ch12 line 3: 'the next puzzle' sounds like a pointer to another guide. 'Yet light still travels like a wave; how it can be both is a deeper puzzle.' (75)",
+          "Optional, ch2 line 3: 'The answer: light comes in lumps...' gives the answer away before any evidence, which turns the story into a lesson. Consider keeping the puzzle open, e.g. 'So what does a dim ultraviolet lamp have that the brightest red one lacks?' (74), and save the lump rows for ch6 and ch7.",
+          "Editor questions on the main claim. How do we know? Mostly answered: the plate results and Millikan's test, once ch8 sets up the prediction. The obvious objections ('a flood surely lands two at once?', 'why do waves add up but kicks don't?', 'a hot fire burns too') are not answered in the narration; the fixes above cover the first two, and question 4 covers fire. A concrete example? Yes: tanning bed, red lamp, metal plate, skin. What it means? Quantum physics began, and light is both wave and lumps. That is fine, though one everyday consequence (sunscreen only has to stop ultraviolet) would help the bigger-picture ending.",
+          "Why line: 'no number of them adds up' overstates it, since question 2 says two can add up in laser light. Use 'and in ordinary light no number of them adds up.'",
+          "Question 5 (UVA): 'just as the lump picture expects' claims too much. A 1,000 to 2,000 times gap is far more than the difference in lump size alone suggests. Drop the clause, or say only that UVA's lumps carry less energy and it is far less effective at sunburn.",
+          "Title, teaser, takeaway and the other questions read well and stay on the one chain. Question 3 ('Where does a too-small kick go?') holds a reason the narration needs; the ch11 fix above brings it into the subtitles.",
+          "Pictures: the ch9 trace has no vertical-axis label; add 'jiggle' so the escape line reads as a height of jiggle. In ch10, 'a plate in a vacuum' adds an unexplained word; 'a plate in a glass tube' would do. On phone (phone-6), the build-up bar sits right against the row of photons; give it a little room."
+        ],
+        "blocking_issues": [
+          "Ch9 rests a main-chain step on faith. 'In ordinary light that hardly ever happens' gives no reason why a flood of red photons doesn't put two on one electron at once: the flood is shared among countless electrons, so each is hit only now and then, long after its jiggle has faded. The narration also never says why a wave's small pushes would add up when a lump's jiggle fades. Give this hardest step its own room (split into two chapters).",
+          "Ch10's 'just as the lumps predicted' depends on a prediction the narration never states, namely that the kick left over after escaping becomes the electron's speed. Without it the 'how we know' step, and ch5's 'each flies off no faster', must be taken on faith."
+        ]
+      },
+      "blind_review": {
+        "pass": false,
+        "score": 6,
+        "summary": "Read blind, the stills carry the outer story well: a dim ultraviolet lamp burns where a bright red one only warms (1), ultraviolet lumps give twice the kick (7), energy rises with frequency above a threshold (10), ultraviolet breaks a bond where red only warms (11), and light travels as a wave but arrives in lumps (12). The photoelectric middle is weaker. Chapter 8's late still is an empty hollow with no electron or photon, and 3, 4, 5, 6 and 9 each lose their key contrast in a still (crest counts of 2 and 5 next to 'twice as often', no visible 'none faster', a build-up bar that looks almost full, nothing showing two kicks 'together'); per chapter: yes 1, 2, 7, 10, 11, 12; partly 3, 4, 5, 6, 9; no 8. The poster reads strongly and on its own: a rain of red lumps leaves every electron in place while one violet lump knocks an electron out, so the guide is about colour, not brightness, deciding whether light can free an electron.",
+        "changes": [
+          "Chapter 8: make the late still tell the story. Keep faint traces of the red photons' failed lifts (arcs that turn back below the escape line) and the ultraviolet electron's path crossing the line, with that electron still in view as it flies off (or loop so an electron sits in the hollow late in the chapter). Right now the frame is an empty dip with 'ultraviolet: out'.",
+          "Chapter 3: line the crest-counting dots up in a tally at the dashed marker, one row per wave, and hold them at an exact 1:2 (for example 3 and 6) late in the chapter. At present red shows 2 and ultraviolet 5 beside 'twice as often', and the dots float apart from the marker, so they don't read as counts.",
+          "Chapter 5: give every freed electron the same short motion trail (or an equal speed arrow) so 'none faster' can be seen. Separate the overlapping electrons that stack in vertical pairs, because they read as clumps.",
+          "Chapter 6: late in the chapter keep the wave's build-up bar low, well short of its dashed line, and put it beside the hollow the electron left, with that electron still visible above. The nearly full bar now suggests the wave almost succeeded, and the empty hollow at far left isn't linked to it.",
+          "Chapter 9: put a small red lump at each spike, and two red lumps at the tall one, so 'only if together' is visible. Label the vertical axis (for example 'jiggle') so the trace reads as the electron's motion.",
+          "Chapter 4: put 'a hard enough kick' next to the dashed lip instead of in the empty sky, and keep the knocked-out electron and its violet photon in view as it leaves. The dashed lip now sits over a different hollow from the empty one, which confuses which electron got out.",
+          "Chapter 10: tell prediction from measurement (for example a dashed predicted line with solid measured dots) and mark the threshold where the line leaves the axis, so 'matched in every detail' has a visible meaning.",
+          "Chapter 11: give the oval a skin-cell cue (a faint nucleus or skin tint) so it reads as a cell rather than a dish or lens.",
+          "Chapter 12: consider placing the lumps at uneven points along the wave rather than on every crest. As drawn, a viewer may take away 'each crest is a photon' (worth the accuracy reviewer's check)."
+        ],
+        "blocking_issues": [
+          "Chapter 8's late picture is an empty hollow with only an escape line and the label 'ultraviolet: out'. No electron, no photon and no red attempt is visible, so the picture carries none of its idea (red lifts the electron partway and it falls back; one ultraviolet photon lifts it out)."
+        ]
+      },
+      "narration_review": {
+        "pass": false,
+        "score": 7,
+        "summary": "Read with eyes closed, the script is one clear chain: the warm-versus-burnt puzzle, the wave guess, colour as frequency, the metal plate, lumps, one photon per electron, why small kicks don't add up, Millikan, back to skin, and the bigger picture. The main idea comes early (ch2) and returns at the end, and the hardest step (ch8-9) gets room. Two lines break the chain: ch10 confirms a prediction the script never makes, and ch12 opens a line with an 'It' that points to the wrong noun and overstates where quantum physics began. A handful of lines also lean on the previous chapter or repeat a word.",
+        "changes": [
+          "Ch4 S1 (the 'cleaner'/'clean' echo jars aloud; keep 'clean', which matters for the metal): 'Physicists found a cleaner test than skin: shine light on a clean metal plate.' -> 'Physicists found a sharper test than skin: shine light on a clean metal plate.' (chapter title to match: 'A sharper test')",
+          "Ch5 S1 ('none' leans on the previous chapter for its noun): 'Red light frees none, however bright it is and however long it shines.' -> 'Red light frees no electrons, however bright it is and however long it shines.'",
+          "Ch5 S2 ('at once' and 'the moment it arrives' say the same thing twice): 'Dim ultraviolet frees some at once, the moment it arrives.' -> 'Even dim ultraviolet frees some, the moment it arrives.'",
+          "Ch6 S1 ('can't do that' is vague, and 'add up' doesn't say to what): 'A wave can't do that: given time, enough small waves should add up.' -> 'A wave can't explain that: given time, red waves should add up to a big kick.'",
+          "Ch6 S3 ('pieces' is a third word for the lumps, and 'set kick fixed' doubles up): 'It's as if light arrives in pieces, each with a set kick fixed by its colour.' -> 'It's as if light arrives in lumps, each with a kick fixed by its colour.'",
+          "Ch7 S3 (optional; gives the direction and the proportion, so ch8's 'about twice as hard' follows from ch3's 'about twice'): 'Each photon's energy, how hard it can kick, is set by its frequency.' -> 'Each photon's energy, how hard it can kick, grows in step with its frequency.'",
+          "Ch10 S1 ('testing it' has no clear noun to point to): 'Robert Millikan was sure Einstein was wrong, and spent ten years testing it.' -> 'Robert Millikan was sure the lumps were wrong, and spent ten years testing them.'",
+          "Ch10 S2 (blocking; states the prediction in the line itself): 'The bluer the light, the faster the electrons flew, just as the lumps predicted.' -> 'Bluer light kicks harder, so it should fling electrons off faster, and it did.'",
+          "Ch10 S3 (the prize citation is for the law of the photoelectric effect, not the lump idea, which Millikan still doubted): 'His results matched in every detail, and the idea won Einstein his Nobel Prize.' -> 'His results matched in every detail, and Einstein won his Nobel Prize for this.'",
+          "Ch11 S1 ('the same way' leans on an earlier chapter, and 'harm takes' sounds clipped): 'Your skin works the same way: harm takes one photon with a hard enough kick.' -> 'Your skin works like the metal: one photon with a hard enough kick does harm.'",
+          "Ch11 S2 ('bond' and 'molecule' are new and never defined; the listener knows atoms only from ch4): 'One ultraviolet photon can break a bond in a molecule inside a skin cell.' -> 'One ultraviolet photon can break a link between atoms inside a skin cell.'",
+          "Ch12 S2 (blocking): 'It cracked the old picture of light as a smooth wave, and quantum physics began.' -> 'The lumps cracked the old smooth-wave picture and helped start quantum physics.'",
+          "Ch12 S3 ('the next puzzle' sounds like a pointer to a follow-up guide): 'Yet light still travels like a wave; how it can be both is the next puzzle.' -> 'Yet light still travels like a wave; how it can be both is a deeper puzzle.'",
+          "Ch12 S1 (optional; uses the word 'photon' once more at the end, so the listener leaves with the term): 'So light hands over its energy in lumps, sized by colour, not by brightness.' -> 'So light gives up its energy in photons: lumps sized by colour, not brightness.'",
+          "Ch3 S3 (optional; 'ultraviolet's is about twice red's' stacks two possessives and is hard to catch by ear): 'How many pass each second is the frequency: ultraviolet's is about twice red's.' -> 'How many pass each second is the frequency, about twice as high for ultraviolet.'",
+          "Why line ('break anything' is vague, 'no number of them adds up' reads awkwardly, and 'its colour' could mean the lump's): 'Light hands over its energy one lump at a time, and each lump's size is set by its colour. One red lump is too small to break anything, and no number of them adds up.' -> 'Light hands over its energy one lump at a time, and its colour sets each lump's size. A red lump is too small to do harm, and however many arrive, they never add up.'",
+          "Title, teaser and takeaway read well on their own as cards; no change."
+        ],
+        "blocking_issues": [
+          "Ch10 S2 'just as the lumps predicted' confirms a prediction the script never makes. Nowhere does it say that a harder kick flings the freed electron off faster, and ch5's 'each flies off no faster' is never linked to it. So the 'how we know' step rests on something the listener never heard. Fix with the ch10 S2 replacement above.",
+          "Ch12 S2 'It cracked the old picture of light as a smooth wave, and quantum physics began': 'It' points to 'light', the subject of the line before, so the sentence garbles to 'light cracked the old picture of light'. It also overstates: the research notes say Planck's packets (1900) came first and that this was a step in the development of quantum physics. Fix with the ch12 S2 replacement above."
+        ]
+      }
+    },
+    {
+      "number": 2,
+      "checks": [],
+      "accepted": false,
+      "frames": [
+        "drafts/20261212T072200-photon/revision-2-0.png",
+        "drafts/20261212T072200-photon/revision-2-1.png"
+      ],
+      "physics_review": {
+        "pass": true,
+        "score": 9,
+        "summary": "All four blocking issues from round 1 are fixed. The close now says the discovery helped found quantum physics. The Nobel line credits the rule while noting that Millikan doubted the lumps. Chapter 12 and the why line are narrowed to sunburn and to single photons. The final picture shows a wave that lands as a single flash on a screen. Every claim I checked matches the sources: the photon energies of 1.77, 3.54 and 4.13 eV, caesium's roughly 2 eV work function and 620 nm threshold, the threshold whatever the brightness, prompt emission, brightness setting the count and not the speed, the straight line with slope h, Goeppert-Mayer in 1931 and the first sighting thirty years later, Millikan's decade of tests and his 1916 doubt, the 1921 prize for the law of the photoelectric effect, and UVA being 1,000 to 2,000 times less effective. The model and its nine checks are sound, and the disclosure keeps measured, calculated and assumed apart. Only small wording and picture refinements remain, and none blocks publishing.",
+        "changes": [
+          "Chapter 12, line 1: \"Your skin is the same: a sunburn takes one photon with a hard enough kick.\" can be heard as one photon causing a whole sunburn. Replace with \"Your skin is the same: each bit of sunburn damage takes one hard-kicking photon.\" (78 characters), or \"Your skin is the same: each break behind a sunburn takes one hard photon.\" (73).",
+          "Chapter 5, line 2 (recommended): \"Even dim ultraviolet frees some, the moment it arrives.\" says nothing about the metal, so it suggests that any ultraviolet frees electrons from any metal. Zinc and copper need ultraviolet shorter than about 290 nm. Replace with \"From this plate, even dim ultraviolet frees some, the moment it arrives.\" (72) so the narration matches the caesium plate in the disclosure.",
+          "Chapter 10 picture: the electron leaves under the same sparse red rain as the rest of the chapter, labelled 'two together: out', so a viewer can conclude that ordinary red light sometimes frees an electron. Show that the moment needs a laser: relabel it 'two at once: lasers only' (5 words), or draw the two photons arriving as a brief dense laser burst that differs from the rain.",
+          "Chapter 11 graph (optional): the coloured points are calculated from the caesium model and lie exactly on the line, while the narration says 'The leftover kick rose with frequency in a straight line' as Millikan's measurement. This is honest because the disclosure states it. To keep the picture itself apart, a small 'predicted' label on the dashed line would help (Millikan measured sodium, lithium and potassium, not caesium).",
+          "Chapter 3 picture (minor): at some stage sizes the crest tally reads 2 red to 5 ultraviolet (desktop frame at 1:00), which falls between counts. Either reset both tallies together each cycle or advance the ultraviolet tally in pairs, so the screen always reads exactly two to one.",
+          "Question 'How sure are we that light comes in photons?' (optional): Compton's 1922-23 scattering experiment is what convinced Millikan and most physicists (Photon source). Consider: \"Very sure. Compton's 1923 experiment convinced most physicists, though a smooth wave acting on electrons that follow quantum rules can mimic much of the photoelectric effect; experiments counting single photons, in the 1970s and 1980s, settled it.\""
+        ],
+        "blocking_issues": []
+      },
+      "visual_review": {
+        "pass": false,
+        "score": 7,
+        "summary": "Round 1's three blockers are fixed. The beach is now water and sand, the crest tally uses plain ticks, and the jiggle trace stays under the escape line, with 'two together' moved to its own plate chapter. The lamps, plate, single hollow, Millikan tube and graph, and the closing wave and screen read well and calmly, and the glows read as light. One picture is broken: in the skin chapter on phone, the broken molecule runs out of the cell and off the right edge, and on desktop the two molecules read as one long chain until the break. A few smaller drawing faults remain: crest beads drift off the crests, the sea waves stop in mid-air, and the closing fragments look like grey beads.",
+        "changes": [
+          "Chapter 12 (skin), phone: the broken molecule's right half is pushed past the membrane, and its last atom (about x=755 of 780, y=548) is cut off by the canvas edge and overlaps the nucleus. On small screens use s=Math.min(cellW*.34,m*.4), place mB at [cx-s*.15, cy+cellH*.16], and cap the break gap at 1.0 (gap=fi(hitT,.6)*(small?1:1.2)), so the last atom stays at least er inside the ellipse. Shrink the nucleus on small screens to cellW*.06 by cellH*.06 and move it to a free spot clear of every atom (for example x=cx-cellW*.28, y=cy-cellH*.02).",
+          "Chapter 12 (skin), desktop: before the break the two molecules sit on one line 79 px apart, the same as the atom spacing, so they read as one chain and the 'broken link' is ambiguous. Stagger them: mA at cy-cellH*.06 and mB at cy+cellH*.16, with mA at cx-cellW*.25. Cap the gap at 1.2 so the right atom of the broken piece (now touching the membrane at x of about 1097) stays inside.",
+          "Chapter 3 (freq): the crest beads wrap with (t*v)%(x1-x0-lam), which is not a whole number of wavelengths, so after the first loop they leave the crests. In frame-6 the ultraviolet bead floats over a trough at (564,325). Wrap with Math.floor((x1-x0-L)/L)*L for both waves (a multiple of L is also a multiple of L/2), so each bead stays locked on a crest and 'same speed' reads in a still.",
+          "Chapter 3 (freq): frame-6 shows 2 red ticks against 5 ultraviolet ticks under 'twice as often'. Add ultraviolet ticks only in pairs as each red crest passes (nU=2*nR), so any still reads 1:2.",
+          "Chapter 2 (guess), beach: both sea bodies end in vertical walls in mid-air (the small one at x of about 865, the big one at about 940), short of the sand, so no wave reaches the shore. Run each sea to the sand line: clip the sea path against the slope from (sx-w*.08, h*.92) to (w*.97, h*.5), or end the small sea and the big one where their baselines meet the slope, and burst the foam at that meeting point. Lower the top of the wedge from h*.5 to h*.62 so it reads as a shore and not a ramp. Hide the foam glows when burst<.15: a stray faint dot is left at (955,346) in frame-3.",
+          "Chapter 9 (adding): each spike's ripples last about 60% of the gap to the next kick, so 'fades in an instant... gaps between kicks' looks like a near-continuous buzz. Use tauV .12 instead of .3 and a faster ripple (cos factor 18 instead of 11), so each jiggle is gone within the first fifth of the gap and flat baseline dominates. Clamp yy to at most base: small ticks dip below the time axis at each kick (about x=443 and 805 in frame-17 and mid-9, and x=218 in frame-18).",
+          "Chapter 10 (apart): the neighbouring electrons are hit about every 0.7 s (rate 16 over 11 hollows) while the ringed one is hit every 4 s, so the picture says 'this one is rarely hit' rather than 'each is hit now and then'. Lower the rate to about 3.5 per second (each electron hit about every 3 s) and lengthen fall to 1.1 s so the sky still holds many photons and reads as a flood.",
+          "Chapter 13 (close): the breaking wave's fragments are drawn as dashes with round caps in the grey-blue wave colour, so they read as small grey beads or pills (mid-13) rather than light. Draw each fragment as a soft violet glow (ptGlow, PT.uv, radius about m*.015) that fades as it drifts up toward the ultraviolet row.",
+          "Chapter 6 (notwave): the 'a wave: slow build-up' pill sits on the plate's last crest (desktop y=362 against a crest at about 372; on phone it overlaps the crest and is pushed against the right edge). Raise the bar's bottom to bb=P.y-h*.12, or put the label above the bar at (bx, bt-size-8).",
+          "Chapter 7 (lumps), third view: the energy bars float between the two photon rows, and the 'red: smaller kick' pill almost touches the glow of the ultraviolet photon at (247,340). Move the rows to h*.3 and h*.62, put each bar m*.06 below its row, and keep each label at least m*.04 clear of the next row's glows.",
+          "Chapter 5 (results), bright ultraviolet: two freed electrons overlap at about (330,240) in frame-10. Offset each flyer's x by (hash(th)-.5)*hw*.5 so two electrons from one hollow never stack.",
+          "Poster: the red rain stops at about h*.6, leaving a dark band above the electrons, so red is not seen reaching the plate. Extend the red photons down to y-h*.05 and add two or three red photons just above resting electrons. At card size the poster otherwise reads well: red flood, still electrons, one violet streak and one freed electron."
+        ],
+        "blocking_issues": [
+          "Chapter 12 (skin), phone: the broken molecule's right half runs outside the skin cell and is cut off by the right edge of the canvas (phone-12), and it overlaps the nucleus. The key sunburn picture is broken at phone size."
+        ]
+      },
+      "learner_review": {
+        "pass": true,
+        "score": 8,
+        "summary": "From the narration alone I could rebuild the whole chain: colour sets frequency, a photon's kick rises with frequency, an electron takes one photon at a time, and a too-small kick fades before the next lands, so bright red never frees an electron or burns skin. The hardest step gets two chapters and the pictures match it well (the jiggle trace under the escape line, the sparse hits on the row of electrons). What is left is small: why a jiggle fades, what Millikan actually measured, and what a 'link between atoms' has to do with a sunburn.",
+        "faith": [
+          "\"One ultraviolet photon can snap a link between atoms inside a skin cell.\": atoms and the links between them are new to me, and nothing says why a snapped link is what a sunburn is. The skin payoff rests on it, but it is not a step of the photoelectric chain.",
+          "\"Robert Millikan was sure the lumps were wrong, and spent ten years testing them.\": it never says what he measured; I have to guess from the next line that 'leftover kick' means how fast the freed electrons fly.",
+          "\"Two would have to land together, and only the brightest lasers manage that.\": an aside I take on faith. That is fine as a footnote, but nothing says why lasers can do it."
+        ],
+        "lost_at": "Chapter 9, 'Kicks don't add up'. 'That fades in an instant' is the reason the kicks never add up, but the narration never says where the jiggle goes. A newcomer may also wonder why a wave's nonstop pushing in chapter 6 would add up if every jiggle fades at once. The picture (spikes dying away under the escape line) makes it believable, and the warmth only arrives three chapters later in chapter 12, where it would answer both doubts if it came here.",
+        "teachback": [
+          {
+            "q": "Why doesn't making red light brighter ever free an electron from the metal?",
+            "a": "Brighter red just means more red photons, not bigger ones. An electron takes one photon at a time, and a single red photon's kick is too weak to lift it out of its hollow. So more of them makes no difference."
+          },
+          {
+            "q": "Why can't two small kicks add up to one big kick?",
+            "a": "A kick too small only makes the electron jiggle, and the jiggle dies away almost at once. The red light is spread over countless electrons, so any one of them is hit only now and then, long after its last jiggle has faded. Two would have to land at the same moment, which only very bright lasers manage."
+          },
+          {
+            "q": "What does a light's colour have to do with how hard its lumps kick?",
+            "a": "Colour is wavelength. All light moves at the same speed, so shorter waves pass more often each second, which means a higher frequency. A photon's kick rises in step with that frequency, so ultraviolet, at about twice red's frequency, kicks about twice as hard."
+          },
+          {
+            "q": "How do we know light comes in lumps?",
+            "a": "From the metal-plate test: red frees no electrons however bright it is, dim ultraviolet frees some at once, and brighter ultraviolet frees more but none faster. A wave can't explain that. Millikan, trying to prove the lumps wrong, found that the leftover kick rises with frequency in a straight line, as Einstein predicted."
+          },
+          {
+            "q": "Why does the sun's ultraviolet burn skin while red light only warms it?",
+            "a": "One ultraviolet photon kicks hard enough to snap a link between atoms in a skin cell, and that is a sunburn. No single red photon can, and their small jiggles never add up to a snap; together they only warm you."
+          }
+        ],
+        "changes": [
+          "Ch 9, line 2 (says where the jiggle goes and sets up chapter 12): 'A kick too small just makes the electron jiggle, and that fades in an instant.' -> 'A too-small kick makes it jiggle, and it passes that on as warmth at once.' (74 chars)",
+          "Ch 8, line 1 (marks it as Einstein's claim, which Millikan's test then checks): 'An electron takes in one photon at a time, and all of that photon's energy.' -> 'In Einstein's picture, an electron takes in one photon at a time, all of it.' (76 chars)",
+          "Ch 11, line 1 (says what was measured): 'Robert Millikan was sure the lumps were wrong, and spent ten years testing them.' -> 'Millikan doubted the lumps, and spent ten years measuring freed electrons.' (74 chars)",
+          "Ch 12, line 2 (optional; links the snap to the burn): 'One ultraviolet photon can snap a link between atoms inside a skin cell.' -> 'One ultraviolet photon can snap a link in a skin cell; enough snaps make a burn.' (80 chars)",
+          "Questions, first answer: it says the metal-plate experiment alone doesn't prove the lumps, while the narration's 'How we know' chapter rests on it. That is honest, but consider making it plainer, e.g. 'This experiment strongly suggested lumps; experiments counting single photons, from the 1970s and 1980s, settled it.'",
+          "Title 'Brighter isn't stronger', teaser, why line and takeaway read well and match the narration. No change needed. 'Red lumps add up only as warmth' in the why line agrees with chapter 12."
+        ],
+        "blocking_issues": []
+      },
+      "blind_review": {
+        "pass": true,
+        "score": 8,
+        "summary": "Before reading the intent I could follow the story from the pictures alone: a dim ultraviolet lamp burns skin that a bright red lamp only warms, light comes in lumps whose kick grows with frequency, electrons sit in hollows and need a hard enough kick to escape, red kicks die away between hits, leftover energy rises in a straight line from a threshold, ultraviolet breaks a molecule, and light travels as a wave but lands in lumps. Chapters 1, 4, 7, 8, 9, 11 and 13 read as intended, and 2, 3, 5, 6, 10 and 12 only partly. The poster (a rain of red photons doing nothing while one violet photon knocks an electron out of the metal) clearly says one ultraviolet lump beats a flood of red light. The weakest frames are 3, where the crest tally contradicts its label, and 10, where it is unclear which electron the two photons freed.",
+        "changes": [
+          "Ch3: the crest tally shows 2 red ticks and 5 ultraviolet ticks next to the label 'twice as often', which reads as 2.5 times. Snapshot or reset the tally so the late frame shows an exact 1:2 count (for example 2 and 4), matching the half wavelength drawn.",
+          "Ch10: put a visible ring or highlight on the one electron the guide follows, and place 'two together: out' next to the electron that is flying off. At the moment the label sits beside an electron still in its hollow, and nothing shows two photons arriving together, so a blind viewer cannot tell what freed the electron.",
+          "Ch5: the late still shows only ultraviolet photons and freed electrons. Keep a faint trace of the red rain that freed nothing, or a small brightness cue, so 'more freed' reads as caused by brighter ultraviolet light. Making the trails all the same length would also help 'none faster' read.",
+          "Ch6: the greyed 'a wave: slow build-up' bar reads as switched off rather than as the prediction that failed. Make the contrast explicit, for example a bar still far below its dashed line next to an electron that has already been freed.",
+          "Ch12: the oval and purple blob do not read as a skin cell and its nucleus. Give the cell a skin-tone edge or a short 'skin cell' label, add a flash at the broken link, and show more than one red photon on the warm side so it reads as red rain that only warms.",
+          "Ch2: the late frame holds only the red and ultraviolet lumps, so the sea-wave analogy and the bright red wave on skin are gone. That is acceptable, but the red row has more lumps than the ultraviolet row, which can suggest red is the weaker of two equal beams. Consider equal counts, or equal counts with the size difference only."
+        ],
+        "blocking_issues": []
+      },
+      "narration_review": {
+        "pass": true,
+        "score": 8,
+        "summary": "Heard with eyes closed, this is one clear chain: the red lamp and sunburn puzzle, the wave guess, colour as frequency, the metal-plate test, why a wave fails, photons, one photon per electron, why small kicks never add up, Millikan, back to skin, and the wave that remains. It states the main idea in chapter 2 and again at the end, every line fits the length limit, and the hardest step (why red kicks don't add up) gets three chapters. A few lines still jar slightly by ear. Chapter 6 never says that a wave predicts faster electrons from brighter light, so 'none faster' in chapter 7 answers a question nobody asked. There is one stray pronoun in chapter 10, and 'a sunburn takes one photon' in chapter 12 is misleading.",
+        "changes": [
+          "Ch2 s1: 'Light is a wave, and bigger waves carry more energy, as breakers on a beach do.' -> 'The obvious guess: light is a wave, and bigger waves carry more energy.' (heard alone, the flat 'Light is a wave' sounds like the guide's own claim, which it then takes back; s2 can stay as is)",
+          "Ch6 s2: 'And dim ultraviolet should take a while to build up a kick, not work at once.' -> 'Dim light should take time to work, and brighter light should fling them faster.' (so the wave fails on all three findings from chapter 5, and 'none faster' in chapter 7 answers something the listener has already heard)",
+          "Ch7 s2: 'Brighter light sends more photons, not bigger ones: more electrons, none faster.' -> 'Brighter light sends more photons, not bigger ones: more electrons, no faster.' (the clipped 'none faster' is hard to catch by ear)",
+          "Ch8 s3: 'Ultraviolet frees it at once, and whatever kick is left over sets its speed.' -> 'An ultraviolet photon frees it at once, and any kick left over sets its speed.' (matches 'A red photon' in the line before; the line is about one photon, not ultraviolet light in general)",
+          "Ch9 s2: 'A kick too small just makes the electron jiggle, and that fades in an instant.' -> 'A kick too small just jiggles the electron, and the jiggle fades in an instant.' (gives 'that' a clear object)",
+          "Ch10 s2: 'Its next kick lands long after the last has faded, so the two never add up.' -> 'Each electron's next kick lands long after its last fades, so they never add up.' ('Its' points back across the colon and can be heard as the flood's kick rather than the electron's)",
+          "Ch11 s2: 'The leftover kick rose with frequency in a straight line, as Einstein predicted.' -> 'The leftover kick rose steadily with frequency, exactly as Einstein predicted.' ('in a straight line' means a graph line, which the listener cannot see)",
+          "Ch12 s1: 'Your skin is the same: a sunburn takes one photon with a hard enough kick.' -> 'Your skin works the same way: each bit of sunburn starts with one strong photon.' (a whole sunburn takes many photons; each piece of damage takes one)",
+          "Ch12 s3: 'No red photon can, however many arrive; together their jiggles just warm you.' -> 'No red photon can, however many arrive; the jiggles they cause just warm you.' (photons do not jiggle; the electrons and atoms they hit do)",
+          "Why line (optional): 'A red lump is too weak to break what ultraviolet breaks' -> 'A red lump can't snap what ultraviolet snaps' (matches the 'snap a link' wording in chapter 12; the rest of the line can stay)"
+        ],
+        "blocking_issues": []
+      }
+    },
+    {
+      "number": 3,
+      "checks": [
+        {
+          "name": "A red photon (700 nm) carries 1.77 eV, less than even caesium's 2 eV, so red frees no electrons from any clean metal",
+          "pass": true
+        },
+        {
+          "name": "Ultraviolet at 350 nm has half red's wavelength, twice its frequency and twice its photon energy",
+          "pass": true
+        },
+        {
+          "name": "Red's frequency, about 428 THz, lies in the visible band of about 400 to 790 THz",
+          "pass": true
+        },
+        {
+          "name": "Caesium's threshold is 620 nm, orange: red lies beyond it, ultraviolet well within",
+          "pass": true
+        },
+        {
+          "name": "Brighter light frees more electrons, not faster ones: doubling the photons doubles the count, not the energy",
+          "pass": true
+        },
+        {
+          "name": "The leftover energy rises in a straight line with frequency, its slope Planck's constant",
+          "pass": true
+        },
+        {
+          "name": "Red kicks a microsecond apart, fading in a picosecond, never add up to an escape, however many arrive",
+          "pass": true
+        },
+        {
+          "name": "Two red kicks landing together (3.54 eV) would free a caesium electron; one alone would not",
+          "pass": true
+        },
+        {
+          "name": "A UVB photon (300 nm, 4.13 eV) carries more energy than a UVA one (350 nm, 3.54 eV)",
+          "pass": true
+        },
+        {
+          "name": "Subtitles read at most 14.0 characters per second (limit 15)",
+          "pass": true
+        },
+        {
+          "name": "Each chapter has at most 3 subtitle sentences (most: 3)",
+          "pass": true
+        },
+        {
+          "name": "Each subtitle stays up at least 3.9 s (minimum 2.5)",
+          "pass": true
+        },
+        {
+          "name": "Every subtitle is at most 80 characters (longest: 80)",
+          "pass": true
+        },
+        {
+          "name": "Zero-mass control removes the modeled effect",
+          "pass": true
+        },
+        {
+          "name": "Mass control updates the rendered model",
+          "pass": true
+        },
+        {
+          "name": "No-mass step shows zero and restores the chosen mass afterward",
+          "pass": true
+        },
+        {
+          "name": "Seeking reproduces identical canvas pixels",
+          "pass": true
+        },
+        {
+          "name": "At most 12 words of labels on the stage at once (most: 8)",
+          "pass": true
+        },
+        {
+          "name": "Every stage label is at most 5 words (longest: 5)",
+          "pass": true
+        },
+        {
+          "name": "Mobile page fits viewport",
+          "pass": true
+        },
+        {
+          "name": "The end card hint is plain text",
+          "pass": true
+        },
+        {
+          "name": "Labels stay inside the picture and clear of each other at every stage size (10 sizes, 11370 moments)",
+          "pass": true
+        },
+        {
+          "name": "Renderer has no JavaScript errors",
+          "pass": true
+        }
+      ],
+      "accepted": true,
+      "frames": [
+        "drafts/20261212T072200-photon/revision-3-0.png",
+        "drafts/20261212T072200-photon/revision-3-1.png",
+        "drafts/20261212T072200-photon/revision-3-2.png",
+        "drafts/20261212T072200-photon/revision-3-3.png",
+        "drafts/20261212T072200-photon/revision-3-4.png",
+        "drafts/20261212T072200-photon/revision-3-5.png",
+        "drafts/20261212T072200-photon/revision-3-6.png",
+        "drafts/20261212T072200-photon/revision-3-7.png",
+        "drafts/20261212T072200-photon/revision-3-8.png",
+        "drafts/20261212T072200-photon/revision-3-9.png",
+        "drafts/20261212T072200-photon/revision-3-10.png",
+        "drafts/20261212T072200-photon/revision-3-11.png",
+        "drafts/20261212T072200-photon/revision-3-12.png",
+        "drafts/20261212T072200-photon/revision-3-13.png",
+        "drafts/20261212T072200-photon/revision-3-14.png",
+        "drafts/20261212T072200-photon/revision-3-15.png",
+        "drafts/20261212T072200-photon/revision-3-16.png",
+        "drafts/20261212T072200-photon/revision-3-17.png",
+        "drafts/20261212T072200-photon/revision-3-18.png",
+        "drafts/20261212T072200-photon/revision-3-19.png",
+        "drafts/20261212T072200-photon/revision-3-20.png",
+        "drafts/20261212T072200-photon/revision-3-21.png",
+        "drafts/20261212T072200-photon/revision-3-22.png",
+        "drafts/20261212T072200-photon/revision-3-23.png",
+        "drafts/20261212T072200-photon/revision-3-24.png",
+        "drafts/20261212T072200-photon/revision-3-25.png"
+      ],
+      "scene": {
+        "title": "Brighter isn't stronger",
+        "subtitle": "The brightest red lamp can't sunburn you, but a tanning bed's ultraviolet can. What does colour have that brightness doesn't?",
+        "why": "Light hands over its energy one lump at a time, and its colour sets each lump's size. A red lump is too weak to break what ultraviolet breaks, and red lumps add up only as warmth.",
+        "opening": "Brighter isn't stronger",
+        "takeaway": "Light delivers its energy in lumps called photons, sized by colour, not brightness. That is why ultraviolet can sunburn you and red light only warms.",
+        "mass": 1,
+        "distance": 1,
+        "controls": "none",
+        "accent": "sand",
+        "kind": "photon",
+        "show_reference": false,
+        "show_labels": true,
+        "line_width": 2,
+        "duration": 250,
+        "questions": [
+          {
+            "q": "How sure are we that light comes in photons?",
+            "a": "Very sure, though not from this experiment alone: a smooth wave acting on electrons that follow quantum rules can mimic much of it. Experiments that count single photons, from the 1970s and 1980s, settled that light itself comes in lumps."
+          },
+          {
+            "q": "What exactly is a photon?",
+            "a": "The smallest amount of light of a given colour: one lump of energy. A photon of a given colour always carries the same energy, set by its frequency, and light is absorbed and given out only in whole photons. Einstein proposed the idea in 1905; the name photon came in 1926."
+          },
+          {
+            "q": "Can two photons ever add up?",
+            "a": "Yes, but in a metal or in skin only when they arrive at almost exactly the same instant, which needs extremely bright light. Maria Goeppert-Mayer predicted it in 1931, and it was first seen thirty years later, once lasers existed. In sunlight or a lamp, the chance is far too small to matter."
+          },
+          {
+            "q": "Where does a too-small kick go?",
+            "a": "Into the metal itself: the electron passes its little extra energy on to the atoms around it within a tiny fraction of a second, and the plate warms very slightly. That is why red light on metal, or on skin, only warms it."
+          },
+          {
+            "q": "Doesn't fire burn skin too?",
+            "a": "Yes, by heat: anything hot enough scorches skin, and so can very bright light of any colour. A sunburn is different: single ultraviolet photons snap links between atoms in molecules inside skin cells. No red or infrared photon from a fire is strong enough to do that, so a fire can scorch you but never sunburn you."
+          },
+          {
+            "q": "Is all ultraviolet the same?",
+            "a": "No. The sun's ultraviolet that reaches us comes in two bands, UVA and the shorter-waved UVB. UVA's photons carry less energy, and the molecules that matter barely take them in, so UVA is about 1,000 to 2,000 times less effective at causing sunburn."
+          },
+          {
+            "q": "So is light a wave or a particle?",
+            "a": "It travels like a wave, spreading, bending and interfering, and it is absorbed and emitted in whole photons. Quantum physics describes both at once and fits every experiment so far; how best to picture one thing doing both is still debated."
+          }
+        ],
+        "beats": [
+          {
+            "title": "Warm, not burnt",
+            "body": "Stand under the brightest red lamp you can find, and your skin just warms. A short session under a tanning bed's ultraviolet lamps can leave it sunburnt. Ultraviolet is light just past violet, its waves too short for our eyes to see."
+          },
+          {
+            "title": "The obvious guess",
+            "body": "Light is a wave, and bigger waves carry more energy, as breakers on a beach do. Brighter means bigger waves, so bright red should sunburn too; it never does. The answer: light comes in lumps, and colour, not brightness, sets their size."
+          },
+          {
+            "title": "Colour and frequency",
+            "body": "Colour is wavelength: red waves are long, ultraviolet ones about half as long. All light travels at the same speed, so shorter waves pass by more often. How many pass each second is the frequency, about twice as high for ultraviolet."
+          },
+          {
+            "title": "A sharper test",
+            "body": "There's a sharper test than skin: shine light on a clean metal plate. Light can knock electrons, the tiny charged specks in atoms, out of a metal. Each is held like a ball in a hollow: it takes a hard enough kick to get it out."
+          },
+          {
+            "title": "What they saw",
+            "body": "Red light frees no electrons, however bright it is and however long it shines. Even dim ultraviolet frees some, the moment it arrives. And brighter ultraviolet frees more of them, but each flies off no faster."
+          },
+          {
+            "title": "Not like a wave",
+            "body": "A wave can't explain that: it pushes nonstop, so even small waves should add up. And dim ultraviolet should take a while to build up a kick, not work at once. It's as if light arrives in lumps, each with a kick fixed by its colour."
+          },
+          {
+            "title": "Lumps of light",
+            "body": "In 1905, Einstein proposed just that: light comes in lumps, now called photons. Brighter light sends more photons, not bigger ones: more electrons, none faster. Each photon's energy, how hard it can kick, rises in step with its frequency."
+          },
+          {
+            "title": "One photon, one electron",
+            "body": "An electron takes in one photon at a time, and all of that photon's energy. A red photon's kick is too weak to free it, so even a flood of red frees none. Ultraviolet frees it at once, and whatever kick is left over sets its speed."
+          },
+          {
+            "title": "Kicks don't add up",
+            "body": "But why can't two red kicks add up, one after the other? A kick too small just makes the electron jiggle, and that fades in an instant. Lumps don't push nonstop like a wave: they land one by one, with gaps between."
+          },
+          {
+            "title": "Far apart",
+            "body": "Even a flood of red is shared by countless electrons: each is hit now and then. Its next kick lands long after the last has faded, so the two never add up. Two would have to land together, and only the brightest lasers manage that."
+          },
+          {
+            "title": "How we know",
+            "body": "Robert Millikan was sure the lumps were wrong, and spent ten years testing them. The leftover kick rose with frequency in a straight line, as Einstein predicted. That rule won Einstein his Nobel Prize, though Millikan still doubted the lumps."
+          },
+          {
+            "title": "Back to your skin",
+            "body": "Your skin is the same: a sunburn takes one photon with a hard enough kick. One ultraviolet photon can snap a link between atoms inside a skin cell. No red photon can, however many arrive; together their jiggles just warm you."
+          },
+          {
+            "title": "Lumps, sized by colour",
+            "body": "So light gives up its energy in photons: lumps sized by colour, not brightness. This cracked the smooth-wave picture of light and helped found quantum physics. Yet light still travels like a wave; how it can be both is a deeper puzzle."
+          }
+        ]
+      },
+      "visual_review": {
+        "pass": true,
+        "score": 8,
+        "summary": "The round 2 blocker is fixed: on phone the two skin-cell molecules sit inside the cell, clear of the nucleus and the edge, and on desktop they are staggered so the broken link reads plainly. The crest beads stay on crests with ticks at 1:2, the escape line sits well above the jiggle spikes, the build-up bar is clear of the plate, the closing fragments are violet glows, and the poster's red rain now reaches the plate; at card size it reads as red flood, still electrons, one violet hit and one freed electron. What remains is polish: chapter 10's 'flood of red' now shows only one to four photons, the beach seas still end in vertical walls behind the sand, freed electrons still stack in chapter 5, and the phone jiggle trace is jagged.",
+        "changes": [
+          "Chapter 10 (apart): with rate 3.5 the sky holds only one to four red photons (frame-19, mid-10, phone-10), so it does not read as the 'flood of red' the subtitle names. Keep the per-electron rate, but add a steady soft red wash over the plate (a vertical gradient from rgba(255,80,70,.10) at h*.08 to rgba(255,80,70,.04) at the plate line, full width), or double the hollows to n=small?11:21 at the same rate per hollow, so the sky looks flooded while each electron is still hit only now and then.",
+          "Chapter 2 (guess), beach: both sea bodies still end in a vertical wall at about x=1115, poking up behind the sand wedge (the big one shows as a blue sliver at x=1087 to 1115, y=345 to 410 in frame-3). Clip each sea path to the wedge's slope, so the water ends where its surface meets the sand, and put the foam burst at that meeting point. Lower the wedge's top from h*.5 to h*.62 so it reads as a shore and not a ramp.",
+          "Chapter 5 (results), bright ultraviolet: two freed electrons still overlap at about (335,230) and (333,253) in frame-10, and three stack at about (260,525) to (265,555) on phone-5. Offset each flyer's start x by (hash(id)-.5)*hw*.5, and stagger launches from one hollow by at least 0.4 s, so no two electrons touch.",
+          "Chapter 9 (adding), phone: the trace is sampled too coarsely, so each spike draws as a jagged zigzag, and small ticks dip below the time axis (about x=212 and 437 in phone-9); a stray bump also sits at the axis origin (x=93). Sample every 1 px of width, clamp yy to at most base, and start the trace flat at zero.",
+          "Chapter 6 (notwave), phone: the 'a wave: slow build-up' pill runs from x=512 to 773 of 780 and touches the right edge (phone-6). On small screens move the bar to bx=w-m*.16 and clamp the pill's centre to [pillW/2+12, w-pillW/2-12], or shorten the label to 'wave: slow build-up' there.",
+          "Chapter 4 (metal): 'electrons in hollows' floats about 160 px above the electrons (y=256 against electrons at y=420). Place it at P.y-h*.12, just above the crest line, so it sits by what it names.",
+          "Chapter 6 to 7 (notwave): a faint teal dash is left at about (340,155) in frame-12 as the wave dissolves into lumps. Fade every stroke of the old wave to zero alpha before the lumps reach full brightness."
+        ],
+        "blocking_issues": []
+      },
+      "blind_review": {
+        "pass": true,
+        "score": 8,
+        "summary": "Without subtitles, the stills alone carry the main story: red warms while ultraviolet burns, light comes in lumps whose kick depends on colour, a kick must clear an escape line, brighter light frees more electrons but none faster, red kicks fade before the next one lands, leftover energy rises in a straight line from a threshold, and light travels like a wave but arrives in lumps. Chapters 1, 3, 4, 7, 8, 9, 12 and 13 read as intended. Chapters 2, 5, 6, 10 and 11 read partly because their late stills miss part of the planned sequence (sea waves, red failing, the instant release, the two-photon hit, Millikan's apparatus). The poster clearly says that many red lumps do nothing while one violet lump knocks an electron out of a metal, which matches the guide's subject.",
+        "changes": [
+          "Chapter 6: late in the chapter, show at least one electron freed at once (with its trail) under the lumps while the faded 'a wave: slow build-up' bar is still visible, so the contrast between instant release and slow build-up reads in one frame; the faded bar on its own looks like an unexplained leftover, and there is a faint ghost mark near the third lump.",
+          "Chapter 10: make the two-photon event visible: ring the target electron and show two red photons converging on it (or a brief double flash at its hollow) so 'two at once' is seen, not only labelled; at present the freed electron looks like one of the ordinary red hits.",
+          "Chapter 9: tie the spikes to red photons, for example by putting a small red dot at the base of each spike, since the only red dot now sits at the end of the time axis.",
+          "Chapter 5: keep a few red photons visibly falling short (electrons jumping partway and dropping back) in the late part, or make the trails visibly equal in length, so 'none faster' is seen as well as read.",
+          "Chapter 11: consider keeping a small inset of the plate-and-collector setup next to the graph, so the measured points read as real measurements and not only as a plotted line.",
+          "Chapter 12: make the cell nucleus a little more distinct (outline or darker fill) so the oval reads as a skin cell, and show a brief flash at the broken link."
+        ],
+        "blocking_issues": []
+      }
+    }
+  ]
+}

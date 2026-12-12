@@ -1081,6 +1081,39 @@
         'A shaken charge sends out one kink per shake, a wavelength apart: c times the period': (() => { const w = { kind: 'wiggle', d: .3, T: 1 }, L = this.fnLine(w, Math.PI / 2, 6, 10, c, 600); const xs = L.map(p => p[0]); let cross = 0; for (let i = 1; i < xs.length; i++) if ((xs[i - 1] < 0) !== (xs[i] < 0)) cross++; return cross >= 9 && cross <= 13; })(),
       }).map(([name, pass]) => ({ name, pass }));
     },
+    // Brighter isn't stronger (kind photon): light gives up its energy in photons, each carrying h f = h c / wavelength,
+    // whatever the brightness. A clean metal holds its electrons by its work function W (about 2 eV for caesium, up
+    // to about 6 eV for other clean metals): a photon frees an electron only if h f > W, and the electron leaves with
+    // h f - W, rising in a straight line with frequency. Brightness sets how many photons arrive, not their size.
+    // A kick below W only sets the electron jiggling, and the jiggle decays in a time tau far shorter than the gap
+    // between photons in ordinary light; two kicks add up only if they land within about tau of each other.
+    phK: { hc: 1239.84198, c: 2.99792458e8, h: 6.62607015e-34, e: 1.602176634e-19, red: 700, uva: 350, uvb: 300, violet: 400,
+      work: 2.0, workMax: 6, visibleTHz: [400, 790] },
+    phEnergy(nm) { return this.phK.hc / nm; },
+    phFreqTHz(nm) { return this.phK.c / (nm * 1e-9) / 1e12; },
+    phLeft(nm, W = this.phK.work) { return Math.max(0, this.phEnergy(nm) - W); },
+    phFrees(nm, W = this.phK.work) { return this.phEnergy(nm) > W; },
+    phThreshold(W = this.phK.work) { return this.phK.hc / W; },
+    // Electrons freed per second and the energy each leaves with, for n photons a second of one wavelength.
+    phResult(nm, n, W = this.phK.work) { const f = this.phFrees(nm, W); return { freed: f ? n : 0, each: this.phLeft(nm, W) }; },
+    // The electron's jiggle at time t after kicks of energy E landing at the given times, each decaying with time tau.
+    phJiggle(t, kicks, E, tau) { return kicks.reduce((a, k) => a + (t >= k ? E * Math.exp(-(t - k) / tau) : 0), 0); },
+    phEscapes(kicks, E, tau, W = this.phK.work) { const T = [...kicks].sort((a, b) => a - b); return T.some(k => this.phJiggle(k, T, E, tau) > W); },
+    phChecks() {
+      const K = this.phK, red = this.phEnergy(K.red), uva = this.phEnergy(K.uva), uvb = this.phEnergy(K.uvb), f = nm => this.phFreqTHz(nm);
+      const line = [K.uvb, 320, K.uva, K.violet].map(nm => [f(nm) * 1e12, this.phLeft(nm)]), slope = (line[3][1] - line[0][1]) / (line[3][0] - line[0][0]);
+      return Object.entries({
+        'A red photon (700 nm) carries 1.77 eV, less than even caesium\'s 2 eV, so red frees no electrons from any clean metal': Math.abs(red - 1.771) < .002 && red < K.work && !this.phFrees(K.red, K.work),
+        'Ultraviolet at 350 nm has half red\'s wavelength, twice its frequency and twice its photon energy': Math.abs(f(K.uva) / f(K.red) - 2) < 1e-9 && Math.abs(uva / red - 2) < 1e-9,
+        'Red\'s frequency, about 428 THz, lies in the visible band of about 400 to 790 THz': f(K.red) > K.visibleTHz[0] && f(K.red) < K.visibleTHz[1] && Math.abs(f(K.red) - 428.3) < .1,
+        'Caesium\'s threshold is 620 nm, orange: red lies beyond it, ultraviolet well within': Math.abs(this.phThreshold() - 619.9) < .1 && K.red > this.phThreshold() && K.uvb < this.phThreshold(),
+        'Brighter light frees more electrons, not faster ones: doubling the photons doubles the count, not the energy': (() => { const a = this.phResult(K.uvb, 1000), b = this.phResult(K.uvb, 2000), r = this.phResult(K.red, 1e9); return b.freed === 2 * a.freed && b.each === a.each && r.freed === 0; })(),
+        'The leftover energy rises in a straight line with frequency, its slope Planck\'s constant': line.every(([F, E], i) => i === 0 || Math.abs((E - line[0][1]) / (F - line[0][0]) - slope) < 1e-12 * Math.abs(slope) + 1e-30) && Math.abs(slope * K.e / K.h - 1) < 1e-4,
+        'Red kicks a microsecond apart, fading in a picosecond, never add up to an escape, however many arrive': !this.phEscapes(Array.from({ length: 1000 }, (_, i) => i * 1e-6), red, 1e-12),
+        'Two red kicks landing together (3.54 eV) would free a caesium electron; one alone would not': this.phEscapes([0, 0], red, 1e-12) && !this.phEscapes([0], red, 1e-12),
+        'A UVB photon (300 nm, 4.13 eV) carries more energy than a UVA one (350 nm, 3.54 eV)': uvb > uva && Math.abs(uvb - 4.133) < .002 && Math.abs(uva - 3.542) < .002,
+      }).map(([name, pass]) => ({ name, pass }));
+    },
     // Electricity, seen on the move (kind mag): magnetism between currents as the electric force seen from a moving
     // frame. A copper wire 2 mm across carrying 1 A: its free electrons (one per atom) drift slowly through the fixed
     // positive ions. In the lab the wire is neutral. To a rider moving along with the electrons, the electrons are at
@@ -1388,7 +1421,7 @@
     },
     checkSets() {
       return {'gravity-clocks':this.clockChecks,'spacetime':this.spacetimeChecks,'interference':this.waveChecks,
-        'two-slit-particles':this.waveChecks,'seasons':this.seasonChecks,'standing-waves':this.ropeChecks,'tunneling':this.tunnelChecks,'wave-packet':this.packetChecks,'quantum-well':this.wellChecks,'falling-time':this.fallChecks,'diffraction':this.gapChecks,'twin-trip':this.spacetimeChecks,'spacetime-paths':this.pathChecks,'light-clock':this.lightClockChecks,'river':this.riverChecks,'fall-views':this.viewsChecks,'tides':this.tidesChecks,'lift':this.liftChecks,'moon-tides':this.moonChecks,'attention':this.attentionChecks,'speed-limit':this.limitChecks,'birthdays':this.birthdayChecks,'sky-colour':this.skyChecks,'night-sky':this.nightChecks,'simultaneity':this.simulChecks,'eratosthenes':this.earthChecks,'monty-hall':this.montyChecks,'simpson':this.simpsonChecks,'doppler':this.dopplerChecks,'radio':this.radioChecks,'moon-phases':this.phaseChecks,'expansion':this.expansionChecks,'arrow-of-time':this.arrowChecks,'flame':this.flameChecks,'holography':this.holoChecks,'qft':this.qftChecks,'atoms':this.atomChecks,'nuclear':this.nucChecks,'mind':this.mindChecks,'quarks':this.quarkChecks,'confine':this.quarkChecks,'massgap':this.massGapChecks,'pci':this.pciChecks,'fieldnews':this.fieldNewsChecks,'iit':this.iitChecks,'mag':this.magChecks,'learn':this.learnChecks,'quantum-gravity':this.qgChecks,
+        'two-slit-particles':this.waveChecks,'seasons':this.seasonChecks,'standing-waves':this.ropeChecks,'tunneling':this.tunnelChecks,'wave-packet':this.packetChecks,'quantum-well':this.wellChecks,'falling-time':this.fallChecks,'diffraction':this.gapChecks,'twin-trip':this.spacetimeChecks,'spacetime-paths':this.pathChecks,'light-clock':this.lightClockChecks,'river':this.riverChecks,'fall-views':this.viewsChecks,'tides':this.tidesChecks,'lift':this.liftChecks,'moon-tides':this.moonChecks,'attention':this.attentionChecks,'speed-limit':this.limitChecks,'birthdays':this.birthdayChecks,'sky-colour':this.skyChecks,'night-sky':this.nightChecks,'simultaneity':this.simulChecks,'eratosthenes':this.earthChecks,'monty-hall':this.montyChecks,'simpson':this.simpsonChecks,'doppler':this.dopplerChecks,'radio':this.radioChecks,'moon-phases':this.phaseChecks,'expansion':this.expansionChecks,'arrow-of-time':this.arrowChecks,'flame':this.flameChecks,'holography':this.holoChecks,'qft':this.qftChecks,'atoms':this.atomChecks,'nuclear':this.nucChecks,'mind':this.mindChecks,'quarks':this.quarkChecks,'confine':this.quarkChecks,'massgap':this.massGapChecks,'pci':this.pciChecks,'fieldnews':this.fieldNewsChecks,'iit':this.iitChecks,'mag':this.magChecks,'photon':this.phChecks,'learn':this.learnChecks,'quantum-gravity':this.qgChecks,
         /* AGENT-ENGINES: checkSets. kind->checks entries for agent-built engines are spliced in above this line. */};
     },
     checksFor(kind) { return this.checkSets()[kind]?.call(this) || this.checks(); },

@@ -7545,6 +7545,231 @@ function drawMag(ctx,w,h,spec,st){
    if(Math.cos(sa)>=0)sat();
    tag('spinning Earth drags space',ex,ey+er*1.75+size+12,fi(at(1)+.6)*(t<at(2)?1:0));tag('gravity + quantum: open',ex,ey+er*1.75+size+12,fi(at(2)+.3));}}
 }
+// Brighter isn't stronger (kind photon): a dark stage with glowing light. Photons are glowing points (red, or violet
+// for ultraviolet, which the eye cannot see), electrons pale blue balls, a metal plate seen edge-on with a hollow for
+// each electron it holds.
+const PT={red:[255,72,60],uv:[178,108,255],el:[96,210,255],warm:[255,160,90],wave:[170,210,255]};
+function ptC(c,a=1){return `rgba(${c[0]|0},${c[1]|0},${c[2]|0},${a})`;}
+function ptGlow(ctx,x,y,r,c,a=1){if(a<=0||r<=0)return;ctx.save();ctx.globalCompositeOperation='lighter';const g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,ptC(c,.5*a));g.addColorStop(.35,ptC(c,.2*a));g.addColorStop(1,ptC(c,0));ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,r,0,TAU);ctx.fill();ctx.restore();}
+function ptPhoton(ctx,x,y,r,c,a=1){if(a<=0)return;ptGlow(ctx,x,y,r*3.4,c,a);ctx.save();ctx.globalAlpha*=a;const g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.45,ptC(c,1));g.addColorStop(1,ptC(c,0));ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,r,0,TAU);ctx.fill();ctx.restore();}
+function ptElectron(ctx,x,y,r,a=1,lit=0){if(a<=0)return;if(lit>0)ptGlow(ctx,x,y,r*3.2,PT.el,lit*a);ctx.save();ctx.globalAlpha*=a;const g=ctx.createRadialGradient(x-r*.35,y-r*.35,r*.1,x,y,r);g.addColorStop(0,'#ecfbff');g.addColorStop(.5,'#62c9f0');g.addColorStop(1,'#1d5f8a');ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,r,0,TAU);ctx.fill();
+ ctx.strokeStyle='rgba(255,255,255,.9)';ctx.lineWidth=Math.max(1.2,r*.2);ctx.lineCap='round';ctx.beginPath();ctx.moveTo(x-r*.42,y);ctx.lineTo(x+r*.42,y);ctx.stroke();ctx.restore();}
+function ptWave(ctx,x0,x1,y,lam,amp,ph,c,lw=2.5,a=1){if(a<=0||x1<=x0)return;ctx.save();ctx.globalCompositeOperation='lighter';const path=()=>{ctx.beginPath();for(let x=x0;x<=x1;x+=2){const yy=y+amp*Math.sin((x-x0)/lam*TAU-ph);x===x0?ctx.moveTo(x,yy):ctx.lineTo(x,yy);}};
+ path();ctx.strokeStyle=ptC(c,.2*a);ctx.lineWidth=lw*4.5;ctx.stroke();path();ctx.strokeStyle=ptC(c,.95*a);ctx.lineWidth=lw;ctx.stroke();ctx.restore();}
+// The plate's surface: a level edge at y with a smooth hollow of depth d and half-width hw at each x in xs.
+function ptSurf(xs,d,hw,y){return x=>y+xs.reduce((s,hx)=>s+d*Math.exp(-(((x-hx)/hw)**2)),0);}
+function ptMetal(ctx,x0,x1,y,depth,xs,d,hw,a=1){const S=ptSurf(xs,d,hw,y);if(a<=0)return S;ctx.save();ctx.globalAlpha*=a;ctx.beginPath();ctx.moveTo(x0,y+depth);for(let x=x0;x<=x1;x+=2)ctx.lineTo(x,S(x));ctx.lineTo(x1,y+depth);ctx.closePath();
+ const g=ctx.createLinearGradient(0,y,0,y+depth);g.addColorStop(0,'#c4cdda');g.addColorStop(.1,'#848ea0');g.addColorStop(1,'#262c38');ctx.fillStyle=g;ctx.fill();
+ ctx.strokeStyle='rgba(235,242,255,.9)';ctx.lineWidth=2;ctx.beginPath();for(let x=x0;x<=x1;x+=2){x===x0?ctx.moveTo(x,S(x)):ctx.lineTo(x,S(x));}ctx.stroke();ctx.restore();return S;}
+function ptLamp(ctx,x,y,w,c,a=1,cone=1,beamTo=0){if(a<=0)return;
+ if(cone>0&&beamTo>y){ctx.save();ctx.globalCompositeOperation='lighter';const g=ctx.createLinearGradient(0,y+w*.3,0,beamTo);g.addColorStop(0,ptC(c,.45*cone*a));g.addColorStop(1,ptC(c,.05*cone*a));ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(x-w*.42,y+w*.31);ctx.lineTo(x+w*.42,y+w*.31);ctx.lineTo(x+w*.85,beamTo);ctx.lineTo(x-w*.85,beamTo);ctx.closePath();ctx.fill();ctx.restore();}
+ ctx.save();ctx.globalAlpha*=a;ctx.fillStyle='#3a4256';ctx.fillRect(x-w*.05,y-w*.35,w*.1,w*.35);ctx.fillStyle='#262c3b';ctx.beginPath();ctx.roundRect(x-w/2,y,w,w*.3,w*.08);ctx.fill();
+ ctx.fillStyle=ptC(c,.35+.65*cone);ctx.beginPath();ctx.roundRect(x-w*.42,y+w*.22,w*.84,w*.1,w*.05);ctx.fill();ctx.restore();ptGlow(ctx,x,y+w*.27,w*.6,c,cone*a);}
+function ptSkin(ctx,x0,x1,y,h,burn=0,warm=0,a=1){if(a<=0)return;ctx.save();ctx.globalAlpha*=a;const g=ctx.createLinearGradient(0,y,0,y+h);g.addColorStop(0,'#e9b896');g.addColorStop(1,'#b47a5c');ctx.fillStyle=g;ctx.beginPath();ctx.roundRect(x0,y,x1-x0,h,h*.25);ctx.fill();
+ ctx.save();ctx.beginPath();ctx.roundRect(x0,y,x1-x0,h,h*.25);ctx.clip();ctx.strokeStyle='rgba(150,90,70,.35)';ctx.lineWidth=1;const cw=Math.min(h,(x1-x0)/7)*.4;for(let q=0;q<7;q++){const xx=x0+(x1-x0)*(q+.5)/7;ctx.beginPath();ctx.moveTo(xx-cw,y+h*.35);ctx.quadraticCurveTo(xx,y+h*.25,xx+cw,y+h*.4);ctx.stroke();}ctx.restore();
+ if(burn>0){ctx.globalAlpha=a*burn;const b=ctx.createRadialGradient((x0+x1)/2,y+h*.4,0,(x0+x1)/2,y+h*.4,(x1-x0)*.55);b.addColorStop(0,'rgba(222,46,52,.85)');b.addColorStop(1,'rgba(222,46,52,0)');ctx.fillStyle=b;ctx.beginPath();ctx.roundRect(x0,y,x1-x0,h,h*.25);ctx.fill();}
+ ctx.restore();if(warm>0)ptGlow(ctx,(x0+x1)/2,y,(x1-x0)*.5,PT.warm,warm*a*.7);}
+function ptSpectrum(ctx,x,y,w,h,a=1){if(a<=0)return;ctx.save();ctx.globalAlpha*=a;const g=ctx.createLinearGradient(x,0,x+w*.76,0);[[0,'#d8261f'],[.18,'#f07a1c'],[.34,'#f5d21e'],[.52,'#3fbf4f'],[.7,'#2f7be0'],[.88,'#5a3bd6'],[1,'#7a2fc8']].forEach(([k,c])=>g.addColorStop(k,c));ctx.fillStyle=g;ctx.fillRect(x,y,w*.76,h);
+ ctx.fillStyle='#170f2c';ctx.fillRect(x+w*.76,y,w*.24,h);ctx.save();ctx.beginPath();ctx.rect(x+w*.76,y,w*.24,h);ctx.clip();ctx.strokeStyle='rgba(178,108,255,.6)';ctx.lineWidth=1.5;for(let k=0;k<14;k++){const xx=x+w*.76+k*w*.02;ctx.beginPath();ctx.moveTo(xx,y+h);ctx.lineTo(xx+h*.8,y);ctx.stroke();}ctx.restore();
+ ctx.strokeStyle='rgba(255,255,255,.4)';ctx.lineWidth=1;ctx.strokeRect(x,y,w,h);ctx.restore();}
+// A small molecule as a chain of six beads; the bond after bead k is broken by gap (0 to 1); warm makes it glow.
+function ptMolecule(ctx,x,y,s,brk=-1,gap=0,warm=0,a=1){if(a<=0)return;const P=Array.from({length:6},(_,i)=>[x+(i-2.5)*s*.36+(i>brk&&brk>=0?gap*s*.25:0),y+(i%2?-1:1)*s*.12]);
+ if(warm>0)ptGlow(ctx,x,y,s*1.3,PT.warm,warm*a*.8);ctx.save();ctx.globalAlpha*=a;ctx.strokeStyle='#d8dde8';ctx.lineWidth=Math.max(2,s*.05);ctx.lineCap='round';
+ for(let i=0;i<5;i++){if(i===brk&&gap>.05)continue;ctx.beginPath();ctx.moveTo(P[i][0],P[i][1]);ctx.lineTo(P[i+1][0],P[i+1][1]);ctx.stroke();}
+ P.forEach(([px,py],i)=>{const g=ctx.createRadialGradient(px-s*.03,py-s*.03,s*.01,px,py,s*.1);g.addColorStop(0,'#ffffff');g.addColorStop(1,i%3===0?'#6f86c9':'#9aa4b8');ctx.fillStyle=g;ctx.beginPath();ctx.arc(px,py,s*.09,0,TAU);ctx.fill();});ctx.restore();
+ if(brk>=0&&gap>0){const mx=(P[brk][0]+P[brk+1][0])/2, my=(P[brk][1]+P[brk+1][1])/2;ptGlow(ctx,mx,my,s*.5*(1-gap*.6),PT.uv,a*(1-gap*.5));}}
+function drawPhoton(ctx,w,h,spec,st){
+ const still=!!st.live&&!st.touched&&st.since!==undefined;
+ if(still||st.live){const c=st.chapters?.at(-1);st={...st,live:false,stage:(st.chapters?.length||13)-1,since:c?c.end-c.start:14};}
+ const small=w<520, tall=h>w*1.05, labels=st.labels, size=small?11:13;
+ const preview=st.since===undefined, last=(st.chapters?.length||13)-1, stage=preview?0:Math.min(st.stage,last), since=preview?3:Math.max(0,st.since);
+ const ch=st.chapters?.[stage], at=i=>ch?.lines?.[i]?ch.lines[i].start-ch.start:1+4.5*i, t=since, fi=(t0,d=.7)=>clamp((t-t0)/d);
+ const bg=ctx.createLinearGradient(0,0,0,h);bg.addColorStop(0,'#060a17');bg.addColorStop(1,'#121a31');ctx.fillStyle=bg;ctx.fillRect(0,0,w,h);
+ {ctx.save();ctx.globalCompositeOperation='lighter';const g=ctx.createRadialGradient(w*.5,h*.42,0,w*.5,h*.42,Math.max(w,h)*.6);g.addColorStop(0,'rgba(120,140,220,.07)');g.addColorStop(1,'rgba(120,140,220,0)');ctx.fillStyle=g;ctx.fillRect(0,0,w,h);ctx.restore();
+  const v=ctx.createRadialGradient(w*.5,h*.5,Math.min(w,h)*.35,w*.5,h*.5,Math.max(w,h)*.75);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(0,0,0,.35)');ctx.fillStyle=v;ctx.fillRect(0,0,w,h);}
+ const tag=(s,x,y,a=1)=>{if(!labels||!s||a<=.02)return;ctx.save();ctx.globalAlpha=Math.min(1,a*1.4);ctx.font=`700 ${size}px ${FONT}`;const hw=ctx.measureText(s).width/2+8;pill(ctx,s,clamp(x,hw,w-hw),clamp(y,size+10,h-size-6),{align:'center',size,weight:700,color:'rgba(29,43,58,.94)'});ctx.restore();};
+ const cx=w/2, cy=h*.5, m=Math.min(w,h), pr=Math.max(3,m*.012), er=Math.max(6,m*.026);
+ const pic=['lamps','guess','freq','metal','results','notwave','lumps','one','adding','apart','millikan','skin','close'][stage]||'close';
+ const K=Physics.phK, Ered=Physics.phEnergy(K.red), Euv=Physics.phEnergy(K.uva), W=K.work;
+ const hash=k=>{const s=Math.sin(k*127.1+311.7)*43758.5453;return s-Math.floor(s);};
+ // A freed electron leaving with a short fading trail behind it; the same trail length for the same energy.
+ const flyer=(x0,y0,dt,E,a,slow=1)=>{if(a<=0||dt<0)return;const sp=m*.14*slow*Math.sqrt(Math.max(.05,E-W)), x=x0+dt*sp*.18, y=y0-dt*sp;
+  ctx.save();ctx.globalCompositeOperation='lighter';const L=Math.min(dt*sp,m*.07), g=ctx.createLinearGradient(x,y+L,x,y);g.addColorStop(0,'rgba(96,210,255,0)');g.addColorStop(1,`rgba(96,210,255,${.6*a})`);ctx.strokeStyle=g;ctx.lineWidth=er*.8;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(x-L*.18,y+L);ctx.lineTo(x,y);ctx.stroke();ctx.restore();ptElectron(ctx,x,y,er,a,1);};
+ // The plate used in several chapters: n hollows along an edge; photons fall onto them; red kicks lift an electron
+ // partway and it falls back, ultraviolet ones lift it out and it flies off, and the hollow refills.
+ const plate=(opt)=>{const {n=small?5:7,y=tall?h*.6:h*.64,x0=w*.06,x1=w*.94,rate=0,col=PT.red,E=Ered,t0=0,t1=1e9,a=1,hide=-1,ps=pr,fall=.7,top0=0}=opt;
+  const xs=Array.from({length:n},(_,i)=>x0+(x1-x0)*(i+.5)/n), d=Math.min(m*.11,(x1-x0)/n*.42), hw=(x1-x0)/n*.24, S=ptMetal(ctx,0,w,y,h-y,xs,d,hw,a);
+  const top=Math.max(top0,y-Math.min(h*.5,y-h*.06)), hits=xs.map(()=>[]), tauV=.15;
+  if(rate>0){const k1=Math.ceil((Math.min(t,t1)-t0+fall)*rate)+1;
+   for(let k=0;k<=k1;k++){const tk=t0+k/rate+hash(k)*.5/rate;if(tk>t1)break;const i=Math.floor(hash(k+.37)*n);if(i===hide)continue;const x=xs[i]+(hash(k+.71)-.5)*hw*.6;
+    if(t<tk&&t>tk-fall){const u=(tk-t)/fall;ptPhoton(ctx,x,S(x)-er-u*(S(x)-er-top),ps,col,a);} if(tk<=t)hits[i].push(tk);}}
+  xs.forEach((hx,i)=>{if(i===hide)return;const ry=S(hx)-er, H=hits[i];
+   if(E<W){const jig=Physics.phJiggle(t,H,E,tauV), up=d*Math.min(.92,jig/W);ptElectron(ctx,hx,ry-up,er,a,Math.min(1,jig/W));}
+   else{const lastHit=H.length?H[H.length-1]:-1e9, back=fi(lastHit+.3,.3);ptElectron(ctx,hx,ry,er,a*(H.length?back:1),0);
+    H.forEach(th=>flyer(hx+(hash(th*7.3)-.5)*hw*.6,ry-d,t-th,E,a*(1-fi(th+1.2,.4))));}});
+  return {xs,S,d,y,hw};};
+ const dashLine=(x0,y0,x1,y1,a=1)=>{if(a<=0)return;ctx.save();ctx.globalAlpha*=a;ctx.strokeStyle='rgba(255,230,140,.9)';ctx.lineWidth=2;ctx.setLineDash([6,5]);ctx.beginPath();ctx.moveTo(x0,y0);ctx.lineTo(x1,y1);ctx.stroke();ctx.restore();};
+ if(preview){
+  // The poster: a flood of red photons raining onto a metal edge whose electrons stay put, and a single violet
+  // photon diving into one hollow, its electron flying off.
+  const y=h*.7, xs=[w*.12,w*.28,w*.44,w*.6,w*.76,w*.92], d=h*.06, hw=w*.035, S=ptMetal(ctx,0,w,y,h-y,xs,d,hw,1), r=h*.018;
+  ctx.save();ctx.globalCompositeOperation='lighter';ctx.strokeStyle='rgba(255,72,60,.3)';ctx.lineWidth=r*.7;ctx.lineCap='round';
+  for(let k=0;k<70;k++){const x=w*.04+hash(k)*w*.62, yy=h*.06+hash(k+.5)*(y-h*.11);ctx.beginPath();ctx.moveTo(x,yy-h*.035);ctx.lineTo(x,yy);ctx.stroke();}ctx.restore();
+  for(let k=0;k<70;k++){const x=w*.04+hash(k)*w*.62, yy=h*.06+hash(k+.5)*(y-h*.11);ptPhoton(ctx,x,yy,r*.8,PT.red,.85);}for(const q of [0,1,2])ptPhoton(ctx,xs[q]+w*.01,S(xs[q])-h*.1,r*.8,PT.red,.9);
+  xs.forEach((hx,i)=>{if(i!==4)ptElectron(ctx,hx,S(hx)-h*.035,h*.035,1,0);});
+  ctx.save();ctx.globalCompositeOperation='lighter';const tg=ctx.createLinearGradient(w*.73,h*.12,xs[4],S(xs[4])-h*.04);tg.addColorStop(0,'rgba(178,108,255,0)');tg.addColorStop(1,'rgba(178,108,255,.75)');ctx.strokeStyle=tg;ctx.lineWidth=r*1.4;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(w*.73,h*.12);ctx.lineTo(xs[4],S(xs[4])-h*.05);ctx.stroke();
+  const g=ctx.createLinearGradient(xs[4],S(xs[4]),w*.84,h*.4);g.addColorStop(0,'rgba(96,210,255,0)');g.addColorStop(1,'rgba(96,210,255,.75)');ctx.strokeStyle=g;ctx.lineWidth=h*.022;ctx.beginPath();ctx.moveTo(xs[4],S(xs[4])-h*.03);ctx.lineTo(w*.84,h*.4);ctx.stroke();ctx.restore();
+  ptPhoton(ctx,xs[4]-w*.004,S(xs[4])-h*.07,r*2.4,PT.uv,1);ptElectron(ctx,w*.84,h*.4,h*.035,1,1);return;}
+ if(pic==='lamps'){
+  // A bright red lamp over skin that only warms; then an ultraviolet lamp, dim to the eye, over skin that reddens;
+  // then the spectrum, red to violet, and past violet the dark band of ultraviolet.
+  const lw=Math.min(w*.2,h*.26), lxA=w*.27, lxB=w*.73, ly=h*.1, sy=tall?h*.5:h*.58, sh=Math.max(18,h*.08), sw=Math.min(w*.36,lw*1.9), uv=fi(at(1),.8), burn=fi(at(1)+1.2,3.5);
+  ptLamp(ctx,lxA,ly,lw,PT.red,1,1,sy);ptLamp(ctx,lxB,ly,lw,PT.uv,fi(at(1)-.6,.6),.3*uv,sy);
+  ptSkin(ctx,lxA-sw/2,lxA+sw/2,sy,sh,0,fi(.6,2),1);ptSkin(ctx,lxB-sw/2,lxB+sw/2,sy,sh,burn,0,fi(at(1)-.6,.6));
+  tag('brightest red',lxA,sy+sh+size+10,fi(.6)*(h<w*.5?1-fi(at(2),1):1));tag('warm, not burnt',lxA,sy+sh+size*3+12,fi(1.8)*(t<at(2)?1:0));
+  const sp=fi(at(2),1), keep=h<w*.5?1-sp:1;tag('ultraviolet lamp',lxB,sy+sh+size+10,uv*(t<at(1)+2.2?1:0));tag('sunburnt',lxB,sy+sh+size+10,fi(at(1)+2.2)*keep);
+  if(sp>0){const bx=w*.1, bw=w*.8, by=tall?h*.82:h*.84, bh=Math.max(12,h*.04);ptSpectrum(ctx,bx,by,bw,bh,sp);tag('visible',bx+bw*.38,by-size-6,fi(at(2)+.5));tag('ultraviolet',bx+bw*.88,by-size-6,fi(at(2)+.8));}}
+ else if(pic==='guess'){
+  // Sea waves on a shore seen from the side, a small swell and a big one breaking into foam; then a big, bright red
+  // wave reaching a band of skin that only warms; then the light as lumps: small red kicks, bigger ultraviolet ones.
+  const A=1-fi(at(1),.8), B=fi(at(1),.8)*(1-fi(at(2),.8)), C=fi(at(2),.8), y1=h*.36, y2=h*.64, lam=Math.min(w*.16,m*.3);
+  if(A>0){const sea=(yb,amp,x0,x1)=>{ctx.save();ctx.globalAlpha=A;ctx.beginPath();ctx.moveTo(x0,yb+m*.12);for(let x=x0;x<=x1;x+=3)ctx.lineTo(x,yb-amp*Math.sin((x-x0)/lam*TAU-t*3));ctx.lineTo(x1,yb+m*.12);ctx.closePath();
+    const g=ctx.createLinearGradient(0,yb-amp,0,yb+m*.12);g.addColorStop(0,'rgba(90,170,215,.75)');g.addColorStop(1,'rgba(30,80,130,.6)');ctx.fillStyle=g;ctx.fill();ctx.strokeStyle='rgba(225,245,255,.85)';ctx.lineWidth=2;ctx.beginPath();for(let x=x0;x<=x1;x+=3){const yy=yb-amp*Math.sin((x-x0)/lam*TAU-t*3);x===x0?ctx.moveTo(x,yy):ctx.lineTo(x,yy);}ctx.stroke();ctx.restore();};
+   const beach=(yb)=>{const xa=w*.74, ya=yb+m*.12, xb=w*.97, yb2=yb-m*.05;ctx.save();ctx.globalAlpha=A;ctx.fillStyle='#c9b48a';ctx.beginPath();ctx.moveTo(xa,ya);ctx.lineTo(xb,yb2);ctx.lineTo(xb,ya);ctx.closePath();ctx.fill();ctx.strokeStyle='#e2d2a8';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(xa,ya);ctx.lineTo(xb,yb2);ctx.stroke();ctx.restore();return yy=>xa+(ya-yy)/(ya-yb2)*(xb-xa);};
+   sea(y1,m*.02,w*.04,w*.9);const s1=beach(y1);sea(y2,m*.07,w*.04,w*.9);const s2=beach(y2), e2=s2(y2);
+   const ph=(t*3)%TAU, burst=Math.max(0,Math.sin(ph));if(burst>.15)for(let q=0;q<10;q++){const an=-Math.PI/2+(q-4.5)*.28, rr=m*.06*burst*(.6+hash(q)*.6);ptGlow(ctx,e2+Math.cos(an)*rr,y2-m*.02+Math.sin(an)*rr,m*.012,[235,248,255],A*burst);}
+   tag('small wave',w*.32,y1-m*.06-size,A*(t<at(1)?1:0));tag('bigger wave, more energy',w*.32,y2+m*.14+size,A*(t<at(1)?1:0));}
+  if(B>0){const sk=w*.8, sh=h*.22;ptWave(ctx,w*.06,sk,cy,lam,m*.14,t*3,PT.red,3.5,B);ptSkin(ctx,sk,w*.95,cy-sh/2,sh,0,0,B);ptGlow(ctx,sk,cy,m*.16,PT.warm,B*(.6+.3*Math.sin(t*2)));tag('bright red: no sunburn',w*.45,cy+m*.14+size*2+8,fi(at(1)+1.4)*B*(t<at(2)?1:0));}
+  if(C>0){const n=9;for(let k=0;k<n;k++){const u=((k/n+t*.06)%1), x=w*.06+u*w*.86;ptPhoton(ctx,x,y1,pr*1.1,PT.red,C);}for(let k=0;k<5;k++){const u=((k/5+t*.06)%1), x=w*.06+u*w*.86;ptPhoton(ctx,x,y2,pr*2.2,PT.uv,C);}
+   tag('red lumps: small kicks',cx,y1-m*.06-size,C);tag('ultraviolet lumps: bigger kicks',cx,y2+m*.08+size,C);}}
+ else if(pic==='freq'){
+  // A red wave and an ultraviolet wave half its wavelength, moving at the same speed past a marker; a bead rides one
+  // crest of each; plain ticks tally the crests that pass, two ultraviolet ticks for every red one.
+  const x0=w*.08, x1=w*.92, y1=h*.34, y2=h*.62, L=Math.min(w*.26,m*.44), v=L*.45, amp=m*.06, mk=w*.62, ph=(t*v)/L*TAU;
+  ptWave(ctx,x0,x1,y1,L,amp,ph,PT.red,3,1);ptWave(ctx,x0,x1,y2,L/2,amp,ph*2,PT.uv,3,fi(.4));
+  for(const [y,lam,c] of [[y1,L,PT.red],[y2,L/2,PT.uv]]){const wrap=Math.max(L,Math.floor((x1-x0-L)/L)*L), xb=x0+((t*v)%wrap)+lam*.75;ptGlow(ctx,xb,y-amp,m*.03,c,fi(at(1)));ctx.save();ctx.globalAlpha=fi(at(1));ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(xb,y-amp,3,0,TAU);ctx.fill();ctx.restore();}
+  if(t>=at(1)){const a=fi(at(1));for(const y of [y1,y2]){ctx.save();ctx.globalAlpha=a;ctx.strokeStyle='rgba(255,255,255,.55)';ctx.lineWidth=2;ctx.setLineDash([5,5]);ctx.beginPath();ctx.moveTo(mk,y-amp*1.6);ctx.lineTo(mk,y+amp*1.6);ctx.stroke();ctx.restore();}}
+  const cnt=fi(at(2),.5);if(cnt>0){const tt=Math.max(0,t-at(2)), nR=Math.min(6,Math.floor(tt*v/L)), nU=2*nR, tick=(x,y,c)=>{ctx.save();ctx.globalAlpha=cnt;ctx.strokeStyle=c;ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(x,y-m*.016);ctx.lineTo(x,y+m*.016);ctx.stroke();ctx.restore();};
+   for(let k=0;k<nR;k++)tick(mk+m*.04+k*m*.028,y1-amp*1.9,'#ff8a7a');for(let k=0;k<Math.min(nU,12);k++)tick(mk+m*.04+k*m*.028,y2-amp*1.9,'#cfa8ff');}
+  tag('red',x0+m*.06,y1-amp-size-8,fi(.3));tag('ultraviolet',x0+m*.1,y2-amp-size-8,fi(.6));
+  tag('same speed',mk,y2+amp*1.6+size+10,fi(at(1)+.4)*(t<at(2)?1:0));tag('twice as often',mk,y2+amp*1.6+size+10,fi(at(2)+1.5));}
+ else if(pic==='metal'){
+  // The plate with its electrons resting in hollows; an ultraviolet photon knocks one out and it flies off; the
+  // hollow refills, and its lip is marked with the height a kick must lift the electron.
+  const ni=small?5:7, i=Math.floor(ni/2), hit=at(1)+.8, gone=t>hit&&t<hit+3, P=plate({rate:0,a:1,hide:gone?i:-1}), hx=P.xs[i], ry=P.S(hx)-er;
+  if(t>at(1)&&t<hit){const u=(hit-t)/.8;ptPhoton(ctx,hx,ry-u*h*.4,pr*1.8,PT.uv,1);}
+  if(t>hit)flyer(hx,ry-P.d,t-hit,Euv,1-fi(hit+2.4,.5));
+  if(t>hit+3){ctx.save();ctx.globalAlpha=fi(hit+3,.4);ctx.restore();}
+  const lip=fi(at(2),.8);if(lip>0){dashLine(hx-P.hw*1.6,P.y-er,hx+P.hw*1.6,P.y-er,lip);ctx.save();ctx.globalAlpha=lip;ctx.strokeStyle='rgba(255,230,140,.9)';ctx.lineWidth=2;ctx.setLineDash([4,4]);ctx.beginPath();ctx.moveTo(hx,ry-er*1.3);ctx.lineTo(hx,P.y-er+4);ctx.stroke();ctx.setLineDash([]);ctx.beginPath();ctx.moveTo(hx-5,P.y-er+10);ctx.lineTo(hx,P.y-er+3);ctx.lineTo(hx+5,P.y-er+10);ctx.stroke();ctx.restore();}
+  tag('a metal plate',cx,P.y+h*.16,fi(.5));tag('electrons in hollows',cx,P.y-h*.2,fi(1.2)*(t<at(2)?1:0));tag('a hard enough kick',hx,P.y-er-size-14,lip);}
+ else if(pic==='results'){
+  // Bright red rains on the plate: electrons jump partway and fall back. Dim ultraviolet: few photons, each frees an
+  // electron at once. Bright ultraviolet: more freed, each with the same short trail.
+  const seg=t<at(1)?0:t<at(2)?1:2, t0=[0,at(1),at(2)][seg], lt=tall?h*.14:h*.12, cfg=[{rate:14,col:PT.red,E:Ered,ps:pr},{rate:1.4,col:PT.uv,E:Euv,ps:pr*1.8,fall:1},{rate:5,col:PT.uv,E:Euv,ps:pr*1.8}][seg];
+  plate({...cfg,t0,a:1,top0:lt+size*2});
+  tag('bright red: none freed',cx,lt,fi(.6)*(seg===0?1:0));tag('dim ultraviolet: some, at once',cx,lt,fi(at(1)+.6)*(seg===1?1:0));tag('more freed, none faster',cx,lt,fi(at(2)+.8)*(seg===2?1:0));}
+ else if(pic==='notwave'){
+  // What a wave would do: a dim ultraviolet wave washes the plate while the kick it should build rises slowly in a
+  // bar; what happens: an ultraviolet photon frees an electron at once, again every few seconds. Then the wave
+  // breaks into lumps and the bar fades.
+  const piece=fi(at(2),1), hits=t>at(1)+.6?Array.from({length:6},(_,k)=>at(1)+.6+k*3).filter(k=>k<=t+.5):[], lastH=hits.length?hits[hits.length-1]:-9, gone=t>lastH&&t<lastH+.5+.5;
+  const P=plate({rate:0,a:1,hide:gone?1:-1}), bx=tall?w*.84:w*.88, bt=h*.22, bb=P.y-h*.14, fill=clamp((Math.min(t,at(2))-.4)/16)*.85, lipY=bb-(bb-bt)*.92, fade=1-.6*fi(at(2),.8);
+  if(piece<1)ptWave(ctx,w*.04,w*.78,h*.3,Math.min(w*.1,m*.2),m*.03,t*4,PT.uv,2.5,(1-piece)*(t<at(1)?.55:.45));
+  if(piece>0){for(let k=0;k<7;k++){const u=((k/7+t*.08)%1);ptPhoton(ctx,w*.04+u*w*.72,h*.3,pr*1.8,PT.uv,piece);}}
+  ctx.save();ctx.globalAlpha=fade;ctx.fillStyle='rgba(255,255,255,.12)';ctx.fillRect(bx-m*.025,bt,m*.05,bb-bt);ctx.fillStyle='rgba(178,108,255,.75)';ctx.fillRect(bx-m*.025,bb-(bb-bt)*fill,m*.05,(bb-bt)*fill);ctx.strokeStyle='rgba(255,230,140,.9)';ctx.lineWidth=2;ctx.setLineDash([5,4]);ctx.beginPath();ctx.moveTo(bx-m*.045,lipY);ctx.lineTo(bx+m*.045,lipY);ctx.stroke();ctx.restore();
+  const hx=P.xs[1], ry=P.S(hx)-er;hits.forEach(k=>{const dt=t-k;if(dt<0&&dt>-.5){const u=-dt/.5;ptPhoton(ctx,hx,ry-u*h*.28,pr*1.8,PT.uv,1);}if(dt>=0)flyer(hx,ry-P.d,dt,Euv,1-fi(k+1.6,.4));});
+  tag('a wave: slow build-up',bx,bt-size-8,fi(.8)*fade);tag('seen: out at once',hx,P.y-h*.24,fi(at(1)+1.2)*(t<at(2)?1:0));tag('lumps of light',cx*.8,h*.18,fi(at(2)+.6));}
+ else if(pic==='lumps'){
+  // A beam of photons; a dim beam and a bright one, the same size of photon; red photons beside ultraviolet ones,
+  // each with a bar for its energy, the ultraviolet bar twice as long.
+  const A=1-fi(at(1),.6), B=fi(at(1),.6)*(1-fi(at(2),.6)), C=fi(at(2),.6), x0=w*.06, x1=w*.94, beam=(y,n,col,r,a,sp=.07)=>{for(let k=0;k<n;k++){const u=((k/n+hash(k)*.02+t*sp)%1);ptPhoton(ctx,x0+u*(x1-x0),y+(hash(k+.3)-.5)*m*.03,r,col,a);}};
+  if(A>0){beam(cy,10,PT.red,pr*1.2,A);tag('photons',cx,cy-m*.1-size,A);}
+  if(B>0){beam(h*.36,4,PT.red,pr*1.2,B);beam(h*.64,16,PT.red,pr*1.2,B);tag('dim: few photons',cx,h*.36-m*.08-size,B);tag('bright: more, same size',cx,h*.64+m*.08+size,B);}
+  if(C>0){const r1=h*.26, r2=h*.6;beam(r1,9,PT.red,pr*1.1,C);beam(r2,9,PT.uv,pr*2,C);const bx=w*.2, bh=Math.max(8,m*.025), unit=Math.min(w*.18,m*.3);ctx.save();ctx.globalAlpha=C;ctx.fillStyle=ptC(PT.red,.9);ctx.fillRect(bx,r1+m*.06,unit*Ered/Euv,bh);ctx.fillStyle=ptC(PT.uv,.9);ctx.fillRect(bx,r2+m*.08,unit,bh);ctx.restore();
+   tag('red: smaller kick',bx+unit*.25,r1+m*.06+bh+size+8,fi(at(2)+.6));tag('ultraviolet: twice the kick',bx+unit*.5,r2+m*.08+bh+size+8,fi(at(2)+1.2));}}
+ else if(pic==='one'){
+  // One hollow, close up, its escape line marked: a red photon lifts the electron partway and it falls back; a flood
+  // of red does the same again and again; then ultraviolet photons, one every few seconds, each lift it out and it
+  // flies off with its leftover kick, and the hollow refills.
+  const y=tall?h*.62:h*.66, xs=[cx], d=Math.min(h*.22,m*.3), hw=Math.min(w*.16,m*.28), S=ptMetal(ctx,0,w,y,h-y,xs,d,hw,1), R=er*1.8, rest=S(cx)-R, tauV=.3, fall=.6, lipH=rest-(y-R);
+  dashLine(cx-hw*1.8,y-R,cx+hw*1.8,y-R,1);
+  const uvs=Array.from({length:6},(_,k)=>at(2)+.8+k*3.5), firstUV=uvs[0], reds=[.8,...(t>at(1)?Array.from({length:14},(_,k)=>at(1)+.4+k*.85):[])].filter(k=>k<firstUV-.4);
+  reds.forEach(tk=>{if(t<tk&&t>tk-fall){const u=(tk-t)/fall;ptPhoton(ctx,cx+(hash(tk)-.5)*hw*.3,rest-u*h*.4,pr*1.5,PT.red,1);}});
+  uvs.forEach(k=>{if(t<k&&t>k-fall){const u=(k-t)/fall;ptPhoton(ctx,cx,rest-u*h*.4,pr*2.6,PT.uv,1);}});
+  const lastUV=uvs.filter(k=>k<=t).pop();
+  if(lastUV===undefined){const jig=Physics.phJiggle(t,reds.filter(k=>k<=t),Ered,tauV), up=lipH*Math.min(.9,jig/W)/.9*.88;ptElectron(ctx,cx,rest-up,R,1,Math.min(1,jig/W));}
+  else{const dt=t-lastUV;if(dt<2.8){const yy=dt<.35?rest-lipH*(dt/.35)*1.15:rest-lipH*1.15-(dt-.35)*m*.12, xx=cx+Math.max(0,dt-.35)*m*.05;
+    ctx.save();ctx.globalCompositeOperation='lighter';const g=ctx.createLinearGradient(cx,rest,xx,yy);g.addColorStop(0,'rgba(96,210,255,0)');g.addColorStop(1,`rgba(96,210,255,${.45*(1-fi(lastUV+2.3,.5))})`);ctx.strokeStyle=g;ctx.lineWidth=R*.6;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(cx,rest);ctx.lineTo(xx,yy);ctx.stroke();ctx.restore();
+    ptElectron(ctx,xx,yy,R,1-fi(lastUV+2.3,.5),1);}
+   ptElectron(ctx,cx,rest,R,fi(lastUV+1.4,.5),0);}
+  tag('escape',cx+hw*1.5,y-R-size-6,fi(.5));tag('one photon at a time',cx,h*.1,fi(.6)*(t<at(1)?1:0));tag('red: too weak',cx,h*.1,fi(at(1)+.6)*(t<at(2)?1:0));tag('ultraviolet: out, with speed',cx,h*.1,fi(at(2)+1.2));}
+ else if(pic==='adding'){
+  // A trace of the electron's jiggle over time under the escape line: each red photon drops in at the trace's head,
+  // the trace jumps and dies away long before the next one lands.
+  const gx=w*.12, gw=w*.78, gy=tall?h*.24:h*.22, gh=tall?h*.46:h*.54, base=gy+gh, top=gy, Wy=base-gh*.62, scale=(base-Wy)/W, tauV=.12, span=9, T0=Math.max(0,t-span);
+  const kicks=Array.from({length:30},(_,k)=>.9+k*1.7), lastK=tt=>{let l=-9;for(const k of kicks){if(k<=tt)l=k;else break;}return l;};
+  ctx.save();ctx.strokeStyle='rgba(255,255,255,.5)';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(gx,top);ctx.lineTo(gx,base);ctx.lineTo(gx+gw,base);ctx.stroke();ctx.restore();dashLine(gx,Wy,gx+gw,Wy,1);
+  ctx.save();ctx.globalCompositeOperation='lighter';ctx.strokeStyle=ptC(PT.el,.95);ctx.lineWidth=2.5;ctx.beginPath();
+  for(let q=0;q<=400;q++){const tt=T0+q/400*Math.min(span,t-T0);const lk=lastK(tt), v=Physics.phJiggle(tt,kicks.filter(k=>k<=tt),Ered,tauV)*Math.abs(Math.cos((tt-lk)*18));const x=gx+(tt-T0)/span*gw, yy=Math.min(base,base-v*scale);q?ctx.lineTo(x,yy):ctx.moveTo(x,yy);}ctx.stroke();ctx.restore();
+  const head=gx+(t-T0)/span*gw;kicks.forEach(k=>{if(t<k&&t>k-.45){const u=(k-t)/.45;ptPhoton(ctx,head,base-u*(gh*.9),pr*1.4,PT.red,1);}});
+  kicks.forEach(k=>{if(k<=t&&k>=T0){const x=gx+(k-T0)/span*gw;ptGlow(ctx,x,base-Ered*scale,m*.02,PT.red,.7*(1-fi(k+.5,1)));}});
+  tag('jiggle',gx+m*.06,top-size-4,fi(.4));tag('escape line',gx+gw*.82,Wy-size-6,fi(.5));tag('time',gx+gw-m*.04,base+size+8,fi(.5));
+  tag('fades in an instant',gx+gw*.45,top+size*.6,fi(at(1)+.4)*(t<at(2)?1:0));tag('gaps between kicks',gx+gw*.45,top+size*.6,fi(at(2)+.4));}
+ else if(pic==='apart'){
+  // A flood of red on a long plate: photons land all over it, but one ringed electron is hit only now and then, its
+  // jiggle long gone before its next kick; then two photons land on it together and it escapes.
+  const n=small?7:11, ring=Math.floor(n/2), dbl=at(2)+1.4, out=t>dbl;
+  const P=plate({n,rate:3.5,fall:1.1,col:PT.red,E:Ered,hide:ring}), hx=P.xs[ring], ry=P.S(hx)-er;
+  const own=[1.4,5.6,9.6,13.6].filter(k=>k<dbl-.6);
+  own.forEach(k=>{if(t<k&&t>k-.7){const u=(k-t)/.7;ptPhoton(ctx,hx,ry-u*(ry-h*.1),pr,PT.red,1);}});
+  if(t<dbl&&t>dbl-.9){const u=(dbl-t)/.9;for(const s of [-1,1])ptPhoton(ctx,hx+s*er*.9*u,ry-u*(ry-h*.1),pr*1.1,PT.red,1);}
+  if(!out){const jig=Physics.phJiggle(t,own.filter(k=>k<=t),Ered,.15), up=P.d*Math.min(.92,jig/W);ptElectron(ctx,hx,ry-up,er,1,Math.min(1,jig/W));
+   ctx.save();ctx.strokeStyle='rgba(255,230,140,.85)';ctx.lineWidth=2;ctx.setLineDash([4,4]);ctx.beginPath();ctx.arc(hx,ry,er*2.4,0,TAU);ctx.stroke();ctx.restore();}
+  else{flyer(hx,ry-P.d,t-dbl,2*Ered,1-fi(dbl+7,.5),.35);ptElectron(ctx,hx,ry,er,fi(dbl+2,.6),0);}
+  tag('one electron, now and then',hx,ry-er*2.4-size-10,fi(.6)*(t<at(2)?1:0));tag('two at once: lasers only',hx,ry-er*2.4-size-10,fi(dbl+.3));}
+ else if(pic==='millikan'){
+  // A clean metal plate in a glass tube, lit from above on the face toward the collector, electrons crossing to it;
+  // then a graph of the leftover energy against frequency: the predicted straight line, dashed, rising from the
+  // threshold, then measured points for each colour landing on it.
+  const tube=1-fi(at(1),.8), gr=fi(at(1),.8);
+  if(tube>0){const tw=Math.min(w*.5,m*.8), th2=tw*.5, tx=cx, ty=cy+m*.04, ex=tx-tw*.28, cxr=tx+tw*.26;
+   ctx.save();ctx.globalAlpha=tube;ctx.fillStyle='rgba(200,220,255,.06)';ctx.strokeStyle='rgba(220,235,255,.7)';ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(tx,ty,tw/2,th2/2,0,0,TAU);ctx.fill();ctx.stroke();
+   ctx.strokeStyle='rgba(255,255,255,.35)';ctx.lineWidth=4;ctx.beginPath();ctx.ellipse(tx,ty,tw/2-8,th2/2-8,0,Math.PI*1.05,Math.PI*1.35);ctx.stroke();
+   ctx.fillStyle='#8e98aa';ctx.fillRect(ex-tw*.025,ty-th2*.3,tw*.05,th2*.6);ctx.fillStyle='#5a6274';ctx.fillRect(cxr,ty-th2*.25,tw*.04,th2*.5);ctx.restore();
+   const lx=tx-tw*.05, ly=ty-th2*.5-Math.min(w*.1,m*.16)*.9;ptLamp(ctx,lx,ly,Math.min(w*.1,m*.16),PT.uv,tube,.6,0);
+   ctx.save();ctx.translate(lx,ly+Math.min(w*.1,m*.16)*.3);const an=Math.atan2(ty-(ly+Math.min(w*.1,m*.16)*.3),ex+tw*.03-lx);ctx.rotate(an);ptWave(ctx,0,Math.hypot(ty-ly,ex+tw*.03-lx)*.92,0,m*.04,m*.012,t*5,PT.uv,2,tube);ctx.restore();
+   for(let k=0;k<4;k++){const u=((t*.6+k/4)%1);ptElectron(ctx,ex+tw*.04+u*(cxr-ex-tw*.06),ty+(k-1.5)*th2*.1,er*.7,tube*(u<.92?1:0),.6);}
+   tag('a plate under glass',tx,ty+th2/2+size+12,tube*fi(.6));}
+  if(gr>0){const gx=w*.14, gw=w*.74, gy=h*.16, gh=h*.58, base=gy+gh, fmin=380, fmax=1050, Emax=2.6, X=f=>gx+(f-fmin)/(fmax-fmin)*gw, Y=E=>base-E/Emax*gh, f0=Physics.phFreqTHz(Physics.phThreshold());
+   ctx.save();ctx.globalAlpha=gr;ctx.strokeStyle='rgba(255,255,255,.5)';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(gx,gy);ctx.lineTo(gx,base);ctx.lineTo(gx+gw,base);ctx.stroke();
+   ctx.strokeStyle='rgba(255,255,255,.8)';ctx.lineWidth=2.5;ctx.setLineDash([8,6]);ctx.beginPath();ctx.moveTo(X(f0),Y(0));ctx.lineTo(X(fmax),Y(Physics.phLeft(299792.458/fmax)));ctx.stroke();ctx.setLineDash([]);
+   ctx.fillStyle='rgba(255,230,140,.95)';ctx.beginPath();ctx.arc(X(f0),Y(0),4,0,TAU);ctx.fill();ctx.restore();
+   const pts=[[560,[160,220,70]],[520,[80,210,90]],[450,[70,130,255]],[400,[140,90,240]],[350,[178,108,255]],[300,[178,108,255]]];
+   pts.forEach(([nm,c],j)=>{const a=fi(at(1)+2.2+j*.35,.4)*gr;if(a<=0)return;const f=Physics.phFreqTHz(nm);ptPhoton(ctx,X(f),Y(Physics.phLeft(nm)),pr*1.6,c,a);});
+   tag('frequency',gx+gw-m*.06,base+size+10,gr);tag('leftover energy',gx+m*.12,gy-size-4,gr);tag('threshold',X(f0),base+size+10,gr);
+   tag('predicted: a straight line',gx+gw*.38,gy+size*.6,fi(at(1)+.4)*(t<at(1)+2.2?1:0));tag('measured: on the line',gx+gw*.38,gy+size*.6,fi(at(1)+2.6)*(t<at(2)?1:0));tag('Nobel Prize, 1921',gx+gw*.38,gy+size*.6,fi(at(2)+.4));}}
+ else if(pic==='skin'){
+  // Two molecules in a skin cell with its nucleus: an ultraviolet photon snaps a link in one with a flash; red
+  // photons rain on the other, which only glows warm.
+  const cellW=tall?w*.86:w*.8, cellH=tall?h*.6:h*.62;ctx.save();ctx.fillStyle='rgba(233,170,140,.22)';ctx.strokeStyle='rgba(240,190,160,.7)';ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(cx,cy,cellW/2,cellH/2,0,0,TAU);ctx.fill();ctx.stroke();
+  ctx.fillStyle='rgba(150,90,120,.35)';ctx.beginPath();ctx.ellipse(small?cx-cellW*.3:cx,small?cy-cellH*.02:cy-cellH*.3,small?cellW*.06:cellW*.08,small?cellH*.06:cellH*.09,0,0,TAU);ctx.fill();ctx.restore();
+  const s=Math.min(small?cellW*.34:cellW*.2,m*.4), mA=small?[cx+s*.1,cy-cellH*.22]:[cx-cellW*.25,cy-cellH*.06], mB=small?[cx-s*.15,cy+cellH*.16]:[cx+cellW*.2,cy+cellH*.16], hitT=at(1)+.8, gap=fi(hitT,.6)*(small?1:1.2), reds=t>at(2)?Array.from({length:12},(_,k)=>at(2)+.4+k*.55):[];
+  let warm=0;reds.forEach(tk=>{if(t<tk&&t>tk-.6){const u=(tk-t)/.6;ptPhoton(ctx,mA[0]+(hash(tk)-.5)*s*.6,mA[1]-u*cellH*.5,pr*1.3,PT.red,1);}if(tk<=t)warm=Math.max(warm,Math.exp(-(t-tk)/.5));});
+  ptMolecule(ctx,mA[0],mA[1],s,-1,0,warm*.9,1);
+  if(t>at(1)&&t<hitT){const u=(hitT-t)/.8;ptPhoton(ctx,mB[0],mB[1]-u*cellH*.5,pr*2.4,PT.uv,1);}
+  ptMolecule(ctx,mB[0],mB[1],s,2,gap,0,1);if(t>hitT)ptGlow(ctx,mB[0]+s*.05,mB[1],s*.6,PT.uv,1-fi(hitT,.8));
+  tag('molecules in a skin cell',cx,cy-cellH/2-size-4,fi(.5)*(t<at(1)?1:0));tag('ultraviolet: a broken link',mB[0],mB[1]+s*.4+size+8,fi(hitT+.4));tag('red: only warmth',mA[0],small?mA[1]-s*.36-size:mA[1]+s*.4+size+8,fi(at(2)+1.4));}
+ else{
+  // Red and ultraviolet lumps streaming; the old smooth-wave picture breaking up, its dashes shrinking to dots; then
+  // a wave crossing to a screen, where it lands as single flashes at scattered places and times.
+  const A=1-fi(at(2),.8), C=fi(at(2),.8), L=Math.min(w*.18,m*.34), x0=w*.06, x1=w*.94;
+  if(A>0){for(let k=0;k<10;k++){const u=((k/10+t*.06)%1);ptPhoton(ctx,x0+u*(x1-x0),h*.32,pr*1.1,PT.red,A);}for(let k=0;k<6;k++){const u=((k/6+t*.06)%1);ptPhoton(ctx,x0+u*(x1-x0),h*.54,pr*2,PT.uv,A);}
+   const cr=fi(at(1)+.4,2.4);if(t>at(1)){const wa=A*fi(at(1),.6);ptWave(ctx,x0,x1,h*.78,L,m*.03,t*2,PT.wave,2,wa*(1-cr)*.7);if(cr>0)for(let k=0;k<16;k++){const x=x0+(k+.5)/16*(x1-x0), y0=h*.78+m*.03*Math.sin((x-x0)/L*TAU-t*2), yy=y0-(y0-h*.6)*cr*(.4+.6*hash(k));ptGlow(ctx,x,yy,m*.015+m*.01*cr,PT.uv,wa*cr);}}
+   tag('lumps, sized by colour',cx,h*.16,A*fi(.5));tag('the smooth wave breaks up',cx,h*.78+m*.05+size+6,A*fi(at(1)+.8));}
+  if(C>0){const y=cy, amp=m*.07, sx=w*.84;ptWave(ctx,x0,sx-m*.02,y,L,amp,t*2.5,PT.uv,2.5,C*.8);ctx.save();ctx.globalAlpha=C;ctx.fillStyle='#2a3142';ctx.fillRect(sx,y-h*.3,m*.03,h*.6);ctx.restore();
+   for(let k=0;k<24;k++){const tk=at(2)+.6+k*.45+hash(k)*.3;if(t<tk||t>tk+.9)continue;const fy=y+(hash(k+.4)-.5)*h*.5;ptPhoton(ctx,sx,fy,pr*2*(1-fi(tk+.2,.7)*.6),PT.uv,C*(1-fi(tk+.3,.6)));}
+   tag('travels like a wave',w*.4,y-amp-size-26,fi(at(2)+.6));tag('arrives in lumps',sx-m*.02,y+h*.3+size+10,fi(at(2)+1.2));}}
+}
 /* AGENT-ENGINES: scene. Draw functions and helpers for engines the daily run builds from a research brief are
    spliced in above this line (lab/build_engine.py); they are top-level declarations in this closure. */
 
@@ -7751,6 +7976,12 @@ const ENGINES={
   effect:a=>clamp(a)*Physics.quarkStringGeV(1),
   disclosure:'Quarks are drawn as shaded balls inside a glassy sphere; they are not little balls, and a proton has no sharp edge. An antiquark is drawn blue. The scattering picture shows a few electrons bouncing back; the experiments at the Stanford Linear Accelerator Center from 1968 measured how often electrons scattered at large angles, far more often than a smooth proton would allow, and won the 1990 Nobel Prize. The gluon field between quarks is drawn as beads that bunch into a glowing string; the real field is a quantum field, and its narrow flux tube is seen in supercomputer calculations of the theory (lattice QCD). The string pulls the same at any length once the quarks are more than about a femtometre (roughly a proton\u2019s radius) apart, until it breaks; closer in, the pull is stronger. Its pull, about 0.9 billion electronvolts of energy per femtometre (roughly a proton\u2019s radius), comes from a string tension of about 0.18 GeV squared, inferred from the energy levels of particles made of heavy quarks and from lattice calculations, and equals about 150,000 newtons, the weight of some fifteen tonnes, acting only over the size of a proton. The magnets\u2019 arrows shrink with the square of the distance, as between two single poles; two small magnets far apart weaken even faster. When the string snaps, one new quark and antiquark come from its stored energy and each joins one end; real string breaking in a collision makes many particles, seen as jets. The quarks\u2019 own masses (up about 2.2 and down about 4.7 MeV) add to about 1% of the proton\u2019s 938 MeV; the rest is the energy of the moving quarks and the gluon field. That quarks always stay confined is supported by every experiment and by lattice calculations, but has no mathematical proof; the related Yang-Mills mass gap question is a Millennium Prize problem.',
   try:'',aria:'A warm stage with soft shaded spheres. A glassy proton holding three red balls, the quarks. Two protons fly together, flash and burst into a spray of small balls. Two quarks joined by a glowing gold string. Small blue electrons dart through a proton; a few bounce back where three hidden stones then show. Two magnets drift apart while the arrows between them shrink; below, two quarks drift apart on a string while their arrows stay the same length, and a fifteen-tonne weight hangs from the string. Gold beads flowing between two quarks bunch into a narrow glowing string. The string stretches as the quarks are pulled apart and an energy bar fills. The string snaps in a flash; a new red quark and blue antiquark appear at the break and two pairs drift apart. From a collision point two narrow sprays fly out, a quark racing ahead of each. A glowing proton beside a bar, a thin red sliver for the quarks and the rest gold. A proton held together by three glowing strings.'},
+ 'photon':{draw:drawPhoton,demo:false,a:['Unused','',''],b:['Unused','',''],
+  fa:a=>'',fb:b=>'',
+  // The modelled effect for the render checks: the energy, in electronvolts, an electron leaves caesium with under 300 nm ultraviolet.
+  effect:a=>clamp(a)*Physics.phLeft(300),
+  disclosure:'A photon of wavelength λ carries an energy of hc/λ: 1.77 electronvolts for red light at 700 nm, 3.54 for ultraviolet at 350 nm and 4.13 at 300 nm. The plate is drawn as caesium, whose electrons need about 2 electronvolts to escape, the least of any clean metal, so red light frees none from any clean metal; most other metals, such as zinc or copper, hold their electrons harder (about 4.3 to 5 electronvolts) and free them only under ultraviolet shorter than about 290 nm. The hollows stand for that hold. The most loosely held electrons leave with the rest of the photon\'s energy (others lose a little more on the way out), and that largest energy rises in a straight line with frequency, its slope Planck\'s constant; the graph is drawn from the model for caesium, and Millikan found the same straight line for the metals he measured. The jiggle from a kick too small is drawn fading in a fraction of a second; in the model it fades in an assumed picosecond, far shorter than the gap between photons reaching one electron in ordinary light, so kicks add up only if two land together (two-photon absorption, seen only with very bright laser light). Brightness sets how many photons arrive each second, not how much energy each carries. Ultraviolet, which the eye cannot see, is drawn violet, and its photons are drawn larger to stand for their larger energy. On its own the photoelectric effect is strong but not final evidence for photons: a smooth wave acting on electrons that obey quantum rules can mimic much of it, and experiments counting single photons, in the 1970s and 1980s, settled that light itself comes in photons.',
+  try:'',aria:'A dark stage with glowing light. A red lamp glowing over a band of skin, then a dim violet ultraviolet lamp over skin that reddens, and a spectrum from red to violet with a dark band beyond. Sea waves, small and big, rolling onto a sandy shore and breaking into foam; a big red wave reaching a band of skin that glows warm; rows of small red lumps and bigger violet ones. A red wave and a violet wave of half its wavelength moving past a marker, white ticks counting the crests, two violet for every red. A metal plate seen edge-on with electrons resting in hollows; a violet photon knocks one out and it flies off with a trail; a dashed lip and arrow mark the height to escape. Red photons raining on the plate while electrons jump and fall back; a few violet photons, each freeing an electron; more violet photons freeing more, each with the same trail. A violet wave washing the plate while a bar rises slowly; electrons leaving at once; the wave breaking into lumps. Streams of photons; a dim and a bright stream; red and violet photons with energy bars. One hollow close up with a dashed escape line: red photons lift the electron partway, violet ones lift it out. A trace of the jiggle, each red photon making a spike that dies away under a dashed escape line. A long plate under red rain with one ringed electron that is hit now and then, and leaves when two photons land on it together. A glass tube with a plate lit from above; a graph of leftover energy against frequency, a dashed straight line from a threshold and coloured points on it. A skin cell with two molecules: violet breaks a link in one with a flash, red warms the other. Streams of lumps; a dashed wave breaking up; a wave crossing to a screen where it lands as scattered flashes.'},
  'mag':{draw:drawMag,demo:false,a:['Unused','',''],b:['Unused','',''],
   fa:a=>'',fb:b=>'',
   // The modelled effect for the render checks: the pull between two 1 A wires a metre apart, in ten-millionths of a newton per metre.

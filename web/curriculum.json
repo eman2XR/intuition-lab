@@ -110,6 +110,11 @@
           "id": "4.3",
           "question": "Why can't you pin down both where a particle is and how it moves?",
           "model": "wave-packet"
+        },
+        {
+          "id": "4.4",
+          "question": "Brighter isn't stronger",
+          "model": "photon"
         }
       ]
     },
