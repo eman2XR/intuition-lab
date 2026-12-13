@@ -49,8 +49,8 @@
     "requires": "Awake Mac, logged-in user, VPN, and available CLI quota"
   },
   "checked": {
-    "at": "2026-12-12T07:26:07.535332+00:00",
-    "outcome": "Brighter isn't stronger (photon energy) added to the learning track; the first guide under the new quality rules, all five reviews passed"
+    "at": "2026-12-13T06:00:19.838822+00:00",
+    "outcome": "One photon, two slits (the owner's question on how light can be both) added to the learning track; all five reviews passed in round 3"
   },
   "delivery": "Static status snapshot. Deployment and refresh can take several minutes.",
   "attempts": [
