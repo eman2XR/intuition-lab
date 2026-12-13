@@ -1,0 +1,779 @@
+{
+  "id": "20261213T055533-duality",
+  "status": "draft",
+  "question": "One photon, two slits",
+  "topic": "duality",
+  "created": "2026-12-13T05:55:33.265813+00:00",
+  "research": {
+    "question": "One photon, two slits",
+    "claim": "Light passed through two slits makes bright and dark stripes (Young, 1801; he also showed interference with water ripples in a ripple tank). Dimmed until photons pass almost one at a time (Taylor, 1909, 'reducing the level of incident light until photon emission/absorption events were mostly non-overlapping'), light is always absorbed at the screen at discrete points, and the stripes appear in the varying density of these hits; particles arrive one at a time, randomly, but build up a pattern. The chance of finding a particle at a point is the square of its wave's amplitude there (Born, 1926). Detectors at the slits find each photon at one slit, and the pattern becomes the sum of two single-slit patterns. Electrons show the same (1927), and the experiment has been done with atoms and large molecules. How a superposition yields one definite outcome (the measurement problem) and what the wave is (interpretations) remain open.",
+    "explanation": "With both paths open and unrecorded, the waves from the two slits add where their crests meet and cancel where crest meets trough, so the chance of landing is high on the bright stripes and zero on the dark ones; each photon is absorbed whole at one point drawn from those odds. Recording the path leaves only one wave at the screen for each photon, so nothing overlaps and the stripes vanish.",
+    "assumptions": [
+      "600 nm light, slits 0.25 mm apart and 0.05 mm wide, screen at 1 m",
+      "The detectors stand for any record of the path"
+    ],
+    "prediction": "Single photons build up the two-slit stripes, with no photons on the dark stripes; with the path recorded, two plain bands.",
+    "falsifier": "Single photons landing on the dark stripes as often as elsewhere, or stripes surviving when the path is recorded.",
+    "limitations": [
+      "Which-way experiments with real detectors are subtle; the picture is the idealised case",
+      "The interpretation of the wave is left open"
+    ],
+    "misconceptions": [
+      "Each photon goes through one slit and the stripes come from photons bumping into each other",
+      "A conscious observer is needed to make the stripes vanish",
+      "The photon splits in two"
+    ],
+    "questions": [],
+    "sources": [
+      {
+        "title": "Double-slit experiment (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Double-slit_experiment"
+      },
+      {
+        "title": "Wave interference (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Wave_interference"
+      },
+      {
+        "title": "Young's interference experiment (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Young's_interference_experiment"
+      },
+      {
+        "title": "Wave–particle duality (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Wave–particle_duality"
+      },
+      {
+        "title": "Born rule (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Born_rule"
+      },
+      {
+        "title": "Measurement problem (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Measurement_problem"
+      },
+      {
+        "title": "Interpretations of quantum mechanics (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Interpretations_of_quantum_mechanics"
+      },
+      {
+        "title": "Complementarity (physics) (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Complementarity_(physics)"
+      },
+      {
+        "title": "Photon (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Photon"
+      },
+      {
+        "title": "Wheeler's delayed-choice experiment (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Wheeler's_delayed-choice_experiment"
+      }
+    ]
+  },
+  "scene": {
+    "title": "One photon, two slits",
+    "subtitle": "Light lands in lumps, yet spreads like a wave. One experiment, done one photon at a time, shows both at once.",
+    "why": "Light lands in lumps, yet spreads like a wave. One experiment, done one photon at a time, shows both at once.",
+    "opening": "One photon, two slits",
+    "takeaway": "Light travels as a wave of chances through every open path, and lands as a single photon at one spot. The wave sets the odds.",
+    "mass": 1,
+    "distance": 1,
+    "controls": "none",
+    "accent": "lilac",
+    "kind": "duality",
+    "show_reference": false,
+    "show_labels": true,
+    "line_width": 2,
+    "duration": 200,
+    "theme": "lilac",
+    "questions": [
+      {
+        "q": "Do other things do this too?",
+        "a": "Yes. Electrons showed the same wave behaviour in 1927, and since then the same kind of experiment, with slits or fine gratings, has been done with atoms and even large molecules. Sent one at a time, each lands as a single dot, and the dots build up stripes."
+      },
+      {
+        "q": "Does someone have to watch for the stripes to vanish?",
+        "a": "No. What matters is whether any record of the path exists, made by any detector or any interaction that could tell the two paths apart. No person needs to look."
+      },
+      {
+        "q": "Is where each photon lands really random?",
+        "a": "As far as anyone can tell, yes. The odds are set exactly by the wave, but no one can predict which spot a single photon will hit, and no hidden pattern has ever been found in the dots."
+      },
+      {
+        "q": "Is the photon a wave, then, or a particle?",
+        "a": "Neither word alone fits. It spreads like a wave on the way, and it is caught whole, at one spot, like a particle. Quantum physics describes both in one set of equations; how best to picture it is still argued over."
+      },
+      {
+        "q": "What do physicists think the wave really is?",
+        "a": "That is the open question. Some treat it as a tool for working out odds, some think it is real and every outcome happens in a branching world, and some think a real particle rides along a real wave. All of them predict the same patterns."
+      }
+    ],
+    "beats": [
+      {
+        "title": "Both at once",
+        "body": "Light delivers its energy in tiny lumps, called photons, one lump at a time. Yet it also spreads and overlaps like a wave: so how can one thing be both? Short answer: it travels as a wave and lands as a lump; here's how we know."
+      },
+      {
+        "title": "Two ripples",
+        "body": "Drop two pebbles in a pond, and two sets of ripples spread and overlap. Where crest meets crest they add up; where crest meets trough they cancel. So the surface settles into stripes, rough and calm: the fingerprint of waves."
+      },
+      {
+        "title": "Light makes stripes",
+        "body": "In the early 1800s, Thomas Young described light passing two narrow slits. Instead of two bright lines, it makes many stripes, bright and dark. Only waves do that: light from the two slits is adding and cancelling."
+      },
+      {
+        "title": "One photon at a time",
+        "body": "In 1909, Geoffrey Taylor dimmed light until photons came almost one at a time. Today, cameras catch each photon landing as a single dot, in one place. If each lump takes one slit, the dots should pile up in two bands, one per slit."
+      },
+      {
+        "title": "Dot by dot",
+        "body": "Instead, dot by dot, the same stripes slowly appear. Some places on the screen fill up fast, and some places no photon ever reaches. Each photon came through alone, yet together they draw a wave's pattern."
+      },
+      {
+        "title": "A wave of chances",
+        "body": "The theory pairs each photon with a wave, and the wave goes through both slits. The two halves overlap, adding in some places and cancelling in others. Where the wave is strong, the photon is likely to land; where it cancels, never."
+      },
+      {
+        "title": "Landing whole",
+        "body": "But the photon itself never splits: it lands whole, at a single spot. So the wave is one of chances: it sets the odds, and a dice roll picks the spot. Max Born proposed this rule in 1926; it predicts the stripes exactly."
+      },
+      {
+        "title": "Which slit?",
+        "body": "Surely each photon really goes through one slit or the other: let's check. Put a detector at the slits, and you always find it at just one. But then the stripes vanish: each slit's dots spread wide into one patch."
+      },
+      {
+        "title": "Knowing the path",
+        "body": "Finding it at one slit pins it there: one route left, nothing to overlap. Stripes need both paths open and unmarked, so both halves can overlap. Mark its path and it acts as a lump; leave it unmarked and it acts as a wave."
+      },
+      {
+        "title": "Both, after all",
+        "body": "So light travels as a wave of chances, through every open path. And it arrives as a lump, a photon, at one spot the wave made likely. The maths predicts every pattern seen; what the wave truly is remains debated."
+      }
+    ]
+  },
+  "checks": [
+    {
+      "name": "Bright stripes lie a spacing lambda L / d apart (2.4 mm here), and halfway between them the chance is zero",
+      "pass": true
+    },
+    {
+      "name": "With the path recorded there are no dark places near the middle: the chance halfway between stripes is far from zero",
+      "pass": true
+    },
+    {
+      "name": "Photons drawn one at a time fill bright stripes and leave the dark ones almost empty (20,000 photons)",
+      "pass": true
+    },
+    {
+      "name": "The dots build the stripes: a histogram of 20,000 matches the odds closely, 40 dots barely",
+      "pass": true
+    },
+    {
+      "name": "With the path recorded the dots match the plain envelope, not the stripes",
+      "pass": true
+    },
+    {
+      "name": "Near the middle, averaged over one stripe, the striped pattern is half the recorded-path pattern: recording the path removes only the overlap",
+      "pass": true
+    },
+    {
+      "name": "Red light makes wider stripes than blue, in the ratio of their wavelengths (700 to 450)",
+      "pass": true
+    },
+    {
+      "name": "Ripples from two pebbles cancel where one path is half a wavelength longer, and add where they are equal",
+      "pass": true
+    },
+    {
+      "name": "Subtitles read at most 13.9 characters per second (limit 15)",
+      "pass": true
+    },
+    {
+      "name": "Each chapter has at most 3 subtitle sentences (most: 3)",
+      "pass": true
+    },
+    {
+      "name": "Each subtitle stays up at least 3.7 s (minimum 2.5)",
+      "pass": true
+    },
+    {
+      "name": "Every subtitle is at most 80 characters (longest: 80)",
+      "pass": true
+    },
+    {
+      "name": "Zero-mass control removes the modeled effect",
+      "pass": true
+    },
+    {
+      "name": "Mass control updates the rendered model",
+      "pass": true
+    },
+    {
+      "name": "No-mass step shows zero and restores the chosen mass afterward",
+      "pass": true
+    },
+    {
+      "name": "Seeking reproduces identical canvas pixels",
+      "pass": true
+    },
+    {
+      "name": "At most 12 words of labels on the stage at once (most: 12)",
+      "pass": true
+    },
+    {
+      "name": "Every stage label is at most 5 words (longest: 5)",
+      "pass": true
+    },
+    {
+      "name": "Mobile page fits viewport",
+      "pass": true
+    },
+    {
+      "name": "The end card hint is plain text",
+      "pass": true
+    },
+    {
+      "name": "Labels stay inside the picture and clear of each other at every stage size (10 sizes, 8670 moments)",
+      "pass": true
+    },
+    {
+      "name": "Renderer has no JavaScript errors",
+      "pass": true
+    }
+  ],
+  "provider": "reviewed-agents",
+  "provenance": {
+    "sources_retrieved": true,
+    "retrieved_by": "coordinator",
+    "intro_note": "Made in a coding session for the daily round of 12 December 2026, answering the owner's own question from talk #66 after \"Brighter isn't stronger\": \"So how is it that it can be both? Help me picture it.\" It was planned before any code under the owner's guide quality rules. The sources are Wikipedia pages retrieved in the session (the double-slit experiment, wave interference, Young's interference experiment, wave-particle duality, the Born rule, the measurement problem and others). The engine, its two-slit model and the guide were written by hand, and passed the render and layout checks and five subagent reviews, all in round 3: accuracy (9), teach-back beginner (8, its answers graded against the key), narration, blind viewer and visual (8 each). The teach-back still noted one thin point: chapter 9 says that finding the photon at one slit pins it there, but does not answer the objection that a detector simply knocks the photon off course. It is kept in the owner's learning track until the owner features it."
+  },
+  "revisions": [
+    {
+      "number": 1,
+      "checks": [],
+      "accepted": false,
+      "frames": [
+        "drafts/20261213T055533-duality/revision-1-0.png",
+        "drafts/20261213T055533-duality/revision-1-1.png"
+      ],
+      "physics_review": {
+        "pass": false,
+        "score": 7,
+        "summary": "The physics is sound and carefully hedged. The model is correct: cos² times the sinc² envelope, 2.4 mm spacing, zeros on the dark stripes, and the recorded-path case is the envelope alone, one wide spread, which the current pictures and labels show (no splitting photon, no conscious observer, no photon-photon interference). One blocking history problem: chapters 4 and 5 credit Taylor (1909) with watching single dots build up two-slit stripes, but he used a needle's shadow, a photographic plate exposed for three months, and a faint lamp that was not a true single-photon source, so the dot-by-dot build-up is a modern observation. A smaller date problem: Young's two-slit description is from 1803, and whether he actually performed it is unclear.",
+        "changes": [
+          "Chapter 4, second sentence: replace 'Each lands on the screen as a single dot, in one place: a lump, not a spread.' with 'Today's cameras catch each one landing as a single dot, in one place: a lump.' (keep the first and third sentences as they are).",
+          "Chapter 3, first two sentences: replace 'In 1801, Thomas Young shone light through two narrow slits onto a screen. Instead of two bright lines, he saw many stripes, bright and dark.' with 'In 1803, Thomas Young described light passing two narrow slits onto a screen. Instead of two bright lines, it makes many stripes, bright and dark.' (Young's 1801 lecture covered interference and ripple tanks; the two-slit passage dates from 1803, and the sources say it is unclear which experiments he actually performed.)",
+          "Disclosure: add 'Taylor's 1909 test used the shadow of a needle rather than two slits, and a photographic plate exposed for three months; his dimmed gas lamp sent on average fewer than one photon at a time, but it was not a true single-photon source, and the result was repeated with one in 1986. The dot-by-dot build-up shown is what modern single-photon cameras record.'",
+          "Disclosure: add 'Real which-path experiments usually tag each path, for example by polarisation, rather than catching the photon at the slit, because a detector that absorbs the photon would stop it reaching the screen. Partial path information leaves fainter stripes.'",
+          "Disclosure: the naive guess of two bands, one behind each slit, is shown dashed in chapter 4, while the recorded-path result is one wide spread. Add one sentence: 'The guess of two bands, one behind each slit, ignores that each narrow slit spreads its light wide; with the path recorded, the two slits' wide patches overlap into one spread.'",
+          "Chapter 9, third sentence: 'Ask which slit, and you get a lump at one slit; don't, and you get a wave.' hints that a person asking is what matters, and photons land as lumps in both cases. Replace with 'Record the path, and it acts like a lump; leave no record, and like a wave.'",
+          "Question 'Do other things do this too?': Davisson and Germer's 1927 electrons were diffracted by a crystal, and the large molecules went through gratings, not two slits. Replace the first sentence with 'Yes. Electrons showed the same wave behaviour in 1927, and since then the same kind of experiment, with slits or fine gratings, has been done with atoms and even molecules of 2,000 atoms.'",
+          "Optional, chapter 10: 'The maths predicts every pattern' could read 'The maths predicts every pattern seen so far' so the claim stays measured."
+        ],
+        "blocking_issues": [
+          "Chapters 4 and 5 present Taylor's 1909 experiment as photons landing one by one as single dots that build up two-slit stripes. Taylor used a needle and a photographic plate, did not see individual dots, and did not have a true single-photon source. That keeps measured history and later results mixed together. Fix chapter 4's second sentence as given in the changes ('Today's cameras catch each one landing as a single dot, in one place: a lump.') and add the Taylor note to the disclosure."
+        ]
+      },
+      "visual_review": {
+        "pass": false,
+        "score": 6,
+        "summary": "The flat line art is clean and pleasant on the light stage, and most objects read as themselves: the lamp, the wall with two slits, the screen with its yellow stripes and strength curve, the dashed two-band guess, the face-on plate filling with dots, the detectors and the two plates side by side. The side views with arcs (chapters 3, 6 and 10) are the weak point. The arcs from the slits spill past the screen and run to the top and bottom of the stage (on the phone too), so the wave seems to go through the screen, crosses the start of the strength curve and makes the busiest frames of the guide. A few labels and moments are also out of step: the 'never here' label sits on the curve, the 'no photon lands here' marker comes in before any stripes show, and chapter 6 draws the same steady beam as Young's chapter rather than one photon's wave.",
+        "changes": [
+          "Chapters 3, 6, 10 (duArcs via both()): the arcs are drawn out to x of about 965 and from y=0 to the stage bottom, though the code clips them to the rectangle wx+4..sx, scy-sh/2..scy+sh/2. That clip does not show in the captures, and the same happens in chapter 7's 'whole' arcs, which rise above the wall top (y 70 against a wall top of 98). Find out why, or bound each arc by its angle so it stops at the screen (x <= sx-2) and between the wall ends. Then re-capture and confirm that no arc passes the screen, crosses the curve or reaches the subtitle band.",
+          "Chapters 3, 6, 10: make the overlap region calmer. Draw about half as many arcs (spacing lam*1.6, or every other crest), fade them to 0.15 alpha by the time they reach the screen, and stop the plane waves about 10 px before the wall. Keep the white tabs at the slit openings, but make them the same width as the wall gaps so they don't read as little bumps.",
+          "Chapter 6 ('A wave of chances'): the picture repeats Young's steady beam, so 'each photon's wave' is not shown. Dim the plane waves to 0.35 alpha. For the first line, send one short wave packet (three or four arcs) from the lamp through both slits, as chapter 7 does, before the steady overlap returns.",
+          "Chapter 6 labels: 'never here' (desktop x of about 1030-1105, y 335) sits on the curve where the next peak passes, and points at nothing. Put it in the same column as 'likely here' (x = sx+sw+amp+50), at the height of a zero of the curve, with a 1.5 px leader to the curve's trough beside the screen (sx+sw+8, yD). Give 'likely here' a matching leader to the tip of the central peak. Re-check the phone layout, where both labels now press against the right edge.",
+          "Chapter 5: 'no photon lands here' and its arrow appear at about 189 dots (mid-5), while the plate still looks random, so the arrow points at a gap no one can see. Show the marker only once n >= 1500, and speed up the count (for example 3*1.9^t) so the stripes are clear by the middle of the second line ('some places no photon ever reaches').",
+          "Chapter 2 pond: the calm stripes are hard to see. The ripples are short and dense, and the calm bands are only a slightly flatter mid-blue. Make the wavelength about 1.6 times longer (L = min(fw,fh)*.12), so there are fewer and wider stripes. Raise the contrast so a calm band reads as nearly flat pale water. Move the green marker onto the middle of the calm band: it currently sits near its lower edge (about 15-20 px low at desktop size).",
+          "Chapter 4 ('one photon at a time'): nothing travels, and dots just pop on the screen. Before each pop, draw one small photon dot (radius 3, DU.dot with a soft glow) moving from the lamp through the slit region to the screen over about 0.7 s, so the 'one at a time' line is seen happening.",
+          "Chapter 8 labels: 'a detector at each slit' sits above the wall top (y 78) and 'found at one slit' below its foot (y 505), about 170 px from the detectors at y 244 and 336. Put the first label just left of the upper detector (right-aligned to wx-40, at the detector's height), and the second next to whichever detector is lit, or just left of the lower one.",
+          "Chapter 10: by 3:18 the narrow side screen is almost solid black (5,000 dots), and the stripes read as dark bars. Cap the side dots at about 1,500, or use radius 1.2, so light gaps stay clear between the bands. Also stop the arcs at the screen, as in the first change.",
+          "Poster: the striped dots with one glowing photon read well at card size and hint at the subject. Make the middle stripe brighter than the outer ones (dot alpha following the envelope), and consider a faint two-slit wall at the far left at about 12% opacity, so the card says 'two slits' as well as 'stripes'.",
+          "Chapter 1 / lamp: the lamp is a dark rounded box with a yellow dot, and it could pass for a camera or a switch. Add three short yellow ray ticks in front of the bulb (or a slightly larger bulb, radius 9) so it reads as a light source in every chapter."
+        ],
+        "blocking_issues": [
+          "Chapters 3, 6 and 10 (and chapter 7's arcs): the waves from the slits are drawn past the screen and out to the top and bottom edges of the stage, on desktop and phone. The wave seems to pass through the screen, it crosses the start of the strength curve, and the frames look cluttered. The intended clip does not take effect in the captures.",
+          "Chapter 6: the 'never here' label sits on the curve and does not point at any zero, so the key 'never' point of the hardest chapter is not shown clearly."
+        ]
+      },
+      "learner_review": {
+        "pass": true,
+        "score": 8,
+        "summary": "Read on its own, the narration is a clear story with one chain: a puzzle, pond ripples, Young's stripes, single photons building the same stripes, a wave of chances that sets where each whole photon lands, and the which-slit check. I could answer all five teach-back questions from the narration alone. The weakest step is why checking the slit removes the stripes: chapter 9 brings in a new idea ('record') and never spells out that finding the photon at a slit counts as a landing. That, plus a few copy edits, keeps the score at 8 rather than higher.",
+        "faith": [
+          "'Yet it also spreads and bends like a wave': 'bends' is never explained or shown again; the spreading and overlapping is what the guide uses, so the word adds an unexplained idea.",
+          "'In 1909, Geoffrey Taylor dimmed light until photons passed almost one at a time.': how anyone knew they were one at a time (light so faint that on average only one photon is in the apparatus at once) is not said. Minor; I accept it as the experiment's setup.",
+          "'Here's how physics explains it: each photon's wave goes through both slits.': chapter 4 has just called each photon a lump, and a single photon having its own wave is new here. Chapters 6 and 7 earn it with the Born rule and 'it predicts the stripes exactly', so it is believable, but the line should say plainly that physics gives each photon a wave.",
+          "'The stripes need both paths open, with no record of which one was used.': 'record' is a new idea. Why would a record made anywhere matter, rather than just the detector being in the way? Only the second question explains this.",
+          "'Once the path is known, there's only one route, and nothing left to overlap.': both slits are still open, so why is there only one route? The link (being found at one slit is a landing, a lump at that slit, so only one wave goes on from there) is hinted at in the next line but never stated. This is the reason for a main-chain step, and it is only half shown."
+        ],
+        "lost_at": "Chapter 9, 'Knowing the path'. A newcomer has just accepted that each photon's wave goes through both slits. Now detecting the photon makes the stripes vanish, and the reason given ('there's only one route') sounds odd because both slits are still open. 'No record of which one was used' then adds an abstract idea (records) right at the hardest moment. The fix is to say that catching the photon at one slit is itself a landing, a lump found there, so the wave goes on from that slit alone.",
+        "teachback": [
+          {
+            "q": "1. What pattern do waves make after passing two gaps, and why?",
+            "a": "Stripes, alternately strong and calm (for light, bright and dark). The waves from the two gaps spread and overlap: where a crest meets a crest they add up, and where a crest meets a trough they cancel."
+          },
+          {
+            "q": "2. What happens when light is sent one photon at a time?",
+            "a": "Each photon lands on the screen as one dot in one place, a lump rather than a smear. You'd expect two bands of dots, one behind each slit, but you don't get that."
+          },
+          {
+            "q": "3. How can one photon at a time make stripes?",
+            "a": "Each photon has a wave that goes through both slits. The two halves overlap, adding in some places and cancelling in others. The photon itself doesn't split; it lands whole at one spot, picked by chance, and the wave sets the odds: likely where the wave is strong, never where it cancels. Over many dots the likely places fill up into stripes (Born's rule, 1926, which predicts the stripes exactly)."
+          },
+          {
+            "q": "4. What happens if you check which slit each photon went through?",
+            "a": "You always find it at just one slit, and the stripes vanish: the dots spread into one smooth patch. Once the path is known there is only one route and nothing to overlap. Stripes need both paths open, with nothing recording which was used."
+          },
+          {
+            "q": "5. So how can light be both a wave and lumps?",
+            "a": "It travels as a wave of chances through every open path, and it arrives as one whole photon at a single spot that the wave made likely. The maths predicts every pattern, but what the wave really is is still debated."
+          }
+        ],
+        "changes": [
+          "Step 2 (frames and questions): the frames fit the narration and fill no gap they shouldn't. Chapter 6 shows waves through both slits with dots building on the screen, chapter 8 shows a detector at each slit with one lit and 'found at one slit', and chapter 9 sets 'path unknown: stripes' beside 'path recorded: no stripes'. Only the second question ('Does someone have to watch...') explains 'record', so that gap is still a gap in the narration.",
+          "Ch9 sentence 1: replace 'Once the path is known, there's only one route, and nothing left to overlap.' with 'Catching it at one slit is a landing: one route left, nothing to overlap.' (73 characters)",
+          "Ch9 sentence 2: replace 'The stripes need both paths open, with no record of which one was used.' with 'Stripes need both paths open, and nothing that tells the two apart.' (67 characters). This drops the new word 'record', or ties it to something the reader can picture.",
+          "Ch6 sentence 1: replace 'Here's how physics explains it: each photon's wave goes through both slits.' with 'Physics gives each photon its own wave, and that wave goes through both slits.' (78 characters), so a single photon having a wave is stated outright, not slipped in.",
+          "Ch1 sentence 2: replace 'Yet it also spreads and bends like a wave: so how can one thing be both?' with 'Yet it also spreads and overlaps like a wave: so how can one thing be both?' (75 characters). 'Bends' is never used again; 'overlaps' sets up chapter 2.",
+          "Optional, ch4: say how 'one at a time' was reached, e.g. 'In 1909, Geoffrey Taylor dimmed light so far that photons came almost singly.' (77 characters)",
+          "Teaser and why line are word-for-word the same ('Light lands in lumps, yet spreads like a wave. One experiment...'). Make the why line different, e.g. 'Watch photons arrive one by one and still draw a wave's stripes, then vanish when you look.'",
+          "Title, takeaway and questions are fine. The takeaway matches chapter 10. The questions answer the obvious follow-ups: other things (electrons, molecules), does someone have to watch, is it really random, which is it, what the wave is.",
+          "Editor questions. How do we know: the narration answers this (Young 1801, Taylor 1909, Born's rule predicting the stripes exactly). The obvious objection ('surely it goes through one slit') is answered in chapter 8. A concrete example beyond light appears only in the questions (electrons, 1927); one could be added to chapter 10 if space allowed, but that is not required. What it means: chapter 10 says it and is honest that what the wave is remains debated."
+        ],
+        "blocking_issues": []
+      },
+      "blind_review": {
+        "pass": true,
+        "score": 8,
+        "summary": "Viewed blind, 8 of the 10 stills fully carry the intended idea (1, 3, 4, 5, 6, 7, 9, 10) and 2 carry it partly (2, 8). The story reads on its own: a wave spreads but lands as a dot, a double slit makes stripes, single dots build the same stripes where a two-band guess fails, the wave sets the odds, and recording the path removes the stripes. The poster (glowing dot among dot-built fringes on dark) clearly hints at single photons building an interference pattern.",
+        "changes": [
+          "Chapter 2: the pink and green rings have no visible meaning; give each a tiny label (e.g. 'crest meets crest' / 'crest meets trough') or make the marked spots visibly different (one in a strongly churning band, one in a flat calm band) so the add-vs-cancel contrast reads without subtitles.",
+          "Chapter 2: nothing says pond or pebbles; a hint of water texture or small splash rings at the two sources would make it read as a pond seen from above rather than an abstract pattern.",
+          "Chapter 8: the screen's dots look uniformly dense from top to bottom while the red curve is a broad hump; make the dot density visibly follow the hump (thinner at the ends) so 'one smooth patch' matches the curve.",
+          "Chapter 8: both detectors look identical in the still; briefly highlighting the one that clicks for the current photon would show 'each photon trips one'.",
+          "Chapter 6: the 'never here' label sits between a trough and a small peak; nudge it so its pointer or position lands exactly on a trough of the curve."
+        ],
+        "blocking_issues": []
+      },
+      "narration_review": {
+        "pass": true,
+        "score": 8,
+        "summary": "Heard with eyes closed, the script is one clear chain: the puzzle, pond ripples, Young's stripes, single dots, the stripes coming back dot by dot, the wave setting the odds, the photon landing whole, which-path detection, and the bigger picture. It states the main idea in chapter 1 and restates it at the end, gives the hardest step two chapters (6 and 7) plus a payoff in 9, never refers to another guide, and every line is within 80 characters. A few lines jar when read aloud: a crux term that arrives undefined, three clipped chapter endings, an 'is, is' collision in the last line, and a card whose teaser and why line are identical.",
+        "changes": [
+          "Ch6 line 1: 'each photon's wave' arrives undefined at the crux, so a listener asks 'what wave?'. Replace with: 'Physics says each photon travels as a spread-out wave, through both slits.'",
+          "Ch7 line 2: the phrase 'wave of chances' first appears in ch10 without being set up. Replace with: 'So the wave is a wave of chances: it sets the odds of where the photon lands.'",
+          "Ch3 line 3: the tag ': a wave.' is clipped when spoken. Replace with: 'Only waves do that: light from the two slits was adding and cancelling.'",
+          "Ch4 line 2: 'a lump, not a spread' sounds garbled aloud. Replace with: 'Each one lands on the screen as a single dot, in one place, like a lump.'",
+          "Ch9 line 3: 'a lump at one slit; don't, and you get a wave' is uneven, and 'don't' only makes sense by pointing back. Replace with: 'Check which slit, and you get a lump; leave both open, and you get a wave.'",
+          "Ch10 line 3: 'what the wave really is, is still debated' stumbles on 'is, is'. Replace with: 'The maths predicts every pattern; what the wave truly is remains debated.'",
+          "Ch1 line 3: 'Short answer:' is clipped. Optionally replace with: 'In short: it travels as a wave and lands as a lump; here's how we know.'",
+          "Card: the teaser ('subtitle') and the 'why' line are word for word the same, so the card repeats itself. Keep the teaser and change why to, for example: 'Send light through two slits one photon at a time, and each photon lands as a dot, yet the dots build a wave's stripes.'",
+          "Ch4 (for the accuracy reviewer to confirm): Taylor in 1909 recorded faint light on a photographic plate and did not watch single dots arrive, so check that the present tense 'Each lands ... as a single dot' does not suggest he did."
+        ],
+        "blocking_issues": []
+      }
+    },
+    {
+      "number": 2,
+      "checks": [],
+      "accepted": false,
+      "frames": [
+        "drafts/20261213T055533-duality/revision-2-0.png",
+        "drafts/20261213T055533-duality/revision-2-1.png"
+      ],
+      "physics_review": {
+        "pass": true,
+        "score": 8,
+        "summary": "Round 1's blocking history problem is fixed: chapter 4 now leaves the dot-by-dot detection to today's cameras, Young is dated to the early 1800s as a description, and the disclosure separates Taylor's faint-light test from modern single-photon records. The model is correct (cos² times the sinc² envelope, 2.4 mm spacing, exact zeros on dark stripes, recorded path = envelope alone as one wide spread), and the pictures and labels plant no misconception: the photon never splits, photons never interfere with each other, the detectors are any recording device, and the recorded-path plate shows one plain spread, matching the model. A few small precision points remain, none blocking.",
+        "changes": [
+          "Disclosure: after 'Taylor's 1909 test used light so faint that photons rarely overlapped;' insert 'it used the shadow of a needle rather than two slits, recorded on a photographic plate over about three months;' so the two-slit picture in chapter 4 is not read as his setup.",
+          "Question 'Is where each photon lands really random?': the last answer admits a picture where a real particle rides a real wave, which is deterministic but unpredictable, so 'no known rule says in advance' slightly overstates. Replace the second sentence with 'The odds are set exactly by the wave, but no one can predict which spot a single photon will hit, and no hidden pattern has ever been found in the dots.'",
+          "Chapter 9, third sentence (optional precision; the photon lands as a lump either way): replace 'Mark the path, and it acts like a lump; leave it unmarked, and like a wave.' with 'Mark the path, and it takes one route, like a lump; leave it unmarked, and it spreads like a wave.' only if it still fits 80 characters per line; otherwise keep the current line.",
+          "Disclosure (optional): add 'At the centre of each dark stripe the chance is exactly zero in the model; real screens show a few stray dots there from imperfect slits and background light.' so 'no photon ever reaches' stays honest about the ideal.",
+          "scene.js comment above the duality effect says '20,000 photons' but the code samples 2,000; correct the comment to '2,000 photons' (not shown to viewers)."
+        ],
+        "blocking_issues": []
+      },
+      "visual_review": {
+        "pass": false,
+        "score": 7,
+        "summary": "Round 1's main problems are fixed on desktop. The arcs now stop at the screen and between the wall ends. Chapter 6 opens on one photon's wave packet, and 'never here' has a clean leader to a true zero. The dot-by-dot build-up holds its marker until the stripes show, the detector labels sit by the detectors, the chapter 10 side screen keeps light gaps, and the poster now hints at two slits. One blocker is left. On the phone, chapter 6's 'likely here' and 'never here' pills sit on top of the strength curve and the screen. Smaller weak spots: the pond's calm stripes are still faint and its labels float away from their markers, and chapter 8's narrow screen fills almost solid black.",
+        "changes": [
+          "Chapter 6 on phone (drawDuality, pic==='chances'): lx2=min(w-70, sx+sw+amp+64) puts the labels at about x 275-365 css, right over the curve (x 299-355) and the screen. When small (or when lx2 minus the label's half-width < sx+sw+6+amp+8), don't use the right column. Instead mark the two points on the curve: a 7 px ring at the central peak tip (sx+sw+6+amp, scy) in green #06d6a0, and one at the zero (sx+sw+10, yD) in red #ef476f. Then put the two labels stacked under the screen and curve, centred on sx+sw+amp*.5, at scy+sh/2+size+14 and +size*2+26. Each gets a small dot of its ring's colour as a key, and the leader lines are dropped. Keep the desktop layout as it is.",
+          "Chapter 2 pond: the calm stripes still read as only slightly flatter mid-blue, especially at desktop size. Compute the overlap strength env=|e^{i k r1}/s1 + e^{i k r2}/s2| (normalised to 0..1) and mix each pixel toward a flat pale water colour (about #e6f0fa) by (1-env)^2. Calm bands then read as smooth, still strips between the rough ones. Check frame 4 that at least two calm bands are clearly visible on each side of the axis.",
+          "Chapter 2 markers and labels: the calm marker sits about 25 px above the pond's bottom edge at xr=fx+fw*.82, and its pill overlaps the pond border (desktop y 490 against a border at 487). 'crest meets crest: adds' floats 200 px left of its red ring. Move xr to fx+fw*.6 so the first calm line falls well inside the pond. Then put each pill directly beside its ring (left-aligned at xr+16, vertically centred on the ring), with a white pill background so it stays legible on the water. Keep both pills at least 10 px inside the border.",
+          "Chapter 8 ('Which slit?'): by the third line the narrow side screen holds up to 4,000 dots at r=1.8 and reads as a solid dark bar. 'Smooth, plain patch' should look like even grey speckle. Cap nn at 1,500 (or draw at r=1.2), as chapter 10 already does. The same applies on the phone (phone-8).",
+          "Chapter 7 ('Landing whole'): the landing spot comes from D[(k*37)%D.length], and in the mid-7 capture it sits on the screen's bottom corner (y about 478 against an edge at 481), its glow half off the frame, where the curve is weak. When the line says 'at a single spot', choose landings from samples with |D|/X3 < 0.75, so each dot lands visibly inside the screen and usually on a bright stripe.",
+          "Chapter 4 ('One photon at a time'): the lamp flash and dot pop work. A small photon dot (r=3, soft glow) moving from the lamp to the screen over about 0.6 s before each pop would make 'came almost singly' visible as travel. Optional, not blocking.",
+          "Chapter 1: the lamp lacks the three short yellow ray ticks it has in every later chapter (it is drawn separately in pic==='both'). Add the same ticks so the lamp reads as a light source from the opening frame.",
+          "Poster: it reads well at card size (stripes, one glowing photon, faint slit wall). No change needed. A slightly brighter central stripe (dot alpha .35+.65*I) would add depth if wanted."
+        ],
+        "blocking_issues": [
+          "Chapter 6 on phone: the 'likely here' and 'never here' labels sit on the strength curve and the screen (phone-6), so the key point of the hardest chapter is cluttered and unreadable at phone size."
+        ]
+      },
+      "learner_review": {
+        "pass": true,
+        "score": 8,
+        "summary": "Read alone, the narration is one clear chain: pond ripples add and cancel, light through two slits does the same, single photons still draw the stripes, so each photon's wave goes through both slits and sets the odds while the photon lands whole, and marking the path removes the stripes. I could answer all five teach-back questions from the subtitles. The one real stumble: chapter 4 tells me to expect two bands behind the slits, but chapter 8 shows one smooth patch when the path is recorded, and nothing in the narration says why. Chapter 9's 'nothing that tells the two apart' also adds a claim it doesn't explain.",
+        "faith": [
+          "\"But then the stripes vanish: the dots spread into one smooth, plain patch.\": chapter 4 told me to expect two bands, one behind each slit. A single smooth patch contradicts that, and only the disclosure explains that each narrow slit spreads its light wide. The stripes vanishing is clear; the shape of what replaces them is not.",
+          "\"Stripes need both paths open, and nothing that tells the two apart.\": the second half brings in a new condition (any record of the path, even without catching the photon), and I can't see why from what came before. The sentence before it explains detecting at a slit, not 'telling apart' in general. Only the second question fills this in.",
+          "\"Finding it at one slit pins it there: one route left, nothing to overlap.\": why does finding it there take away the other half of its wave? I know measurement only partly. The reason given is just enough to follow, but 'pins it there' is taken on faith.",
+          "\"Physics gives each photon its own wave, and that wave goes through both slits.\": a wave of what? It is set up as the theory that explains chapter 5, and chapter 7's 'it predicts the stripes exactly' is the evidence, so this is acceptable. Chapter 10 admits it is debated."
+        ],
+        "lost_at": "Chapter 8 into 9. After 'you'd expect two bands', the detector result is 'one smooth, plain patch', which is neither the stripes nor the two bands I was told to expect, so a newcomer wonders which picture is right. Then 'nothing that tells the two apart' widens the rule from 'caught at one slit' to any marking without saying why.",
+        "teachback": [
+          {
+            "q": "1. What pattern do waves make after passing two gaps, and why?",
+            "a": "Many stripes, bright and dark, not just two lines. Waves spread from each gap and overlap: where a crest meets a crest they add up into a bright or rough stripe, and where a crest meets a trough they cancel into a dark or calm one."
+          },
+          {
+            "q": "2. What happens when light is sent one photon at a time?",
+            "a": "Each photon lands as one dot at one single place on the screen, like a lump. Taylor dimmed light this far in 1909, and today cameras catch each dot."
+          },
+          {
+            "q": "3. How can one photon at a time make stripes?",
+            "a": "Each photon has its own wave, and that wave goes through both slits. The two halves overlap and add or cancel, which sets the chances of where the photon lands: likely where the wave is strong, never where it cancels. Each photon lands whole at one random spot, but after many dots the likely places fill up into the stripes."
+          },
+          {
+            "q": "4. What happens if you check which slit each photon went through?",
+            "a": "You always find it at just one slit, and the stripes vanish: the dots make one plain patch. Once it's found at one slit there's only one route left, so there's nothing to overlap with."
+          },
+          {
+            "q": "5. So how can light be both a wave and lumps?",
+            "a": "It travels as a wave of chances through every open path, and it arrives as a single lump, a photon, at one spot the wave made likely. The maths predicts every pattern; what the wave really is is still argued over."
+          }
+        ],
+        "changes": [
+          "Chapter 4, third sentence: replace \"So you'd expect the dots to pile up in two bands, one behind each slit.\" with \"Lumps can't add and cancel, so you'd expect a smooth spread, no stripes.\" (72 chars). Then chapter 8's 'one smooth, plain patch' is exactly what was predicted for lumps, which fits the chain. Update the dashed two-band curve in chapter 4 and the disclosure sentence about the two-band guess to match.",
+          "If the two-band expectation stays instead, chapter 8 needs a reason for the single patch, for example: \"But then the stripes vanish: each slit's dots spread wide into one patch.\" (73 chars).",
+          "Chapter 3, second sentence (only if chapter 4 is changed as above): \"Instead of one smooth glow, it makes many stripes, bright and dark.\" (66 chars), so the naive guess is the same in both places.",
+          "Chapter 9, second sentence: replace \"Stripes need both paths open, and nothing that tells the two apart.\" with \"Stripes need both paths open and unmarked, so both halves can overlap.\" (70 chars). This ties the rule to the overlap reason, and the third sentence already says 'mark the path'.",
+          "Teaser and why line are word-for-word the same ('Light lands in lumps, yet spreads like a wave. One experiment, ...'). Make the why line different, for example: \"Watch single photons build stripes, and see why checking the slit erases them.\"",
+          "Chapter 2 frame: the label 'crest meets trough: calm' sits on the bottom edge of the pond and overlaps the border. Move it inside or below with a clear gap.",
+          "Title, takeaway and the five questions read well. Question 2 usefully fills the 'telling apart' gap, but the narration should carry that point itself."
+        ],
+        "blocking_issues": []
+      },
+      "blind_review": {
+        "pass": true,
+        "score": 8,
+        "summary": "Read blind, eight of the ten stills carry their idea: wave out and lump in (1, 10), the light stripes from two slits (3), one dot at a time against the two-band guess (4), stripes built from 6,000 dots with a gap no photon reaches (5), the wave curve as likely and never (6), and stripes vanishing when the path is recorded (8, 9). Chapter 2 only partly reads, because the two-pebble field shows strong arcs everywhere and no clearly calm lines, and the two labels float away from their markers. Chapter 7 mostly fails as a still: it is chapter 6 with the waves and dots removed, so 'the wave sets the odds' depends on the label and 'Born, 1926' means nothing to a beginner. The poster (white photon dots in vertical stripes behind a slit wall, one glowing arrival) says clearly that the guide is about single photons building a wave pattern.",
+        "changes": [
+          "Chapter 2: make the crest-meets-trough lines visibly calm (a flat mid-tone along the nodal lines, or fade the ripple amplitude there) so the rough and calm stripes radiate from between the pebbles and are not just uniform arcs.",
+          "Chapter 2: put each label next to its marker (the 'adds' label beside the pink point, the 'calm' label beside the green point, or a short leader line), and set the green point on a visibly calm line.",
+          "Chapter 7: keep the landings in view late in the chapter, e.g. a just-landed glowing dot plus a few earlier dots stacked under the curve's peaks, so the still shows spots drawn from the odds and not an empty screen.",
+          "Chapter 7: replace or add to the 'Born, 1926' label with a plain-word one such as 'taller wave, likelier spot', so the idea does not depend on knowing the name."
+        ],
+        "blocking_issues": []
+      },
+      "narration_review": {
+        "pass": true,
+        "score": 8.5,
+        "summary": "Read aloud with eyes closed, the script holds together as one chain: the puzzle, the pond stripes, Young's stripes, single photons, dot-by-dot stripes, the wave of chances, the photon landing whole, which slit, and back to both. It states the main idea in chapter 1 and restates it at the end, never refers to another guide, and gives the hard step two chapters plus a follow-up. A few lines jar slightly: one pronoun can be misread, one line is stiff, the 'two bands' expected in chapter 4 doesn't match the 'smooth patch' in chapter 8, and one clause is clipped.",
+        "changes": [
+          "Ch7 line 2: 'it's' can be heard as the photon, which was the subject of the line before. Replace with: 'So the wave is one of chances: it sets the odds, and a dice roll picks the spot.' (80 chars)",
+          "Ch4 line 1: 'came almost singly' is stiff aloud. Replace with: 'In 1909, Geoffrey Taylor dimmed light until photons came almost one at a time.' (78 chars)",
+          "Ch4 line 3: the expectation needs its reason said. Replace with: 'If each lump takes one slit, the dots should pile up in two bands, one per slit.' (80 chars)",
+          "Ch8 line 3: 'one smooth, plain patch' doesn't match the two bands chapter 4 led the listener to expect, and 'plain' adds nothing. Replace with: 'But then the stripes vanish: the dots spread into one smooth patch, no gaps.' (76 chars). Optionally say in chapter 4 'two bands that blur together', if the accuracy review agrees.",
+          "Ch6 line 1: 'Physics gives each photon its own wave' is vague about who or what does the giving. Replace with: 'The theory pairs each photon with a wave, and the wave goes through both slits.' (79 chars)",
+          "Ch9 line 3: the clipped 'and like a wave' reads oddly aloud. Replace with: 'Mark its path and it acts as a lump; leave it unmarked and it acts as a wave.' (77 chars)"
+        ],
+        "blocking_issues": []
+      }
+    },
+    {
+      "number": 3,
+      "checks": [
+        {
+          "name": "Bright stripes lie a spacing lambda L / d apart (2.4 mm here), and halfway between them the chance is zero",
+          "pass": true
+        },
+        {
+          "name": "With the path recorded there are no dark places near the middle: the chance halfway between stripes is far from zero",
+          "pass": true
+        },
+        {
+          "name": "Photons drawn one at a time fill bright stripes and leave the dark ones almost empty (20,000 photons)",
+          "pass": true
+        },
+        {
+          "name": "The dots build the stripes: a histogram of 20,000 matches the odds closely, 40 dots barely",
+          "pass": true
+        },
+        {
+          "name": "With the path recorded the dots match the plain envelope, not the stripes",
+          "pass": true
+        },
+        {
+          "name": "Near the middle, averaged over one stripe, the striped pattern is half the recorded-path pattern: recording the path removes only the overlap",
+          "pass": true
+        },
+        {
+          "name": "Red light makes wider stripes than blue, in the ratio of their wavelengths (700 to 450)",
+          "pass": true
+        },
+        {
+          "name": "Ripples from two pebbles cancel where one path is half a wavelength longer, and add where they are equal",
+          "pass": true
+        },
+        {
+          "name": "Subtitles read at most 13.9 characters per second (limit 15)",
+          "pass": true
+        },
+        {
+          "name": "Each chapter has at most 3 subtitle sentences (most: 3)",
+          "pass": true
+        },
+        {
+          "name": "Each subtitle stays up at least 3.7 s (minimum 2.5)",
+          "pass": true
+        },
+        {
+          "name": "Every subtitle is at most 80 characters (longest: 80)",
+          "pass": true
+        },
+        {
+          "name": "Zero-mass control removes the modeled effect",
+          "pass": true
+        },
+        {
+          "name": "Mass control updates the rendered model",
+          "pass": true
+        },
+        {
+          "name": "No-mass step shows zero and restores the chosen mass afterward",
+          "pass": true
+        },
+        {
+          "name": "Seeking reproduces identical canvas pixels",
+          "pass": true
+        },
+        {
+          "name": "At most 12 words of labels on the stage at once (most: 12)",
+          "pass": true
+        },
+        {
+          "name": "Every stage label is at most 5 words (longest: 5)",
+          "pass": true
+        },
+        {
+          "name": "Mobile page fits viewport",
+          "pass": true
+        },
+        {
+          "name": "The end card hint is plain text",
+          "pass": true
+        },
+        {
+          "name": "Labels stay inside the picture and clear of each other at every stage size (10 sizes, 8670 moments)",
+          "pass": true
+        },
+        {
+          "name": "Renderer has no JavaScript errors",
+          "pass": true
+        }
+      ],
+      "accepted": true,
+      "frames": [
+        "drafts/20261213T055533-duality/revision-3-0.png",
+        "drafts/20261213T055533-duality/revision-3-1.png",
+        "drafts/20261213T055533-duality/revision-3-2.png",
+        "drafts/20261213T055533-duality/revision-3-3.png",
+        "drafts/20261213T055533-duality/revision-3-4.png",
+        "drafts/20261213T055533-duality/revision-3-5.png",
+        "drafts/20261213T055533-duality/revision-3-6.png",
+        "drafts/20261213T055533-duality/revision-3-7.png",
+        "drafts/20261213T055533-duality/revision-3-8.png",
+        "drafts/20261213T055533-duality/revision-3-9.png",
+        "drafts/20261213T055533-duality/revision-3-10.png",
+        "drafts/20261213T055533-duality/revision-3-11.png",
+        "drafts/20261213T055533-duality/revision-3-12.png",
+        "drafts/20261213T055533-duality/revision-3-13.png",
+        "drafts/20261213T055533-duality/revision-3-14.png",
+        "drafts/20261213T055533-duality/revision-3-15.png",
+        "drafts/20261213T055533-duality/revision-3-16.png",
+        "drafts/20261213T055533-duality/revision-3-17.png",
+        "drafts/20261213T055533-duality/revision-3-18.png",
+        "drafts/20261213T055533-duality/revision-3-19.png"
+      ],
+      "scene": {
+        "title": "One photon, two slits",
+        "subtitle": "Light lands in lumps, yet spreads like a wave. One experiment, done one photon at a time, shows both at once.",
+        "why": "Light lands in lumps, yet spreads like a wave. One experiment, done one photon at a time, shows both at once.",
+        "opening": "One photon, two slits",
+        "takeaway": "Light travels as a wave of chances through every open path, and lands as a single photon at one spot. The wave sets the odds.",
+        "mass": 1,
+        "distance": 1,
+        "controls": "none",
+        "accent": "lilac",
+        "kind": "duality",
+        "show_reference": false,
+        "show_labels": true,
+        "line_width": 2,
+        "duration": 200,
+        "questions": [
+          {
+            "q": "Do other things do this too?",
+            "a": "Yes. Electrons showed the same wave behaviour in 1927, and since then the same kind of experiment, with slits or fine gratings, has been done with atoms and even large molecules. Sent one at a time, each lands as a single dot, and the dots build up stripes."
+          },
+          {
+            "q": "Does someone have to watch for the stripes to vanish?",
+            "a": "No. What matters is whether any record of the path exists, made by any detector or any interaction that could tell the two paths apart. No person needs to look."
+          },
+          {
+            "q": "Is where each photon lands really random?",
+            "a": "As far as anyone can tell, yes. The odds are set exactly by the wave, but no one can predict which spot a single photon will hit, and no hidden pattern has ever been found in the dots."
+          },
+          {
+            "q": "Is the photon a wave, then, or a particle?",
+            "a": "Neither word alone fits. It spreads like a wave on the way, and it is caught whole, at one spot, like a particle. Quantum physics describes both in one set of equations; how best to picture it is still argued over."
+          },
+          {
+            "q": "What do physicists think the wave really is?",
+            "a": "That is the open question. Some treat it as a tool for working out odds, some think it is real and every outcome happens in a branching world, and some think a real particle rides along a real wave. All of them predict the same patterns."
+          }
+        ],
+        "beats": [
+          {
+            "title": "Both at once",
+            "body": "Light delivers its energy in tiny lumps, called photons, one lump at a time. Yet it also spreads and overlaps like a wave: so how can one thing be both? Short answer: it travels as a wave and lands as a lump; here's how we know."
+          },
+          {
+            "title": "Two ripples",
+            "body": "Drop two pebbles in a pond, and two sets of ripples spread and overlap. Where crest meets crest they add up; where crest meets trough they cancel. So the surface settles into stripes, rough and calm: the fingerprint of waves."
+          },
+          {
+            "title": "Light makes stripes",
+            "body": "In the early 1800s, Thomas Young described light passing two narrow slits. Instead of two bright lines, it makes many stripes, bright and dark. Only waves do that: light from the two slits is adding and cancelling."
+          },
+          {
+            "title": "One photon at a time",
+            "body": "In 1909, Geoffrey Taylor dimmed light until photons came almost one at a time. Today, cameras catch each photon landing as a single dot, in one place. If each lump takes one slit, the dots should pile up in two bands, one per slit."
+          },
+          {
+            "title": "Dot by dot",
+            "body": "Instead, dot by dot, the same stripes slowly appear. Some places on the screen fill up fast, and some places no photon ever reaches. Each photon came through alone, yet together they draw a wave's pattern."
+          },
+          {
+            "title": "A wave of chances",
+            "body": "The theory pairs each photon with a wave, and the wave goes through both slits. The two halves overlap, adding in some places and cancelling in others. Where the wave is strong, the photon is likely to land; where it cancels, never."
+          },
+          {
+            "title": "Landing whole",
+            "body": "But the photon itself never splits: it lands whole, at a single spot. So the wave is one of chances: it sets the odds, and a dice roll picks the spot. Max Born proposed this rule in 1926; it predicts the stripes exactly."
+          },
+          {
+            "title": "Which slit?",
+            "body": "Surely each photon really goes through one slit or the other: let's check. Put a detector at the slits, and you always find it at just one. But then the stripes vanish: each slit's dots spread wide into one patch."
+          },
+          {
+            "title": "Knowing the path",
+            "body": "Finding it at one slit pins it there: one route left, nothing to overlap. Stripes need both paths open and unmarked, so both halves can overlap. Mark its path and it acts as a lump; leave it unmarked and it acts as a wave."
+          },
+          {
+            "title": "Both, after all",
+            "body": "So light travels as a wave of chances, through every open path. And it arrives as a lump, a photon, at one spot the wave made likely. The maths predicts every pattern seen; what the wave truly is remains debated."
+          }
+        ]
+      },
+      "physics_review": {
+        "pass": true,
+        "score": 9,
+        "summary": "Every claim holds up against the sources and standard optics. Taylor is credited only with dimming the light and today's cameras with the dot-by-dot record; Born's rule, the photon landing whole, which-path detection removing the stripes, and an unmeasured, still-debated meaning of the wave are all stated correctly, and measured, calculated and proposed stay separate. The model is right (cos² times the sinc² envelope, 2.4 mm spacing, exact zeros on dark stripes, recorded path = envelope alone as one spread, ripple amplitude |cos(pi Δr/λ)|). The pictures plant no misconception: the photon never splits, photons never interfere with each other, the detectors stand for any record, and the recorded-path plate shows one plain spread. Only small precision points remain.",
+        "changes": [
+          "Chapter 1, first sentence: 'one lump at a time' suggests a beam's photons always arrive one after another. Replace 'Light delivers its energy in tiny lumps, called photons, one lump at a time.' with 'Light delivers its energy in tiny lumps, called photons, each one whole.'",
+          "Chapter 9 label 'path unknown: stripes': 'unknown' hints that someone's knowledge matters, which works against the answer to 'Does someone have to watch?'. Replace with 'no path record: stripes' (four words), matching 'path recorded: no stripes'.",
+          "Disclosure: 'cos² of the path difference' is loose wording. Replace with 'cos² of pi times the path difference over the wavelength'.",
+          "Disclosure (repeated from round 2, optional): after 'Taylor's 1909 test used light so faint that photons rarely overlapped;' insert 'he photographed the fringes around a needle's shadow, not two slits, over about three months;' so chapter 4's two-slit picture is not read as his setup.",
+          "Chapter 7, optional: 'So the wave is one of chances' states Born's reading as settled fact, though chapter 10 calls it debated. If it fits, use 'So the wave works as one of chances: it sets the odds, and a dice roll picks the spot.'"
+        ],
+        "blocking_issues": []
+      },
+      "visual_review": {
+        "pass": true,
+        "score": 8,
+        "summary": "The round 2 blocker is fixed. On the phone, chapter 6 now marks the central peak with a green ring and the zero with a red ring, and the 'green: likely here' and 'red: never here' key sits clear under the screen and curve. The pond's calm bands now read as pale, still strips; its pills sit beside their rings; chapter 8's narrow screen reads as speckle rather than a solid bar; and chapter 7's landings fall inside the screen near bright stripes. The objects read as themselves throughout, the line art is calm and clean, and the poster (dark stripes of dots with one glowing photon and a faint slit wall) hints at the subject at card size. What is left is small polish, mostly about label placement at the phone's edges.",
+        "changes": [
+          "Chapter 2 on phone (phone-2): both pond pills run past the pond's right border, and 'crest meets crest: adds' ends about 7 px from the screen edge. In drawDuality's pond block, set xr=Math.min(fx+fw*.6, fx+fw-12-16-2*Math.max(wa,wc)) (measure wa/wc before choosing xr) so both pills stay at least 10 px inside the border. If xr would then fall left of fx+fw*.4, put the pills to the left of the rings instead (centre at xr-16-w).",
+          "Chapter 7 ('Born, 1926' tag at (lx+wx)/2, above the stage): it floats over empty space between the lamp and the wall, unattached to anything. Either drop it (the subtitle already names Born and the year) or move it under the curve, centred on sx+sw+amp*.6 at scy+sh/2+size+10, once 'lands whole, at one spot' has faded.",
+          "Chapter 7 on phone (phone-7): 'taller wave, likelier spot' reaches about x 773 of 780. Clamp its centre to w-10-halfWidth, as the other edge labels do.",
+          "Chapter 5 timing (frame-9): when the line 'Some places on the screen fill up fast, and some places no photon ever reaches' begins, only about 94 dots are down and they look uniform. By mid-line (mid-5, 725 dots) the stripes show. Speed up the early fill (for example, reach about 400 dots by the start of the second line) so the dark gaps are already visible when the subtitle names them.",
+          "Chapter 6 desktop (frame-12): the 'never here' leader runs from the screen across the curve's trough to the label. End it at the curve's zero point and add the same small red ring used on the phone, so desktop and phone mark the zero the same way.",
+          "Chapter 1 (mid-1): the wavy line starts slightly below and to the right of the lamp's bulb (around x 123, y 310 against a bulb at y 290). Start the line at the bulb's centre height so the wave clearly leaves the lamp.",
+          "Chapter 8 on phone (phone-8): the narrow screen is still quite dense by the end. Drawing dots at r=1.2 on small stages would keep it a light, even speckle. Optional."
+        ],
+        "blocking_issues": []
+      },
+      "learner_review": {
+        "pass": true,
+        "score": 8,
+        "summary": "Read on its own, the narration is a clear chain: pond stripes, Young's stripes, single dots, stripes built dot by dot, a wave of chances through both slits, a whole landing, and stripes gone once the path is known. I could answer all five teach-back questions from the narration alone, and the frames (the overlapping ripples, 'taller wave, likelier spot', the 'path unknown / path recorded' panels) back up each step. The gaps left are small: 'the theory' is never named, the slit-to-ripple link is left implicit, and nobody answers the obvious objection that the detector might simply knock the photon.",
+        "faith": [
+          "'The theory pairs each photon with a wave, and the wave goes through both slits.': which theory? It is never named, and on first hearing it sounds like an assumption. Chapter 7's 'it predicts the stripes exactly' later justifies it, so this is a soft gap, not a broken step.",
+          "'Only waves do that: light from the two slits is adding and cancelling.': the link to the pond, that each narrow slit sends out its own set of ripples like a pebble, is never said. I have to infer it (the frame shows it).",
+          "'So the wave is one of chances: it sets the odds, and a dice roll picks the spot.': why it is truly random, and not set by some hidden cause, is not explained. Only the questions say no hidden pattern has been found.",
+          "'Finding it at one slit pins it there: one route left, nothing to overlap.': why finding it there changes what happens next is asserted. The obvious objection, that the detector just bumps the photon, is not addressed. The questions only partly cover it ('any record of the path').",
+          "'Light delivers its energy in tiny lumps, called photons, one lump at a time.': given as a starting fact with no reason. Chapter 4's single dots partly support it, so it is acceptable as the premise of the puzzle."
+        ],
+        "lost_at": "Chapters 8 and 9 (Which slit? / Knowing the path). A newcomer will wonder whether the detector simply disturbs the photon, and 'pins it there' and 'unmarked' are new, slightly abstract words. The right-hand picture (path unknown: stripes; path recorded: no stripes) carries this step better than the words do.",
+        "teachback": [
+          {
+            "q": "1. What pattern do waves make after passing two gaps, and why?",
+            "a": "Stripes, bright and dark (rough and calm on a pond). Where crest meets crest the waves add up, and where crest meets trough they cancel, so the two sets of waves leave alternating strong and calm bands."
+          },
+          {
+            "q": "2. What happens when light is sent one photon at a time?",
+            "a": "Each photon lands as a single dot at one place on the screen. You would expect the dots to pile up in two bands, one behind each slit."
+          },
+          {
+            "q": "3. How can one photon at a time make stripes?",
+            "a": "Each photon comes with a wave that goes through both slits. The two halves overlap and add or cancel, and that sets the odds of where the photon lands: likely where the wave is strong, never where it cancels. Each photon still lands whole at one random spot, but over many dots the stripes appear, and some places get no photons at all."
+          },
+          {
+            "q": "4. What happens if you check which slit each photon went through?",
+            "a": "You always find it at just one slit, and the stripes vanish: the dots spread into one wide patch. Once it is pinned to one slit there is only one route, so there is nothing to overlap."
+          },
+          {
+            "q": "5. So how can light be both a wave and lumps?",
+            "a": "It travels as a wave of chances through every open path, and it arrives as one whole lump, a photon, at one spot the wave made likely. The maths predicts the patterns, but what the wave really is is still debated."
+          }
+        ],
+        "changes": [
+          "Ch6, first subtitle: 'Quantum theory pairs each photon with a wave, which goes through both slits.' (76 chars). This names the theory so it doesn't sound like an assumption.",
+          "Ch3, third subtitle: 'Only waves do that: each slit sends out ripples that add and cancel.' (68 chars). This ties the slits to the two pebbles.",
+          "Ch9, first subtitle: 'Once it is found at one slit, only that route is left: nothing to overlap.' (74 chars). This is plainer than 'pins it there'.",
+          "Ch7, second subtitle (optional): 'So the wave only sets the odds; pure chance picks where each one lands.' (71 chars). This avoids the 'dice roll' image, which suggests a hidden mechanism.",
+          "Questions: add the obvious objection, 'Doesn't the detector just knock the photon off course?', with an answer the accuracy reviewer checks against the sources (for example, that the stripes vanish whenever the two paths can be told apart, even with gentle marking methods). Leave it out if the sources don't support it.",
+          "The teaser (subtitle) and the why line are word-for-word the same. Vary one, e.g. why: 'How can one thing be both a wave and lumps? Watch photons land one by one.' (75 chars).",
+          "The title 'One photon, two slits', the takeaway and the five existing questions read well. The takeaway matches the closing chapter. The poster reads as stripes of dots at card size."
+        ],
+        "blocking_issues": []
+      },
+      "blind_review": {
+        "pass": true,
+        "score": 8,
+        "summary": "Before reading the intent, I read nine of the ten stills as intended: wave in, lump out; pond interference; the double-slit stripes; single dots against the two-band guess; 6,000 dots forming stripes; the photon's wave through both slits giving likely and never spots; detectors wiping out the stripes; the side-by-side comparison; and the closing summary. Chapter 7 came through only partly, because the 'Born, 1926' label means nothing to a newcomer and the still shows little beyond what chapter 6 showed. The poster (glowing dot landing among dots that build stripes beside two slits) clearly suggests single photons building an interference pattern.",
+        "changes": [
+          "Chapter 7: replace or pair the 'Born, 1926' label with words that carry the idea (for example 'the odds pick the spot'). Also make the still show something chapter 6 did not, such as a fresh dot landing under a tall peak with a faint line linking it to that peak.",
+          "Chapter 4: change the dashed curve's label to 'guess: two bands, one per slit' so a viewer knows it is the bullet-like expectation and not the result. Also let a dot or two visibly land in the gap between the dashed bands, so the contradiction starts here.",
+          "Chapter 6: let one short ripple train stay visible ahead of the steady overlap late in the chapter, so 'one photon's wave' reads as a single photon and not a steady beam.",
+          "Poster: the slit wall sits at the left edge in the same plane as the dot stripes, which makes the geometry slightly confusing (slits and screen look side by side). Fade or angle the wall, or drop it, so the dots read as a screen."
+        ],
+        "blocking_issues": []
+      },
+      "narration_review": {
+        "pass": true,
+        "score": 8,
+        "summary": "Read with eyes closed, the script is one clear chain: the puzzle and short answer up front, pond ripples, Young's stripes, single photons, dots building stripes, a wave of chances, the whole landing, which-slit, then the answer restated. Every line is within 80 characters, each chapter has three sentences, and the crux gets three chapters (6, 7, 9). Small things remain: 'The theory' is never named, chapter 8's 'one patch' contradicts the 'two bands' predicted in chapter 4, and chapter 9 says 'overlap' twice and leans on pronouns.",
+        "changes": [
+          "Ch6 line 1: replace 'The theory pairs each photon with a wave, and the wave goes through both slits.' with 'Quantum theory pairs each photon with a wave that spreads through both slits.' (names the theory the first time it comes up; keeps 'it' off the crux)",
+          "Ch7 line 2: replace 'So the wave is one of chances: it sets the odds, and a dice roll picks the spot.' with 'So the wave is a wave of chances: it sets the odds, and chance picks the spot.' (smoother aloud; uses the guide's key phrase)",
+          "Ch8 line 3: replace 'But then the stripes vanish: each slit's dots spread wide into one patch.' with 'But then the stripes vanish: the dots pile up in two wide, blurred bands.' (calls back to chapter 4's prediction instead of contradicting it, and is clear without the picture)",
+          "Ch9 line 1: replace 'Finding it at one slit pins it there: one route left, nothing to overlap.' with 'Found at one slit, the photon has only that route: nothing to overlap.' (names the photon instead of two back-pointing 'it's)",
+          "Ch9 line 2: replace 'Stripes need both paths open and unmarked, so both halves can overlap.' with 'Stripes need both paths open and unmarked, so the two halves can meet.' (avoids saying 'overlap' twice in a row)"
+        ],
+        "blocking_issues": []
+      }
+    }
+  ]
+}

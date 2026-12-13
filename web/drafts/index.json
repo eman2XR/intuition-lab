@@ -97,5 +97,14 @@
     "review_status": "passed",
     "poster": "drafts/20261212T072200-photon/poster.jpg",
     "curriculum": "4.4"
+  },
+  {
+    "id": "20261213T055533-duality",
+    "title": "One photon, two slits",
+    "created": "2026-12-13T05:55:33.265813+00:00",
+    "kind": "duality",
+    "review_status": "passed",
+    "poster": "drafts/20261213T055533-duality/poster.jpg",
+    "curriculum": "4.5"
   }
 ]

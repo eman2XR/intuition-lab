@@ -7770,6 +7770,132 @@ function drawPhoton(ctx,w,h,spec,st){
    for(let k=0;k<24;k++){const tk=at(2)+.6+k*.45+hash(k)*.3;if(t<tk||t>tk+.9)continue;const fy=y+(hash(k+.4)-.5)*h*.5;ptPhoton(ctx,sx,fy,pr*2*(1-fi(tk+.2,.7)*.6),PT.uv,C*(1-fi(tk+.3,.6)));}
    tag('travels like a wave',w*.4,y-amp-size-26,fi(at(2)+.6));tag('arrives in lumps',sx-m*.02,y+h*.3+size+10,fi(at(2)+1.2));}}
 }
+// One photon, two slits (kind duality): flat line art on a light stage. A pond seen from above; a lamp, a wall with
+// two slits and a screen seen from the side; the screen seen face-on, collecting one dot per photon.
+const DU={ink:'#2b2d42',wave:'#4361ee',wall:'#3d3b55',screen:'#fbfbff',dot:'#1d1b30',glow:[123,92,255],water0:[214,230,246],water1:[64,112,186]};
+const DU_CACHE={};
+function duDots(which){const k=which?'w':'s';if(!DU_CACHE[k])DU_CACHE[k]=Physics.duSample(6000,which,which?11:7);return DU_CACHE[k];}
+function duH(k){const s=Math.sin(k*127.1+311.7)*43758.5453;return s-Math.floor(s);}
+// The side view: lamp at lx, wall at wx with two slits at cy -/+ sep, screen at sx; returns positions.
+function duRig(ctx,w,h,o){const {lx,wx,sx,cy,sep,sh,a=1,wallA=1,which=0}=o;ctx.save();ctx.globalAlpha*=a;
+ ctx.fillStyle=DU.ink;ctx.beginPath();ctx.roundRect(lx-22,cy-14,30,28,6);ctx.fill();ctx.fillStyle='#ffd166';ctx.beginPath();ctx.arc(lx+12,cy,9,0,TAU);ctx.fill();ctx.strokeStyle='#f4a261';ctx.lineWidth=2;ctx.lineCap='round';for(const an of [-.6,0,.6]){ctx.beginPath();ctx.moveTo(lx+12+Math.cos(an)*13,cy+Math.sin(an)*13);ctx.lineTo(lx+12+Math.cos(an)*19,cy+Math.sin(an)*19);ctx.stroke();}
+ ctx.globalAlpha*=wallA;ctx.fillStyle=DU.wall;const gap=Math.max(5,sh*.025);for(const [y0,y1] of [[cy-sh/2,cy-sep-gap],[cy-sep+gap,cy+sep-gap],[cy+sep+gap,cy+sh/2]])ctx.fillRect(wx-4,y0,8,y1-y0);ctx.restore();
+ ctx.save();ctx.globalAlpha*=a;ctx.fillStyle=DU.screen;ctx.strokeStyle=DU.ink;ctx.lineWidth=2;ctx.beginPath();ctx.roundRect(sx,cy-sh/2,Math.max(10,sh*.05),sh,3);ctx.fill();ctx.stroke();ctx.restore();}
+// Arcs spreading from a point (x,y) to the right, crests a wavelength lam apart, moving with time t, clipped to x<xmax.
+function duArc(ctx,x,y,r,xmax,ymin,ymax){const hx=xmax-x, py=Math.min(y-ymin,ymax-y);if(r<=0)return;const fx=r>hx?Math.acos(hx/r):0, fy=r>py?Math.asin(Math.min(1,py/r)):Math.PI/2;if(fx>=fy)return;
+ ctx.beginPath();ctx.arc(x,y,r,fx,fy);ctx.stroke();if(fx>0){ctx.beginPath();ctx.arc(x,y,r,-fy,-fx);ctx.stroke();}else{ctx.beginPath();ctx.arc(x,y,r,-fy,0);ctx.stroke();}}
+// Arcs spreading from a point (x,y) to the right, crests lam*1.6 apart, moving with time t, stopping at xmax and
+// between ymin and ymax, fading toward the screen.
+function duArcs(ctx,x,y,lam,t,xmax,ymin,ymax,col,a=1,speed=1){if(a<=0)return;const step=lam*1.6;ctx.save();ctx.strokeStyle=col;ctx.lineWidth=1.6;
+ const off=(t*speed*step)%step;for(let r=off;r<xmax-x+Math.max(y-ymin,ymax-y);r+=step){ctx.globalAlpha=a*Math.max(.15,1-r/(xmax-x)*.85);duArc(ctx,x,y,r,xmax-2,ymin,ymax);}ctx.restore();}
+// The wave's strength along the screen, drawn as a curve beside it (bright stripes stick out furthest).
+function duProfile(ctx,sx,cy,sh,amp,which,a=1,col=DU.wave){if(a<=0)return;const X=3*Physics.duSpacing();ctx.save();ctx.globalAlpha*=a;ctx.strokeStyle=col;ctx.lineWidth=2;ctx.beginPath();
+ for(let q=0;q<=200;q++){const u=q/200, y=cy-sh/2+u*sh, x=(u*2-1)*X, v=Physics.duI(x,which);q?ctx.lineTo(sx+v*amp,y):ctx.moveTo(sx+v*amp,y);}ctx.stroke();ctx.restore();}
+// Dots on the screen seen from the side: the first n photons, at their landing heights.
+function duSideDots(ctx,sx,cy,sh,sw,n,which,a=1,r=1.6){if(a<=0||n<=0)return;const D=duDots(which), X=3*Physics.duSpacing();ctx.save();ctx.globalAlpha*=a;ctx.fillStyle=DU.dot;
+ for(let i=0;i<Math.min(n,D.length);i++){const y=cy+(D[i]/X)*sh/2, x=sx+2+duH(i)*(sw-4);ctx.fillRect(x-r/2,y-r/2,r,r);}ctx.restore();}
+// The screen face-on: a plate with the first n dots, stripes running up and down.
+function duPlate(ctx,x,y,pw,ph,n,which,a=1,r=1.6,last=0){if(a<=0)return;ctx.save();ctx.globalAlpha*=a;ctx.fillStyle='rgba(43,45,66,.12)';ctx.beginPath();ctx.roundRect(x+3,y+5,pw,ph,8);ctx.fill();ctx.fillStyle=DU.screen;ctx.strokeStyle=DU.ink;ctx.lineWidth=2;ctx.beginPath();ctx.roundRect(x,y,pw,ph,8);ctx.fill();ctx.stroke();
+ ctx.beginPath();ctx.roundRect(x,y,pw,ph,8);ctx.clip();const D=duDots(which), X=3*Physics.duSpacing();ctx.fillStyle=DU.dot;
+ for(let i=0;i<Math.min(n,D.length);i++){const px=x+pw/2+(D[i]/X)*pw/2, py=y+ph*(.04+.92*duH(i+.5));ctx.fillRect(px-r/2,py-r/2,r,r);}ctx.restore();
+ if(last>0&&n>0){const i=Math.min(n,D.length)-1, px=x+pw/2+(D[i]/X)*pw/2, py=y+ph*(.04+.92*duH(i+.5));ctx.save();ctx.globalAlpha=a*last;const g=ctx.createRadialGradient(px,py,0,px,py,14);g.addColorStop(0,'rgba(123,92,255,.85)');g.addColorStop(1,'rgba(123,92,255,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(px,py,14,0,TAU);ctx.fill();ctx.restore();}}
+function duPop(ctx,x,y,k){if(k<=0)return;ctx.save();const g=ctx.createRadialGradient(x,y,0,x,y,16);g.addColorStop(0,`rgba(123,92,255,${.9*k})`);g.addColorStop(1,'rgba(123,92,255,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,16,0,TAU);ctx.fill();ctx.fillStyle=DU.dot;ctx.beginPath();ctx.arc(x,y,2.6,0,TAU);ctx.fill();ctx.restore();}
+function drawDuality(ctx,w,h,spec,st){
+ const still=!!st.live&&!st.touched&&st.since!==undefined;
+ if(still||st.live){const c=st.chapters?.at(-1);st={...st,live:false,stage:(st.chapters?.length||10)-1,since:c?c.end-c.start:14};}
+ const small=w<520, tall=h>w*1.05, labels=st.labels, size=small?11:13;
+ const preview=st.since===undefined, last=(st.chapters?.length||10)-1, stage=preview?0:Math.min(st.stage,last), since=preview?3:Math.max(0,st.since);
+ const ch=st.chapters?.[stage], at=i=>ch?.lines?.[i]?ch.lines[i].start-ch.start:1+4.5*i, t=since, fi=(t0,d=.7)=>clamp((t-t0)/d);
+ const T=themeOf(spec), bg=ctx.createLinearGradient(0,0,0,h);bg.addColorStop(0,T.top);bg.addColorStop(1,T.bottom);ctx.fillStyle=bg;ctx.fillRect(0,0,w,h);
+ const tag=(s,x,y,a=1)=>{if(!labels||!s||a<=.02)return;ctx.save();ctx.globalAlpha=Math.min(1,a*1.4);ctx.font=`700 ${size}px ${FONT}`;const hw=ctx.measureText(s).width/2+8;pill(ctx,s,clamp(x,hw,w-hw),clamp(y,size+10,h-size-6),{align:'center',size,weight:700,color:'rgba(29,43,58,.94)'});ctx.restore();};
+ const cx=w/2, cy=h*.5, m=Math.min(w,h);
+ const pic=['both','ripples','young','single','buildup','chances','whole','which','path','close'][stage]||'close';
+ // The side view, laid out once: lamp, wall with two slits, screen and a strip for the wave's strength.
+ const sh=tall?h*.5:h*.66, sep=sh*.12, lx=w*.08, wx=tall?w*.36:w*.38, sx=tall?w*.72:w*.74, sw=Math.max(10,sh*.05), lam=Math.max(10,m*.035), amp=tall?w*.16:w*.13, scy=tall?h*.44:cy;
+ const rig=(o={})=>duRig(ctx,w,h,{lx,wx,sx,cy:scy,sep,sh,...o});
+ const plane=(a=1)=>{if(a<=0)return;ctx.save();ctx.strokeStyle=DU.wave;ctx.lineWidth=1.6;ctx.globalAlpha=a;const off=(t*lam)%lam;for(let x=lx+34+off;x<wx-14;x+=lam*1.6){ctx.beginPath();ctx.moveTo(x,scy-sh*.3);ctx.lineTo(x,scy+sh*.3);ctx.stroke();}ctx.restore();};
+ const both=(a=1)=>{duArcs(ctx,wx+4,scy-sep,lam,t,sx,scy-sh/2,scy+sh/2,DU.wave,a);duArcs(ctx,wx+4,scy+sep,lam,t,sx,scy-sh/2,scy+sh/2,DU.wave,a);};
+ const X3=3*Physics.duSpacing();
+ if(preview){
+  // The poster: a dark plate covered in dots that have gathered into stripes, one dot glowing.
+  ctx.fillStyle='#17152a';ctx.fillRect(0,0,w,h);const D=duDots(false);ctx.fillStyle='rgba(235,230,255,.9)';
+  for(let i=0;i<D.length;i++){const px=w/2+(D[i]/X3)*w*.55, py=h*(.03+.94*duH(i+.5));ctx.globalAlpha=.45+.55*Physics.duI(D[i],true);ctx.fillRect(px-1.2,py-1.2,2.4,2.4);}ctx.globalAlpha=.14;ctx.fillStyle='#d8d0ff';for(const [y0,y1] of [[0,h*.36],[h*.42,h*.58],[h*.64,h]])ctx.fillRect(w*.04,y0,w*.012,y1-y0);ctx.globalAlpha=1;
+  const px=w/2, py=h*.42, g=ctx.createRadialGradient(px,py,0,px,py,h*.12);g.addColorStop(0,'rgba(170,140,255,.95)');g.addColorStop(.25,'rgba(123,92,255,.45)');g.addColorStop(1,'rgba(123,92,255,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(px,py,h*.12,0,TAU);ctx.fill();ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(px,py,h*.012,0,TAU);ctx.fill();return;}
+ if(pic==='both'){
+  // A lamp sends out a wave; at the screen it lands as one dot; then the side view of the experiment to come.
+  const y=scy, x0=lx+24, x1=sx;ctx.save();ctx.strokeStyle=DU.wave;ctx.lineWidth=2.5;ctx.beginPath();for(let x=x0;x<=x1;x+=2){const yy=y+m*.05*Math.sin((x-x0)/lam*1.4-t*4);x===x0?ctx.moveTo(x,yy):ctx.lineTo(x,yy);}ctx.stroke();ctx.restore();
+  ctx.save();ctx.fillStyle=DU.ink;ctx.beginPath();ctx.roundRect(lx-22,y-14,30,28,6);ctx.fill();ctx.fillStyle='#ffd166';ctx.beginPath();ctx.arc(lx+12,y,9,0,TAU);ctx.fill();ctx.strokeStyle='#f4a261';ctx.lineWidth=2;ctx.lineCap='round';for(const an of [-.6,0,.6]){ctx.beginPath();ctx.moveTo(lx+12+Math.cos(an)*13,y+Math.sin(an)*13);ctx.lineTo(lx+12+Math.cos(an)*19,y+Math.sin(an)*19);ctx.stroke();}ctx.fillStyle=DU.screen;ctx.strokeStyle=DU.ink;ctx.lineWidth=2;ctx.beginPath();ctx.roundRect(sx,y-sh/2,sw,sh,3);ctx.fill();ctx.stroke();ctx.restore();
+  const k=(t%2.2)/2.2, py=y+(duH(Math.floor(t/2.2))-.5)*sh*.5;duPop(ctx,sx+sw/2,py,fi(.8)*(1-k));
+  tag('spreads like a wave',(x0+x1)/2,y-m*.05-size-12,fi(.6));tag('lands as a lump',sx+sw/2,y+sh/2+size+10,fi(1.6));}
+ else if(pic==='ripples'){
+  // A pond from above with two pebbles: the water's height drawn as a field, rough where crests meet crests, calm
+  // where crests meet troughs; dots mark one of each.
+  const fx=tall?w*.06:w*.1, fy=tall?h*.12:h*.1, fw=tall?w*.88:w*.8, fh=tall?h*.62:h*.74, p1=[fx+fw*.08,fy+fh*.38], p2=[fx+fw*.08,fy+fh*.62], L=Math.min(fw,fh)*.12, nx=small?70:120, ny=Math.round(nx*fh/fw), cw=fw/nx, chh=fh/ny, on=fi(.3,1.2);
+  if(!DU_CACHE.pond||DU_CACHE.pond.width!==nx||DU_CACHE.pond.height!==ny){DU_CACHE.pond=document.createElement('canvas');DU_CACHE.pond.width=nx;DU_CACHE.pond.height=ny;}
+  const pc=DU_CACHE.pond.getContext('2d'), img=pc.createImageData(nx,ny);
+  for(let i=0;i<nx;i++)for(let j=0;j<ny;j++){const x=fx+(i+.5)*cw, y=fy+(j+.5)*chh, r1=Math.hypot(x-p1[0],y-p1[1]), r2=Math.hypot(x-p2[0],y-p2[1]);
+   const reach=t*L*5, a1=r1<reach?1:0, a2=r2<reach?1:0, v=(a1*Math.sin(TAU*(r1/L-t*.8))/Math.sqrt(1+r1/L*.15)+a2*Math.sin(TAU*(r2/L-t*.8))/Math.sqrt(1+r2/L*.15))*on, u=clamp(.5+v*.45), o=(j*nx+i)*4, s1=Math.sqrt(1+r1/L*.15), s2=Math.sqrt(1+r2/L*.15), env=(a1&&a2)?Math.hypot(Math.cos(TAU*r1/L)/s1+Math.cos(TAU*r2/L)/s2,Math.sin(TAU*r1/L)/s1+Math.sin(TAU*r2/L)/s2)/(1/s1+1/s2):1, calm=(1-env)**2*on;
+   for(let k=0;k<3;k++){const c=DU.water0[k]+(DU.water1[k]-DU.water0[k])*u;img.data[o+k]=Math.round(c+([230,240,250][k]-c)*calm);}img.data[o+3]=255;}
+  pc.putImageData(img,0,0);ctx.save();ctx.beginPath();ctx.roundRect(fx,fy,fw,fh,12);ctx.clip();ctx.imageSmoothingEnabled=true;ctx.drawImage(DU_CACHE.pond,fx,fy,fw,fh);ctx.restore();ctx.save();ctx.strokeStyle=DU.ink;ctx.lineWidth=2;ctx.beginPath();ctx.roundRect(fx,fy,fw,fh,12);ctx.stroke();ctx.fillStyle=DU.ink;for(const p of [p1,p2]){ctx.beginPath();ctx.arc(p[0],p[1],5,0,TAU);ctx.fill();}ctx.restore();
+  // A bright line and a calm line, from the geometry: equal paths add; a half-wavelength difference cancels.
+  const show=fi(at(1),1);if(show>0){const xr=fx+fw*.6, yAdd=(p1[1]+p2[1])/2;let yCalm=yAdd;for(let y=yAdd;y<fy+fh;y+=.5){const d=Math.hypot(xr-p2[0],y-p2[1])-Math.hypot(xr-p1[0],y-p1[1]);if(Math.abs(d)>=L/2){yCalm=y;break;}}
+   ctx.save();ctx.globalAlpha=show;for(const [yy,col] of [[yAdd,'#ef476f'],[yCalm,'#06d6a0']]){ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(xr,yy,8,0,TAU);ctx.fill();ctx.strokeStyle=col;ctx.lineWidth=3;ctx.stroke();}ctx.restore();
+   {ctx.save();ctx.font=`700 ${size}px ${FONT}`;const wa=ctx.measureText('crest meets crest: adds').width/2+8, wc=ctx.measureText('crest meets trough: calm').width/2+8;ctx.restore();let yC=Math.min(Math.max(yCalm,yAdd+size*2.4),fy+fh-size-12), yA=Math.min(yAdd,yC-size*2.4);tag('crest meets crest: adds',xr+16+wa,yA,show);tag('crest meets trough: calm',xr+16+wc,yC,fi(at(1)+1.4));}}
+  tag('two pebbles',fx+fw*.12,fy-size-6,fi(.5)*(t<at(1)?1:0));tag('rough and calm stripes',cx,fy-size-6,fi(at(2)+.4));}
+ else if(pic==='young'){
+  // Light through two slits onto a screen: waves arrive at the wall, spread from each slit and overlap; the screen
+  // shows stripes, and beside it the wave's strength along the screen.
+  rig();plane(1);both(fi(.8,1));const sa=fi(at(1),1.2);
+  if(sa>0){ctx.save();ctx.globalAlpha=sa;for(let q=0;q<160;q++){const u=q/160, y=scy-sh/2+u*sh, v=Physics.duI((u*2-1)*X3);ctx.fillStyle=`rgba(255,209,102,${v*.95})`;ctx.fillRect(sx+1,y,sw-2,sh/160+.5);}ctx.restore();duProfile(ctx,sx+sw+6,scy,sh,amp,false,sa);}
+  tag('two narrow slits',wx,scy-sh/2-size-8,fi(.6));tag('many stripes',sx+sw/2,scy+sh/2+size+10,fi(at(1)+.6)*(t<at(2)?1:0));tag('adding and cancelling',(wx+sx)/2,scy+sh/2+size+10,fi(at(2)+.4));}
+ else if(pic==='single'){
+  // The same setup, dimmed: one photon at a time, each landing as a single dot; then the guess drawn dashed: two
+  // bands, one behind each slit.
+  rig();const per=1.1, n=Math.max(0,Math.floor((t-.8)/per)+1), kk=((t-.8)%per)/per;duSideDots(ctx,sx,scy,sh,sw,n,false,1,2.4);if(t>.8&&kk<.25){ctx.save();const g=ctx.createRadialGradient(lx+12,scy,0,lx+12,scy,28);g.addColorStop(0,`rgba(255,209,102,${.9*(1-kk*4)})`);g.addColorStop(1,'rgba(255,209,102,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(lx+12,scy,28,0,TAU);ctx.fill();ctx.restore();}
+  if(n>0){const D=duDots(false), i=n-1, y=scy+(D[i]/X3)*sh/2;duPop(ctx,sx+sw/2,y,1-kk);}
+  const g=fi(at(2),1);if(g>0){ctx.save();ctx.globalAlpha=g;ctx.strokeStyle='#ef476f';ctx.lineWidth=2;ctx.setLineDash([6,5]);ctx.beginPath();for(let q=0;q<=200;q++){const u=q/200, y=scy-sh/2+u*sh, v=Math.exp(-(((y-(scy-sep*1.4))/(sh*.07))**2))+Math.exp(-(((y-(scy+sep*1.4))/(sh*.07))**2));q?ctx.lineTo(sx+sw+6+v*amp,y):ctx.moveTo(sx+sw+6+v*amp,y);}ctx.stroke();ctx.restore();}
+  tag('one photon at a time',(lx+wx)/2,scy-sh/2-size-8,fi(.6));tag('one dot each',sx+sw/2,scy+sh/2+size+10,fi(at(1)+.4));tag('expected: two bands',sx+sw+amp*.6,scy-sh/2-size-8,fi(at(2)+.6));}
+ else if(pic==='buildup'){
+  // The screen face-on, dots arriving faster and faster until stripes stand out; a marker on a dark stripe where no
+  // photon lands; the count of dots so far.
+  const pw=tall?w*.86:Math.min(w*.72,h*.72*1.6), ph=tall?h*.56:pw/1.6, px=cx-pw/2, py=tall?h*.14:cy-ph/2+h*.02, n=Math.floor(Math.min(6000,3*Math.pow(1.9,Math.max(0,t-.3))));
+  duPlate(ctx,px,py,pw,ph,n,false,1,small?1.5:1.8,n<60?1:0);
+  const mk=n>=1500?fi(at(1)+.6,1):0;if(mk>0){const xd=px+pw/2+(Physics.duSpacing()*1.5/X3)*pw/2;ctx.save();ctx.globalAlpha=mk;ctx.strokeStyle='#ef476f';ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(xd,py-6);ctx.lineTo(xd,py-26);ctx.stroke();ctx.beginPath();ctx.moveTo(xd-6,py-14);ctx.lineTo(xd,py-6);ctx.lineTo(xd+6,py-14);ctx.stroke();ctx.restore();tag('no photon lands here',xd,py-size-34,mk);}
+  tag(n<6000?`${n.toLocaleString('en-GB')} dots`:'6,000 dots',cx,py+ph+size+10,fi(.4));tag('dot by dot',cx,py-size-34,fi(.4)*(t<at(1)+.6?1:0));}
+ else if(pic==='chances'){
+  // One photon's wave going through both slits and overlapping; beside the screen its strength: high where the
+  // photon is likely to land, zero where it never does; dots gathering under the curve.
+  rig();plane(.35);if(t<at(1)){const per=2.4, u=(t%per)/per, R=u*(sx-wx)*1.3;ctx.save();ctx.strokeStyle=DU.wave;ctx.lineWidth=2;for(let k=0;k<4;k++){const r=R-k*lam*1.6;ctx.globalAlpha=.85-k*.18;for(const y0 of [scy-sep,scy+sep])duArc(ctx,wx+4,y0,r,sx-2,scy-sh/2,scy+sh/2);}ctx.restore();}else both(1);
+  duProfile(ctx,sx+sw+6,scy,sh,amp,false,fi(at(1),1));duSideDots(ctx,sx,scy,sh,sw,Math.floor(Math.max(0,t-at(1))*40),false,1,1.8);
+  const lk=fi(at(2),.8);if(lk>0&&small){const yB=scy, yD=scy+(Physics.duSpacing()/2/X3)*sh/2, ring=(x,y,c,a)=>{ctx.save();ctx.globalAlpha=a;ctx.strokeStyle=c;ctx.lineWidth=2.5;ctx.beginPath();ctx.arc(x,y,7,0,TAU);ctx.stroke();ctx.restore();};ring(sx+sw+6+amp,yB,'#06d6a0',lk);ring(sx+sw+10,yD,'#ef476f',fi(at(2)+.8));
+   tag('green: likely here',sx+sw*.5+amp*.5,scy+sh/2+size+14,lk);tag('red: never here',sx+sw*.5+amp*.5,scy+sh/2+size*2+30,fi(at(2)+.8));}
+  else if(lk>0){const yB=scy, yD=[.5,1.5,2.5].map(f=>scy+(Physics.duSpacing()*f/X3)*sh/2).find(y=>y-yB>size*2.6)||scy+sh*.42, lx2=Math.min(w-70,sx+sw+amp+64);ctx.save();ctx.globalAlpha=lk;ctx.strokeStyle=DU.ink;ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(lx2-40,yB);ctx.lineTo(sx+sw+6+amp+3,yB);ctx.stroke();ctx.beginPath();ctx.moveTo(lx2-40,yD);ctx.lineTo(sx+sw+10,yD);ctx.stroke();ctx.restore();
+   tag('likely here',lx2,yB,lk);tag('never here',lx2,yD,fi(at(2)+.8));}
+  tag('its wave: through both slits',(wx+sx)/2,scy-sh/2-size-8,fi(.6));}
+ else if(pic==='whole'){
+  // A photon's wave spreads through both slits to the screen, then the whole photon lands at one spot and the wave is
+  // gone; again and again, each at a spot drawn from the odds shown beside the screen.
+  rig();const per=2.6, k=Math.floor(t/per), u=(t%per)/per, D=duDots(false), mids=D.filter(x=>Math.abs(x)/X3<.75);
+  if(u<.62){const r=u/.62*(sx-wx);[scy-sep,scy+sep].forEach(y0=>{ctx.save();ctx.strokeStyle=DU.wave;ctx.lineWidth=2;ctx.globalAlpha=.8;duArc(ctx,wx+4,y0,Math.max(1,r),sx-2,scy-sh/2,scy+sh/2);ctx.restore();});}
+  else{const y=scy+(mids[(k*37)%mids.length]/X3)*sh/2;duPop(ctx,sx+sw/2,y,1-(u-.62)/.38*.6);}
+  ctx.save();ctx.fillStyle=DU.dot;for(let q=0;q<k;q++){const y=scy+(mids[(q*37)%mids.length]/X3)*sh/2;ctx.beginPath();ctx.arc(sx+3+duH(q)*(sw-6),y,2.2,0,TAU);ctx.fill();}ctx.restore();duProfile(ctx,sx+sw+6,scy,sh,amp,false,fi(at(1),1)*.8);
+  tag('lands whole, at one spot',sx+sw/2,scy+sh/2+size+10,fi(.6)*(t<at(1)?1:0));tag('taller wave, likelier spot',sx+sw+amp*.6,scy-sh/2-size-8,fi(at(1)+.4));tag('Born, 1926',(lx+wx)/2,scy-sh/2-size-8,fi(at(2)+.4));}
+ else if(pic==='which'){
+  // A detector at each slit; each photon trips one of them; the screen's dots spread into one plain patch.
+  rig();const per=.9, n=Math.max(0,Math.floor((t-.6)/per*(t>at(1)?6:1))), cur=Math.floor((t-.6)/per);
+  [-1,1].forEach(s=>{const y=scy+s*sep, on=duH(cur)<.5?(s<0):(s>0), lit=t>.6&&((t-.6)%per)/per<.45&&on;ctx.save();ctx.globalAlpha=fi(at(0)+.8);ctx.fillStyle='#fff';ctx.strokeStyle=DU.ink;ctx.lineWidth=2;ctx.beginPath();ctx.roundRect(wx-30,y-11,22,22,5);ctx.fill();ctx.stroke();ctx.fillStyle=lit?'#ef476f':'#d9d6e8';ctx.beginPath();ctx.arc(wx-19,y,6,0,TAU);ctx.fill();ctx.restore();});
+  const nn=Math.min(1500,Math.floor(Math.max(0,t-at(2))*300)+Math.min(n,40));duSideDots(ctx,sx,scy,sh,sw,nn,true,1,1.2);duProfile(ctx,sx+sw+6,scy,sh,amp,true,fi(at(2)+.6,1),'#ef476f');
+  tag('a detector at each slit',wx-110,scy-sep-size-14,fi(.8));tag('found at one slit',wx-110,scy+sep+size+14,fi(at(1)+.6)*(t<at(2)?1:0));tag('stripes gone: a plain spread',sx+sw+amp*.6,scy+sh/2+size+10,fi(at(2)+1));}
+ else if(pic==='path'){
+  // Two plates side by side, both filled: path unknown, stripes; path recorded, one plain spread with no stripes.
+  const pw=tall?w*.86:w*.42, ph=tall?h*.34:Math.min(h*.6,pw/1.3), gx=tall?0:w*.04, ax=tall?cx-pw/2:cx-pw-gx/2, ay=tall?h*.08:cy-ph/2, bx=tall?ax:cx+gx/2, by=tall?ay+ph+h*.12:ay, n=Math.floor(Math.min(4000,400+t*300));
+  duPlate(ctx,ax,ay,pw,ph,n,false,1,small?1.4:1.6);duPlate(ctx,bx,by,pw,ph,n,true,fi(.6),small?1.4:1.6);
+  tag('path unknown: stripes',ax+pw/2,ay+ph+size+10,fi(.4));tag('path recorded: no stripes',bx+pw/2,by+ph+size+10,fi(1));}
+ else{
+  // The whole picture: the wave spreads through both slits, and the photons land one by one, building the stripes.
+  rig();plane(1);both(1);const n=Math.floor(Math.min(1500,12*Math.pow(1.5,t)));duSideDots(ctx,sx,scy,sh,sw,n,false,1,1.3);duProfile(ctx,sx+sw+6,scy,sh,amp,false,fi(at(1),1)*.7);
+  tag('travels as a wave',(wx+sx)/2,scy-sh/2-size-8,fi(.5));tag('lands as a lump',sx+sw/2,scy+sh/2+size+10,fi(at(1)+.4));}
+}
 /* AGENT-ENGINES: scene. Draw functions and helpers for engines the daily run builds from a research brief are
    spliced in above this line (lab/build_engine.py); they are top-level declarations in this closure. */
 
@@ -7976,6 +8102,12 @@ const ENGINES={
   effect:a=>clamp(a)*Physics.quarkStringGeV(1),
   disclosure:'Quarks are drawn as shaded balls inside a glassy sphere; they are not little balls, and a proton has no sharp edge. An antiquark is drawn blue. The scattering picture shows a few electrons bouncing back; the experiments at the Stanford Linear Accelerator Center from 1968 measured how often electrons scattered at large angles, far more often than a smooth proton would allow, and won the 1990 Nobel Prize. The gluon field between quarks is drawn as beads that bunch into a glowing string; the real field is a quantum field, and its narrow flux tube is seen in supercomputer calculations of the theory (lattice QCD). The string pulls the same at any length once the quarks are more than about a femtometre (roughly a proton\u2019s radius) apart, until it breaks; closer in, the pull is stronger. Its pull, about 0.9 billion electronvolts of energy per femtometre (roughly a proton\u2019s radius), comes from a string tension of about 0.18 GeV squared, inferred from the energy levels of particles made of heavy quarks and from lattice calculations, and equals about 150,000 newtons, the weight of some fifteen tonnes, acting only over the size of a proton. The magnets\u2019 arrows shrink with the square of the distance, as between two single poles; two small magnets far apart weaken even faster. When the string snaps, one new quark and antiquark come from its stored energy and each joins one end; real string breaking in a collision makes many particles, seen as jets. The quarks\u2019 own masses (up about 2.2 and down about 4.7 MeV) add to about 1% of the proton\u2019s 938 MeV; the rest is the energy of the moving quarks and the gluon field. That quarks always stay confined is supported by every experiment and by lattice calculations, but has no mathematical proof; the related Yang-Mills mass gap question is a Millennium Prize problem.',
   try:'',aria:'A warm stage with soft shaded spheres. A glassy proton holding three red balls, the quarks. Two protons fly together, flash and burst into a spray of small balls. Two quarks joined by a glowing gold string. Small blue electrons dart through a proton; a few bounce back where three hidden stones then show. Two magnets drift apart while the arrows between them shrink; below, two quarks drift apart on a string while their arrows stay the same length, and a fifteen-tonne weight hangs from the string. Gold beads flowing between two quarks bunch into a narrow glowing string. The string stretches as the quarks are pulled apart and an energy bar fills. The string snaps in a flash; a new red quark and blue antiquark appear at the break and two pairs drift apart. From a collision point two narrow sprays fly out, a quark racing ahead of each. A glowing proton beside a bar, a thin red sliver for the quarks and the rest gold. A proton held together by three glowing strings.'},
+ 'duality':{draw:drawDuality,demo:false,a:['Unused','',''],b:['Unused','',''],
+  fa:a=>'',fb:b=>'',
+  // The modelled effect for the render checks: how closely 2,000 photons drawn one at a time match the striped odds.
+  effect:a=>clamp(a)*Physics.duMatch(Physics.duSample(2000)),
+  disclosure:'Light of wavelength 600 nm passes two slits 0.25 mm apart, each 0.05 mm wide, onto a screen a metre away, so bright stripes lie 2.4 mm apart. With both paths open and no record of which was used, the chance of a photon landing at each point follows the wave\'s strength there, the two slits\' waves overlapping (Born\'s rule): cos² of the path difference times the single-slit spread. With the path recorded the overlap is gone and the chance is the single-slit spread alone, the sum of the two slits\' patterns, which at this distance lie almost on top of each other as one smooth spread. Each dot is drawn from those odds with a fixed sequence of random numbers, one photon at a time. Taylor\'s 1909 test used light so faint that photons rarely overlapped; the dot-by-dot build-up shown is what modern single-photon detectors record. The guess of two bands, one behind each slit, ignores that each narrow slit spreads its light wide; with the path recorded, the two slits\' wide patches overlap into one spread. Real which-path experiments usually mark each path, for instance by polarisation, rather than catching the photon at the slit. At the centre of each dark stripe the chance is exactly zero in the model; real screens show a few stray dots there from imperfect slits and background light. The pond shows two sources of ripples, with the water\'s height shaded; the marked points lie where the two paths are equal (adding) and where one is half a wavelength longer (cancelling). The detectors stand for any way of recording which slit a photon used.',
+  try:'',aria:'A light stage in flat line art. A lamp sends out a wavy line to a screen, where it lands as one dot. A pond from above with two pebbles, its water shaded into rough and calm stripes, a point where crests add and one where they cancel. A lamp, a wall with two slits and a screen from the side: straight waves reach the wall, arcs spread from both slits and overlap, the screen glows in stripes with a curve beside it. The same setup dimmed: dots appear on the screen one at a time, and a dashed curve shows the expected two bands. The screen face-on filling with dots that gather into stripes, a marker on a dark stripe, a count of dots. Arcs from both slits and a curve beside the screen with dots gathering under it. A wave reaching the screen and one dot appearing, again and again. Detectors at both slits, one lighting each time, and dots spreading into one plain patch. Two plates side by side: stripes, and a plain spread without stripes. Arcs through both slits and dots building stripes on the screen.'},
  'photon':{draw:drawPhoton,demo:false,a:['Unused','',''],b:['Unused','',''],
   fa:a=>'',fb:b=>'',
   // The modelled effect for the render checks: the energy, in electronvolts, an electron leaves caesium with under 300 nm ultraviolet.

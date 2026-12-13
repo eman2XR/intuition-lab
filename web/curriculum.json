@@ -115,6 +115,11 @@
           "id": "4.4",
           "question": "Brighter isn't stronger",
           "model": "photon"
+        },
+        {
+          "id": "4.5",
+          "question": "One photon, two slits",
+          "model": "duality"
         }
       ]
     },

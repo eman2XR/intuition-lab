@@ -1081,6 +1081,39 @@
         'A shaken charge sends out one kink per shake, a wavelength apart: c times the period': (() => { const w = { kind: 'wiggle', d: .3, T: 1 }, L = this.fnLine(w, Math.PI / 2, 6, 10, c, 600); const xs = L.map(p => p[0]); let cross = 0; for (let i = 1; i < xs.length; i++) if ((xs[i - 1] < 0) !== (xs[i] < 0)) cross++; return cross >= 9 && cross <= 13; })(),
       }).map(([name, pass]) => ({ name, pass }));
     },
+    // One photon, two slits (kind duality): light through two slits a distance d apart, each of width a, onto a screen
+    // a distance L away. With both paths open and no record of which was used, the chance of landing at x follows
+    // cos^2(pi d x / lambda L) times the single-slit envelope sinc^2(pi a x / lambda L) (the wave's strength there,
+    // Born's rule); with the path recorded, the overlap term is gone and the chance is the envelope alone (the sum of
+    // the two single-slit patterns). Photons are drawn one at a time from these odds with a fixed seed.
+    duK: { lam: 600e-9, d: 0.25e-3, a: 0.05e-3, L: 1, red: 700e-9, blue: 450e-9 },
+    duSinc(u) { return Math.abs(u) < 1e-12 ? 1 : Math.sin(u) / u; },
+    duI(x, which = false, lam = this.duK.lam) { const K = this.duK, env = this.duSinc(Math.PI * K.a * x / (lam * K.L)) ** 2;
+      return which ? env : env * Math.cos(Math.PI * K.d * x / (lam * K.L)) ** 2; },
+    duSpacing(lam = this.duK.lam) { return lam * this.duK.L / this.duK.d; },
+    // n photons drawn one at a time from the odds, within |x| < X, by rejection with a seeded generator.
+    duSample(n, which = false, seed = 7, X = 3 * this.duSpacing()) { let s = seed >>> 0; const r = () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; };
+      const out = []; while (out.length < n) { const x = (2 * r() - 1) * X; if (r() < this.duI(x, which)) out.push(x); } return out; },
+    // How well a histogram of the photons matches the odds (correlation over bins).
+    duMatch(xs, which = false, bins = 60, X = 3 * this.duSpacing()) { const h = Array(bins).fill(0); xs.forEach(x => { const i = Math.floor((x + X) / (2 * X) * bins); if (i >= 0 && i < bins) h[i]++; });
+      const f = h.map((_, i) => this.duI(-X + (i + .5) * 2 * X / bins, which)), m = a => a.reduce((p, q) => p + q, 0) / a.length, mh = m(h), mf = m(f);
+      let sxy = 0, sxx = 0, syy = 0; for (let i = 0; i < bins; i++) { sxy += (h[i] - mh) * (f[i] - mf); sxx += (h[i] - mh) ** 2; syy += (f[i] - mf) ** 2; } return sxy / Math.sqrt(sxx * syy || 1); },
+    // Water ripples from two points: the wave's size at a point is |cos(pi (r1 - r2) / lambda)| times the ripple height.
+    duRipple(r1, r2, lam) { return Math.abs(Math.cos(Math.PI * (r1 - r2) / lam)); },
+    duChecks() {
+      const K = this.duK, D = this.duSpacing(), xs = this.duSample(20000), few = this.duSample(40), wx = this.duSample(20000, true);
+      const near = (arr, c, w) => arr.filter(x => Math.abs(x - c) < w).length;
+      return Object.entries({
+        'Bright stripes lie a spacing lambda L / d apart (2.4 mm here), and halfway between them the chance is zero': Math.abs(D - 2.4e-3) < 1e-9 && this.duI(D) > .8 && this.duI(D / 2) < 1e-12 && this.duI(1.5 * D) < 1e-12,
+        'With the path recorded there are no dark places near the middle: the chance halfway between stripes is far from zero': this.duI(D / 2, true) > .8 && this.duI(1.5 * D, true) > .6,
+        'Photons drawn one at a time fill bright stripes and leave the dark ones almost empty (20,000 photons)': near(xs, 0, D * .1) > 30 * Math.max(1, near(xs, D / 2, D * .1)),
+        'The dots build the stripes: a histogram of 20,000 matches the odds closely, 40 dots barely': this.duMatch(xs) > .97 && this.duMatch(few) < this.duMatch(xs) - .2,
+        'With the path recorded the dots match the plain envelope, not the stripes': this.duMatch(wx, true) > .97 && this.duMatch(wx, false) < .8,
+        'Near the middle, averaged over one stripe, the striped pattern is half the recorded-path pattern: recording the path removes only the overlap': [.2, .4, .6].every(f => { let sum = 0; const N = 400; for (let k = 0; k < N; k++) sum += this.duI((f - .5 + (k + .5) / N) * D); return Math.abs(2 * sum / N - this.duI(f * D, true)) < .03; }),
+        'Red light makes wider stripes than blue, in the ratio of their wavelengths (700 to 450)': Math.abs(this.duSpacing(K.red) / this.duSpacing(K.blue) - 700 / 450) < 1e-9,
+        'Ripples from two pebbles cancel where one path is half a wavelength longer, and add where they are equal': this.duRipple(10, 10.5, 1) < 1e-12 && this.duRipple(10, 11, 1) > .999,
+      }).map(([name, pass]) => ({ name, pass }));
+    },
     // Brighter isn't stronger (kind photon): light gives up its energy in photons, each carrying h f = h c / wavelength,
     // whatever the brightness. A clean metal holds its electrons by its work function W (about 2 eV for caesium, up
     // to about 6 eV for other clean metals): a photon frees an electron only if h f > W, and the electron leaves with
@@ -1421,7 +1454,7 @@
     },
     checkSets() {
       return {'gravity-clocks':this.clockChecks,'spacetime':this.spacetimeChecks,'interference':this.waveChecks,
-        'two-slit-particles':this.waveChecks,'seasons':this.seasonChecks,'standing-waves':this.ropeChecks,'tunneling':this.tunnelChecks,'wave-packet':this.packetChecks,'quantum-well':this.wellChecks,'falling-time':this.fallChecks,'diffraction':this.gapChecks,'twin-trip':this.spacetimeChecks,'spacetime-paths':this.pathChecks,'light-clock':this.lightClockChecks,'river':this.riverChecks,'fall-views':this.viewsChecks,'tides':this.tidesChecks,'lift':this.liftChecks,'moon-tides':this.moonChecks,'attention':this.attentionChecks,'speed-limit':this.limitChecks,'birthdays':this.birthdayChecks,'sky-colour':this.skyChecks,'night-sky':this.nightChecks,'simultaneity':this.simulChecks,'eratosthenes':this.earthChecks,'monty-hall':this.montyChecks,'simpson':this.simpsonChecks,'doppler':this.dopplerChecks,'radio':this.radioChecks,'moon-phases':this.phaseChecks,'expansion':this.expansionChecks,'arrow-of-time':this.arrowChecks,'flame':this.flameChecks,'holography':this.holoChecks,'qft':this.qftChecks,'atoms':this.atomChecks,'nuclear':this.nucChecks,'mind':this.mindChecks,'quarks':this.quarkChecks,'confine':this.quarkChecks,'massgap':this.massGapChecks,'pci':this.pciChecks,'fieldnews':this.fieldNewsChecks,'iit':this.iitChecks,'mag':this.magChecks,'photon':this.phChecks,'learn':this.learnChecks,'quantum-gravity':this.qgChecks,
+        'two-slit-particles':this.waveChecks,'seasons':this.seasonChecks,'standing-waves':this.ropeChecks,'tunneling':this.tunnelChecks,'wave-packet':this.packetChecks,'quantum-well':this.wellChecks,'falling-time':this.fallChecks,'diffraction':this.gapChecks,'twin-trip':this.spacetimeChecks,'spacetime-paths':this.pathChecks,'light-clock':this.lightClockChecks,'river':this.riverChecks,'fall-views':this.viewsChecks,'tides':this.tidesChecks,'lift':this.liftChecks,'moon-tides':this.moonChecks,'attention':this.attentionChecks,'speed-limit':this.limitChecks,'birthdays':this.birthdayChecks,'sky-colour':this.skyChecks,'night-sky':this.nightChecks,'simultaneity':this.simulChecks,'eratosthenes':this.earthChecks,'monty-hall':this.montyChecks,'simpson':this.simpsonChecks,'doppler':this.dopplerChecks,'radio':this.radioChecks,'moon-phases':this.phaseChecks,'expansion':this.expansionChecks,'arrow-of-time':this.arrowChecks,'flame':this.flameChecks,'holography':this.holoChecks,'qft':this.qftChecks,'atoms':this.atomChecks,'nuclear':this.nucChecks,'mind':this.mindChecks,'quarks':this.quarkChecks,'confine':this.quarkChecks,'massgap':this.massGapChecks,'pci':this.pciChecks,'fieldnews':this.fieldNewsChecks,'iit':this.iitChecks,'mag':this.magChecks,'photon':this.phChecks,'duality':this.duChecks,'learn':this.learnChecks,'quantum-gravity':this.qgChecks,
         /* AGENT-ENGINES: checkSets. kind->checks entries for agent-built engines are spliced in above this line. */};
     },
     checksFor(kind) { return this.checkSets()[kind]?.call(this) || this.checks(); },
