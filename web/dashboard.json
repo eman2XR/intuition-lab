@@ -49,8 +49,8 @@
     "requires": "Awake Mac, logged-in user, VPN, and available CLI quota"
   },
   "checked": {
-    "at": "2026-12-13T06:00:59.434560+00:00",
-    "outcome": "One photon, two slits (the owner's question on how light can be both) added to the learning track; all five reviews passed in round 3"
+    "at": "2026-12-13T19:57:04.515538+00:00",
+    "outcome": "Dec 13: 'The cat that turns on nothing' in the learning track; all five reviews passed in round 3 (accuracy 9, others 8)"
   },
   "delivery": "Static status snapshot. Deployment and refresh can take several minutes.",
   "attempts": [
