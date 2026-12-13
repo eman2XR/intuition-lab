@@ -1081,6 +1081,36 @@
         'A shaken charge sends out one kink per shake, a wavelength apart: c times the period': (() => { const w = { kind: 'wiggle', d: .3, T: 1 }, L = this.fnLine(w, Math.PI / 2, 6, 10, c, 600); const xs = L.map(p => p[0]); let cross = 0; for (let i = 1; i < xs.length; i++) if ((xs[i - 1] < 0) !== (xs[i] < 0)) cross++; return cross >= 9 && cross <= 13; })(),
       }).map(([name, pass]) => ({ name, pass }));
     },
+    // The cat that turns on nothing (kind cat): the cat as two halves on one spine, front and back, each with a moment
+    // of inertia that is small with its legs tucked and large with them stretched (1 and 9 here). Twisting one half
+    // against the other by R degrees keeps the total spin zero, If dF + Ib dB = 0, so the tucked half turns R Ib/(If+Ib)
+    // and the stretched one R If/(If+Ib) the other way. Angles are the halves' roll from upright (0) to upside down (180).
+    ctK: { tucked: 1, stretched: 9, twist: 100 },
+    ctTwist(If, Ib, R) { return { front: R * Ib / (If + Ib), back: -R * If / (If + Ib) }; },
+    // The moves that bring both halves from upside down (180) to upright (0): tuck front and twist, swap and twist back,
+    // repeating, the last pair shortened to land exactly on 0. Each move lists its tucks and the halves' angles after it.
+    ctMoves(start = 180) { const K = this.ctK, out = []; let f = start, b = start;
+      while (f > 1e-9 || b > 1e-9) { const per = K.twist * (K.stretched - K.tucked) / (K.stretched + K.tucked), R = Math.min(K.twist, K.twist * f / per);
+        const one = this.ctTwist(K.tucked, K.stretched, -R); f += one.front; b += one.back; out.push({ tuck: 'front', f, b });
+        const two = this.ctTwist(K.stretched, K.tucked, R); f += two.front; b += two.back; out.push({ tuck: 'back', f, b });
+        if (out.length > 20) break; }
+      return out; },
+    // The halves' angles at a fraction u (0 to 1) through the whole set of moves, each move eased.
+    ctAt(u, start = 180) { const M = this.ctMoves(start), n = M.length, x = Math.max(0, Math.min(1, u)) * n, i = Math.min(n - 1, Math.floor(x)), k = x - i, e = k * k * (3 - 2 * k);
+      const p0 = i ? M[i - 1] : { f: start, b: start }, p1 = M[i]; return { f: p0.f + (p1.f - p0.f) * e, b: p0.b + (p1.b - p0.b) * e, tuck: p1.tuck }; },
+    ctChecks() {
+      const K = this.ctK, one = this.ctTwist(K.tucked, K.stretched, K.twist), two = this.ctTwist(K.stretched, K.tucked, -K.twist), M = this.ctMoves();
+      const spin = (If, Ib, d) => If * d.front + Ib * d.back;
+      return Object.entries({
+        'Front tucked, back stretched: a 100-degree twist turns the front 90 degrees and the back only 10 the other way': Math.abs(one.front - 90) < 1e-9 && Math.abs(one.back + 10) < 1e-9,
+        'In each twist the two halves\' spins cancel: the total stays zero': Math.abs(spin(K.tucked, K.stretched, one)) < 1e-9 && Math.abs(spin(K.stretched, K.tucked, two)) < 1e-9,
+        'After swapping and twisting back, both halves have turned the same way, by 80 degrees': Math.abs(one.front + two.front - 80) < 1e-9 && Math.abs(one.back + two.back - 80) < 1e-9,
+        'Repeating the two moves brings both halves from upside down to upright, with the twist between them never over 100 degrees': Math.abs(M.at(-1).f) < 1e-6 && Math.abs(M.at(-1).b) < 1e-6 && M.every(m => Math.abs(m.f - m.b) <= K.twist + 1e-9) && M.length === 6,
+        'Without tucking, the same two moves leave the cat where it began: shape is what turns it': (() => { const a = this.ctTwist(5, 5, K.twist), b = this.ctTwist(5, 5, -K.twist); return Math.abs(a.front + b.front) < 1e-12 && Math.abs(a.back + b.back) < 1e-12; })(),
+        'In the model, the same spin turns a tucked half nine times faster than a stretched one': Math.abs((1 / K.tucked) / (1 / K.stretched) - 9) < 1e-12,
+        'On a swivel chair, with both halves alike, twisting the shoulders one way turns the hips the same amount the other way': (() => { const c = this.ctTwist(1, 1, 60); return Math.abs(c.front - 30) < 1e-12 && Math.abs(c.back + 30) < 1e-12 && Math.abs(c.front - c.back - 60) < 1e-12; })(),
+      }).map(([name, pass]) => ({ name, pass }));
+    },
     // One photon, two slits (kind duality): light through two slits a distance d apart, each of width a, onto a screen
     // a distance L away. With both paths open and no record of which was used, the chance of landing at x follows
     // cos^2(pi d x / lambda L) times the single-slit envelope sinc^2(pi a x / lambda L) (the wave's strength there,
@@ -1454,7 +1484,7 @@
     },
     checkSets() {
       return {'gravity-clocks':this.clockChecks,'spacetime':this.spacetimeChecks,'interference':this.waveChecks,
-        'two-slit-particles':this.waveChecks,'seasons':this.seasonChecks,'standing-waves':this.ropeChecks,'tunneling':this.tunnelChecks,'wave-packet':this.packetChecks,'quantum-well':this.wellChecks,'falling-time':this.fallChecks,'diffraction':this.gapChecks,'twin-trip':this.spacetimeChecks,'spacetime-paths':this.pathChecks,'light-clock':this.lightClockChecks,'river':this.riverChecks,'fall-views':this.viewsChecks,'tides':this.tidesChecks,'lift':this.liftChecks,'moon-tides':this.moonChecks,'attention':this.attentionChecks,'speed-limit':this.limitChecks,'birthdays':this.birthdayChecks,'sky-colour':this.skyChecks,'night-sky':this.nightChecks,'simultaneity':this.simulChecks,'eratosthenes':this.earthChecks,'monty-hall':this.montyChecks,'simpson':this.simpsonChecks,'doppler':this.dopplerChecks,'radio':this.radioChecks,'moon-phases':this.phaseChecks,'expansion':this.expansionChecks,'arrow-of-time':this.arrowChecks,'flame':this.flameChecks,'holography':this.holoChecks,'qft':this.qftChecks,'atoms':this.atomChecks,'nuclear':this.nucChecks,'mind':this.mindChecks,'quarks':this.quarkChecks,'confine':this.quarkChecks,'massgap':this.massGapChecks,'pci':this.pciChecks,'fieldnews':this.fieldNewsChecks,'iit':this.iitChecks,'mag':this.magChecks,'photon':this.phChecks,'duality':this.duChecks,'learn':this.learnChecks,'quantum-gravity':this.qgChecks,
+        'two-slit-particles':this.waveChecks,'seasons':this.seasonChecks,'standing-waves':this.ropeChecks,'tunneling':this.tunnelChecks,'wave-packet':this.packetChecks,'quantum-well':this.wellChecks,'falling-time':this.fallChecks,'diffraction':this.gapChecks,'twin-trip':this.spacetimeChecks,'spacetime-paths':this.pathChecks,'light-clock':this.lightClockChecks,'river':this.riverChecks,'fall-views':this.viewsChecks,'tides':this.tidesChecks,'lift':this.liftChecks,'moon-tides':this.moonChecks,'attention':this.attentionChecks,'speed-limit':this.limitChecks,'birthdays':this.birthdayChecks,'sky-colour':this.skyChecks,'night-sky':this.nightChecks,'simultaneity':this.simulChecks,'eratosthenes':this.earthChecks,'monty-hall':this.montyChecks,'simpson':this.simpsonChecks,'doppler':this.dopplerChecks,'radio':this.radioChecks,'moon-phases':this.phaseChecks,'expansion':this.expansionChecks,'arrow-of-time':this.arrowChecks,'flame':this.flameChecks,'holography':this.holoChecks,'qft':this.qftChecks,'atoms':this.atomChecks,'nuclear':this.nucChecks,'mind':this.mindChecks,'quarks':this.quarkChecks,'confine':this.quarkChecks,'massgap':this.massGapChecks,'pci':this.pciChecks,'fieldnews':this.fieldNewsChecks,'iit':this.iitChecks,'mag':this.magChecks,'photon':this.phChecks,'duality':this.duChecks,'cat':this.ctChecks,'learn':this.learnChecks,'quantum-gravity':this.qgChecks,
         /* AGENT-ENGINES: checkSets. kind->checks entries for agent-built engines are spliced in above this line. */};
     },
     checksFor(kind) { return this.checkSets()[kind]?.call(this) || this.checks(); },

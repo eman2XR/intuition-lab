@@ -7896,6 +7896,156 @@ function drawDuality(ctx,w,h,spec,st){
   rig();plane(1);both(1);const n=Math.floor(Math.min(1500,12*Math.pow(1.5,t)));duSideDots(ctx,sx,scy,sh,sw,n,false,1,1.3);duProfile(ctx,sx+sw+6,scy,sh,amp,false,fi(at(1),1)*.7);
   tag('travels as a wave',(wx+sx)/2,scy-sh/2-size-8,fi(.5));tag('lands as a lump',sx+sw/2,scy+sh/2+size+10,fi(at(1)+.4));}
 }
+// The cat that turns on nothing (kind cat): soft shaded shapes on a light stage. The cat is drawn from the side, its
+// spine left to right, back half on the left and front half (with the head) on the right; each half rolls about
+// the spine by its own angle (0 upright, 180 upside down), its legs swinging round with it.
+const CT={fur:[226,140,74],furDk:[168,92,44],belly:[248,220,186],ink:'#3b2a2a',paw:'#f6e3cf',teal:'#2a9d8f',coral:'#e76f51',gold:'#e9c46a'};
+function ctC(c,a=1){return `rgba(${c[0]|0},${c[1]|0},${c[2]|0},${a})`;}
+function ctBall(ctx,x,y,rx,ry,c,a=1){if(a<=0)return;ctx.save();ctx.globalAlpha*=a;const g=ctx.createRadialGradient(x-rx*.35,y-ry*.45,Math.min(rx,ry)*.1,x,y,Math.max(rx,ry)*1.05);g.addColorStop(0,ctC(c.map(v=>Math.min(255,v+45))));g.addColorStop(.6,ctC(c));g.addColorStop(1,ctC(c.map(v=>v*.72)));ctx.fillStyle=g;ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,0,TAU);ctx.fill();ctx.restore();}
+// One leg from the spine point (x,y), rolled by phi; tucked legs short and bent, stretched ones long; a leg seen
+// end-on is drawn as a short stub angled down so it never shrinks to a dot; the far pair darker.
+function ctLeg(ctx,x,y,s,phi,tuck,lean,a=1,off=0){if(a<=0)return;y+=Math.abs(Math.cos(phi*Math.PI/180))<.4?off:0;const r=phi*Math.PI/180, c=Math.cos(r), L=s*(tuck?.24:.62), dz=Math.sin(r), dir=Math.abs(c)<.4?(c>=0?1:-1)*.4:c, dy=dir*L, dx=lean*s*(tuck?.08:.16)+(Math.abs(c)<.4?lean*s*.06:0);
+ ctx.save();ctx.globalAlpha*=a;ctx.strokeStyle=ctC(dz<0?CT.furDk:CT.fur);ctx.lineWidth=Math.max(4,s*.12);ctx.lineCap='round';ctx.beginPath();ctx.moveTo(x,y+c*s*.12);
+ if(tuck){ctx.quadraticCurveTo(x+dx*2.2,y+dy*.9,x+dx*.4,y+dy*1.35);}else ctx.lineTo(x+dx,y+dy*1.15);ctx.stroke();
+ ctx.fillStyle=dz<0?'#d9c3ad':CT.paw;ctx.beginPath();ctx.arc(tuck?x+dx*.4:x+dx,y+dy*(tuck?1.35:1.15),Math.max(2,s*.04),0,TAU);ctx.fill();ctx.restore();}
+// A curved arrow wrapped round a half's middle, showing which way it rolls (dir +1 or -1).
+function ctRoll(ctx,x,y,rx,ry,dir,col,a=1){if(a<=0||!dir)return;ctx.save();ctx.globalAlpha*=a*.75;ctx.strokeStyle=col;ctx.lineWidth=3;ctx.lineCap='round';ctx.beginPath();ctx.ellipse(x,y,rx*.35,ry*1.25,0,dir>0?-1.2:1.2-Math.PI,dir>0?1.2:-1.2-Math.PI+.0001,dir<0);ctx.stroke();
+ const e=dir>0?1.2:-1.2-Math.PI, px=x+Math.cos(e)*rx*.35, py=y+Math.sin(e)*ry*1.25;ctx.fillStyle=col;ctx.beginPath();ctx.arc(px,py,4.5,0,TAU);ctx.fill();ctx.restore();}
+// One half of the cat: a shaded body with a pale belly band on its legs' side, two legs, and (front) the head with
+// its ears poking out on the back's side, or (back) the tail.
+function ctHalf(ctx,x,y,s,phi,tuck,front,a=1,roll=0,rollCol,tail=true){if(a<=0)return;const r=phi*Math.PI/180, c=Math.cos(r), z=Math.sin(r), rx=s*.55, ry=s*.3, ex=front?1:-1;
+ const legs=()=>{for(const k of [-.25,.2])ctLeg(ctx,x+k*rx*1.4,y,s,phi,tuck,ex*(k<0?-1:1)*.6+ex*.3,a,k<0?-s*.06:s*.06);};
+ if(z<0)legs();
+ if(!front&&tail){ctx.save();ctx.globalAlpha*=a;ctx.strokeStyle=ctC(CT.fur);ctx.lineWidth=Math.max(4,s*.1);ctx.lineCap='round';ctx.beginPath();ctx.moveTo(x-rx*.9,y);ctx.quadraticCurveTo(x-rx*1.6,y-c*s*.1,x-rx*1.9,y-c*s*.5);ctx.stroke();ctx.restore();}
+ ctBall(ctx,x,y,rx,ry,CT.fur,a);
+ ctx.save();ctx.globalAlpha*=a*Math.max(.15,Math.abs(c)*.9+.1);ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,0,TAU);ctx.clip();ctx.fillStyle=ctC(CT.belly,.9);ctx.beginPath();ctx.ellipse(x,y+c*ry*.75,rx*.85,ry*.45,0,0,TAU);ctx.fill();
+ ctx.strokeStyle=ctC(CT.furDk,.35);ctx.lineWidth=Math.max(1.5,s*.03);for(let q=-2;q<=2;q++){ctx.beginPath();ctx.moveTo(x+q*rx*.3,y-c*ry*.95);ctx.quadraticCurveTo(x+q*rx*.3+rx*.05,y-c*ry*.3,x+q*rx*.3,y);ctx.stroke();}ctx.restore();
+ if(front){const hx=x+rx*1.05, hy=y-c*s*.06, hr=s*.28, up=c>=0?1:-1, ce=Math.max(.45,Math.abs(c));ctx.save();ctx.globalAlpha*=a;ctx.fillStyle=ctC(CT.fur);
+  {let ux=z*.9, uy=-c;const n=Math.hypot(ux,uy)||1;ux/=n;uy/=n;const px=-uy, py=ux;for(const d of [-1,1]){const bx=hx+ux*hr*.72+px*d*s*.12, by=hy+uy*hr*.72+py*d*s*.12;ctx.beginPath();ctx.moveTo(bx-px*s*.09,by-py*s*.09);ctx.lineTo(bx+px*s*.09,by+py*s*.09);ctx.lineTo(bx+ux*s*.26+px*d*s*.03,by+uy*s*.26+py*d*s*.03);ctx.closePath();ctx.fill();}}ctx.restore();
+  ctBall(ctx,hx,hy,hr*1.07,hr,CT.fur,a);ctx.save();ctx.globalAlpha*=a;
+  if(z>-.3){ctx.fillStyle=CT.ink;for(const d of [-1,1]){ctx.beginPath();ctx.arc(hx+s*.06+d*s*.09,hy+c*s*.02,Math.max(1.5,s*.03),0,TAU);ctx.fill();}ctx.fillStyle='#d97a7a';ctx.beginPath();ctx.arc(hx+s*.2,hy+c*s*.08,Math.max(1.2,s*.025),0,TAU);ctx.fill();}ctx.restore();}
+ if(z>=0)legs();
+ ctRoll(ctx,x,y,rx,ry,roll,rollCol||CT.coral,a);}
+function ctCat(ctx,x,y,s,f,b,tf,tb,a=1,rf=0,rb=0){ctHalf(ctx,x-s*.48,y,s,b,tb,false,a,rb,CT.teal);ctHalf(ctx,x+s*.48,y,s,f,tf,true,a,rf,CT.coral);}
+// An end-on dial for one half: a disc seen along the spine, a paw marking which way its feet point, a pale tick at
+// the bottom for feet down.
+function ctDial(ctx,x,y,r,phi,col,a=1){if(a<=0)return;ctx.save();ctx.globalAlpha*=a;ctBall(ctx,x,y,r,r,CT.fur,1);ctx.strokeStyle='rgba(42,157,143,.55)';ctx.lineWidth=4;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(x,y+r*1.05);ctx.lineTo(x,y+r*1.3);ctx.stroke();
+ const an=Math.PI/2+phi*Math.PI/180;ctx.strokeStyle=col;ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+Math.cos(an)*r*1.3,y+Math.sin(an)*r*1.3);ctx.stroke();ctx.fillStyle=CT.paw;ctx.strokeStyle=col;ctx.beginPath();ctx.arc(x+Math.cos(an)*r*1.3,y+Math.sin(an)*r*1.3,r*.22,0,TAU);ctx.fill();ctx.stroke();ctx.restore();}
+function ctMeter(ctx,x,y,w,v,a=1){if(a<=0)return;ctx.save();ctx.globalAlpha*=a;ctx.fillStyle='rgba(255,255,255,.75)';ctx.strokeStyle=CT.ink;ctx.lineWidth=1.5;ctx.beginPath();ctx.roundRect(x-w/2,y-9,w,18,9);ctx.fill();ctx.stroke();
+ ctx.fillStyle=CT.ink;ctx.fillRect(x-1,y-12,2,24);ctx.fillStyle=CT.teal;ctx.beginPath();ctx.arc(x+v*w*.45,y,6,0,TAU);ctx.fill();ctx.restore();}
+function ctWheel(ctx,x,y,r,ang,a=1){if(a<=0)return;ctBall(ctx,x,y,r,r,[180,186,200],a);ctx.save();ctx.globalAlpha*=a;ctx.strokeStyle=CT.coral;ctx.lineWidth=4;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+Math.cos(ang)*r*.85,y+Math.sin(ang)*r*.85);ctx.stroke();ctx.fillStyle=CT.ink;ctx.beginPath();ctx.arc(x,y,4,0,TAU);ctx.fill();ctx.restore();}
+function ctTurnArrow(ctx,x,y,r,a0,a1,col,a=1){if(a<=0||Math.abs(a1-a0)<.05)return;ctx.save();ctx.globalAlpha*=a;ctx.strokeStyle=col;ctx.lineWidth=3;ctx.lineCap='round';ctx.beginPath();ctx.arc(x,y,r,Math.min(a0,a1),Math.max(a0,a1));ctx.stroke();
+ const e=a1, d=Math.sign(a1-a0), px=x+Math.cos(e)*r, py=y+Math.sin(e)*r, tx=-Math.sin(e)*d, ty=Math.cos(e)*d;ctx.fillStyle=col;ctx.beginPath();ctx.moveTo(px+tx*9,py+ty*9);ctx.lineTo(px-ty*6,py+tx*6);ctx.lineTo(px+ty*6,py-tx*6);ctx.closePath();ctx.fill();ctx.restore();
+ return [px,py];}
+// A car from above, its front to the right: a rounded body, four dark wheels (the front ones turned by steer), a
+// tinted windscreen and a roof.
+function ctCar(ctx,x,y,L,W,head,col,steer=0,a=1){if(a<=0)return;ctx.save();ctx.globalAlpha*=a;ctx.translate(x,y);ctx.rotate(head);ctx.fillStyle='#2b2d33';
+ for(const [u,v,s] of [[-.3,-1,0],[-.3,1,0],[.3,-1,steer],[.3,1,steer]]){ctx.save();ctx.translate(u*L,v*W*.5);ctx.rotate(s);ctx.fillRect(-L*.08,-W*.07,L*.16,W*.14);ctx.restore();}
+ const g=ctx.createLinearGradient(0,-W/2,0,W/2);g.addColorStop(0,ctC(col.map(v=>Math.min(255,v+40))));g.addColorStop(1,ctC(col.map(v=>v*.75)));ctx.fillStyle=g;ctx.beginPath();ctx.roundRect(-L/2,-W/2,L,W,W*.3);ctx.fill();
+ ctx.fillStyle='rgba(60,80,110,.75)';ctx.beginPath();ctx.roundRect(L*.12,-W*.36,L*.14,W*.72,4);ctx.fill();ctx.fillStyle='rgba(255,255,255,.45)';ctx.beginPath();ctx.roundRect(-L*.16,-W*.32,L*.26,W*.64,5);ctx.fill();ctx.restore();}
+function ctKitten(ctx,x,y,s,a=1){if(a<=0)return;ctHalf(ctx,x-s*.48,y,s,0,false,false,a,0,null,false);ctHalf(ctx,x+s*.48,y,s,0,false,true,a);}
+function drawCat(ctx,w,h,spec,st){
+ const still=!!st.live&&!st.touched&&st.since!==undefined;
+ if(still||st.live){const c=st.chapters?.at(-1);st={...st,live:false,stage:(st.chapters?.length||10)-1,since:c?c.end-c.start:14};}
+ const small=w<520, tall=h>w*1.05, labels=st.labels, size=small?11:13;
+ const preview=st.since===undefined, last=(st.chapters?.length||10)-1, stage=preview?0:Math.min(st.stage,last), since=preview?3:Math.max(0,st.since);
+ const ch=st.chapters?.[stage], at=i=>ch?.lines?.[i]?ch.lines[i].start-ch.start:1+4.5*i, t=since, fi=(t0,d=.7)=>clamp((t-t0)/d), dur=ch?ch.end-ch.start:14;
+ const T=themeOf(spec), bg=ctx.createLinearGradient(0,0,0,h);bg.addColorStop(0,T.top);bg.addColorStop(1,T.bottom);ctx.fillStyle=bg;ctx.fillRect(0,0,w,h);
+ const tag=(s,x,y,a=1)=>{if(!labels||!s||a<=.02)return;ctx.save();ctx.globalAlpha=Math.min(1,a*1.4);ctx.font=`700 ${size}px ${FONT}`;const hw=ctx.measureText(s).width/2+8;pill(ctx,s,clamp(x,hw,w-hw),clamp(y,size+10,h-size-6),{align:'center',size,weight:700,color:'rgba(29,43,58,.94)'});ctx.restore();};
+ const cx=w/2, cy=h*.5, m=Math.min(w,h), S=Math.min(m*.26,w*.2), ease=u=>{u=clamp(u);return u*u*(3-2*u);};
+ const pic=['drop','marey','rule','chair','skater','twist1','twist2','parking','model','close'][stage]||'close';
+ const M=Physics.ctMoves(), state=u=>Physics.ctAt(u);
+ const turn=(t0,t1)=>{const u=clamp((t-t0)/Math.max(.1,t1-t0)), q=state(u), moving=u>0&&u<1, n=M.length, i=Math.min(n-1,Math.floor(u*n)), p0=i?M[i-1]:{f:180,b:180}, p1=M[i];return {...q, tf:moving&&q.tuck==='front', tb:moving&&q.tuck==='back', rf:moving?Math.sign(p0.f-p1.f):0, rb:moving?Math.sign(p0.b-p1.b):0};};
+ // Dials under the halves they stand for, the back's teal and the front's coral.
+ const dials=(catX,f,b,a=1)=>{const r=Math.min(m*.06,30), y=tall?h*.72:h*.78;ctDial(ctx,catX-S*.48,y,r,b,CT.teal,a);ctDial(ctx,catX+S*.48,y,r,f,CT.coral,a);tag('back',catX-S*.48,y+r*1.6+size+6,a);tag('front',catX+S*.48,y+r*1.6+size+6,a);};
+ if(preview){
+  // The poster: a cat mid-turn against a soft sky, its front already rolling upright while its back is still over,
+  // with sweeping arcs of motion round the front half.
+  const px=w*.52, py=h*.54, ff=w*.52+h*.37*.48;ctx.save();ctx.strokeStyle='rgba(231,111,81,.38)';ctx.lineWidth=h*.02;ctx.lineCap='round';for(let k=0;k<3;k++){ctx.beginPath();ctx.arc(ff,py,h*(.26+k*.07),Math.PI*1.1,Math.PI*1.65);ctx.stroke();}
+  const e=Math.PI*1.65, rr=h*.26, ax=ff+Math.cos(e)*rr, ay=py+Math.sin(e)*rr;ctx.fillStyle='rgba(231,111,81,.6)';ctx.beginPath();ctx.moveTo(ax+h*.035,ay+h*.01);ctx.lineTo(ax-h*.01,ay-h*.03);ctx.lineTo(ax-h*.015,ay+h*.025);ctx.closePath();ctx.fill();ctx.restore();
+  ctCat(ctx,px,py,h*.37,70,150,true,false,1);return;}
+ if(pic==='drop'){
+  // A cat held upside down, then dropped: it falls and turns over, landing on its feet.
+  const fy=tall?h*.82:h*.86, y0=h*.2, k=clamp((t-2.6)/Math.max(2,at(2)-2.6)), y=y0+(fy-S*.72-y0)*k*k, q=turn(2.8,Math.max(3.6,at(2)-.4));
+  ctx.save();ctx.strokeStyle='rgba(59,42,42,.35)';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(w*.1,fy);ctx.lineTo(w*.9,fy);ctx.stroke();ctx.restore();
+  if(t>2.8)ctCat(ctx,cx,y0,S,180,180,false,false,.16*fi(2.8,1));ctCat(ctx,cx,y,S,q.f,q.b,q.tf,q.tb,1);
+  tag('upside down',cx,h*.08,fi(.2)*(t<2.8?1:0));tag('nothing to push on',cx,h*.08,fi(at(1))*(t<at(2)?1:0));tag('on its feet',cx,fy+size+12,fi(at(2)));}
+ else if(pic==='marey'){
+  // A strip of six rapid photographs, sepia, each catching the cat a little further through its turn.
+  const n=6, cols=tall?3:6, rows=tall?2:1, fw=tall?w*.29:w*.14, fhh=fw*1.1, gap=tall?w*.025:w*.012, x0=cx-(cols*fw+(cols-1)*gap)/2, y0=tall?h*.12:cy-fhh/2-h*.04;
+  for(let i=0;i<n;i++){const a=fi(.4+i*.45,.4);if(a<=0)continue;const c=i%cols, r=Math.floor(i/cols), x=x0+c*(fw+gap), y=y0+r*(fhh+gap);
+   ctx.save();ctx.globalAlpha=a;ctx.fillStyle='#efe0c2';ctx.strokeStyle='#8a6b47';ctx.lineWidth=2;ctx.beginPath();ctx.roundRect(x,y,fw,fhh,4);ctx.fill();ctx.stroke();ctx.restore();
+   const q=state(i/(n-1));ctx.save();ctx.beginPath();ctx.rect(x,y,fw,fhh);ctx.clip();ctCat(ctx,x+fw/2,y+fhh*(.42+.12*i/(n-1)),fw*.3,q.f,q.b,q.tuck==='front'&&i>0&&i<n-1,q.tuck==='back'&&i>0&&i<n-1,a);ctx.fillStyle='rgba(140,100,60,.22)';ctx.fillRect(x,y,fw,fhh);ctx.restore();}
+  {const la=fi(at(1)+.4);if(la>0){ctx.save();ctx.globalAlpha=la;ctx.strokeStyle=CT.coral;ctx.lineWidth=3;ctx.beginPath();ctx.roundRect(x0-2,y0-2,fw+4,fhh+4,5);ctx.stroke();ctx.restore();}}
+  tag('rapid photographs',cx,y0-size-10,fi(.6));tag('no spin at the start',tall?cx:x0+fw/2,tall?y0+rows*(fhh+gap)+size+4:y0+fhh+size+10,fi(at(1)+.4));}
+ else if(pic==='rule'){
+  // A spinning wheel keeps spinning and a still one stays still; then the upside-down cat with its total spin meter
+  // at zero, the two wheels kept small in the corner.
+  const late=fi(at(2),1), r=Math.min(m*.14,w*.12)*(1-.6*late), wx=cx-w*.2*(1-late)-w*.3*late, wy=cy-(h*.33)*late;
+  ctWheel(ctx,wx,wy,r,t*3,1-late);ctWheel(ctx,wx+(w*.4)*(1-late)+r*2.6*late,wy,r,-Math.PI/2,1-late);
+  tag('spinning keeps spinning',cx-w*.2,cy+r+size+14,fi(at(1))*(1-late));tag('still: no spin',cx+w*.2,cy+r+size+14,fi(at(1)+1.2)*(1-late));tag('inertia, for turning',cx,cy-r-size-18,fi(.5)*(1-late));
+  if(late>0){ctCat(ctx,cx+w*.06,cy-h*.02,S,180,180,false,false,late);ctMeter(ctx,cx+w*.06,cy+S,Math.min(w*.4,220),0,late);tag('total spin: zero',cx+w*.06,cy+S+size+16,late);}}
+ else if(pic==='chair'){
+  // From above: a person on a swivel chair, feet up; the shoulders twist one way and the hips and legs the other
+  // by the same amount; then once more, gently; the total spin meter stays at zero.
+  const R=Math.min(m*.22,w*.2), y=cy-h*.04, k=t<at(2)?ease(fi(at(0)+.5,4)):1-.5*Math.sin(Math.PI*clamp((t-at(2))/4)), sh=-.4*k, hp=.4*k;
+  ctBall(ctx,cx,y,R*.7,R*.7,[150,160,175],.5);ctx.save();ctx.strokeStyle='rgba(80,90,110,.4)';ctx.lineWidth=4;for(let q=0;q<5;q++){const a2=q*TAU/5;ctx.beginPath();ctx.moveTo(cx,y);ctx.lineTo(cx+Math.cos(a2)*R*.95,y+Math.sin(a2)*R*.95);ctx.stroke();}ctx.restore();
+  ctx.save();ctx.translate(cx,y);ctx.rotate(hp);ctx.fillStyle='#5a6b8c';ctx.beginPath();ctx.roundRect(-R*.2,0,R*.16,R*1.0,R*.07);ctx.roundRect(R*.04,0,R*.16,R*1.0,R*.07);ctx.fill();ctx.fillStyle='#3b3f4a';ctx.beginPath();ctx.roundRect(-R*.22,R*.95,R*.2,R*.16,R*.05);ctx.roundRect(R*.02,R*.95,R*.2,R*.16,R*.05);ctx.fill();ctBall(ctx,0,0,R*.42,R*.3,[90,107,140],1);ctx.restore();
+  ctx.save();ctx.translate(cx,y);ctx.rotate(sh);ctBall(ctx,0,0,R*.64,R*.27,[231,111,81],1);ctx.fillStyle='#e76f51';ctx.beginPath();ctx.roundRect(-R*.8,-R*.08,R*.2,R*.55,R*.08);ctx.roundRect(R*.6,-R*.08,R*.2,R*.55,R*.08);ctx.fill();ctx.fillStyle='#f0c8aa';ctx.beginPath();ctx.arc(-R*.7,R*.5,R*.08,0,TAU);ctx.arc(R*.7,R*.5,R*.08,0,TAU);ctx.fill();ctBall(ctx,0,-R*.05,R*.22,R*.22,[240,200,170],1);ctx.fillStyle='#5b3a29';ctx.beginPath();ctx.arc(0,-R*.1,R*.19,Math.PI,TAU);ctx.fill();ctx.restore();
+  const pa=ctTurnArrow(ctx,cx,y,R*1.2,-Math.PI/2,-Math.PI/2+sh,CT.coral,fi(at(0)+.8)), pb=ctTurnArrow(ctx,cx,y,R*1.45,-Math.PI/2,-Math.PI/2+hp,'#5a6b8c',fi(at(1)));
+  ctMeter(ctx,cx,y+R*1.75,Math.min(w*.4,220),0,fi(at(1)+.8));
+  tag('shoulders left',(pa?pa[0]:cx)-62,(pa?pa[1]:y-R)-size-4,fi(at(0)+1.2));tag('hips swing right',(pb?pb[0]:cx)+70,(pb?pb[1]:y-R)-size*.2,fi(at(1)+.4));tag('total spin: zero',cx,y+R*1.75+size+16,fi(at(1)+.8));}
+ else if(pic==='skater'){
+  // Two skaters from above, given the same spin: arms pulled in, one turns fast; arms stretched out, one turns slowly.
+  const r=Math.min(m*.1,w*.08), y=cy-h*.04, pos=tall?[[cx,cy-h*.2,true],[cx,cy+h*.1,false]]:[[cx-w*.22,y,true],[cx+w*.22,y,false]];pos.forEach(([x,y,tuck])=>{const ang=t*(tuck?3:3/9), arm=tuck?r*1.1:r*2.6;
+   ctx.save();ctx.translate(x,y);ctx.rotate(ang);ctx.strokeStyle='#b5838d';ctx.lineWidth=Math.max(5,r*.3);ctx.lineCap='round';ctx.beginPath();ctx.moveTo(-arm,tuck?r*.35:0);ctx.lineTo(-r*.7,0);ctx.moveTo(arm,tuck?r*.35:0);ctx.lineTo(r*.7,0);ctx.stroke();
+   ctx.fillStyle='#f0c8aa';ctx.beginPath();ctx.arc(-arm,tuck?r*.35:0,r*.16,0,TAU);ctx.arc(arm,tuck?r*.35:0,r*.16,0,TAU);ctx.fill();ctBall(ctx,0,0,r*.85,r*.55,[109,104,117],1);ctBall(ctx,0,0,r*.4,r*.4,[240,200,170],1);ctx.fillStyle='#5b3a29';ctx.beginPath();ctx.arc(0,-r*.05,r*.36,Math.PI,TAU);ctx.fill();ctx.restore();
+   ctTurnArrow(ctx,x,y,tall?r*2.2:r*3,-Math.PI/2,-Math.PI/2+(tuck?1.6:.4),CT.coral,fi(.6));});
+  const [ax,ay]=pos[0], [bx2,by2]=pos[1], dyL=tall?r*2.6+size:r*2.9+size;
+  tag('arms in: spins fast',ax,ay+dyL,fi(at(1)*.5+.3)*(t<at(2)?1:0));tag('arms out: spins slowly',bx2,by2+dyL,fi(at(1)*.5+1)*(t<at(2)?1:0));
+  tag('tucked: easy to turn',ax,ay+dyL,fi(at(2)+.3));tag('spread: hard to turn',bx2,by2+dyL,fi(at(2)+.9));}
+ else if(pic==='twist1'||pic==='twist2'){
+  // The cat from the side, a dial under each half and the total spin meter. Twist one: front legs tucked, back
+  // stretched; the front rolls a long way and the back a little the other way. Twist two: swapped, the back catches
+  // up; then the same two moves again until both halves are upright.
+  const y=tall?h*.36:cy-h*.1, catX=tall?cx:cx-w*.04, one=pic==='twist1';let f,b,tf,tb,rf=0,rb=0;
+  if(one){const k=ease(fi(at(1)+.2,3));tf=t>at(0)+.4;tb=false;f=180+(M[0].f-180)*k;b=180+(M[0].b-180)*k;if(k>0){rf=1;rb=-1;}}
+  else if(t<at(2)+.2){const k1=ease(fi(at(0)+.8,3));tf=false;tb=t>at(0)+.2;f=M[0].f+(M[1].f-M[0].f)*k1;b=M[0].b+(M[1].b-M[0].b)*k1;if(k1>0){rf=-1;rb=1;}}
+  else{const r=clamp((t-at(2)-.2)/Math.max(.1,dur-.6-at(2)-.2)), u=(2+r*(M.length-2))/M.length, s2=state(u);f=s2.f;b=s2.b;tf=r<1&&s2.tuck==='front';tb=r<1&&s2.tuck==='back';}
+  ctCat(ctx,catX,y,S,f,b,tf,tb,1,rf,rb);dials(catX,f,b,fi(.4));const my=tall?h*.9:h*.6, mx=tall?cx:w*.84;ctMeter(ctx,mx,my,Math.min(w*.22,170),0,fi(.6));tag('total spin: zero',mx,my+size+14,fi(.8));
+  const fx=catX+S*.48+S*.35, bx=catX-S*.48-S*.35, ly=y-S*1.05, tw=q=>{ctx.save();ctx.font=`700 ${size}px ${FONT}`;const v=ctx.measureText(q).width+16;ctx.restore();return v;}, wide=tw('back legs stretched')/2+tw('front legs tucked')/2+10, by2=fx-bx<wide?y+S*1.1:ly;
+  if(one){tag('front legs tucked',fx,ly,fi(at(0)+.6)*(t<at(1)?1:0));tag('back legs stretched',bx,by2,fi(at(0)+1.4)*(t<at(1)?1:0));tag('front: a long way',fx,ly,fi(at(1)+1)*(t>=at(1)?1:0));tag('back: a little',bx,by2,fi(at(1)+1.6)*(t>=at(1)?1:0));}
+  else{tag('back legs tucked',bx,by2,fi(at(0)+.4)*(t<at(1)?1:0));tag('back catches up',bx,by2,fi(at(1)+.4)*(t<at(2)?1:0));tag('again, until upright',catX,ly,fi(at(2)+.4));}}
+ else if(pic==='parking'){
+  // From above: a road with a kerb and two parked cars; the red car can't slide sideways into the gap (a crossed-out
+  // sideways arrow), but forward and back with its wheels turned, along a dashed S, it ends up in the space.
+  const ky=tall?h*.62:h*.66, L=Math.min(w*.17,m*.28), Wc=L*.46, lane=ky-Wc*1.9;
+  ctx.save();ctx.fillStyle='#ddd3c9';ctx.fillRect(0,ky,w,h*.12);ctx.strokeStyle='#9a8c80';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(0,ky);ctx.lineTo(w,ky);ctx.stroke();ctx.strokeStyle='rgba(255,255,255,.8)';ctx.lineWidth=3;ctx.setLineDash([18,14]);ctx.beginPath();ctx.moveTo(0,lane-Wc*.6);ctx.lineTo(w,lane-Wc*.6);ctx.stroke();ctx.restore();
+  const pA=clamp(cx-L*1.55,L*.6,w-L*.6), pB=clamp(cx+L*1.15,L*.6,w-L*.6), py=ky-Wc*.62;ctCar(ctx,pA,py,L,Wc,0,[120,130,150]);ctCar(ctx,pB,py,L,Wc,0,[120,130,150]);
+  const u=ease(clamp((t-at(1)-.2)/Math.max(1,at(2)-at(1)+1.4))), x0=cx+L*.4, y0=lane, x1=(pA+pB)/2, y1=py, P=v=>[x0+(x1-x0)*v,y0+(y1-y0)*(1-Math.cos(v*Math.PI))/2];
+  ctx.save();ctx.strokeStyle='rgba(231,111,81,.55)';ctx.lineWidth=2;ctx.setLineDash([5,6]);ctx.beginPath();for(let q=0;q<=40;q++){const [a1,b1]=P(q/40);q?ctx.lineTo(a1,b1):ctx.moveTo(a1,b1);}ctx.globalAlpha=fi(at(1)-.4,1);ctx.stroke();ctx.restore();
+  if(u>.05)ctCar(ctx,x0,y0,L,Wc,0,[231,111,81],0,.25);
+  const [px,qy]=P(u), head=-Math.sin(u*Math.PI)*.45, steer=u>0&&u<1?(u<.5?-.4:.4):0;ctCar(ctx,px,qy,L,Wc,head,[231,111,81],steer);
+  {const a=fi(.5), sx2=x1, sy0=y0+Wc*.6, sy1=y1-Wc*.6;ctx.save();ctx.globalAlpha=a;ctx.strokeStyle=CT.ink;ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(sx2,sy0);ctx.lineTo(sx2,sy1);ctx.moveTo(sx2-6,sy1-8);ctx.lineTo(sx2,sy1);ctx.lineTo(sx2+6,sy1-8);ctx.stroke();ctx.strokeStyle=CT.coral;ctx.lineWidth=4;const mY=(sy0+sy1)/2;ctx.beginPath();ctx.moveTo(sx2-12,mY-10);ctx.lineTo(sx2+12,mY+10);ctx.stroke();ctx.restore();}
+  const ty=tall?h*.14:h*.16;tag('can\'t slide sideways',cx,ty,fi(.6)*(t<at(1)+.2?1:0));tag('a few moves: parked',cx,ty,fi(at(1)+.8)*(t<at(2)?1:0));tag('a loop of moves',cx,ty,fi(at(2)+.4));}
+ else if(pic==='model'){
+  // Two linked cylinders, front and back, bent at the middle; each carries two stripes that roll together as the
+  // pair turns over, with the spin meter at zero; a small cat beside them for the tailless cats.
+  const y=cy-h*.06, R=Math.min(m*.11,w*.09), Lc=Math.min(w*.22,m*.36), k=ease(clamp((t-at(1)-.2)/Math.max(1,at(2)-at(1)))), phi=180*(1-k), bend=.28;
+  [[-1,[90,140,170]],[1,[231,111,81]]].forEach(([d,col])=>{ctx.save();ctx.translate(cx,y);ctx.rotate(d*bend);const x0=d>0?0:-Lc;
+   const g=ctx.createLinearGradient(0,-R,0,R);g.addColorStop(0,ctC(col.map(v=>Math.min(255,v+50))));g.addColorStop(.5,ctC(col));g.addColorStop(1,ctC(col.map(v=>v*.7)));ctx.fillStyle=g;ctx.fillRect(x0,-R,Lc,R*2);
+   ctx.beginPath();ctx.ellipse(x0+(d>0?Lc:0),0,R*.32,R,0,0,TAU);ctx.fill();for(const off of [0,40]){const r=(phi+off)*Math.PI/180, sy=Math.cos(r)*R*.8;if(Math.sin(r)>-.2){ctx.strokeStyle=off?'rgba(255,255,255,.55)':'#fff';ctx.lineWidth=off?2.5:4;ctx.beginPath();ctx.moveTo(x0+4,sy);ctx.lineTo(x0+Lc-4,sy);ctx.stroke();}}ctx.restore();});
+  if(k>0){ctRoll(ctx,cx-Lc*.5,y,Lc,R,1,CT.teal,1);ctRoll(ctx,cx+Lc*.5,y,Lc,R,1,CT.coral,1);}
+  ctMeter(ctx,cx,y+R*2.4,Math.min(w*.3,200),0,fi(at(1)));
+  tag('bend and roll',cx,y-R*2.2,fi(.6));tag('turned over, zero spin',cx,y+R*2.4+size+16,fi(at(1)+1));
+  const ka=fi(at(2)+.4);if(ka>0){ctKitten(ctx,tall?cx:w*.84,tall?h*.84:y+R*.6,Math.min(S*.4,m*.08),ka);tag('no tail needed',tall?cx:w*.84,(tall?h*.84:y+R*.6)-S*.45-size,ka);}}
+ else{
+  // The whole move again: the cat turns over in its loop of shapes, the dials and the meter beside it; then it
+  // lands upright.
+  const y=tall?h*.36:cy-h*.1, catX=tall?cx:cx-w*.04, q=turn(.6,Math.max(3,at(1)+2));ctCat(ctx,catX,y,S,q.f,q.b,q.tf,q.tb,1,q.rf,q.rb);dials(catX,q.f,q.b,1);const my=tall?h*.9:h*.6, mx=tall?cx:w*.84;ctMeter(ctx,mx,my,Math.min(w*.22,170),0,1);
+  tag('shape, not push',cx,h*.08,fi(.6));tag('total spin: zero',mx,my+size+14,fi(1));}
+}
+function mgEaseCt(u){u=clamp(u);return u*u*(3-2*u);}
 /* AGENT-ENGINES: scene. Draw functions and helpers for engines the daily run builds from a research brief are
    spliced in above this line (lab/build_engine.py); they are top-level declarations in this closure. */
 
@@ -8102,6 +8252,12 @@ const ENGINES={
   effect:a=>clamp(a)*Physics.quarkStringGeV(1),
   disclosure:'Quarks are drawn as shaded balls inside a glassy sphere; they are not little balls, and a proton has no sharp edge. An antiquark is drawn blue. The scattering picture shows a few electrons bouncing back; the experiments at the Stanford Linear Accelerator Center from 1968 measured how often electrons scattered at large angles, far more often than a smooth proton would allow, and won the 1990 Nobel Prize. The gluon field between quarks is drawn as beads that bunch into a glowing string; the real field is a quantum field, and its narrow flux tube is seen in supercomputer calculations of the theory (lattice QCD). The string pulls the same at any length once the quarks are more than about a femtometre (roughly a proton\u2019s radius) apart, until it breaks; closer in, the pull is stronger. Its pull, about 0.9 billion electronvolts of energy per femtometre (roughly a proton\u2019s radius), comes from a string tension of about 0.18 GeV squared, inferred from the energy levels of particles made of heavy quarks and from lattice calculations, and equals about 150,000 newtons, the weight of some fifteen tonnes, acting only over the size of a proton. The magnets\u2019 arrows shrink with the square of the distance, as between two single poles; two small magnets far apart weaken even faster. When the string snaps, one new quark and antiquark come from its stored energy and each joins one end; real string breaking in a collision makes many particles, seen as jets. The quarks\u2019 own masses (up about 2.2 and down about 4.7 MeV) add to about 1% of the proton\u2019s 938 MeV; the rest is the energy of the moving quarks and the gluon field. That quarks always stay confined is supported by every experiment and by lattice calculations, but has no mathematical proof; the related Yang-Mills mass gap question is a Millennium Prize problem.',
   try:'',aria:'A warm stage with soft shaded spheres. A glassy proton holding three red balls, the quarks. Two protons fly together, flash and burst into a spray of small balls. Two quarks joined by a glowing gold string. Small blue electrons dart through a proton; a few bounce back where three hidden stones then show. Two magnets drift apart while the arrows between them shrink; below, two quarks drift apart on a string while their arrows stay the same length, and a fifteen-tonne weight hangs from the string. Gold beads flowing between two quarks bunch into a narrow glowing string. The string stretches as the quarks are pulled apart and an energy bar fills. The string snaps in a flash; a new red quark and blue antiquark appear at the break and two pairs drift apart. From a collision point two narrow sprays fly out, a quark racing ahead of each. A glowing proton beside a bar, a thin red sliver for the quarks and the rest gold. A proton held together by three glowing strings.'},
+ 'cat':{draw:drawCat,demo:false,a:['Unused','',''],b:['Unused','',''],
+  fa:a=>'',fb:b=>'',
+  // The modelled effect for the render checks: how far the first twist turns the tucked front, in degrees.
+  effect:a=>clamp(a)*Physics.ctTwist(Physics.ctK.tucked,Physics.ctK.stretched,Physics.ctK.twist).front,
+  disclosure:'The cat is modelled as two halves on one spine, each rolling about it. With its legs tucked a half is taken to be nine times easier to turn than with them stretched, a ratio chosen to match the reported 90 and 10 degrees, not a measured one, so a 100-degree twist between the halves turns the tucked half 90 degrees and the stretched one 10 degrees the other way, the total spin staying zero; swapping the tucks and twisting back turns both halves the same way, and three such pairs of moves, the last one shorter, bring the cat from upside down to upright. Real cats also bend at the middle and roll both halves together, as the 1969 two-cylinder model calculates, and may use the tail; the drawing shows the tuck-and-twist moves. The swivel chair, the skaters and the parked car are drawn from above. The meter marks the total spin, always zero.',
+  try:'',aria:'A light stage with soft shaded shapes. A ginger cat dropped upside down falls, rolls over and lands on its feet on a floor. A strip of six sepia photographs of the cat at stages of its turn. A wheel spinning and a still wheel; then the upside-down cat beside a meter at zero. From above, a person on a swivel chair, shoulders twisting one way and hips the other, with a meter at zero. Two skaters from above, arms in spinning fast and arms out spinning slowly. The cat from the side with two dials, one for each half: front legs tucked, the front rolls far and the back a little; then swapped; then again until upright. From above, a car rolling forward and back into a kerbside space. Two linked shaded cylinders, bent at the middle, rolling over with a meter at zero. The whole turn again with the dials and meter.'},
  'duality':{draw:drawDuality,demo:false,a:['Unused','',''],b:['Unused','',''],
   fa:a=>'',fb:b=>'',
   // The modelled effect for the render checks: how closely 2,000 photons drawn one at a time match the striped odds.

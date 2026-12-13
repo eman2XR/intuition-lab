@@ -106,5 +106,14 @@
     "review_status": "passed",
     "poster": "drafts/20261213T055533-duality/poster.jpg",
     "curriculum": "4.5"
+  },
+  {
+    "id": "20261213T195232-cat",
+    "title": "The cat that turns on nothing",
+    "created": "2026-12-13T19:52:32.456336+00:00",
+    "kind": "cat",
+    "review_status": "passed",
+    "poster": "drafts/20261213T195232-cat/poster.jpg",
+    "curriculum": "15.1"
   }
 ]

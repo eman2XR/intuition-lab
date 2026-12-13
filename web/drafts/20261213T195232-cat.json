@@ -1,0 +1,781 @@
+{
+  "id": "20261213T195232-cat",
+  "status": "draft",
+  "question": "The cat that turns on nothing",
+  "topic": "cat",
+  "created": "2026-12-13T19:52:32.456336+00:00",
+  "research": {
+    "question": "The cat that turns on nothing",
+    "claim": "A falling cat rights itself within the law of conservation of angular momentum: it bends in the middle, tucks its front legs to reduce the front half's moment of inertia and extends its rear legs, so the front can rotate by as much as 90 degrees while the rear rotates the opposite way by as little as 10; then it extends the front legs and tucks the rear ones to bring the rear round; it repeats as needed to complete 180 degrees. Marey's chronophotography showed the cat had no rotational motion at the start, so it was not using the handler's hand as a fulcrum. The problem was solved in 1969 by modelling the cat as two cylinders, front and back, changing their relative orientation (bend and twist). The reflex appears at 3-4 weeks and is perfected at 6-9 weeks; the tail helps, but tailless cats can do it. Spinning skaters pull in their arms, and divers tuck, to spin faster. The falling cat is a nonholonomic system, like parallel parking, and its dynamics are described by a gauge field, related to geometric phases.",
+    "explanation": "Total angular momentum stays zero with no external torque. The two halves turn in opposite directions with equal and opposite angular momentum; the half with the smaller moment of inertia turns through a larger angle. Alternating which half is tucked gives a net rotation of both halves after a cycle, while the total angular momentum is zero throughout.",
+    "assumptions": [
+      "Front and back halves treated as rotating about one spine",
+      "Moment of inertia ratio of 1 to 9 between tucked and stretched halves",
+      "No air resistance torque"
+    ],
+    "prediction": "With no initial spin, a cat can right itself by alternating tucked twists, the two halves always turning in opposite directions with cancelling spin.",
+    "falsifier": "A cat that turns over while keeping its body rigid, or measured total angular momentum that changes during the fall.",
+    "limitations": [
+      "Real cats also bend the spine and may use the tail",
+      "The angles are illustrative"
+    ],
+    "misconceptions": [
+      "The cat pushes off the hand or the air",
+      "The tail does all the work",
+      "Turning over requires spinning as a whole"
+    ],
+    "questions": [],
+    "sources": [
+      {
+        "title": "Cat righting reflex (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Cat_righting_reflex"
+      },
+      {
+        "title": "Falling cat problem (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Falling_cat_problem"
+      },
+      {
+        "title": "Angular momentum (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Angular_momentum"
+      },
+      {
+        "title": "Moment of inertia (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Moment_of_inertia"
+      },
+      {
+        "title": "Étienne-Jules Marey (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Étienne-Jules_Marey"
+      },
+      {
+        "title": "Geometric phase (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Geometric_phase"
+      },
+      {
+        "title": "Chronophotography (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Chronophotography"
+      }
+    ]
+  },
+  "scene": {
+    "title": "The cat that turns on nothing",
+    "subtitle": "A falling cat has nothing to push against, yet it turns over and lands on its feet. How?",
+    "why": "A falling cat has nothing to push against, yet it turns over and lands on its feet. How?",
+    "opening": "The cat that turns on nothing",
+    "takeaway": "With nothing to push on, a falling cat's total spin stays zero. It turns over by twisting its halves in turn, changing shape in a loop.",
+    "mass": 1,
+    "distance": 1,
+    "controls": "none",
+    "accent": "rose",
+    "kind": "cat",
+    "show_reference": false,
+    "show_labels": true,
+    "line_width": 2,
+    "duration": 200,
+    "theme": "rose",
+    "questions": [
+      {
+        "q": "Doesn't the tail do it?",
+        "a": "It helps, but it is not needed: cats without tails can right themselves too. Most of the turn comes from the legs and from twisting the spine in the right order. Kittens start doing it at three to four weeks old and have it mastered by six to nine weeks."
+      },
+      {
+        "q": "What exactly is spin here?",
+        "a": "Physicists call it angular momentum: how much turning motion something has, which depends both on how fast it turns and on how spread out it is. With nothing outside to push or pull it round, the total cannot change."
+      },
+      {
+        "q": "How far does each half turn?",
+        "a": "With the front legs tucked and the back legs stretched, the front can turn by as much as a quarter turn while the back turns the other way by as little as about 10 degrees. The cat repeats the two moves as often as it needs to turn all the way over."
+      },
+      {
+        "q": "Why do cats survive long falls?",
+        "a": "Partly because they are small and light, with thick fur, so the air holds them back. Spread out, a cat's top speed is about 100 km/h, roughly half a person's. Cats can still be badly hurt."
+      },
+      {
+        "q": "Could I do this in space?",
+        "a": "Yes. With nothing to push on, changing shape in a loop still turns you, for example by swinging your arms in circles. If you start still, your total spin stays zero; only your facing changes."
+      }
+    ],
+    "beats": [
+      {
+        "title": "Feet first",
+        "body": "Drop a cat upside down from a safe height, and it lands on its feet. Yet in midair there's nothing to push against: no floor, no wall, no hand. Short answer: it twists its two halves in turn, changing shape, never pushing."
+      },
+      {
+        "title": "Caught on camera",
+        "body": "Over a century ago, Étienne-Jules Marey filmed a falling cat in rapid photos. They showed it started with no spin at all, so the drop hadn't set it turning. Yet a moment later it had turned right over: so how did it do it?"
+      },
+      {
+        "title": "No spin from nothing",
+        "body": "Here's the rule it can't break: it's like inertia, but for turning. With nothing to push on, a still thing can't give itself any spin. So the cat's total spin starts at zero, and must stay zero all the way down."
+      },
+      {
+        "title": "Two halves",
+        "body": "Sit on a swivel chair, feet off the floor, and twist your shoulders left. Your hips and legs swing right: the two spins cancel, so the total stays zero. A cat does the same, bending at the waist and twisting its halves opposite ways."
+      },
+      {
+        "title": "Tucked and stretched",
+        "body": "A skater spins fast with arms pulled in, and slowly with them stretched out. Weight held far from the middle is harder to turn: the same twist turns it less. So a part's spin depends on how spread out it is, not just on how fast it turns."
+      },
+      {
+        "title": "The first twist",
+        "body": "So the cat tucks its front legs in and stretches its back legs out. Then it twists: the tucked front swings a long way, the stretched back a little. Their spins cancel, but their turns don't: the front is well on its way."
+      },
+      {
+        "title": "The second twist",
+        "body": "Now it swaps: front legs out, back legs in, and it unwinds its waist. This time the tucked back swings a long way, the same way the front went. The stretched front slips back a little; both halves have now turned partway."
+      },
+      {
+        "title": "Turned, but never spun",
+        "body": "Ending up turned sounds like spinning, but at every moment the two spins cancel. Like parallel parking: no sideways slide, yet a loop of moves shifts the car. A loop of shape changes, with nothing pushed, leaves the cat facing a new way."
+      },
+      {
+        "title": "How we know",
+        "body": "In 1969, engineers modelled a cat as two linked cylinders, bent at the middle. Their maths showed the bent pair could turn over with zero spin. Some thought the tail did it, but cats with no tail turn over too."
+      },
+      {
+        "title": "Shape, not push",
+        "body": "So a falling cat turns over by changing shape in a loop, again if need be. Divers rely on the same rule, tucking tight to spin and stretching out to slow. A turn won by a loop of shapes is a geometric phase; quantum physics has them."
+      }
+    ]
+  },
+  "checks": [
+    {
+      "name": "Front tucked, back stretched: a 100-degree twist turns the front 90 degrees and the back only 10 the other way",
+      "pass": true
+    },
+    {
+      "name": "In each twist the two halves' spins cancel: the total stays zero",
+      "pass": true
+    },
+    {
+      "name": "After swapping and twisting back, both halves have turned the same way, by 80 degrees",
+      "pass": true
+    },
+    {
+      "name": "Repeating the two moves brings both halves from upside down to upright, with the twist between them never over 100 degrees",
+      "pass": true
+    },
+    {
+      "name": "Without tucking, the same two moves leave the cat where it began: shape is what turns it",
+      "pass": true
+    },
+    {
+      "name": "In the model, the same spin turns a tucked half nine times faster than a stretched one",
+      "pass": true
+    },
+    {
+      "name": "On a swivel chair, with both halves alike, twisting the shoulders one way turns the hips the same amount the other way",
+      "pass": true
+    },
+    {
+      "name": "Subtitles read at most 14.0 characters per second (limit 15)",
+      "pass": true
+    },
+    {
+      "name": "Each chapter has at most 3 subtitle sentences (most: 3)",
+      "pass": true
+    },
+    {
+      "name": "Each subtitle stays up at least 4.6 s (minimum 2.5)",
+      "pass": true
+    },
+    {
+      "name": "Every subtitle is at most 80 characters (longest: 80)",
+      "pass": true
+    },
+    {
+      "name": "Zero-mass control removes the modeled effect",
+      "pass": true
+    },
+    {
+      "name": "Mass control updates the rendered model",
+      "pass": true
+    },
+    {
+      "name": "No-mass step shows zero and restores the chosen mass afterward",
+      "pass": true
+    },
+    {
+      "name": "Seeking reproduces identical canvas pixels",
+      "pass": true
+    },
+    {
+      "name": "At most 12 words of labels on the stage at once (most: 12)",
+      "pass": true
+    },
+    {
+      "name": "Every stage label is at most 5 words (longest: 5)",
+      "pass": true
+    },
+    {
+      "name": "Mobile page fits viewport",
+      "pass": true
+    },
+    {
+      "name": "The end card hint is plain text",
+      "pass": true
+    },
+    {
+      "name": "Labels stay inside the picture and clear of each other at every stage size (10 sizes, 8760 moments)",
+      "pass": true
+    },
+    {
+      "name": "Renderer has no JavaScript errors",
+      "pass": true
+    }
+  ],
+  "provider": "reviewed-agents",
+  "provenance": {
+    "sources_retrieved": true,
+    "retrieved_by": "coordinator",
+    "intro_note": "Made in a coding session for the daily round of 13 December 2026, a pick beyond the learning tree (a fun why). It was planned before any code under the owner's guide quality rules. The sources are Wikipedia pages retrieved in the session (the falling cat problem, the cat righting reflex, angular momentum, moment of inertia, Étienne-Jules Marey, geometric phase and others). The engine, its two-halves spin model and the guide were written by hand, and passed the render and layout checks and five subagent reviews, all in round 3: accuracy (9), teach-back beginner (8, its answers graded against the key), narration, blind viewer and visual (8 each). After round 3, the accuracy review's two exact corrections were applied (a picture label now reads \"bend and roll\", and chapter 9 says tailless cats \"turn over too\" rather than \"just as well\") and the guide was re-rendered and re-checked. Known weak spots: the parking picture's crossed-out sideways arrow is small, and the closing line names the geometric phase without explaining it. It is kept in the owner's learning track until the owner features it."
+  },
+  "revisions": [
+    {
+      "number": 1,
+      "checks": [],
+      "accepted": false,
+      "frames": [
+        "drafts/20261213T195232-cat/revision-1-0.png",
+        "drafts/20261213T195232-cat/revision-1-1.png"
+      ],
+      "physics_review": {
+        "pass": false,
+        "score": 7,
+        "summary": "The core physics is sound. Zero total angular momentum, the 1:9 tuck-and-twist model (90 and 10 degrees, 80 net per pair, three pairs with the last shortened), the skater, divers, kittens at three to four weeks, tailless cats and the parallel-parking comparison all match the sources and ctChecks. Two things block publishing. Chapter 9 credits the 1969 two-cylinder model with the tuck-and-twist sequence shown, and the model picture rolls its cylinders by the tuck model's unequal angles; the source says that model has no tucking and its two halves roll by the same amount. Chapter 3 also states the rule as 'a still one can't start turning by itself', which is false for the cat, the guide's own subject: the rule is about spin, not facing.",
+        "changes": [
+          "Chapter 3 (Rule) body: replace 'A turning thing keeps turning, and a still one can't start turning by itself.' with 'A spinning thing keeps its spin, and a still one can't give itself any.' This keeps the rule about spin (angular momentum), so it doesn't clash with the cat changing which way it faces.",
+          "Chapter 4 (Two halves): replace 'the two turns cancel, so the total stays zero' with 'the two spins cancel, so the total stays zero'. Only the spins cancel; the angles cancel only when the two halves are alike.",
+          "Chapter 7 (Second twist): replace 'it repeats until it's upright.' with 'it repeats if it needs to, until upright.' The source says the steps may need repeating depending on the cat; it is not always so.",
+          "Chapter 9 (How we know): replace 'In 1969, physicists modelled a cat as two linked cylinders, front and back. Bent and twisted in this order, the cylinders turned over with zero spin.' with 'In 1969, engineers modelled a cat as two linked cylinders, bent at the middle. Their sums showed the bent pair could turn over with zero spin.' Kane and Scher were applied-mechanics engineers. Their model has no tucking and its cylinders roll by the same amount, so 'in this order' wrongly ties it to the tuck-and-twist moves. It was also a calculation, not a measurement.",
+          "Model picture (pic==='model' in drawCat): roll both cylinder stripes by the same angle (for example both from 180 to 0 on one eased curve) instead of q.b and q.f from the tuck model, so the picture matches the two-cylinder model, where the halves roll alike. Optionally change the label 'two linked cylinders' to 'bend and twist' while the bend is shown.",
+          "Question 'Why do cats survive long falls?': replace the answer with 'Partly because they are small and light, with thick fur, so the air holds them back. Spread out, a cat falls at most about half as fast as a person, about 100 km/h. Cats can still be badly hurt.' 'After a few storeys a falling cat stops speeding up' overstates the source: reaching top speed after about five storeys was the 1987 study authors' guess, and a simple drag estimate puts it nearer twenty storeys.",
+          "Question 'How far does each half turn?': replace 'only about a ninth as much' with 'as little as about 10 degrees'. The source gives two separate figures (as much as 90 degrees, as little as 10); the ratio of a ninth is the model's choice.",
+          "Question 'Could I do this in space?': replace 'Your total spin stays zero; only your facing changes.' with 'If you start still, your total spin stays zero; only your facing changes.'",
+          "Disclosure: after 'nine times easier to turn than with them stretched', add ', a ratio chosen to match the reported 90 and 10 degrees, not a measured one'. Replace 'three such pairs of moves' with 'three such pairs of moves, the last one shorter,'. Replace 'Real cats also bend at the middle, as the 1969 two-cylinder model describes' with 'Real cats also bend at the middle and roll both halves together, as the 1969 two-cylinder model calculates'.",
+          "Chapter 2 (Caught on camera): optionally replace 'so it hadn't pushed off a hand' with 'so the hand hadn't set it turning'. Marey's point was that the handler's hand gave it no spin."
+        ],
+        "blocking_issues": [
+          "Chapter 9 and the model picture: the tuck-and-twist sequence is credited to the 1969 two-cylinder model ('Bent and twisted in this order'), and the cylinders roll by the tuck model's unequal angles. That model has no tucking and its halves roll by the same amount. Use the replacement wording above and draw equal rolls.",
+          "Chapter 3: 'a still one can't start turning by itself' states the rule as being about turning, which the cat breaks. Change it to be about spin ('a still one can't give itself any')."
+        ]
+      },
+      "visual_review": {
+        "pass": false,
+        "score": 6,
+        "summary": "The soft shaded ginger cat, the halves rolling with their pale bellies and stripes, the meter and the skaters are pleasant and consistent on the light stage, and the twist chapters mostly show what the subtitles say. But on the phone the photo strip runs under the subtitles, so the payoff photos are cut off and a label sits on a photo. The parking chapter's cars read as grey pebbles rather than cars, and several labels sit away from what they name. The swivel-chair pose, the opening still and the poster ears also need fixing.",
+        "changes": [
+          "Marey, tall layout (scene.js pic==='marey'): six frames in 2 columns x 3 rows with fw=w*.42 overflow the stage. Use 3 columns x 2 rows with fw=w*.29, gap=w*.025, fhh=fw*1.1, y0=h*.12, so all six photos sit above the subtitle panel. Put 'no spin at the start' directly under photo 1 (x=x0+fw/2, y=y0+fhh+size+10 for the first row) so it no longer lands on photo 5.",
+          "Marey, desktop: inside each photo the cat sits in the top third and the lower half is empty. Centre it vertically (y+fhh*(.42+.12*i/(n-1))) and enlarge it to fw*.34 so the turn reads at strip size. Move 'no spin at the start' from x0+fw*1.1 to x0+fw/2 so it sits under photo 1, which it names.",
+          "Parking: draw the cars as cars, not ellipses. Use roundRect(-L/2,-Wc/2,L,Wc,Wc*.3) bodies, four dark wheel stubs (L*.16 x Wc*.14 at the corners), and a tinted windscreen at the front end of each, so the direction of travel reads. Keep the red car's white patch only as the roof.",
+          "Parking: the pavement band fills about 30% of the stage and dominates. Shrink it to about h*.12 below ky, in a paler grey (#ddd3c9), with a thin darker kerb edge (#9a8c80, 4 px). Add a faint lane line about Wc*1.6 above the kerb so the road reads.",
+          "Parking: on the phone the right parked car (sx+L*1.4) is cut off at the edge. Place the two parked cars at gx-L*.15 and cx+L*1.15 (just behind the gap) and clamp their x to within L*.6 of the edges.",
+          "Parking, line 1: the pulsing dotted line under the car reads as the car hanging on a string. Replace it with a short sideways double arrow beside the car, crossed out with a coral slash. Then draw the car's path as a faint dashed S-curve trail while it parks. Change 'a few moves: in' to 'a few moves: parked'.",
+          "Twist 1 and 2: 'back legs stretched', 'back: a little' and 'swap: back tucked' sit below the belly (y+S*.95), while the back legs point up and the back half is on the left. Move these labels next to the back half's legs: x=back-half centre (about cx+w*.08-S*.55), y=y-S*1.05, checked against 'front legs tucked' so the two don't collide.",
+          "Half-turned halves: when a half is rolled about 90 degrees, its legs are drawn as two pale dots on the body, which read as buttons or eyes. Draw them as short foreshortened stubs (35-40% of full leg length, angled slightly downward) with the far pair a shade darker. Keep one ear visible on the head in profile, so the front half's orientation still reads.",
+          "Rolling about the spine: during each twist, draw a faint curved roll arrow (coral for the front, teal for the back, about 60% alpha) wrapped round each half's middle, showing which way it rolls. Fade it out when the twist ends, so the roll reads as about the spine rather than as a squash.",
+          "Dials: at r<=22 px in the far lower-left corner they sit far from the halves they stand for. Place each dial directly below its half (x = that half's centre, y = h*.78), at r=min(m*.06,30). Add a short pale 'feet' tick at the bottom of each dial for the upright target, in place of the unlabelled dashed stub.",
+          "Swivel chair: shoulders at -0.7 rad and hips at +0.7 rad make an 80-degree twist that leaves the legs pointing along the shoulder line, which looks broken. Use about -0.4 and +0.4 rad. Draw the hips arrow on the same top side as the shoulders arrow (radius R*1.45, starting at -PI/2), so 'left' and 'right' read as opposite on-screen sweeps, and put 'hips swing right' at that arrowhead. At the bottom, the leftward-pointing head now contradicts the label 'right'.",
+          "Swivel chair, timing: the twist finishes about 3 s into the chapter, then the picture is frozen for the rest of it. Ease the twist over the first line (about 4 s) and replay it once, gently, during the third line ('A cat does the same'). Or cross-fade in a small top-down cat for that line, so the picture matches the subtitle.",
+          "Opening still (first-1 at 0:03): the cat is already half turned while the subtitle says 'Drop a cat upside down'. Hold it fully upside down, with the 'upside down' label, for the first 2.5 s (start turn() at about 2.6 s instead of 0.8 s), then fall and turn.",
+          "Skaters: 'tucked turns easily' floats at the top centre, attached to nothing. Place it under 'arms in: spins fast' (cx-w*.22, y+r*3.4+size*2.6), or replace that label when line 3 begins.",
+          "Two cylinders: 'kittens: 3 to 4 weeks' sits over the cylinders and names nothing drawn. Either drop it, or fade in a small soft kitten silhouette beside the cylinders for line 3 and put the label by it. Add a second, thinner stripe on each cylinder so its roll reads at a glance.",
+          "Poster: the ears are drawn inside the face as dark triangles, which read as eyebrows. Draw them poking out of the head outline, as in the stage frames. Centre the three motion arcs on the front half (the one rolling far), put an arrowhead on the inner arc so the direction of the turn reads, and raise the cat a little (h*.46) to balance the empty lower third at card size."
+        ],
+        "blocking_issues": [
+          "Phone (c1p/phone-2): the Marey photo grid overflows behind the subtitle panel. The last two photos, the upright cat that is the point of the chapter, are cut off, and 'no spin at the start' sits on photo 5.",
+          "Parking chapter: the cars are plain ellipses with no wheels or front, so they read as pebbles, and the huge pavement slab dominates. On the phone the right parked car is cut off at the edge.",
+          "Twist chapters: 'back legs stretched', 'back: a little' and 'swap: back tucked' are placed under the belly, away from the back legs they name."
+        ]
+      },
+      "learner_review": {
+        "pass": false,
+        "score": 7,
+        "summary": "A clear, well-paced story: the puzzle, the no-spin rule as inertia for turning, the swivel chair and the two twists carry me most of the way, and I could answer all five questions from the narration alone. The crux is still taken on faith. The narration says a long turn of the front and a short turn of the back 'still cancel', but it never says that spin counts how spread out a part is as well as how far it turns, and that is the one idea the whole trick depends on. The skater gives the fact, not the reason, and only the questions-and-answers fill the gap.",
+        "faith": [
+          "'Likewise, a half that's tucked in turns easily; one stretched out resists.' (ch5): the skater shows a speed change at fixed spin, but nothing says why spread-out weight is harder to turn, so the move from skater to cat half is by analogy only. Main chain.",
+          "'The two spins still cancel, but the front is now well on its way over.' (ch6): ch4 taught me that cancelling means equal and opposite turns. Here a long turn and a short turn cancel, and nothing says that spin weighs each turn by how hard that half is to turn. Main chain, the crux.",
+          "'Kittens start doing it at three to four weeks, and cats with no tail manage too.' (ch9): the tail was never mentioned, so I can't see what the tailless cats prove (that the tail isn't the trick). The kitten age doesn't support the main claim either.",
+          "'In 1969, physicists modelled a cat as two linked cylinders' (ch9): I can't tell whether this was a calculation or a physical model, so I don't know how strong the evidence is.",
+          "'The same loop-of-shape idea turns up in quantum physics, as a geometric phase.' (ch10): the term is never explained. That is acceptable as a closing pointer but stays faith (not blocking).",
+          "'They showed it started with no spin at all, so it hadn't pushed off a hand.' (ch2): this inference uses the rule that only arrives in ch3. It is minor, and ch3 repairs it."
+        ],
+        "lost_at": "Chapter 6, 'The two spins still cancel'. Chapter 4 set cancelling up as equal turns in opposite directions, and here one half turns a long way while the other turns a little, yet the meter still reads zero. Without the idea that spin = how far or fast a part turns times how spread out it is, a newcomer sees unequal turns that somehow cancel. That contradiction is exactly what the trick rests on, and it gets one clause.",
+        "teachback": [
+          {
+            "q": "1. Why can't a falling cat just spin itself over?",
+            "a": "In midair there is nothing to push against, and turning has its own kind of inertia: a still thing can't start turning by itself. The cat starts with no spin, so its total spin has to stay zero all the way down."
+          },
+          {
+            "q": "2. What happens when you twist your shoulders one way on a swivel chair with your feet up?",
+            "a": "Your hips and legs swing the other way. The two turns cancel, so your total spin stays zero."
+          },
+          {
+            "q": "3. Why does the cat tuck one pair of legs and stretch the other?",
+            "a": "A tucked half turns easily and a stretched half resists, like a skater with arms in or out. So when the cat twists, the tucked half turns a long way and the stretched half only a little. (Why stretching makes it resist is only shown by the skater, not explained.)"
+          },
+          {
+            "q": "4. How does the cat end up the right way up with zero total spin?",
+            "a": "It works in two steps. With the front tucked and the back stretched, it twists, and the front goes most of the way over. Then it swaps, back tucked and front stretched, and twists back, so the back catches up and the front slips back a little. Both halves end up turned the same way, and it repeats until upright. At every moment the spins cancel, so a loop of shape changes turns it, like parallel parking moves a car sideways."
+          },
+          {
+            "q": "5. How do we know cats don't push off something?",
+            "a": "Marey's rapid photos showed the cat started with no spin, so it hadn't pushed off a hand, and in midair there is nothing else to push on. In 1969 a two-cylinder model also turned over with zero spin using the same moves."
+          }
+        ],
+        "changes": [
+          "Ch5, give the reason: keep 'A skater spins fast with arms pulled in, and slowly with them stretched out.', then 'Weight held far from the middle is harder to turn, so it turns less.' (68) and 'So a cat's tucked half turns easily, and a stretched one resists.' (65). Drop 'How far each half turns depends on its shape.' to stay within three sentences.",
+          "Ch6, resolve the crux: replace 'The two spins still cancel, but the front is now well on its way over.' with 'Big easy turn, small hard turn: they cancel, and the front is well on its way.' (78). Optionally tighten 'Then it twists: ...' to 'It twists: the tucked front swings a long way, the stretched back a little.' (75).",
+          "Ch9, say what the evidence shows: 'In 1969, physicists worked out the sums for a cat as two linked cylinders.' (74), and replace the kitten/tail sentence with 'Tailless cats do it too, so it's no tail trick; kittens learn it by four weeks.' (79).",
+          "Ch4 picture: the 'hips swing right' label sits on the right, but its arrow points down-left, and both arcs point leftward, so at a glance they read as the same direction. Put each label beside its own arrow, or draw the arcs so the opposite senses are obvious.",
+          "Ch8 picture: the moving car is a plain orange ellipse with a pale square, and it is only just readable as a car from above. Make it look more like a car, and check the label 'a few moves: in' (unclear wording; perhaps 'a few moves, then in').",
+          "Teaser and why line are identical ('A falling cat has nothing to push against, yet it turns over and lands on its feet. How?'). Both read well, but give the why line its own wording if the page shows both.",
+          "Question 'How far does each half turn?': 'only about a ninth as much' reads awkwardly aloud. Try 'while the back turns the other way only about a ninth as far'.",
+          "Question 'What exactly is spin here?' is the clearest statement of the crux in the guide. Move its idea (spin depends on how fast and how spread out) into the narration as above, so the questions are no longer needed to fill it.",
+          "Title, takeaway and the other questions read well; no change."
+        ],
+        "blocking_issues": [
+          "The crux is taken on faith (ch5 to ch6): the narration never says that spin depends on how spread out a part is as well as how far it turns, so 'a long turn and a short turn still cancel' contradicts the swivel-chair picture of cancelling. Only the questions-and-answers fill this gap. Fix with the ch5 and ch6 rewrites."
+        ]
+      },
+      "blind_review": {
+        "pass": false,
+        "score": 7,
+        "summary": "Seen blind, the cat chapters (1, 2, 3, 6, 7, 10) and the poster tell the story clearly: an upside-down cat with zero total spin rights itself by tucking one half and stretching the other, and the poster reads at once as a cat flipping over in midair. Chapter 8 fails completely: three plain ovals on a ground band, captioned 'a loop of shapes', read as nothing, and there is no car, kerb or parking move to see. Chapter 4 does not read as a person on a swivel chair, and its arrows contradict their labels; chapters 5 and 9 work only through their labels.",
+        "changes": [
+          "Chapter 8: redraw it as a real top-down parking scene. Show a car with visible wheels, angled when steering, between two parked cars beside a kerb drawn as a kerb, with a fading trail of the forward-and-back loop and the car ending in the space shifted sideways. Remove the ground band that makes it look like a side view.",
+          "Chapter 4: make the figure readable as a person on a swivel chair seen from above, with a head, shoulders and arms, legs and feet held up, and a chair seat and base. As drawn, the grey disc, orange bar and blue stubs read as an abstract robot.",
+          "Chapter 4: both arrows point left on screen, while the lower one is labelled 'hips swing right'. Draw them as one clockwise and one anticlockwise arc around the body centre, each in the colour of its body part, so they plainly oppose, or relabel them by turning direction.",
+          "Chapter 5: give the two spinners recognisable skater bodies from above, with a head and two arms, since the right-hand one reads as a bar stuck through an oval. Keep the matching spin arrows: they work well.",
+          "Chapter 6: put 'back: a little' next to the back half, not below the middle, and if the back half turns 'a little the other way', show that with a small opposite arrow or a dial tick.",
+          "Chapter 9: show the two-cylinder model clearly rolling over in the late still (an arrow round its long axis, or a faint earlier pose), and add a small kitten next to the 'kittens: 3 to 4 weeks' label so the label is tied to something in the picture.",
+          "Chapter 3: the late still shows only the cat and the meter. Make sure the spinning and still wheels stay on screen long enough, or leave a faint pair of wheels in a corner, so the inertia idea is not lost."
+        ],
+        "blocking_issues": [
+          "Chapter 8's picture does not convey its intended meaning at all: no car, kerb or parking loop is recognisable, so the analogy between a loop of moves and a loop of shapes is lost."
+        ]
+      },
+      "narration_review": {
+        "pass": true,
+        "score": 8,
+        "summary": "Heard with eyes closed, this is one clear chain from puzzle to bigger picture. It states its main idea in chapter 1 and again in chapter 10, and the title, teaser and takeaway read well on a card. A few lines jar: chapter 3 states the rule so it seems to forbid the turning, 'twists the other way' at the chapter 7 crux sounds like turning back, and 'this order' and an undefined 'geometric phase' lean on things the listener cannot see.",
+        "changes": [
+          "Ch3 line 2: replace 'A turning thing keeps turning, and a still one can't start turning by itself.' with 'A turning thing keeps its spin, and with nothing to push on, zero stays zero.' (the old line seems to forbid the turning the cat then does)",
+          "Ch3 line 3: replace 'So the cat starts with no spin in total, and must keep none all the way down.' with 'So the cat's total spin starts at zero, and must stay zero all the way down.'",
+          "Ch7 line 1: replace 'Now it swaps: front legs out, back legs in, and it twists the other way.' with 'Now it swaps: front legs out, back legs in, and it unwinds its waist.' (by ear, 'twists the other way' sounds like the cat turning back)",
+          "Ch7 line 2: replace 'This time the tucked back swings round a lot, and the front slips back a little.' with 'This time the tucked back swings a long way, the same way the front went.'",
+          "Ch7 line 3: replace 'Both halves have now turned the same way; it repeats until it's upright.' with 'The front slips back a bit; both are further over, and it repeats till upright.'",
+          "Ch8 line 2: replace 'Like parallel parking: a car can't slide sideways, but a few moves shift it.' with 'Like parallel parking: a car can't slide sideways, yet a loop of moves does it.' (this ties the picture to the word 'loop' in the next line)",
+          "Ch9 line 2: replace 'Bent and twisted in this order, the cylinders turned over with zero spin.' with 'Bending and twisting them at the waist, the model turned over with zero spin.' ('this order' points back at something the listener cannot see)",
+          "Ch10 line 3: replace 'The same loop-of-shape idea turns up in quantum physics, as a geometric phase.' with 'A loop of shape changes like this even turns up in quantum physics.' (the script would otherwise end on an undefined term; if the term must stay, use 'Physicists call this a geometric phase, and it turns up in quantum physics too.')"
+        ],
+        "blocking_issues": []
+      }
+    },
+    {
+      "number": 2,
+      "checks": [],
+      "accepted": false,
+      "frames": [
+        "drafts/20261213T195232-cat/revision-2-0.png",
+        "drafts/20261213T195232-cat/revision-2-1.png"
+      ],
+      "physics_review": {
+        "pass": true,
+        "score": 8,
+        "summary": "Both round-1 blocking issues are fixed. Chapter 3 now states the rule in terms of spin, and chapter 9 and the model picture now show the 1969 two-cylinder model as a bent pair whose halves roll together, kept apart from the tuck-and-twist moves. The physics matches the sources and ctChecks: 1:9 inertia, 90 and 10 degrees, 80 degrees net per pair, three pairs with the last shorter, zero total spin throughout. The questions, the disclosure and the parallel-parking, kitten, tailless-cat and terminal-velocity claims are also accurate. Four small wording slips remain, the most important being chapter 5's 'how far it turns', which misdefines spin.",
+        "changes": [
+          "Chapter 5 (Tucked and stretched), third sentence: replace 'So spin depends on how spread out a part is, not just on how far it turns.' with 'So spin depends on how spread out a part is, not just on how fast it turns.' Spin (angular momentum) is about speed of turning times spread, not angle turned; the questions already say 'how fast', so this keeps the guide consistent.",
+          "Chapter 9 (How we know), second sentence: replace 'Their sums showed the bent pair could turn over by twisting, with zero spin.' with 'Their sums showed the bent pair could turn over with zero spin.' The source says the 1969 model's spine does not twist: both cylinders roll by the same amount, and the turn comes from the bend.",
+          "Chapter 10 (Shape, not push), third sentence: 'this' follows the divers sentence, so it reads as if tucking to spin faster were the geometric phase, but that is ordinary conservation of spin. Replace 'Physicists call this a geometric phase, and it turns up in quantum physics too.' with 'The turn a loop of shapes leaves behind is called a geometric phase, and quantum physics has them too.'",
+          "Question 'Doesn't the tail do it?': replace 'have it mastered by six to nine.' with 'have it mastered by six to nine weeks.'",
+          "Optional, chapter 3 labels: replace 'turning keeps turning' with 'spinning keeps spinning' and 'still stays still' with 'still: no spin', so the labels match the corrected rule (about spin, not facing) and don't seem to contradict the cat, which starts still and still turns over."
+        ],
+        "blocking_issues": []
+      },
+      "visual_review": {
+        "pass": false,
+        "score": 7,
+        "summary": "Every round-1 blocking issue is fixed: the Marey grid fits on the phone, the cars now read as cars with wheels and windscreens on a slimmer kerb, the twist labels sit over the halves they name, the dials sit under their halves, and the opening holds the cat upside down. The soft shaded style is consistent and pleasant, and the roll arcs in the closing chapter make the turn about the spine read well. One phone collision remains: in the skater chapter the tucked skater's big turn arrow ends on the stretched skater's hand. A few smaller placement problems are left too.",
+        "changes": [
+          "Skaters, tall layout (scene.js pic==='skater'): with r=min(m*.1,w*.08) and the skaters at cx+-w*.22, the tucked skater's arrow (radius r*3) and the stretched skater's arms (r*2.6) overlap on the phone (c2p/phone-5: the arrowhead lands on the right skater's left hand). When h>w, stack the skaters vertically at x=cx, y=cy-h*.2 and y=cy+h*.08, with each label right of its skater (x=cx+r*3.2, left-aligned). Or cap the arrow radius at min(r*3, w*.22-r*2.8) so it stays inside its own column.",
+          "Swivel chair, phone (c2p/phone-4): 'hips swing right' runs to within a few pixels of the right edge, and 'shoulders left' touches the left edge. Put each label at its arrowhead instead: shoulders at (pa end x - 10, y - R*1.2 - size), right-aligned; hips at (pb end x + 10, y - R*1.45 - size*.2), left-aligned. Clamp every tag x to [halfWidth+12, w-halfWidth-12].",
+          "Marey, phone (c2p/phone-2): 'no spin at the start' is centred under the whole grid, under photo 5, not under photo 1. Keep it there, but outline photo 1 in coral (CT.coral, 3 px) while the label shows, so the label and its photo pair up. On desktop the label already sits under photo 1; add the same outline there.",
+          "Chapter 3, late (c2/frame-6, c2p/phone-3): when the cat appears, the two wheels shrink into the top-left corner with no label and stay there. They pull the eye and name nothing. Fade them out with the labels (alpha * (1-late)), or keep them only until the meter is fully faded in (about 1.5 s).",
+          "Half-turned halves (c2m/mid-7, c2/frame-13): a half rolled about 90 degrees still shows its tucked paws as two pale round dots side by side, and next to the head the back half reads as a second face with eyes. Shrink the paw caps to about 60% radius, tint the far pair darker (about 15%), and offset the two pairs vertically by S*.12 so they never sit level like eyes.",
+          "Twist chapters 6 and 7: the roll arcs (coral front, teal back) appear in chapter 10 but not in the twist frames themselves (c2m/mid-6, c2/frame-11 to 14). Show the same arcs on each half while it is rolling in chapters 6 and 7, fading out as each twist ends. That is where the roll about the spine most needs to read.",
+          "Head during the twists (c2/frame-12, mid-6): the front half is rolled about 90 degrees, yet the head shows both ears upright on top. Roll the ears with the front half (ears on the right side of the head at 90 degrees), so the head turns with its half.",
+          "Skaters (c2/frame-9, 10): the labels sit about 200 px below the skaters at y+r*3.4. Move them to y+r*2.9+size so each reads as belonging to its skater, still clear of the stretched arms.",
+          "Poster (poster2.jpg): the cat and arcs fill the top 60% and the bottom 40% is empty at card size. Move the cat down to about h*.52 and enlarge it about 10%, keeping the arcs above the front half."
+        ],
+        "blocking_issues": [
+          "Phone, skater chapter (c2p/phone-5): the tucked skater's turn arrow runs into the stretched skater and ends on its hand, so the arrow seems to point at the other skater, and the comparison in this chapter is muddled at phone size."
+        ]
+      },
+      "learner_review": {
+        "pass": true,
+        "score": 8,
+        "summary": "Read alone, the narration holds together as one chain: no spin at the start, the rule that total spin stays zero, opposite twists, tucked parts turning easily, two twists, the parking loop, then evidence. I could teach back all five answers from it. What's left is wording: the word 'push' in chapter 5 clashes with 'never pushing', chapter 7 doesn't say what the two moves have gained, the tail in chapter 9 comes out of nowhere, and the teaser repeats the why line word for word.",
+        "faith": [
+          "\"Weight held far from the middle is harder to turn: the same push turns it less.\" (ch5): minor. The guide has just said there is nothing to push on, so I wonder what is pushing. The halves pushing on each other at the waist is never said, and that is the link to chapter 6.",
+          "\"The front slips back a bit; it repeats if it needs to, until it's upright.\" (ch7): minor. Why the front slips back (it is now stretched, so it turns a little the other way) and what the two moves have gained (both halves now face the new way) are left for me to work out.",
+          "\"Cats with no tail do it too, so the trick isn't in the tail.\" (ch9): the narration never raised the tail as a possible explanation, so this answers an objection I didn't know about.",
+          "\"Physicists call this a geometric phase, and it turns up in quantum physics too.\" (ch10): a new term, named but not explained. It is a closing pointer, not part of the chain, so it isn't blocking."
+        ],
+        "lost_at": "Chapters 6 and 7, the two twists. To follow the net gain I have to keep track of four turns (front far, back a little the opposite way; then back far the same way, front back a little), and the narration never says what the result is: both halves now face the new way, and the total spin is still zero. Chapter 5's mix of 'how far it turns' and 'push' also blurs whether spin is about how fast something turns or how far.",
+        "teachback": [
+          {
+            "q": "1. Why can't a falling cat just spin itself over?",
+            "a": "There is a rule like inertia, but for turning: something that isn't spinning can't give itself spin when there is nothing to push against. The cat starts with no spin (Marey's photos showed this), so its total spin has to stay zero all the way down."
+          },
+          {
+            "q": "2. What happens when you twist your shoulders one way on a swivel chair with your feet up?",
+            "a": "Your hips and legs swing the other way, so the two spins cancel and your total stays zero."
+          },
+          {
+            "q": "3. Why does the cat tuck one pair of legs and stretch the other?",
+            "a": "A tucked half is easy to turn and a stretched half is hard to turn, like a skater with arms in or out. When the cat twists, the tucked half swings a long way and the stretched half only a little the other way, so the tucked half makes real progress."
+          },
+          {
+            "q": "4. How does the cat end up the right way up with zero total spin?",
+            "a": "It does two twists. First the front is tucked and turns a long way while the stretched back turns a little. Then it swaps: the tucked back turns a long way in the same direction while the stretched front slips back a little. It repeats if needed. At every moment the two halves' spins cancel, but like a parallel-parking loop, the loop of shape changes leaves it facing a new way."
+          },
+          {
+            "q": "5. How do we know cats don't push off something?",
+            "a": "Marey's rapid photos showed the cat starting with no spin, so the hand hadn't set it turning. In 1969 engineers modelled a cat as two linked cylinders and showed by calculation that twisting alone, with zero spin, can turn it over. Tailless cats do it too."
+          }
+        ],
+        "changes": [
+          "Ch5 line 2 (the word 'push' clashes with 'never pushing'): \"Weight held far from the middle is harder to turn: the same twist turns it less.\" (79 chars)",
+          "Ch5 line 3 (keep 'spin' as turning motion, not angle): \"So a part's spin depends on how spread out it is, not just on how fast it turns.\" (80 chars)",
+          "Ch7 line 3 (say why the front slips back and what was gained): \"The stretched front slips back a little, but both halves now face the new way.\" (78 chars). If repetition must stay, move it to ch8 or ch10, e.g. ch10 line 1: \"So a falling cat turns over by changing shape in a loop, again if need be.\"",
+          "Ch9 line 3 (set up the tail before ruling it out): \"Some thought the tail did it, but cats with no tail turn over just as well.\" (75 chars)",
+          "Ch10 line 3 (say what the term names): \"Physicists call a turn won by a loop of shapes a geometric phase.\" (65 chars), optionally followed by the quantum link if a sentence is free.",
+          "Teaser (subtitle field) and the why line are identical. Vary one, e.g. why: \"With nothing to push on, how can anything turn itself over?\"",
+          "Question 'Why do cats survive long falls?': the sentence \"Spread out, a cat falls at most about half as fast as a person, about 100 km/h\" is ambiguous about which speed is 100 km/h. Rewrite: \"Spread out, a cat's top speed is about 100 km/h, roughly half a person's.\"",
+          "Optional, ch3 line 2, to head off the clash with the parts turning in ch4: \"A spinning thing keeps its spin, and a still one can't give its whole self any.\" (79 chars)"
+        ],
+        "blocking_issues": []
+      },
+      "blind_review": {
+        "pass": false,
+        "score": 7,
+        "summary": "Looking at the pictures first, I could follow the main story: a cat dropped with no spin turns over; tucked limbs make a body part easy to turn; the front and back halves turn by different amounts in turns while the total spin stays at zero; it works by changing shape, not by pushing. Chapters 2, 4, 5, 7 and 10 got their idea across on their own, and the poster clearly says 'a falling upside-down cat twisting over'. Chapter 8 (parallel parking) did not: its still shows a red car already sitting between two parked cars, with a short dashed curve and no crossed-out sideways arrow, so nothing shows that the car can't slide in sideways or that a loop of moves got it there. Chapters 3, 6 and 9 got only part of the way.",
+        "changes": [
+          "Ch8: keep a crossed-out sideways arrow from the road into the gap on screen late in the chapter, and draw the whole dashed forward-and-back path (start position ghosted on the road, ending in the gap), so the still shows 'not sideways, but a loop of moves'.",
+          "Ch3: the late still shows two grey gauge-like dials with needles that read as meters, not as one spinning and one still wheel; add motion streaks or a curved arrow to the spinning wheel, and a short label for each ('keeps spinning' / 'stays still'), or let the picture end on the wheels before the cat replaces them.",
+          "Ch6: the curved roll arrows round each half described in the intent are not visible late in the chapter; keep a big arrow round the front half and a small opposite arrow round the back half on screen, so the 'a long way' and 'a little' labels point at visible motion.",
+          "Ch6/7/10: the back/front dials are small orange balls with a stick and ring that read as abstract knobs; add a faint upright reference tick or a 'feet down' marker on each dial so the viewer can see the dial shows how far each half has rolled toward feet-down.",
+          "Ch9: the cylinders don't visibly turn over; add a roll arrow or a ghost of their starting (upside-down) position, and make it clearer that the small cat beside them has no tail (for example a small 'tail' outline crossed out, or move the 'no tail needed' label right next to its rear).",
+          "Ch1: the late still shows only the cat standing; leave a faint ghost of the upside-down cat or a dashed fall path above it so the still also tells you it fell and turned over."
+        ],
+        "blocking_issues": [
+          "Chapter 8's picture does not get across its intended idea (no sideways slide into the gap; a loop of moves does it): the crossed-out sideways arrow is not visible, and the dashed path is only a short fragment, so a viewer sees just three parked cars."
+        ]
+      },
+      "narration_review": {
+        "pass": true,
+        "score": 8,
+        "summary": "Read with eyes closed, the script is one clear chain: the puzzle, the evidence that the cat starts with no spin, the rule, the two halves, the tuck-and-stretch idea, the two twists, the objection, how we know and the bigger picture. The main idea comes early and returns at the end, every line is under 80 characters, and it reads well aloud. The hardest step has two soft spots: chapter 6 says the turns cancel when only the spins do, and chapter 5 never says outright that equal and opposite spins can mean unequal turns. Small wording fixes would make the crux clear to a beginner.",
+        "changes": [
+          "Ch6 line 3: replace 'Big easy turn, small hard turn: they cancel, and the front is well on its way.' with 'Their spins cancel, but their turns don't: the front is well on its way.' (as written, 'they cancel' sounds like the turns cancel, which is the opposite of the point)",
+          "Ch5 line 3: replace 'So spin depends on how spread out a part is, not just on how far it turns.' with 'So when two halves trade equal spin, the tucked one turns much further.' (this states the link the first twist depends on; 'how far' was also a loose stand-in for 'how fast')",
+          "Ch5 line 2: replace 'the same push turns it less' with 'the same twist turns it less', so that 'push' never appears in a guide whose message is 'never pushing'",
+          "Ch3 line 2: replace 'A spinning thing keeps its spin, and a still one can't give itself any.' with 'With nothing to push on, a still thing can't give itself any spin.' (this ties the rule to the puzzle's condition, matching the takeaway)",
+          "Ch2 line 2: replace 'so the hand hadn't set it turning.' with 'so the drop hadn't set it turning.' ('the hand' points back to a hand the listener was never shown dropping the cat)",
+          "Ch7 line 3: replace 'The front slips back a bit; it repeats if it needs to, until it's upright.' with 'The stretched front slips back a little; the cat repeats until it's upright.' (as written, 'it' could mean the front or the cat)",
+          "Ch8 line 2: replace 'yet a loop of moves does it.' with 'yet a loop of moves shifts it sideways.' ('does it' is vague when heard)",
+          "Ch9 line 3: replace 'Cats with no tail do it too, so the trick isn't in the tail.' with 'Some think the tail does it, but cats born without one still land on their feet.' (this raises the tail objection before answering it; the tail is not mentioned anywhere earlier)",
+          "Ch9 line 2: replace 'Their sums showed' with 'Their maths showed' (heard aloud, 'sums' sounds like simple adding)",
+          "Ch10 line 3: replace 'Physicists call this a geometric phase, and it turns up in quantum physics too.' with 'That turn from a loop is a geometric phase, and quantum physics has them too.' (after the divers line, 'this' seems to name the divers' tuck rule rather than the loop)"
+        ],
+        "blocking_issues": []
+      }
+    },
+    {
+      "number": 3,
+      "checks": [
+        {
+          "name": "Front tucked, back stretched: a 100-degree twist turns the front 90 degrees and the back only 10 the other way",
+          "pass": true
+        },
+        {
+          "name": "In each twist the two halves' spins cancel: the total stays zero",
+          "pass": true
+        },
+        {
+          "name": "After swapping and twisting back, both halves have turned the same way, by 80 degrees",
+          "pass": true
+        },
+        {
+          "name": "Repeating the two moves brings both halves from upside down to upright, with the twist between them never over 100 degrees",
+          "pass": true
+        },
+        {
+          "name": "Without tucking, the same two moves leave the cat where it began: shape is what turns it",
+          "pass": true
+        },
+        {
+          "name": "In the model, the same spin turns a tucked half nine times faster than a stretched one",
+          "pass": true
+        },
+        {
+          "name": "On a swivel chair, with both halves alike, twisting the shoulders one way turns the hips the same amount the other way",
+          "pass": true
+        },
+        {
+          "name": "Subtitles read at most 14.0 characters per second (limit 15)",
+          "pass": true
+        },
+        {
+          "name": "Each chapter has at most 3 subtitle sentences (most: 3)",
+          "pass": true
+        },
+        {
+          "name": "Each subtitle stays up at least 4.6 s (minimum 2.5)",
+          "pass": true
+        },
+        {
+          "name": "Every subtitle is at most 80 characters (longest: 80)",
+          "pass": true
+        },
+        {
+          "name": "Zero-mass control removes the modeled effect",
+          "pass": true
+        },
+        {
+          "name": "Mass control updates the rendered model",
+          "pass": true
+        },
+        {
+          "name": "No-mass step shows zero and restores the chosen mass afterward",
+          "pass": true
+        },
+        {
+          "name": "Seeking reproduces identical canvas pixels",
+          "pass": true
+        },
+        {
+          "name": "At most 12 words of labels on the stage at once (most: 12)",
+          "pass": true
+        },
+        {
+          "name": "Every stage label is at most 5 words (longest: 5)",
+          "pass": true
+        },
+        {
+          "name": "Mobile page fits viewport",
+          "pass": true
+        },
+        {
+          "name": "The end card hint is plain text",
+          "pass": true
+        },
+        {
+          "name": "Labels stay inside the picture and clear of each other at every stage size (10 sizes, 8760 moments)",
+          "pass": true
+        },
+        {
+          "name": "Renderer has no JavaScript errors",
+          "pass": true
+        }
+      ],
+      "accepted": true,
+      "frames": [
+        "drafts/20261213T195232-cat/revision-3-0.png",
+        "drafts/20261213T195232-cat/revision-3-1.png",
+        "drafts/20261213T195232-cat/revision-3-2.png",
+        "drafts/20261213T195232-cat/revision-3-3.png",
+        "drafts/20261213T195232-cat/revision-3-4.png",
+        "drafts/20261213T195232-cat/revision-3-5.png",
+        "drafts/20261213T195232-cat/revision-3-6.png",
+        "drafts/20261213T195232-cat/revision-3-7.png",
+        "drafts/20261213T195232-cat/revision-3-8.png",
+        "drafts/20261213T195232-cat/revision-3-9.png",
+        "drafts/20261213T195232-cat/revision-3-10.png",
+        "drafts/20261213T195232-cat/revision-3-11.png",
+        "drafts/20261213T195232-cat/revision-3-12.png",
+        "drafts/20261213T195232-cat/revision-3-13.png",
+        "drafts/20261213T195232-cat/revision-3-14.png",
+        "drafts/20261213T195232-cat/revision-3-15.png",
+        "drafts/20261213T195232-cat/revision-3-16.png",
+        "drafts/20261213T195232-cat/revision-3-17.png",
+        "drafts/20261213T195232-cat/revision-3-18.png",
+        "drafts/20261213T195232-cat/revision-3-19.png"
+      ],
+      "scene": {
+        "title": "The cat that turns on nothing",
+        "subtitle": "A falling cat has nothing to push against, yet it turns over and lands on its feet. How?",
+        "why": "A falling cat has nothing to push against, yet it turns over and lands on its feet. How?",
+        "opening": "The cat that turns on nothing",
+        "takeaway": "With nothing to push on, a falling cat's total spin stays zero. It turns over by twisting its halves in turn, changing shape in a loop.",
+        "mass": 1,
+        "distance": 1,
+        "controls": "none",
+        "accent": "rose",
+        "kind": "cat",
+        "show_reference": false,
+        "show_labels": true,
+        "line_width": 2,
+        "duration": 200,
+        "questions": [
+          {
+            "q": "Doesn't the tail do it?",
+            "a": "It helps, but it is not needed: cats without tails can right themselves too. Most of the turn comes from the legs and from twisting the spine in the right order. Kittens start doing it at three to four weeks old and have it mastered by six to nine weeks."
+          },
+          {
+            "q": "What exactly is spin here?",
+            "a": "Physicists call it angular momentum: how much turning motion something has, which depends both on how fast it turns and on how spread out it is. With nothing outside to push or pull it round, the total cannot change."
+          },
+          {
+            "q": "How far does each half turn?",
+            "a": "With the front legs tucked and the back legs stretched, the front can turn by as much as a quarter turn while the back turns the other way by as little as about 10 degrees. The cat repeats the two moves as often as it needs to turn all the way over."
+          },
+          {
+            "q": "Why do cats survive long falls?",
+            "a": "Partly because they are small and light, with thick fur, so the air holds them back. Spread out, a cat's top speed is about 100 km/h, roughly half a person's. Cats can still be badly hurt."
+          },
+          {
+            "q": "Could I do this in space?",
+            "a": "Yes. With nothing to push on, changing shape in a loop still turns you, for example by swinging your arms in circles. If you start still, your total spin stays zero; only your facing changes."
+          }
+        ],
+        "beats": [
+          {
+            "title": "Feet first",
+            "body": "Drop a cat upside down from a safe height, and it lands on its feet. Yet in midair there's nothing to push against: no floor, no wall, no hand. Short answer: it twists its two halves in turn, changing shape, never pushing."
+          },
+          {
+            "title": "Caught on camera",
+            "body": "Over a century ago, Étienne-Jules Marey filmed a falling cat in rapid photos. They showed it started with no spin at all, so the drop hadn't set it turning. Yet a moment later it had turned right over: so how did it do it?"
+          },
+          {
+            "title": "No spin from nothing",
+            "body": "Here's the rule it can't break: it's like inertia, but for turning. With nothing to push on, a still thing can't give itself any spin. So the cat's total spin starts at zero, and must stay zero all the way down."
+          },
+          {
+            "title": "Two halves",
+            "body": "Sit on a swivel chair, feet off the floor, and twist your shoulders left. Your hips and legs swing right: the two spins cancel, so the total stays zero. A cat does the same, bending at the waist and twisting its halves opposite ways."
+          },
+          {
+            "title": "Tucked and stretched",
+            "body": "A skater spins fast with arms pulled in, and slowly with them stretched out. Weight held far from the middle is harder to turn: the same twist turns it less. So a part's spin depends on how spread out it is, not just on how fast it turns."
+          },
+          {
+            "title": "The first twist",
+            "body": "So the cat tucks its front legs in and stretches its back legs out. Then it twists: the tucked front swings a long way, the stretched back a little. Their spins cancel, but their turns don't: the front is well on its way."
+          },
+          {
+            "title": "The second twist",
+            "body": "Now it swaps: front legs out, back legs in, and it unwinds its waist. This time the tucked back swings a long way, the same way the front went. The stretched front slips back a little; both halves have now turned partway."
+          },
+          {
+            "title": "Turned, but never spun",
+            "body": "Ending up turned sounds like spinning, but at every moment the two spins cancel. Like parallel parking: no sideways slide, yet a loop of moves shifts the car. A loop of shape changes, with nothing pushed, leaves the cat facing a new way."
+          },
+          {
+            "title": "How we know",
+            "body": "In 1969, engineers modelled a cat as two linked cylinders, bent at the middle. Their maths showed the bent pair could turn over with zero spin. Some thought the tail did it, but cats with no tail turn over too."
+          },
+          {
+            "title": "Shape, not push",
+            "body": "So a falling cat turns over by changing shape in a loop, again if need be. Divers rely on the same rule, tucking tight to spin and stretching out to slow. A turn won by a loop of shapes is a geometric phase; quantum physics has them."
+          }
+        ]
+      },
+      "physics_review": {
+        "pass": true,
+        "score": 9,
+        "summary": "All of the round-2 wording fixes are in, and every claim in the subtitles, questions, takeaway, teaser and disclosure matches the sources and standard mechanics. That covers Marey's photographs, spin as angular momentum, the swivel chair, the skater, the 90 and 10 degree tuck-and-twist, the 1969 calculation, parallel parking, kittens, the 97 km/h terminal speed, astronaut arm circles, divers and geometric phases. ctChecks holds up: with inertias 1 and 9 the halves turn 90 and -10 degrees with I*dtheta summing to zero, each pair turns both halves 80 degrees, and three pairs (the last shortened to 25 degrees of twist) land exactly on upright. Two small slips remain. The model picture's label 'bend and twist' contradicts the 1969 model, whose spine does not twist. Chapter 9's 'just as well' overstates the tailless-cat evidence and clashes with the question that says the tail helps.",
+        "changes": [
+          "Model picture (pic==='model' in drawCat): replace the label 'bend and twist' with 'bend and roll'. The 1969 two-cylinder model rules out twisting: the halves roll by the same amount and the turn comes from the bend. The subtitle and disclosure already say this, so the label is the only place that contradicts it.",
+          "Chapter 9 (How we know), third sentence: replace 'Some thought the tail did it, but cats with no tail turn over just as well.' with 'Some thought the tail did it, but cats with no tail turn over too.' The source says only that the tail seems to help and that tailless cats can also do it. 'Just as well' is not measured, and it contradicts the answer to 'Doesn't the tail do it?' ('It helps, but it is not needed').",
+          "Optional, ctChecks name in physics.js: replace 'A skater with the same spin turns nine times faster tucked in than stretched out' with 'In the model, the same spin turns a tucked half nine times faster than a stretched one'. The factor of nine is the model's chosen inertia ratio; a real skater speeds up about two to three times."
+        ],
+        "blocking_issues": []
+      },
+      "visual_review": {
+        "pass": true,
+        "score": 8,
+        "summary": "The round-2 blocker is fixed: on the phone the skaters are stacked and each turn arrow stays with its own skater. The roll arcs now show in the twist chapters, the head's ears roll with the front half, the Marey label pairs with an outlined first photo, and the wheels fade before the cat appears, so the turn about the spine reads well in a calm, consistent soft-shaded style. What remains is polish: the parking chapter's crossed-out sideways arrow is almost zero length and ends up on top of the parked red car, the opening cat's paws touch the top edge, and a few placements and timings need small fixes.",
+        "changes": [
+          "Parking (scene.js pic==='parking'): the 'can't slide sideways' arrow runs from y0+Wc*.6 to y1-Wc*.6, which is only about Wc*.08 long, so it reads as a short stick (c3/frame-15), and because it sits at x1, the gap, the parked red car ends up on top of it like an antenna (c3/frame-16, c3p/phone-8). Draw it from y0+Wc*.55 to y1+Wc*.2 (about Wc*1.4 long, with an arrowhead 10 px wide) and draw it before the moving car so the car covers it. After at(1), fade it to 0.3 alpha, and to 0 once u>0.9, so it never sits on the parked car.",
+          "Opening (c3m/first-1 at 0:03): the upside-down cat's raised paws touch the top edge of the stage. Start the drop about S*.5 lower (start y >= h*.18 plus the leg length) so the whole cat, ghost included, is clear of the edge.",
+          "Chapter 7, late (c3/frame-14): the subtitle says 'both halves have now turned partway' while the cat is already fully upright under 'again, until upright'. Hold the partway pose (both dials about halfway) until that line is spoken, then finish the repeat to upright over the last 15% of the chapter. Or show the label only once the cat reaches upright.",
+          "Marey strip (c3/frame-3, 4): each cat still sits in the top half of its photo and the lower half is empty. Centre it vertically (y + fhh*.5) and enlarge it about 15%, so the turn reads at strip size.",
+          "Skaters, desktop (c3/frame-9, 10): the labels sit about 150 px below the skaters. Move them up to y+r*2.9+size so each clearly belongs to its skater. On the phone (c3p/phone-5), the stretched skater's small arrow sits right under 'tucked: easy to turn' and reads as belonging to the tucked skater: put that label to the right of the tucked skater (left-aligned, x=cx+r*3.2), or draw the small arrow below its skater.",
+          "Chapter 7, swap (c3/frame-13): the front half's 'stretched' legs show as one stub sticking up and one lying along the neck, which reads as a tangle. At about 90 degrees of roll, draw both front legs as foreshortened stubs pointing the same way (away from the viewer, the far one 15% darker), so 'front legs out' reads.",
+          "Parking, desktop: the stage below the pavement (about 20% of the height) is empty. Lower the kerb to h*.72 on wide stages, or raise the lane and enlarge the cars about 10%, to balance the picture."
+        ],
+        "blocking_issues": []
+      },
+      "learner_review": {
+        "pass": true,
+        "score": 8,
+        "summary": "Read alone, the narration carries a newcomer who knows inertia from the puzzle, through the rule (no push, so total spin stays zero), the swivel chair and the skater, to the two twists and the parallel-parking answer to the objection. The crux, that the spins cancel but the turns don't, gets two chapters and lands. What's left is small: the closing geometric-phase line is a bare label, and 'the same way the front went' in chapter 7 asks for a small leap that the frames bridge.",
+        "faith": [
+          "\"A turn won by a loop of shapes is a geometric phase; quantum physics has them.\": a new term is named but not explained, and the quantum link is just asserted. It is the closing bigger-picture line, not a step of the main chain, but it is the last thing heard and it is opaque.",
+          "\"Their maths showed the bent pair could turn over with zero spin.\": the result is taken on trust because how the model works is never shown. That is acceptable as evidence and it backs up the chain the guide already built, but nothing in the narration lets me check it."
+        ],
+        "lost_at": "Chapter 7, the second twist. After chapter 6 I can see the front turning a long way, but when the cat 'unwinds its waist' a newcomer may expect the unwinding to undo the first twist. The reason it doesn't (this time the back is the tucked, easy-to-turn half, so it does most of the moving) is there, but only by implication, and 'the same way the front went' is stated rather than shown as the back catching up. The chapter 7 frame ('back catches up', both turn markers moving) fills this, and chapter 8's 'at every moment the two spins cancel' settles it.",
+        "teachback": [
+          {
+            "q": "1. Why can't a falling cat just spin itself over?",
+            "a": "It's like inertia, but for turning. With nothing to push against in the air, a still thing can't give itself any spin. The photos show the cat started with no spin, so its total spin has to stay zero all the way down."
+          },
+          {
+            "q": "2. What happens when you twist your shoulders one way on a swivel chair with your feet up?",
+            "a": "Your hips and legs swing the other way. The two spins cancel, so your total spin stays zero."
+          },
+          {
+            "q": "3. Why does the cat tuck one pair of legs and stretch the other?",
+            "a": "Weight held far from the middle is harder to turn, like a skater with arms out. A tucked half turns a long way for a given twist and a stretched half turns only a little. So when it twists, the tucked half gets most of the turn while the spins still cancel."
+          },
+          {
+            "q": "4. How does the cat end up the right way up with zero total spin?",
+            "a": "First the front is tucked and the back stretched, and it twists, so the front turns a long way and the back a little. Then it swaps, back tucked and front stretched, and untwists, so the back swings a long way in the same direction and catches up. At every moment the two spins cancel, but the loop of shape changes leaves it facing a new way, like parallel parking moving a car sideways without any sideways slide. It repeats this if it needs to."
+          },
+          {
+            "q": "5. How do we know cats don't push off something?",
+            "a": "In midair there is nothing to push on. Marey's rapid photos showed the cat started with no spin. A 1969 model of two linked cylinders showed in maths that a bent pair can turn over with zero spin, and cats with no tail turn over just as well, so the tail isn't secretly doing it."
+          }
+        ],
+        "changes": [
+          "Chapter 5, line 3 (clunky, and it carries the definition the crux depends on): replace \"So a part's spin depends on how spread out it is, not just on how fast it turns.\" with \"So a part's spin counts how spread out it is, as well as how fast it turns.\" (75 characters)",
+          "Chapter 7, line 2 (makes the catching up explicit and why the untwist doesn't undo the first move): replace \"This time the tucked back swings a long way, the same way the front went.\" with \"Untwisting, the tucked back now swings a long way, catching up with the front.\" (78 characters). If 'untwisting' then repeats line 1's 'unwinds its waist', change line 1 to \"Now it swaps: front legs out, back legs in, and it twists back the other way.\"",
+          "Chapter 10, line 3 (the bare label ends the script on jargon): replace \"A turn won by a loop of shapes is a geometric phase; quantum physics has them.\" with \"Physicists call this a geometric phase, and it turns up in quantum physics too.\" (79 characters). Optionally add a two-to-four-word hint of what that means in quantum physics, if one fits the limit.",
+          "Teaser and why line are word-for-word identical (\"A falling cat has nothing to push against, yet it turns over and lands on its feet. How?\"). If both show on the same page, vary one, for example why: \"How can something with nothing to push on turn itself over?\"",
+          "Questions: 'What exactly is spin here?' is the most useful answer and backs up chapter 5. Consider moving it first, since a newcomer asks it before 'Doesn't the tail do it?'. 'Why do cats survive long falls?' is off the chain but harmless as a side question.",
+          "Title, opening, takeaway and the on-picture labels all read well and are short. The poster reads as an upside-down cat turning at card size. No other changes."
+        ],
+        "blocking_issues": []
+      },
+      "blind_review": {
+        "pass": true,
+        "score": 8,
+        "summary": "Blind read, before opening the intent: 1 an upside-down cat (ghost above) lands on its feet; 2 a chronophotograph strip of a falling cat turning over, starting with no spin; 3 an upside-down cat with a zero total-spin meter; 4 a person on a swivel chair from above, shoulders left and hips right, total zero; 5 a tucked figure turns a lot and a spread one a little; 6 the cat's tucked front half rolls a long way and its back a little, with dials and the meter at zero; 7 the legs swap and the back catches up until upright; 8 parallel parking, a loop of moves that shifts the car; 9 two bent cylinders turning over with zero spin, and a tailless cat; 10 the upright cat, shape not push. The poster reads as a cat in midair turning over (the curved arrows), so it is clearly about how a falling cat rights itself. Against the intent, chapters 1, 2, 4, 6, 7 and 10 read fully, and chapters 3, 5, 8 and 9 read partly. Chapter 8 is the weakest: the crossed-out sideways arrow is too small to see, and only a short piece of the dashed path shows.",
+        "changes": [
+          "Chapter 8: make the crossed-out sideways arrow large and clear (a bold arrow from the road straight into the gap with a clear X over it), and keep the whole dashed forward-and-back path visible from the ghosted start to the final spot.",
+          "Chapter 8: show the front wheels visibly turned on the red car (and on the ghost) so the move reads as steering, not sliding.",
+          "Chapter 5: show that both figures got the same push, for example the same small starting arrow on each or matching hands, so the difference in turn reads as caused by tucking, not by a different shove.",
+          "Chapter 6: give the back half's small roll a clear arrow going the opposite way to the front's, so 'a little the other way' shows on the body as well as on the dial.",
+          "Chapter 9: make the cylinders read as the cat's two halves, for example in fur orange with a hint of legs or a faint cat outline over them, so a viewer links the 1969 model to the cat.",
+          "Chapter 3: the late still shows only the cat and the meter. If the spinning and still wheels carry the inertia idea, leave a faint trace of them late in the chapter or bring them in later."
+        ],
+        "blocking_issues": []
+      },
+      "narration_review": {
+        "pass": true,
+        "score": 8,
+        "summary": "Heard with eyes closed, this is one clear chain: the puzzle, proof the cat starts with no spin, the zero-spin rule, opposite halves, tucked versus stretched, two twists, the objection, the evidence, and the bigger picture. The hardest step gets room across chapters 5 to 8, and a listener could explain the trick afterwards. The remaining jars are small: a vague 'on its way', the odd verb 'unwinds its waist', and a closing chapter whose 'same rule' is ambiguous, which ends on a clipped clause and doesn't restate the zero-spin idea.",
+        "changes": [
+          "Chapter 6, line 3: replace \"Their spins cancel, but their turns don't: the front is well on its way.\" with \"Their spins cancel, but their turns don't: the front is well on its way over.\" (it says what the front is on its way to).",
+          "Chapter 7, line 1: replace \"Now it swaps: front legs out, back legs in, and it unwinds its waist.\" with \"Now it swaps: front legs out, back legs in, and it twists its waist back.\" ('unwinds its waist' is hard to picture by ear).",
+          "Chapter 10, line 1: replace \"So a falling cat turns over by changing shape in a loop, again if need be.\" with \"So the cat's spin stays zero, yet it turns over by changing shape in a loop.\" (this restates the main idea, zero spin, at the end).",
+          "Chapter 10, line 2: replace \"Divers rely on the same rule, tucking tight to spin and stretching out to slow.\" with \"Divers use the skater's rule too: tuck tight to spin, stretch out to slow.\" ('the same rule' right after the shape-loop line is ambiguous; this example shows the tuck-and-stretch rule).",
+          "Chapter 10, line 3: replace \"A turn won by a loop of shapes is a geometric phase; quantum physics has them.\" with \"Physicists call this a geometric phase, and it turns up in quantum physics too.\" (the old line ends on a clipped clause; this one lands the bigger picture)."
+        ],
+        "blocking_issues": []
+      }
+    }
+  ]
+}

@@ -298,6 +298,17 @@
           "model": "mag"
         }
       ]
+    },
+    {
+      "title": "Spin and motion",
+      "engine": "soft-shaded figures",
+      "items": [
+        {
+          "id": "15.1",
+          "question": "The cat that turns on nothing",
+          "model": "cat"
+        }
+      ]
     }
   ]
 }
