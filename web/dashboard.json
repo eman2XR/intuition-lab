@@ -49,8 +49,8 @@
     "requires": "Awake Mac, logged-in user, VPN, and available CLI quota"
   },
   "checked": {
-    "at": "2026-12-13T19:57:04.515538+00:00",
-    "outcome": "Dec 13: 'The cat that turns on nothing' in the learning track; all five reviews passed in round 3 (accuracy 9, others 8)"
+    "at": "2026-12-14T19:39:42.286538+00:00",
+    "outcome": "Dec 14: 'The ball that stops at your nose' (energy) in the learning track; all five reviews passed in round 3"
   },
   "delivery": "Static status snapshot. Deployment and refresh can take several minutes.",
   "attempts": [
