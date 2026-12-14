@@ -178,13 +178,21 @@ function askKey(sheet,note,done){
 }
 
 const AC=window.AudioContext||window.webkitAudioContext;
-// The editors answer in the narrator's voice, a little quieter than Gemini's conversational level so they sound like
-// the guides' own voice.
-const TALK_GAIN=.55;
+// Talk answers and narration are levelled to one loudness, since Gemini's conversational voice comes out louder than
+// its narration: each stream keeps a running measure of its spoken level (silence ignored), and a gain brings it to
+// the same target.
+const SPEECH_LEVEL=.1;
+function leveller(ctx){
+ const g=ctx.createGain();g.connect(ctx.destination);let energy=0,count=0;
+ return {node:g,feed(ch){
+  let sum=0,n=0;for(let i=0;i<ch.length;i++){const v=ch[i];if(v>.01||v<-.01){sum+=v*v;n++;}}
+  if(n<200)return;energy+=sum;count+=n;if(count>24000*20){energy/=2;count/=2;}
+  const k=Math.min(3,Math.max(.2,SPEECH_LEVEL/Math.sqrt(energy/count)));g.gain.setTargetAtTime(k,ctx.currentTime,.05);}};
+}
 async function connect(key,instruction,on){
  let model;try{model=get(KEYS.model)||await findModel(key);put(KEYS.model,model);}catch(err){on.failed(err.message);return null;}
  const ctx=on.ctx||new AC();ctx.resume();
- let playAt=0, mic=null, muted=false, captureCtx=null;const playing=new Set(), out=ctx.createGain();out.gain.value=TALK_GAIN;out.connect(ctx.destination);
+ let playAt=0, mic=null, muted=false, captureCtx=null;const playing=new Set(), out=leveller(ctx);
  const ws=new WebSocket(`${SOCKET}?key=${encodeURIComponent(key)}`);
  const send=m=>{if(ws.readyState===1)ws.send(JSON.stringify(m));};
  const live={model,ready:false,
@@ -195,7 +203,7 @@ async function connect(key,instruction,on){
  function playPcm(b64){
   const bytes=Uint8Array.from(atob(b64),c=>c.charCodeAt(0)), pcm=new Int16Array(bytes.buffer,0,Math.floor(bytes.length/2));
   const buf=ctx.createBuffer(1,pcm.length,24000), ch=buf.getChannelData(0);for(let i=0;i<pcm.length;i++)ch[i]=pcm[i]/0x8000;
-  const src=ctx.createBufferSource();src.buffer=buf;src.connect(out);playAt=Math.max(playAt,ctx.currentTime+.05);src.start(playAt);playAt+=buf.duration;
+  out.feed(ch);const src=ctx.createBufferSource();src.buffer=buf;src.connect(out.node);playAt=Math.max(playAt,ctx.currentTime+.05);src.start(playAt);playAt+=buf.duration;
   playing.add(src);src.onended=()=>playing.delete(src);
  }
  async function startMic(){
@@ -263,12 +271,12 @@ function narrator({id,voice,lines,flow}){
  const passageEnd=i=>{let j=i+1;if(flow)while(j<lines.length&&lines[j].chapter===lines[i].chapter)j++;return j;};
  const expect=i=>(lines[i].say||lines[i].text).length/16;
  const AHEAD=flow?2:4, LATE=flow?6:2, socks=[];
- let want=0, closed=false, tries=0, model=null, ctx=null, playAt=0, on=-1, played=-1, last=null, paused=true, pausedAt=0;
+ let want=0, closed=false, tries=0, model=null, ctx=null, lv=null, playAt=0, on=-1, played=-1, last=null, paused=true, pausedAt=0;
  const pcmOf=b64=>{const bytes=Uint8Array.from(atob(b64),c=>c.charCodeAt(0));return new Int16Array(bytes.buffer,0,bytes.length>>1);};
  const lineAt=t=>{let i=-1;for(let k=0;k<lines.length&&lines[k].start<=t;k++)i=k;return i;};
  function queue(pcm){
   const buf=ctx.createBuffer(1,pcm.length,RATE), ch=buf.getChannelData(0);for(let i=0;i<pcm.length;i++)ch[i]=pcm[i]/0x8000;
-  const src=ctx.createBufferSource();src.buffer=buf;src.connect(ctx.destination);playAt=Math.max(playAt,ctx.currentTime+.03);src.start(playAt);playAt+=buf.duration;
+  if(lv?.ctx!==ctx)lv={ctx,...leveller(ctx)};lv.feed(ch);const src=ctx.createBufferSource();src.buffer=buf;src.connect(lv.node);playAt=Math.max(playAt,ctx.currentTime+.03);src.start(playAt);playAt+=buf.duration;
   sources.add(src);src.onended=()=>sources.delete(src);
  }
  const add=(i,pcm)=>{if(!pcm.length)return;clips[i].parts.push(pcm);if(on===i&&ctx)queue(pcm);};
@@ -351,12 +359,12 @@ function narrator({id,voice,lines,flow}){
 function flowNarrator({id,voice,lines}){
  const key=get(KEYS.gemini), sources=new Set(), log=[], socks=[], passages=[];
  const secEnd=i=>{let j=i+1;while(j<lines.length&&lines[j].chapter===lines[i].chapter)j++;return j;};
- let want=0, closed=false, tries=0, model=null, ctx=null, playAt=0, cur=null, last=null, paused=true, pausedAt=0, lag=0, voiceLine=null, hold=false, heldFor=0;
+ let want=0, closed=false, tries=0, model=null, ctx=null, lv=null, playAt=0, cur=null, last=null, paused=true, pausedAt=0, lag=0, voiceLine=null, hold=false, heldFor=0;
  const pcmOf=b64=>{const bytes=Uint8Array.from(atob(b64),c=>c.charCodeAt(0));return new Int16Array(bytes.buffer,0,bytes.length>>1);};
  const lineAt=t=>{let i=-1;for(let k=0;k<lines.length&&lines[k].start<=t;k++)i=k;return i;};
  function queue(pcm){
   const buf=ctx.createBuffer(1,pcm.length,RATE), ch=buf.getChannelData(0);for(let i=0;i<pcm.length;i++)ch[i]=pcm[i]/0x8000;
-  const src=ctx.createBufferSource();src.buffer=buf;src.connect(ctx.destination);playAt=Math.max(playAt,ctx.currentTime+.03);src.start(playAt);playAt+=buf.duration;
+  if(lv?.ctx!==ctx)lv={ctx,...leveller(ctx)};lv.feed(ch);const src=ctx.createBufferSource();src.buffer=buf;src.connect(lv.node);playAt=Math.max(playAt,ctx.currentTime+.03);src.start(playAt);playAt+=buf.duration;
   sources.add(src);src.onended=()=>sources.delete(src);
  }
  // A passage: the lines from one line to the end of its section, with where each phrase starts in the audio.
