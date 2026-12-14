@@ -1,0 +1,780 @@
+{
+  "id": "20261214T193533-energy",
+  "status": "draft",
+  "question": "The ball that stops at your nose",
+  "topic": "energy",
+  "created": "2026-12-14T19:35:33.078929+00:00",
+  "research": {
+    "question": "The ball that stops at your nose",
+    "claim": "In a swing or on a smooth ramp, a body rises to the height it fell from whatever the path, as Galileo noted with his interrupted (pegged) pendulum in 1638-1639: potential energy (height) and kinetic energy (speed) convert back and forth while their sum, the mechanical energy, stays constant when only gravity does work. A bob released from rest therefore cannot rise above its release height unless given a push (added energy). Real swings lose mechanical energy to air resistance and internal friction, which appears as heat, the random motion of the particles of matter. Joule's 1845 paddle-wheel experiment showed that a falling weight stirring water warms it by a fixed amount per unit of work, the mechanical equivalent of heat (later measured as about 4.18 J per calorie). Kinetic energy grows as the square of speed, shown by 's Gravesande's 1722 clay experiments; a car twice as fast needs four times the stopping distance under constant braking. Noether's theorem (1918) shows energy conservation follows from the time-translation symmetry of the laws of physics.",
+    "explanation": "With only gravity doing work, g*h + v^2/2 per unit mass is constant along any frictionless path. At the release point v = 0, so any later point with v = 0 has the same height. Damping removes mechanical energy at a rate equal to the drag force times the speed, and that energy appears as heat in the air and the rope.",
+    "assumptions": [
+      "A rigid, inextensible rope; small air drag modelled as proportional to speed where the swing is shown dying down",
+      "Smooth ramps modelled as a bead sliding without friction (a rolling ball also returns to its height if it rolls without slipping)",
+      "The person in the opening stands still"
+    ],
+    "prediction": "Released from rest at the nose, the ball returns slightly short of it, each later swing lower; the same drop of Joule's weight warms the water by the same amount.",
+    "falsifier": "A ball released from rest on a smooth track rising above its starting height, or energy disappearing without a matching warming or other form.",
+    "limitations": [
+      "The jiggling particles are a picture of heat, not a model of air molecules",
+      "Joule's apparatus is simplified: one weight, one cord, a schematic thermometer"
+    ],
+    "misconceptions": [
+      "That the ball might come back faster or higher on its own",
+      "That a dying swing destroys energy",
+      "That a heavier ball swings back higher"
+    ],
+    "questions": [],
+    "sources": [
+      {
+        "title": "Conservation of energy (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Conservation_of_energy"
+      },
+      {
+        "title": "Mechanical energy (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Mechanical_energy"
+      },
+      {
+        "title": "Potential energy (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Potential_energy"
+      },
+      {
+        "title": "Kinetic energy (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Kinetic_energy"
+      },
+      {
+        "title": "Mechanical equivalent of heat (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Mechanical_equivalent_of_heat"
+      },
+      {
+        "title": "James Prescott Joule (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/James_Prescott_Joule"
+      },
+      {
+        "title": "Braking distance (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Braking_distance"
+      },
+      {
+        "title": "Noether's theorem (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Noether%27s_theorem"
+      },
+      {
+        "title": "Pendulum (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Pendulum"
+      }
+    ],
+    "sources_retrieved": true
+  },
+  "scene": {
+    "title": "The ball that stops at your nose",
+    "subtitle": "Let a heavy ball on a rope swing away from your nose, and it comes back and stops just short. What stops it coming closer?",
+    "why": "Let a heavy ball on a rope swing away from your nose, and it comes back and stops just short. What stops it coming closer?",
+    "opening": "The ball that stops at your nose",
+    "takeaway": "Height and speed trade energy back and forth, so a swing can't rise above its start. What it loses isn't gone: it warms the air and rope, and the total stays the same.",
+    "mass": 1,
+    "distance": 1,
+    "controls": "none",
+    "accent": "sage",
+    "kind": "energy",
+    "show_reference": false,
+    "show_labels": true,
+    "line_width": 2,
+    "duration": 150,
+    "theme": "sage",
+    "questions": [
+      {
+        "q": "How much energy does speed hold?",
+        "a": "Motion energy grows with the square of speed: twice as fast holds four times as much. In 1722 Willem 's Gravesande dropped balls into soft clay and found the dents grew just that way. It is also why a car going twice as fast needs about four times the braking distance."
+      },
+      {
+        "q": "Does a heavier ball swing back any higher?",
+        "a": "No. A heavier ball holds more energy, but lifting it took more too, so on the same rope it climbs back to the same height. A real heavy ball also loses a smaller share to the air, so it comes back a little closer."
+      },
+      {
+        "q": "How do I pump a playground swing higher?",
+        "a": "By standing and crouching at the right moments you lift your own body, so your muscles add energy each swing. That is a push from inside, and it is why a pumped swing can climb above where it started."
+      },
+      {
+        "q": "Is energy always kept?",
+        "a": "In every experiment so far, yes, once heat and every other form are counted. For the universe as a whole, which is expanding and so not the same from one moment to the next, physicists still debate whether one total energy even makes sense."
+      },
+      {
+        "q": "What is a joule?",
+        "a": "The unit of energy, named after James Joule. Lifting an apple about a metre takes roughly one joule."
+      }
+    ],
+    "beats": [
+      {
+        "title": "Nose to nose",
+        "body": "A bowling ball hangs from the ceiling on a rope, held right against your nose. Let go without a push, and it swings away, slows, then rushes back at you. Stay still, and it stops just short: a swing can't rise above where it started."
+      },
+      {
+        "title": "Galileo's peg",
+        "body": "Galileo tried a swing with a peg fixed partway down, under where the rope hangs. Past the bottom, the rope catches the peg, and the ball climbs a tighter curve. Yet it still climbs back to the height it was let go from."
+      },
+      {
+        "title": "Any ramp",
+        "body": "Now let a ball roll down a smooth ramp and up another: steep, gentle or curved. Each time, it rises to the height it started from, and no higher. Something is being kept as it goes, and physicists call that amount energy."
+      },
+      {
+        "title": "Height and speed",
+        "body": "At the bottom its height is gone, yet it climbs back: its speed carried it. So height and speed both hold energy: falling turns one into the other. The total stays fixed: with its speed all gone, it's back at its start height."
+      },
+      {
+        "title": "No more than it had",
+        "body": "So the ball can't come back past your nose: that needs more energy than it had. Each swing ends where all its speed has turned back into height. A push would add energy, which is why you must let go gently and never shove."
+      },
+      {
+        "title": "Where the swing goes",
+        "body": "Yet a real swing dies down, a little lower each pass, until it hangs still. As it swings, the ball shoves the air aside, and the rope bends to and fro. Both get a little warmer, and warmth, as you'll see, is energy too."
+      },
+      {
+        "title": "Heat is jiggling",
+        "body": "Everything is made of tiny particles, far too small to see, always jiggling. Warmer means jiggling faster: rub your hands, and their motion becomes warmth. So the swing's motion hasn't vanished: it sped up the particles of air and rope."
+      },
+      {
+        "title": "Joule's barrel",
+        "body": "In 1845, James Joule let a falling weight turn paddles in a barrel of water. The water warmed, and the same drop always gave the same warming. The energy wasn't lost, then: it was still there, as heat."
+      },
+      {
+        "title": "Kept, never made",
+        "body": "That's why the ball stops short: energy is kept, and a little warms the air. In 1918, Emmy Noether showed why: nature's rules are the same at every moment. That link, from unchanging rules to kept energy, runs all through physics."
+      }
+    ]
+  },
+  "checks": [
+    {
+      "name": "Let go with no push, the swing climbs back to its starting height and no higher",
+      "pass": true
+    },
+    {
+      "name": "Height energy plus motion energy stays the same all through a free swing",
+      "pass": true
+    },
+    {
+      "name": "With a peg catching the rope, the ball still rises to its starting height",
+      "pass": true
+    },
+    {
+      "name": "The peg makes the swing tighter: on that side the ball turns through a larger angle",
+      "pass": true
+    },
+    {
+      "name": "On steep, gentle and curved ramps alike, a ball let go at one height rises to that same height",
+      "pass": true
+    },
+    {
+      "name": "A swing that loses energy turns lower each time, and the energy lost equals the heat made",
+      "pass": true
+    },
+    {
+      "name": "Twice the drop warms Joule's water twice as much",
+      "pass": true
+    },
+    {
+      "name": "Twice the speed holds four times the motion energy",
+      "pass": true
+    },
+    {
+      "name": "Subtitles read at most 14.0 characters per second (limit 15)",
+      "pass": true
+    },
+    {
+      "name": "Each chapter has at most 3 subtitle sentences (most: 3)",
+      "pass": true
+    },
+    {
+      "name": "Each subtitle stays up at least 4.1 s (minimum 2.5)",
+      "pass": true
+    },
+    {
+      "name": "Every subtitle is at most 80 characters (longest: 80)",
+      "pass": true
+    },
+    {
+      "name": "Zero-mass control removes the modeled effect",
+      "pass": true
+    },
+    {
+      "name": "Mass control updates the rendered model",
+      "pass": true
+    },
+    {
+      "name": "No-mass step shows zero and restores the chosen mass afterward",
+      "pass": true
+    },
+    {
+      "name": "Seeking reproduces identical canvas pixels",
+      "pass": true
+    },
+    {
+      "name": "At most 12 words of labels on the stage at once (most: 9)",
+      "pass": true
+    },
+    {
+      "name": "Every stage label is at most 5 words (longest: 4)",
+      "pass": true
+    },
+    {
+      "name": "Mobile page fits viewport",
+      "pass": true
+    },
+    {
+      "name": "The end card hint is plain text",
+      "pass": true
+    },
+    {
+      "name": "Labels stay inside the picture and clear of each other at every stage size (10 sizes, 7920 moments)",
+      "pass": true
+    },
+    {
+      "name": "Renderer has no JavaScript errors",
+      "pass": true
+    }
+  ],
+  "provider": "reviewed-agents",
+  "provenance": {
+    "sources_retrieved": true,
+    "retrieved_by": "coordinator",
+    "intro_note": "Made in a coding session for the daily round of 14 December 2026, for the learning tree's idea \"Potential and kinetic energy\" (marked new), with heat (marked a gap) taught on screen in its own chapter. It was planned before any code under the owner's guide quality rules. The sources are Wikipedia pages retrieved in the session (conservation of energy, mechanical energy, potential and kinetic energy, the mechanical equivalent of heat, James Prescott Joule, braking distance, Noether's theorem and the pendulum). The engine, its swing-and-ramp energy model and the guide were written by hand, and passed the render and layout checks and five subagent reviews, all in round 3: accuracy (9), narration (8.5), teach-back beginner (8, its answers graded against the key), blind viewer and visual (8 each). After round 3 one sentence suggested by the accuracy review was added to the disclosure (a rolling ball rises to the same height). The teach-back still noted one thin point: chapter 7 states that warmer means faster jiggling rather than showing why. It is kept in the owner's learning track until the owner features it."
+  },
+  "revisions": [
+    {
+      "number": 1,
+      "checks": [],
+      "accepted": false,
+      "frames": [
+        "drafts/20261214T193533-energy/revision-1-0.png",
+        "drafts/20261214T193533-energy/revision-1-1.png"
+      ],
+      "physics_review": {
+        "pass": true,
+        "score": 8,
+        "summary": "The physics chain is sound and matches the sources: the pegged pendulum, path-independent height on frictionless tracks, potential and kinetic energy trading, losses becoming heat, Joule's 1845 falling-weight paddle experiment, 's Gravesande's clay and Noether's 1918 link to time-translation symmetry are all stated correctly at beginner level, and the RK4 pendulum, energy-preserving peg handover, frictionless bead tracks and drag-equals-heat bookkeeping in physics.js are correct. The fixes needed are small: the disclosure says there is no friction except in the dying-down chapter, but the opening and closing swings use a small drag; the takeaway's two sentences seem to contradict each other; and a few lines say 'exactly' or 'stopping distance' where the idealisation or the braking distance is meant.",
+        "changes": [
+          "Disclosure: replace 'stepped in time with no friction except where it is shown dying down, where a drag that grows with speed turns its energy into heat.' with 'stepped in time with a small drag in the opening and closing swings, so it stops just short, no drag in the pegged and pushed swings, and a stronger drag where it is shown dying down; the drag grows with speed and the energy it takes is counted as heat.'",
+          "Takeaway: replace with 'Height and speed trade energy back and forth, so a swing can't rise above its start. What it loses isn't gone: it warms the air and rope, and the total stays the same.' (As written, 'the total stays the same' followed by 'what it loses' reads as a contradiction.)",
+          "Chapter 2, line 3: replace 'Yet it rises to exactly the height it was let go from, whatever the path.' with 'Yet it rises to almost exactly the height it was let go from.' A real swing loses a little (chapter 1 says it stops just short), and 'whatever the path' is said again in chapter 3.",
+          "Question 1 answer: replace 'It is also why a car going twice as fast needs about four times the distance to stop.' with 'It is also why a car going twice as fast needs about four times the braking distance.' The total stopping distance also includes the driver's reaction distance, which only doubles.",
+          "Chapter 7, line 3: replace 'it's been passed on to jiggling air.' with 'it's been passed on to jiggling air and rope.' Chapter 6 names both.",
+          "Joule picture: put the thermometer's bulb in the water (Joule measured the water's temperature). The drawn thermometer stands outside the barrel, so it reads as measuring the room.",
+          "Optional, Question 2 answer: add 'A real heavy ball also loses a smaller share to the air, so it comes back a little closer.' so the answer does not seem to clash with real demonstrations, where heavier balls are used because they come back closer.",
+          "Optional, Question 4 answer: tie it to the close: 'For the universe as a whole, which is expanding and so not the same from one moment to the next, physicists still debate whether one total energy even makes sense.'"
+        ],
+        "blocking_issues": []
+      },
+      "visual_review": {
+        "pass": false,
+        "score": 6,
+        "summary": "The flat sage style is calm and consistent, and the person, ball, peg trail, ramps and Joule apparatus mostly read as themselves; the nose scenes, peg chapter and the poster at card size work well. But on the phone the energy column sits on top of the swinging rope in chapters 5 and 9, a label covers the ball in chapter 5, and the heat chapter shows two dot-filled rectangles that do not read as hands, while its last line speaks of air. Smaller problems: the column moves and changes size between chapters, labels collide with dots, the ramp ball looks oversized, and the Joule paddles float free of their shaft.",
+        "changes": [
+          "Phone layout (tall): in colBox, stop centring the column at w*.5, h*.07, which is right where the pivot and rope run (phone-5, phone-9, mobile.png). For the nose scenes put it at the right edge (x = w - cw - 16, y = h*.06) and make sure its box stays clear of the rope's path through the whole swing. Or, on tall screens, draw it below the swing in the empty area above the floor. Keep the 'a push adds energy' and 'energy kept' pills off the rope too.",
+          "Chapter 5 (mid-5): the 'all speed back to height' pill is drawn over the lower half of the ball. Anchor it above the turning point (about 1.2 ball radii above the dashed start line, at the turn's x) and show it only once the ball has actually stopped at the line and the column is all teal.",
+          "Use one column position and size in chapters 4, 5, 6 and 9. Desktop now jumps from x~998 (290 px tall) to x~1110 (170 px) to x~1023. Pick one place (right side, top at h*.14, height about h*.42) so the viewer reads it as the same object every time.",
+          "Label the column's parts the same way in every chapter it appears: small 'height', 'motion' and 'heat' pills beside the matching coloured band, or a fixed legend to its right. In chapters 5, 6 (frame-11) and 9 its colours have no labels, and in chapter 4 the two legend pills sit stacked under the bar, away from the bands they name.",
+          "Chapter 5 push (frame-10, phone-5): the coral 'extra' block floats above the outline, and its label is 200 px away below. Put 'a push adds energy' right beside the coral block, and add a small coral push arrow at the ball when the block appears, so the cause is shown at the ball.",
+          "Chapter 7 (frames 13, 14, mid-7, phone-7): the two dot-filled rectangles do not read as hands, and there are about 250 dots, so the stage looks crowded. Draw two simple flat hand or palm silhouettes in the person colour, one sliding over the other, with a round 'close up' circle (about 35% of stage height, roughly 40 particles) on the skin where they rub. Its particles jiggle faster and turn from blue to red as the hands move. Keep the 'warmer: faster jiggling' pill outside the circle, not on top of the bottom dot row at the stage edge.",
+          "Chapter 7, last line ('passed on to jiggling air'): the picture still shows the hands. In the last third of the chapter cut back to the swing with its warm air dots, or show the air particles beside the ball jiggling faster, so the picture matches the line.",
+          "Chapter 6 (frames 11-12, phone-6): about 70 air dots spread over the whole swing area are busy and sit under the 'each swing lower' pill (dot at 285,368). Cut them to about 30, keep them out of a 14 px margin round every pill, and make the turn marks clearly read as stepping lower: longer ticks (24 px) at the actual turning points of the arc, with the newest one darkest.",
+          "The rope's pivot is never shown in the nose chapters (1, 5, 9) or the poster: the rope runs off the top of the stage. Either show a short ceiling beam at the top edge where the rope ends (as the peg and dying-swing chapters have a bar), or keep the pivot off-frame on purpose but in the same way in every nose scene; on phone the rope just stops in mid-air at y~105 (phone-1).",
+          "Chapter 3 ramps (frames 5, 6, mid-3): the ball radius (~35 px) is large next to the ramp, so its centre sits about 16 px above the dashed start line when it turns. Shrink the ball to about 22 px, and set the turn so the ball's contact point with the ramp, or its centre, sits exactly on the dashed line, the same in every ramp. Each ramp's right edge ends in a hard vertical cut: run the fill to the stage edge, or round off the top.",
+          "Chapter 4 (frame-8): at 92% the subtitle says 'with its speed all spent, it's at the start height', but the ball is low in the bowl and the column is mostly amber. Time the second line so the ball reaches the far rim (column all teal) while it is read.",
+          "Chapter 8 Joule (frames 15, 16, mid-8, phone-8): the paddles are separate vertical planks not joined to the shaft, which ends mid-water at y~336. Draw the paddles as horizontal vanes fixed to the shaft's lower end, and show them turning (for example by narrowing their width in turn). Dip the thermometer bulb into the water through the barrel's top instead of standing it on the floor beside the barrel. Make the drum at the top of the shaft round, so the cord visibly winds off it.",
+          "Chapter 9 (frames 17-18): 'same rules every day' floats at top right with nothing to point at. Either drop it, or pair it with a simple visual, such as a row of three identical small day/clock tiles under the column. Also, the column shows a red heat share while the ball still comes all the way back to the nose; either show the swing a little lower than the nose, or leave heat out of this column.",
+          "Person: the proportions are acceptable (head about 1/7 of height, not cartoonish), but the arm stripe fused into the torso and the single-block legs look like a mannequin. Separate the legs with a thin gap and taper the arm to a hand at hip level. Keep the neck about 30% shorter (ny+.3H to ny+.85H is long).",
+          "Poster: it reads well at card size. Make the dashed arc a true circular arc about the rope's off-frame pivot (its lowest point is now right of where the rope's angle implies), and end it with a short gap before the nose, so 'stops just short' is visible at 360 px."
+        ],
+        "blocking_issues": [
+          "Phone layout: the energy column is drawn over the swinging rope, and the 'a push adds energy' and 'energy kept' pills sit on the rope (c1p/phone-5.png, c1p/phone-9.png, c1/mobile.png).",
+          "Chapter 5: the 'all speed back to height' pill covers the ball (c1m/mid-5.png).",
+          "Chapter 7: the 'rubbing hands' close-up does not read as hands (two dot-filled rectangles, about 250 dots), and its last line about jiggling air has no matching picture."
+        ]
+      },
+      "learner_review": {
+        "pass": false,
+        "score": 7,
+        "summary": "The narration is one clear chain from the nose puzzle through Galileo's peg, the ramps, the height-speed trade, the dying swing, heat as jiggling and Joule, and I could answer all five teach-back questions from it alone. But the crux (chapter 4) states that height and speed both hold energy without showing why: the evidence for it, that the ball keeps climbing after its height is gone, is in the pictures and not in the words. The heat steps also lean on assertion: how a shove warms air, and Joule's 'none of it is ever lost', which goes further than 'same drop, same warming'.",
+        "faith": [
+          "\"Here's how it's kept: height holds energy, and so does speed.\" (ch4): the crux is stated, not reasoned. Nothing says why speed must hold energy, namely that at the bottom the height is gone yet the ball climbs back up, so its speed must be carrying what the height lost. This is a step of the main chain.",
+          "\"Both get a little warmer, and warmth, it turns out, is energy too.\" (ch6): why shoving air or bending a rope makes them warmer is not given here. It is only partly paid off in ch7.",
+          "\"Warmer means jiggling faster\" (ch7): asserted with no 'how do we know'. Rubbing hands shows that motion makes warmth, not that warmth is jiggling.",
+          "\"So the swing's motion hasn't vanished: it's been passed on to jiggling air.\" (ch7): the way it is passed on (the ball's shoves speed up the air's particles) is never said, so 'passed on' has to be taken on faith.",
+          "\"Energy changes form, height to motion to heat, but none of it is ever lost.\" (ch8): Joule's result as narrated (the same drop gives the same warming) shows a fixed exchange rate. It does not show that none is lost, so the conclusion goes further than the evidence given.",
+          "\"In 1918, Emmy Noether showed why: nature's rules are the same from day to day.\" (ch9): the link between rules that don't change and an amount that is kept is not explained. This is acceptable as the bigger-picture close, but it is on faith."
+        ],
+        "lost_at": "Chapter 4, 'Height and speed'. Chapter 3 calls the kept thing energy, and then chapter 4 at once says height holds it and so does speed. A newcomer who knows inertia but only partly knows force has no reason yet to think speed carries anything. The step that makes it click (at the bottom the height is all gone, yet the ball rises again, so its speed must be carrying it) is shown by the bar but never said. The jump from the swing's motion to the air's jiggling (ch6 to ch7) is the second weak point.",
+        "teachback": [
+          {
+            "q": "Why does the ball stop just short of your nose?",
+            "a": "You let it go from your nose with no speed, so all it had was the energy of that height. Swinging trades height for speed and back, and the total stays fixed, so it can climb back at most to where it started. A bit also goes into warming the air and rope, so it stops just short. Getting past your nose would need extra energy, such as a push."
+          },
+          {
+            "q": "What did Galileo's peg show?",
+            "a": "Even when the rope catches on a peg and the ball swings on a shorter rope in a tighter curve, it still rises to exactly the height it was let go from. The height it comes back to doesn't depend on the path."
+          },
+          {
+            "q": "What is energy, in this guide?",
+            "a": "The amount that stays the same as the ball moves. Height holds some of it, speed holds some, and warmth (particles jiggling) holds some. It changes form but the total doesn't change."
+          },
+          {
+            "q": "Where does the energy of a swing that dies down go?",
+            "a": "Into the air the ball shoves aside and into the rope as it bends, which both get slightly warmer. Their tiny particles end up jiggling faster."
+          },
+          {
+            "q": "How do we know energy turns into heat and isn't lost?",
+            "a": "Joule, in 1845, let a falling weight turn paddles in a barrel of water. The water warmed, and the same drop always gave the same amount of warming, so a given amount of height always turns into a given amount of heat. (The narration says this means none is lost, but it doesn't show how he checked that.)"
+          }
+        ],
+        "changes": [
+          "Ch4 (crux, blocking): replace the chapter with three sentences that give the reason: \"At the bottom its height is gone, yet it climbs back: its speed carried it.\" / \"So height holds energy, and so does speed; falling trades one for the other.\" / \"The total never changes: with its speed all spent, it's at the start height.\"",
+          "Ch7 sentence 3: \"So the swing's motion hasn't vanished: each shove sped up the air's particles.\" (78 chars) This says how the motion is passed on.",
+          "Ch8 sentence 3: replace \"Energy changes form, height to motion to heat, but none of it is ever lost.\" with \"So heat is no loss: it is the same energy, counted in a new form.\" so the claim matches the evidence narrated.",
+          "Ch7, optional: give one felt reason for 'warmer means jiggling faster' (for example, the same jiggling that a shove or a rub sets going is what we feel as warmth), or soften it to 'Warmth is that jiggling: rub your hands, and their motion becomes warmth.'",
+          "Teaser (subtitle field) is word-for-word the same as the why line. Make the teaser different, for example: \"Let go of a heavy ball at your nose and it swings back, but never hits you. Why?\"",
+          "Question 1: 'Why does speed hold so much energy?' assumes a 'so much' that the narration never claims. Rename it to 'How much energy does speed hold?' and keep the answer.",
+          "Ch9 is fine as a close. Optionally, to tie the 'just short' back in: \"So the ball stops short of your nose: energy is kept, and a little warms the air.\" (80 chars)",
+          "Title, why line, takeaway and the remaining questions read well. Every subtitle is within 80 characters and every chapter within three sentences. The pictures (dashed start-height lines, the height/motion/heat bar, the air dots, the barrel and thermometer) are calm, have few short labels, and support each step."
+        ],
+        "blocking_issues": [
+          "Chapter 4, the hardest step of the main chain, asserts that height and speed both hold energy without giving the reason in words (the ball climbs back after its height is gone, so speed must carry it). Only the energy bar in the picture suggests it. Add the reasoning sentence before the trade is stated."
+        ]
+      },
+      "blind_review": {
+        "pass": false,
+        "score": 7,
+        "summary": "Without the intent, I read chapters 2, 4 and 6 as intended (the pegged pendulum reaching the same height, height energy trading with motion energy at a constant total, and swings dying into heat). The person-and-ball chapters (1, 5, 9) never show the puzzle itself, the ball stopping just short of the nose, and 7 and 8 depend on their labels to say what they are. The poster clearly suggests the bowling-ball-at-your-nose demonstration, with the ball touching the nose and an arc to the far side.",
+        "changes": [
+          "Chapter 1: show a dashed start-height line from the nose and a faint mark where the ball stopped, a hair short of the nose, so the still holds the puzzle and not just a ball mid-swing.",
+          "Chapter 3: the label 'curved' reads as describing the ball, not the slope; draw a faint outline of the earlier steep and gentle right-hand slopes, or label it 'curved slope', so the 'any shape, same height' idea survives in one picture.",
+          "Chapter 5: label the column's teal and amber parts here as well (or keep a small legend), and show the ball near its turning point at the nose line so the column's top lines up with the ball's height.",
+          "Chapter 6: since the total stays the same, add a 'total' tick or the dashed line at the column's top, as in chapter 5, so the red reads as energy moved and not as energy added.",
+          "Chapter 7: give the two patches a hint of hand shape (finger edges or skin tone at the outer edges) so they read as hands without the label, and add a small back-and-forth arrow on the top patch.",
+          "Chapter 8: attach the paddles visibly to the axle (they now look like loose slats beside the rod), and mark the weight's drop height with a dashed bracket so 'same drop' can be seen.",
+          "Chapter 9: 'energy kept' sits over a column whose red part is heat, which a viewer can read as 'lost'; relabel it 'all still there' or label the three parts, and show the ball turning short of the dashed nose line so the ending answers chapter 1.",
+          "Chapter 9: 'same rules every day' is vague; use a label tied to the picture, such as 'heat + height + motion'."
+        ],
+        "blocking_issues": [
+          "The guide's central picture, the ball returning and stopping just short of the nose, is not visible in the chapter 1, 5 or 9 stills: there is no start-height line at the nose in chapter 1 and no near-miss in any of them, so the pictures alone never pose or answer the guide's question."
+        ]
+      },
+      "narration_review": {
+        "pass": true,
+        "score": 8,
+        "summary": "Heard with eyes closed, the script is one clear chain: the puzzle, Galileo's peg, ramps, the height-speed trade, why the ball can't pass your nose, the objection, heat as jiggling, Joule, and Noether. It states the main idea in chapter 1 and restates it in chapter 9, and the hardest step (the trade with a fixed total) gets room across chapters 3 to 5. A few lines lean on the picture or read clipped aloud; none of them blocks publishing.",
+        "changes": [
+          "Chapter 2, line 2: 'On that side, it swings round the peg on a shorter rope, in a tighter curve.' only makes sense with the picture ('that side' of what?). Replace with: 'Past the bottom, the rope catches the peg, and the ball climbs a tighter curve.'",
+          "Chapter 4, line 3: 'The total never changes: with its speed all spent, it's at the start height.' reads clipped aloud. Replace with: 'The total stays fixed: with its speed all gone, it's back at its start height.'",
+          "Chapter 5, line 3: 'A push would add energy, which is why you must let go and never throw.' 'Throw' is the wrong word for a ball on a rope. Replace with: 'A push would add energy, which is why you must let go gently and never shove.'",
+          "Chapter 7, line 3: 'So the swing's motion hasn't vanished: it's been passed on to jiggling air.' 'Jiggling air' is vague after a line about particles. Replace with: 'So the swing's motion hasn't vanished: it has set the air's particles jiggling.'",
+          "Chapter 9, line 2: Emmy Noether is named without saying who she is. Replace with: 'Mathematician Emmy Noether showed why in 1918: nature's rules never change.' Or keep 'from day to day' as 'In 1918, mathematician Emmy Noether showed why: rules hold day to day.'"
+        ],
+        "blocking_issues": []
+      }
+    },
+    {
+      "number": 2,
+      "checks": [],
+      "accepted": false,
+      "frames": [
+        "drafts/20261214T193533-energy/revision-2-0.png",
+        "drafts/20261214T193533-energy/revision-2-1.png"
+      ],
+      "physics_review": {
+        "pass": true,
+        "score": 9,
+        "summary": "All round 1 accuracy fixes are in: the disclosure now matches where drag is used, the takeaway no longer contradicts itself, the peg is placed under the pivot, the car answer says braking distance, chapter 7 names air and rope, and the thermometer sits in Joule's water. The physics chain (pegged pendulum, path-independent return height on smooth tracks, potential and kinetic energy trading, losses becoming heat as particle motion, Joule's 1845 paddle wheel, 's Gravesande's clay, Noether 1918) is correct at beginner level, and the RK4 swing, energy-preserving peg handover, frictionless bead-track equation and drag-equals-heat bookkeeping in physics.js are sound. Only small wording and code-comment polish remains.",
+        "changes": [
+          "Chapter 9, line 2: replace 'In 1918, the mathematician Emmy Noether showed why: nature's rules never change.' with 'In 1918, the mathematician Emmy Noether showed why: nature's rules are the same at every moment.' Noether's link is to time-translation symmetry (the same rules now as at any other time); 'never change' can be heard as 'the laws are fixed and unchallengeable', which is a different claim.",
+          "Optional, chapter 9, line 1: replace 'So the ball stops short of your nose: energy is kept, and a bit warms the air.' with 'So the ball stops short of your nose: energy is kept, and a little goes into warming the air.' so it is the energy, not the ball, that warms the air.",
+          "physics.js, enSwing: delete the first of the two 'Crossing the bottom' comments ('The speed R*w is kept, and the ball is put back at the bottom so no height is gained or lost in the swap.'); the code keeps the arc length past the bottom and sets the speed to conserve energy, as the second comment says. Also change 'keeping its speed as it changes circles' in the header comment to 'keeping its energy as it changes circles'.",
+          "Optional, chapter 5 picture: the pale pink 'a push adds energy' block on the column is close in hue to the red heat block used in chapters 6 to 9; use a distinct colour (or an outline only) so a viewer does not read the push as heat."
+        ],
+        "blocking_issues": []
+      },
+      "visual_review": {
+        "pass": false,
+        "score": 7,
+        "summary": "Round 1's three blockers are fixed: on phone the column now sits clear of the rope, the pill no longer covers the ball, and chapter 7 shows rubbing hands and then cuts to a close-up of the air by the swing. The flat sage style is calm and consistent, and the poster reads well at card size. Two things still mislead or get cut off. The column's motion, height and heat pills sit at fixed heights, so in chapters 6 and 9 they point at the wrong colour band. On phone, the push block in chapter 5 runs off the top edge.",
+        "changes": [
+          "Energy column labels (frame-12, frame-18, phone-6, phone-9, mobile.png): place each pill at the vertical middle of its own band, recomputed every frame, not at the fixed y of 118/203/289 (desktop) or 84/166/248 (phone). Keep at least 22 px between pills. When a band is under about 14 px (for example height in frame-18, motion in phone-9), keep its pill at the nearest free spot and draw a 10 px leader line to the band. Right now 'height' sits beside the red band in frame-12, beside the orange band in frame-18, and 'motion' sits beside teal in phone-9.",
+          "Chapter 5 push on phone (phone-5): the coral 'extra' block runs from y=0 to the column top at y=47, and the 'a push adds energy' pill touches the top edge. Move the column top on phone down to about h*.10 (about 95 px), so the block and pill fit with a 12 px margin. On desktop (frame-10), add a short coral push arrow at the ball when the block appears, so the cause shows where it happens.",
+          "Chapter 4 on phone (phone-4): the 'total stays the same' pill floats mid-stage at (390,333), about 300 px from the column. Anchor it under the column (centred on it, 14 px below its bottom, as on desktop), and nudge it left so it stays 12 px clear of the right edge.",
+          "Chapter 9 phone (phone-9): the 'all still there' pill ends 6 px from the right edge. Keep a 12 px margin by centring it under the column and clamping it to w-12.",
+          "Chapter 5 (mid-5): while 'Each swing ends where all its speed has turned back into height' is read, the ball is at mid-swing and the column is half orange. Time the swing so the ball reaches the turn at the dashed line (column all teal) during that line. Also, in frame-10 the column drops its motion and height pills; keep them, as in frame-9.",
+          "Chapter 8 Joule (frames 15-16, mid-8, phone-8): 'paddles in water' and 'water warms' / 'same drop, same warming' sit on the floor band under the barrel, 80-130 px from what they name. Put 'paddles in water' inside the water to the right of the shaft, just above the top paddle (about y=270 on desktop). Put the warming pill beside the thermometer tube at its column top, left of the barrel. Then the floor is clear.",
+          "Chapter 3 ramps (frame-6, phone-3): the faded dotted 'ghost' slopes run past the ramp's cut edge into empty air, and on phone off the right edge. Either clip the ghosts to the ramp area, or drop them, and show the earlier slopes only as a faint filled outline behind the current ramp. Run each ramp's fill to the stage edge (or round its top) instead of the hard vertical cut at x~767/955.",
+          "Chapter 3 on phone (phone-3): the ramp fills only the lower 40% of the stage, and the top half is empty. Raise the ramp's top on tall screens to about h*.35, so the picture sits centred.",
+          "Chapter 7 hands (frames 13, mid-7): they now read as two forearms with flat hands, which is acceptable. To make them read at a glance, add a small thumb lobe on each hand, and keep the right forearm's end out from under the close-up circle (it shows a pale cap at about 690,350). Shorten that forearm by about 40 px.",
+          "Nose chapters: the desktop rope runs off the top edge (frames 1-3, 9-10, 17-18), but phone shows a ceiling bar. Show the same short ceiling bar on desktop at the top of the stage (or keep the pivot off-frame on phone too), so the nose scenes are drawn the same way at every size.",
+          "Chapter 1 (frame-3): the 'stops just short' pill is 100 px above the ring it names. Move it to 10 px above the ring, centred on it."
+        ],
+        "blocking_issues": [
+          "The energy column's part labels sit at fixed heights, so they name the wrong colour band: 'height' beside red in frame-12, 'height' beside orange in frame-18 (the closing picture), and 'motion' beside teal in phone-9.",
+          "Phone chapter 5 (phone-5): the coral 'a push adds energy' block and its pill are cut off at the top edge of the stage."
+        ]
+      },
+      "learner_review": {
+        "pass": true,
+        "score": 8,
+        "summary": "Read alone, the narration is one clear chain a newcomer can retell: same height after the peg and after any ramp, so something is kept (energy), held in height and speed, so the ball can't pass your nose, and the small loss goes into warming air and rope, which Joule shows is the same energy. The weak spots are the close and one step in the heat argument. Noether's 'nature's rules never change' leaves out 'from moment to moment' and gives no hint of why that keeps anything. 'Warmer means jiggling faster' is stated, not shown. Neither breaks the main chain.",
+        "faith": [
+          "\"In 1918, the mathematician Emmy Noether showed why: nature's rules never change.\": it doesn't say which way the rules don't change (over time), and nothing hints why unchanging rules would keep an amount fixed. This is the closing big picture, not a main-chain step, but a newcomer takes it wholly on trust.",
+          "\"That link, from fixed rules to kept amounts, runs all through physics.\": 'kept amounts' is plural, but the guide has shown only one (energy). A newcomer can't picture the other kept amounts it means.",
+          "\"Warmer means jiggling faster\": stated as fact. Rubbing hands shows motion becoming warmth, but not that warmth is faster jiggling. It is reasonable to accept, yet no evidence is given.",
+          "\"and the rope bends to and fro. Both get a little warmer\": it is clear why shoving air could warm it, but not why a bending rope warms. A short 'rubbing inside itself' would make it felt."
+        ],
+        "lost_at": "Chapters 6 and 7, the jump from a swing dying down to 'warmth is energy too' and then to jiggling particles. Chapter 6 says warmth is energy before giving any reason ('it turns out'), and chapter 7 adds a new, invisible picture (particles jiggling faster) in one line. Chapter 8 (Joule) supplies the proof. Until then a newcomer is holding two claims on trust at once, at the step where the guide leaves the visible swing.",
+        "teachback": [
+          {
+            "q": "Why does the ball stop just short of your nose?",
+            "a": "When you let it go at your nose without a push, all it has is the energy of being that high. As it swings, height turns into speed and back again with the total fixed, so it can never climb higher than your nose. A little of the energy goes into warming the air and rope on the way, so it comes back slightly lower and stops just short."
+          },
+          {
+            "q": "What did Galileo's peg show?",
+            "a": "Even when the rope catches a peg and the ball is forced onto a tighter curve, it still climbs back to exactly the height it was let go from. The path doesn't matter, only the starting height."
+          },
+          {
+            "q": "What is energy, in this guide?",
+            "a": "The amount that stays the same while the ball moves. A ball holds it by being high up and by moving fast. Falling turns height into speed and climbing turns it back, with the total fixed. Warmth is also a form of it."
+          },
+          {
+            "q": "Where does the energy of a swing that dies down go?",
+            "a": "Into warmth. The ball shoves the air and the rope bends, and both get a little warmer: their tiny particles jiggle faster. The swing's motion has passed into that jiggling."
+          },
+          {
+            "q": "How do we know energy turns into heat and isn't lost?",
+            "a": "In 1845 Joule let a falling weight turn paddles in a barrel of water. The water warmed, and the same drop always gave the same amount of warming. That fixed exchange shows the heat is the same energy in a new form, not a loss."
+          }
+        ],
+        "changes": [
+          "Ch9 sentence 2: 'In 1918, Emmy Noether showed why: nature's rules are the same at every moment.' (78 chars). This names the kind of 'never change' that matters and avoids sounding like 'physics is fixed forever'. It also stops it clashing with the questions' answer about an expanding universe that is 'not the same from one moment to the next'.",
+          "Ch9 sentence 3: consider 'Rules that hold the same at every moment keep energy fixed; that link runs deep.' (79 chars). This drops the unexplained plural 'kept amounts'. Alternatively keep the current line but make it singular, or name one other kept amount in the questions.",
+          "Ch6 sentence 3: 'Both get a little warmer, and warmth, as we'll see, is energy too.' (66 chars). It tells the listener the reason is coming instead of 'it turns out', which reads as an assertion.",
+          "Ch6 sentence 2 (optional): make the rope's warming felt, e.g. 'As it swings, the ball shoves the air aside, and the rope flexes and rubs inside.' (check 80 chars; currently a bending rope warming is unexplained).",
+          "Ch8 sentence 3 (optional): 'A fixed exchange, like a price: so heat is no loss, just energy in a new form.' (78 chars). It spells out why 'same drop, same warming' means 'same energy'.",
+          "Teaser (subtitle field) and why line are word-for-word identical. Give the why line its own wording, e.g. 'A swing can't climb past where it began. Why not, and where does the rest go?' (77 chars). Also 'What holds it back?' hints at a force holding the ball back, when the answer is that it lacks the energy to go further. Consider 'Why can't it come any closer?' instead.",
+          "Desktop energy bar (chapters 6 to 9): the labels 'motion', 'height', 'heat' sit at fixed heights and drift off their segments. In frame-12 'height' sits beside the red heat block, and in mid-9 'height' sits beside the orange motion block. The phone view (phone-6) tracks correctly. Pin each desktop label to its segment's centre.",
+          "Chapter 6 mid-frame (mid-6): the red heat segment is already large but unlabelled at that moment (only 'motion' and 'height' are shown). Show the 'heat' label as soon as the red segment appears.",
+          "Chapter 1 and 9 frames (frame-2, mid-9, frame-18): the ball is caught mid-swing far from the nose while 'stops just short' or the closing line plays. If possible, time the return so the ball is near the orange circle when 'stops just short' is spoken.",
+          "Title, takeaway and questions read well. In the 'Is energy always kept?' answer, the expanding-universe caveat matches Noether only if chapter 9 says 'the same at every moment' (see the first change)."
+        ],
+        "blocking_issues": []
+      },
+      "blind_review": {
+        "pass": true,
+        "score": 8,
+        "summary": "Looking only at the pictures, I could follow the story: a ball let go at the nose comes back just short (1, 9, poster), it rises to its start height whatever the path (2, 3), height and motion energy trade inside a fixed total (4), a push would add energy (5), and a real swing loses height to warm air (6, 7) the way Joule's falling weight warms water (8). Chapters 1, 2, 4, 6, 8 and 9 came through fully (yes) and 3, 5 and 7 partly: in chapter 3 the faint dotted slopes are hard to read as the ball's other paths, in chapter 5 the red push piece is not tied to the ball overshooting the nose, and in chapter 7 a still frame cannot show the air particles jiggling faster. The poster clearly suggests a heavy pendulum swung at a person's face that turns back just before the nose.",
+        "changes": [
+          "Chapter 3: draw the steep and gentle right-hand slopes as clearly as the curved one (solid outline or a light fill, not faint dots), end each at the dashed start-height line, and remove the dotted line that runs off past the right edge of the bowl, which reads as a stray path out of the valley.",
+          "Chapter 5: when the red push piece appears, show a faint ghost ball or ring above the dashed line past the nose, so it is plain that the extra energy would carry the ball higher, into the nose.",
+          "Chapter 7: give the close-up a visible sense of speed even in a still frame (short motion streaks or blur trails on the particles), and ideally keep the warmer, faster air next to a faded, cooler 'before' version so the change can be seen without the motion.",
+          "Chapter 8: make it clearer that the column of steps is the thermometer going up, for example by adding a second, lighter mark showing the earlier level and the rise between them, so 'same drop, same warming' reads as a measured step.",
+          "Chapter 6: put a mark at the swing's start height (or ghost the first, highest swing) so the downward steps are read against the height the ball started from."
+        ],
+        "blocking_issues": []
+      },
+      "narration_review": {
+        "pass": true,
+        "score": 8.5,
+        "summary": "Heard with eyes closed, the script is one clear chain: the nose puzzle, the pegged swing and ramps that return to their start height, energy named, height and speed trading with a fixed total, the payoff for the nose, the dying-swing objection answered with heat as jiggling and Joule's barrel, and Noether as the bigger picture. Every term is defined or clear from context, the main idea comes in chapter 1 and again at the end, and every line is within 80 characters. The remaining problems are small ones of wording: too many lines start with 'So', and Noether's point loses the 'over time' idea that makes it make sense.",
+        "changes": [
+          "Chapter 9, line 2: 'In 1918, the mathematician Emmy Noether showed why: nature's rules never change.' -> 'In 1918, Emmy Noether showed why: nature's rules are the same at every moment.' (keeps the 'over time' idea that is the heart of her result; 'never change' sounds like a sweeping claim when heard)",
+          "Chapter 9, line 1: 'So the ball stops short of your nose: energy is kept, and a bit warms the air.' -> 'That's why the ball stops short: energy is kept, and a little warms the air.' (removes one of five line-opening 'So's and the vague 'a bit')",
+          "Chapter 8, line 3: 'So heat is no loss: it's the same energy, in a new form.' -> 'The energy wasn't lost, then: it was still there, as heat.' (another 'So' gone; 'heat is no loss' sounds odd read aloud)",
+          "Chapter 4, line 2 (optional, the hardest step): 'So height holds energy, and so does speed; falling trades one for the other.' -> 'So height and speed both hold energy: falling turns one into the other.' (no semicolon to read aloud, and says plainly which way the trade goes)",
+          "Chapter 2, line 1 (optional): 'under where the rope hangs' sounds a little loose by ear; 'Galileo tried a swing with a peg fixed partway down, right below the rope's top.' (80 characters) puts the peg in place without the picture."
+        ],
+        "blocking_issues": []
+      }
+    },
+    {
+      "number": 3,
+      "checks": [
+        {
+          "name": "Let go with no push, the swing climbs back to its starting height and no higher",
+          "pass": true
+        },
+        {
+          "name": "Height energy plus motion energy stays the same all through a free swing",
+          "pass": true
+        },
+        {
+          "name": "With a peg catching the rope, the ball still rises to its starting height",
+          "pass": true
+        },
+        {
+          "name": "The peg makes the swing tighter: on that side the ball turns through a larger angle",
+          "pass": true
+        },
+        {
+          "name": "On steep, gentle and curved ramps alike, a ball let go at one height rises to that same height",
+          "pass": true
+        },
+        {
+          "name": "A swing that loses energy turns lower each time, and the energy lost equals the heat made",
+          "pass": true
+        },
+        {
+          "name": "Twice the drop warms Joule's water twice as much",
+          "pass": true
+        },
+        {
+          "name": "Twice the speed holds four times the motion energy",
+          "pass": true
+        },
+        {
+          "name": "Subtitles read at most 14.0 characters per second (limit 15)",
+          "pass": true
+        },
+        {
+          "name": "Each chapter has at most 3 subtitle sentences (most: 3)",
+          "pass": true
+        },
+        {
+          "name": "Each subtitle stays up at least 4.1 s (minimum 2.5)",
+          "pass": true
+        },
+        {
+          "name": "Every subtitle is at most 80 characters (longest: 80)",
+          "pass": true
+        },
+        {
+          "name": "Zero-mass control removes the modeled effect",
+          "pass": true
+        },
+        {
+          "name": "Mass control updates the rendered model",
+          "pass": true
+        },
+        {
+          "name": "No-mass step shows zero and restores the chosen mass afterward",
+          "pass": true
+        },
+        {
+          "name": "Seeking reproduces identical canvas pixels",
+          "pass": true
+        },
+        {
+          "name": "At most 12 words of labels on the stage at once (most: 9)",
+          "pass": true
+        },
+        {
+          "name": "Every stage label is at most 5 words (longest: 4)",
+          "pass": true
+        },
+        {
+          "name": "Mobile page fits viewport",
+          "pass": true
+        },
+        {
+          "name": "The end card hint is plain text",
+          "pass": true
+        },
+        {
+          "name": "Labels stay inside the picture and clear of each other at every stage size (10 sizes, 7920 moments)",
+          "pass": true
+        },
+        {
+          "name": "Renderer has no JavaScript errors",
+          "pass": true
+        }
+      ],
+      "accepted": true,
+      "frames": [
+        "drafts/20261214T193533-energy/revision-3-0.png",
+        "drafts/20261214T193533-energy/revision-3-1.png",
+        "drafts/20261214T193533-energy/revision-3-2.png",
+        "drafts/20261214T193533-energy/revision-3-3.png",
+        "drafts/20261214T193533-energy/revision-3-4.png",
+        "drafts/20261214T193533-energy/revision-3-5.png",
+        "drafts/20261214T193533-energy/revision-3-6.png",
+        "drafts/20261214T193533-energy/revision-3-7.png",
+        "drafts/20261214T193533-energy/revision-3-8.png",
+        "drafts/20261214T193533-energy/revision-3-9.png",
+        "drafts/20261214T193533-energy/revision-3-10.png",
+        "drafts/20261214T193533-energy/revision-3-11.png",
+        "drafts/20261214T193533-energy/revision-3-12.png",
+        "drafts/20261214T193533-energy/revision-3-13.png",
+        "drafts/20261214T193533-energy/revision-3-14.png",
+        "drafts/20261214T193533-energy/revision-3-15.png",
+        "drafts/20261214T193533-energy/revision-3-16.png",
+        "drafts/20261214T193533-energy/revision-3-17.png"
+      ],
+      "scene": {
+        "title": "The ball that stops at your nose",
+        "subtitle": "Let a heavy ball on a rope swing away from your nose, and it comes back and stops just short. What stops it coming closer?",
+        "why": "Let a heavy ball on a rope swing away from your nose, and it comes back and stops just short. What stops it coming closer?",
+        "opening": "The ball that stops at your nose",
+        "takeaway": "Height and speed trade energy back and forth, so a swing can't rise above its start. What it loses isn't gone: it warms the air and rope, and the total stays the same.",
+        "mass": 1,
+        "distance": 1,
+        "controls": "none",
+        "accent": "sage",
+        "kind": "energy",
+        "show_reference": false,
+        "show_labels": true,
+        "line_width": 2,
+        "duration": 150,
+        "questions": [
+          {
+            "q": "How much energy does speed hold?",
+            "a": "Motion energy grows with the square of speed: twice as fast holds four times as much. In 1722 Willem 's Gravesande dropped balls into soft clay and found the dents grew just that way. It is also why a car going twice as fast needs about four times the braking distance."
+          },
+          {
+            "q": "Does a heavier ball swing back any higher?",
+            "a": "No. A heavier ball holds more energy, but lifting it took more too, so on the same rope it climbs back to the same height. A real heavy ball also loses a smaller share to the air, so it comes back a little closer."
+          },
+          {
+            "q": "How do I pump a playground swing higher?",
+            "a": "By standing and crouching at the right moments you lift your own body, so your muscles add energy each swing. That is a push from inside, and it is why a pumped swing can climb above where it started."
+          },
+          {
+            "q": "Is energy always kept?",
+            "a": "In every experiment so far, yes, once heat and every other form are counted. For the universe as a whole, which is expanding and so not the same from one moment to the next, physicists still debate whether one total energy even makes sense."
+          },
+          {
+            "q": "What is a joule?",
+            "a": "The unit of energy, named after James Joule. Lifting an apple about a metre takes roughly one joule."
+          }
+        ],
+        "beats": [
+          {
+            "title": "Nose to nose",
+            "body": "A bowling ball hangs from the ceiling on a rope, held right against your nose. Let go without a push, and it swings away, slows, then rushes back at you. Stay still, and it stops just short: a swing can't rise above where it started."
+          },
+          {
+            "title": "Galileo's peg",
+            "body": "Galileo tried a swing with a peg fixed partway down, under where the rope hangs. Past the bottom, the rope catches the peg, and the ball climbs a tighter curve. Yet it still climbs back to the height it was let go from."
+          },
+          {
+            "title": "Any ramp",
+            "body": "Now let a ball roll down a smooth ramp and up another: steep, gentle or curved. Each time, it rises to the height it started from, and no higher. Something is being kept as it goes, and physicists call that amount energy."
+          },
+          {
+            "title": "Height and speed",
+            "body": "At the bottom its height is gone, yet it climbs back: its speed carried it. So height and speed both hold energy: falling turns one into the other. The total stays fixed: with its speed all gone, it's back at its start height."
+          },
+          {
+            "title": "No more than it had",
+            "body": "So the ball can't come back past your nose: that needs more energy than it had. Each swing ends where all its speed has turned back into height. A push would add energy, which is why you must let go gently and never shove."
+          },
+          {
+            "title": "Where the swing goes",
+            "body": "Yet a real swing dies down, a little lower each pass, until it hangs still. As it swings, the ball shoves the air aside, and the rope bends to and fro. Both get a little warmer, and warmth, as you'll see, is energy too."
+          },
+          {
+            "title": "Heat is jiggling",
+            "body": "Everything is made of tiny particles, far too small to see, always jiggling. Warmer means jiggling faster: rub your hands, and their motion becomes warmth. So the swing's motion hasn't vanished: it sped up the particles of air and rope."
+          },
+          {
+            "title": "Joule's barrel",
+            "body": "In 1845, James Joule let a falling weight turn paddles in a barrel of water. The water warmed, and the same drop always gave the same warming. The energy wasn't lost, then: it was still there, as heat."
+          },
+          {
+            "title": "Kept, never made",
+            "body": "That's why the ball stops short: energy is kept, and a little warms the air. In 1918, Emmy Noether showed why: nature's rules are the same at every moment. That link, from unchanging rules to kept energy, runs all through physics."
+          }
+        ]
+      },
+      "physics_review": {
+        "pass": true,
+        "score": 9,
+        "summary": "Every claim checks out at beginner level against the sources and standard mechanics: the bowling-ball demonstration, Galileo's pegged pendulum, the return height on smooth ramps of any shape, height and motion energy trading with a fixed total, why a push lets the ball go higher, the losses to air and rope becoming heat as particle motion, Joule's 1845 paddle wheel, 's Gravesande's 1722 clay, braking distance, pumping a swing, the joule and the apple, and Noether's 1918 link to time-translation symmetry (now worded correctly as 'the same at every moment'). The model is sound: the RK4 swing, the peg handover that keeps arc length and sets the speed so energy is conserved, the frictionless bead-track equation, and the drag work counted as heat, with checks that call these functions. The disclosure matches where drag is used, and the pictures keep the measured (Joule, 's Gravesande), the calculated (the model) and the theorem (Noether) apart. Only optional polish remains.",
+        "changes": [
+          "Optional, chapter 9, line 1: replace 'That's why the ball stops short: energy is kept, and a little warms the air.' with 'That's why the ball stops short: energy is kept, and a little goes into warming the air.' so it is the energy, not the ball, that warms the air (chapter 6 also names the rope; 'warming the air and rope' is fine if it fits in 80 characters).",
+          "Optional, chapter 5 picture: the pale pink 'a push adds energy' block on the column is still close in hue to the red 'heat' block in chapters 6 to 9; give it a distinct colour or an outline only, so a viewer does not read the push as heat.",
+          "Optional, Question 4 answer: replace 'physicists still debate whether one total energy even makes sense.' with 'most physicists say one total energy is not even well defined.' In general relativity an expanding universe has no time-translation symmetry, so the usual conserved total does not exist; 'debate' slightly overstates the disagreement.",
+          "Optional, disclosure: after 'Ramps are smooth tracks a ball slides along without friction.' add 'A ball that rolls without slipping rises to the same height.' Chapter 3 says 'roll' while the model slides a bead, and the sentence closes that gap."
+        ],
+        "blocking_issues": []
+      },
+      "visual_review": {
+        "pass": true,
+        "score": 8,
+        "summary": "Both round 2 blockers are fixed. The energy column's motion, height and heat pills now sit at the middle of their own bands, with leaders for thin bands, in every frame (frame-12, frame-18, phone-6, phone-9, mobile.png). The phone push block in chapter 5 now fits under the top edge. The flat sage style is calm and consistent, the person reads as a plain adult in profile with believable proportions, and each picture matches its line. What remains is polish: a few labels sit far from what they name, two timing slips, and on phone the Joule labels still sit on the floor.",
+        "changes": [
+          "Phone chapter 8 (phone-8): 'paddles in water' and 'same drop, same warming' still sit on the floor band, 50-130 px below what they name. Do what desktop does: put 'paddles in water' inside the water just above the top paddle, right of the shaft (about y=530 on the 780x1356 phone). Put the warming pill beside the thermometer at its column top, about 12 px right of the tube near y=280, clear of the shaft.",
+          "Phone chapter 5 (phone-5): the 'a push adds energy' pill (x 455-690, y 66-98) overlaps the right end of the ceiling bar (x 345-495, y 93-107). Put the pill left of the coral block with its bottom at least 10 px above the bar (centre about y=70), or shift the ceiling bar 50 px left on phone.",
+          "Chapter 3 ramps (frame-6, phone-3): the 'curved slope' pill stays at the old steep-ramp spot (x~780 desktop, ~490 phone), so it now names the faded steep ghost. Anchor each slope pill 12 px above and left of the current ramp's far rim (about x=900, y=175 on desktop for the curved ramp).",
+          "Chapter 5 timing (mid-5): during 'Each swing ends where all its speed has turned back into height' the ball is still at the bottom and the column is all orange, as in round 2. Time the swing so the ball reaches the turn at the dashed line, with the column all teal, during that line.",
+          "Chapter 5 (frame-10, phone-5): the dashed coral ring above the head is unlabelled and reads as a stray circle. Either label it 'with a push' (at most 3 words, 10 px above it) or drop it. Add a short coral push arrow at the ball when the coral block appears, so the push shows where it happens.",
+          "Chapter 1 (frame-2, mid-1): 'stops just short' is about 60 px above the ring it names. Move it to 10 px above the ring. 'let go, no push' floats at the top centre, 200 px from the ball. Pin it 12 px above the ball while the ball is let go, then fade it out.",
+          "Chapter 4 (frame-7): while the column shows a thin orange band, only 'height energy' is labelled. Show the 'motion energy' pill whenever its band is drawn, as in frame-8.",
+          "Poster (poster3.jpg): the dotted path dips lowest at x~850, but the rope runs to a pivot near x~1250, so the arc and the rope disagree. Centre the arc's lowest point under the rope's pivot, or swing the rope so the pivot sits above x~850. It already hints at the subject at card size; this only makes the geometry right.",
+          "Nose chapters on desktop (frames 1, 2, 9, 10, 17, 18): the rope still runs off the top edge, while phone shows a ceiling bar. Show the same short ceiling bar on desktop so every size is drawn the same way.",
+          "Phone chapter 6 (phone-6): the dashed start-total line above the column runs off the right edge. Clip it to 12 px past the column's right side."
+        ],
+        "blocking_issues": []
+      },
+      "learner_review": {
+        "pass": true,
+        "score": 8,
+        "summary": "Read alone, the narration is one chain a newcomer can retell. The ball comes back to the same height after the peg and after any ramp, so something is kept (energy). Height and speed both hold it and trade it, so the ball can't come past your nose, and the small loss warms the air and rope, which Joule shows is the same energy. The round 2 fixes landed: Noether now says 'the same at every moment' and the plural 'kept amounts' is gone. What remains is minor: 'warmer means jiggling faster' is stated rather than shown, the inference in Joule's chapter is compressed, and the teaser and why line are still identical.",
+        "faith": [
+          "\"Warmer means jiggling faster\" (ch7): stated as fact. Rubbing hands shows that motion becomes warmth, not that warmth is particles jiggling faster. It is easy to accept, but no reason is given. It supports the heat step, not the height-and-speed chain.",
+          "\"Everything is made of tiny particles, far too small to see, always jiggling.\" (ch7): 'always jiggling' is asserted. I know particles exist (electrons, protons), but not that they jiggle constantly.",
+          "\"The energy wasn't lost, then: it was still there, as heat.\" (ch8): 'the same drop always gave the same warming' is the evidence, but the narration never says why a fixed amount of warming per drop means it is the same energy (a fixed exchange rate) and not just an effect. A listener can guess it, but the step is compressed.",
+          "\"In 1918, Emmy Noether showed why: nature's rules are the same at every moment.\" (ch9): nothing hints at why unchanging rules would keep an amount fixed. This is the closing big picture, not a main-chain step, and is fair to take on trust.",
+          "\"and the rope bends to and fro. Both get a little warmer\" (ch6): it's clear why shoving air could warm it. Why a bending rope warms is not explained."
+        ],
+        "lost_at": "Chapter 7, 'Heat is jiggling'. The guide leaves the visible swing for invisible particles, and its three sentences assert that particles always jiggle, that warmer means faster, and that the swing's motion sped them up. The rubbing-hands example lets you feel motion becoming warmth, but it carries the whole jump, and chapter 8 has to supply the proof afterwards. Chapters 1 to 5 move slowly and each step follows from the one before, which makes the speed-up here stand out.",
+        "teachback": [
+          {
+            "q": "Why does the ball stop just short of your nose?",
+            "a": "Let go at your nose without a push, it has only the energy of being that high. While it swings, height turns into speed and speed back into height, and the total stays fixed, so it can never climb higher than where it started. A little energy also goes into warming the air and rope, so it comes back slightly lower than your nose."
+          },
+          {
+            "q": "What did Galileo's peg show?",
+            "a": "Even when a peg catches the rope and the ball has to climb a tighter curve, it still rises to exactly the height it was let go from. The path doesn't matter, only the starting height."
+          },
+          {
+            "q": "What is energy, in this guide?",
+            "a": "An amount that stays the same while the ball moves. The ball holds it by being high and by moving fast, and falling or climbing trades one for the other while the total stays fixed. Warmth is another form of it."
+          },
+          {
+            "q": "Where does the energy of a swing that dies down go?",
+            "a": "Into warmth. The ball shoves the air and the rope bends, and both warm up a little: their tiny particles jiggle faster. The swing's motion has gone into that jiggling."
+          },
+          {
+            "q": "How do we know energy turns into heat and isn't lost?",
+            "a": "In 1845 Joule let a falling weight turn paddles in a barrel of water. The water warmed, and the same drop always gave the same warming, so the energy from the drop was still there, as heat."
+          }
+        ],
+        "changes": [
+          "Ch1 sentence 3: 'Stay still, and it stops just short: why can't it come any closer?' (66 chars). The current line ('a swing can't rise above where it started') gives the answer as a bare rule before any reason. Asking the question keeps chapter 1 a puzzle, and chapters 2 to 5 then earn the rule.",
+          "Ch8 sentence 3: 'Motion turned into heat at a fixed rate: the energy was still there, as heat.' (77 chars). It says why 'same drop, same warming' means the same energy, which closes the compressed step.",
+          "Ch6 sentence 2 (optional): 'As it swings, the ball shoves the air, and the rope rubs inside as it bends.' (75 chars). This makes the rope's warming something you can feel, like rubbing hands.",
+          "Ch7 (optional): to give the hardest step a little more room, the first sentence could ground the jiggling in something felt or seen. Keep to three sentences, e.g. 'Everything is made of tiny particles, far too small to see, always jiggling.' stays, and the rubbing-hands line carries the 'faster' claim.",
+          "Teaser (subtitle field) and why line are still word for word the same. Give the why line its own wording, e.g. 'A swing never climbs past its start. What stops it, and where does the rest go?' (79 chars).",
+          "Title, takeaway and questions read well and agree with the narration. 'Is energy always kept?' now fits chapter 9's 'the same at every moment'. The 'How much energy does speed hold?' answer adds the square law and 's Gravesande. That is a good answer to 'how do we know' for motion energy, which the narration leaves out.",
+          "Frames: the peg (mid-2), the energy bar with motion and height labels (mid-4), the rubbing hands with the zoomed particles (mid-7), Joule's barrel (mid-8) and the closing bar labelled 'all still there' (mid-9) each match their line and fill in the pictures. The desktop bar labels now sit on their segments in mid-6 and mid-9. They do not fill the narration's 'warmer means faster' gap; the 'warmer: faster jiggling' label only restates it."
+        ],
+        "blocking_issues": []
+      },
+      "blind_review": {
+        "pass": true,
+        "score": 8,
+        "summary": "Before reading the intent I took the pictures as a ball released at a person's nose that returns just short, Galileo's pegged pendulum, a ramp test where the ball climbs back to its start height, a height/motion energy bar with a constant total, a push that would add energy, a swing dying down as the air warms, a close-up of the air's particles, Joule's paddle-wheel experiment, and a return to the person with heat added to the bar. Seven of the nine chapters came across fully (1, 2, 4, 5, 6, 8, 9) and two partly (3 and 7). The poster clearly suggests the ball swinging back toward the nose and stopping at the ring.",
+        "changes": [
+          "Chapter 3 (partly): the faint earlier slopes end in hard vertical edges that look like walls or cut-outs, and the right slopes are cropped at different heights. Fade or trim the old slopes so each one ends cleanly above the dashed line and they read as earlier tries on the same ramp.",
+          "Chapter 7 (partly): the late still shows only the ball and a close-up of static red dots, so 'jiggling fast' does not come across and nothing ties the colour red to fast motion. Add short motion trails or blur to the particles, or make them visibly more spread out and redder than a calm reference, so speed reads without movement.",
+          "Chapter 5 (yes, small fix): the dashed red ring sits above and behind the head, which reads as 'higher than the nose' more than 'into the nose'. Place it on the ball's arc at or just inside the face so a push clearly means hitting the nose.",
+          "Chapter 6 (yes, small fix): the dashed total line above the column is small and easy to miss. Make it a little bolder or longer so the constant total is noticed beside the growing red heat."
+        ],
+        "blocking_issues": []
+      },
+      "narration_review": {
+        "pass": true,
+        "score": 8.5,
+        "summary": "Heard with eyes closed, the script is one unbroken chain: the nose puzzle and its answer stated up front, Galileo's peg and the ramps returning to their start height, energy named, height and speed trading with a fixed total, the payoff for the nose and the push, the dying-swing objection answered by heat as jiggling and Joule's barrel, and Noether as the bigger picture. Every line is within 80 characters, every chapter has three sentences, terms are defined as they arrive, and no line points to another guide; the round-2 fixes all landed. What remains is small wording polish: one vague 'a little', one loose 'the energy', a slightly vague peg position, and the hardest chapter (4) leaning on three colons in a row.",
+        "changes": [
+          "Chapter 9, line 1: 'That's why the ball stops short: energy is kept, and a little warms the air.' -> 'So the ball stops short: energy is kept, and a little of it warms the air.' (74 chars; 'a little' alone is ambiguous by ear, 'a little of it' makes clear it is a little of the energy)",
+          "Chapter 8, line 3: 'The energy wasn't lost, then: it was still there, as heat.' -> 'The weight's energy wasn't lost, then: it was still there, as heat.' (67 chars; 'the energy' only makes sense by pointing back, so name whose energy it is)",
+          "Chapter 2, line 1 (optional): 'Galileo tried a swing with a peg fixed partway down, under where the rope hangs.' -> 'Galileo hung a ball on a string, with a peg fixed partway below where it's tied.' (80 chars; 'under where the rope hangs' does not place the peg without the picture)",
+          "Chapter 4, line 2 (optional, eases the three colons in a row in the hardest chapter and says which way the trade runs): 'So height and speed both hold energy: falling turns one into the other.' -> 'So height and speed both hold energy, and falling trades height for speed.' (74 chars)"
+        ],
+        "blocking_issues": []
+      }
+    }
+  ]
+}

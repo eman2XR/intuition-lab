@@ -7896,6 +7896,196 @@ function drawDuality(ctx,w,h,spec,st){
   rig();plane(1);both(1);const n=Math.floor(Math.min(1500,12*Math.pow(1.5,t)));duSideDots(ctx,sx,scy,sh,sw,n,false,1,1.3);duProfile(ctx,sx+sw+6,scy,sh,amp,false,fi(at(1),1)*.7);
   tag('travels as a wave',(wx+sx)/2,scy-sh/2-size-8,fi(.5));tag('lands as a lump',sx+sw/2,scy+sh/2+size+10,fi(at(1)+.4));}
 }
+// The ball that stops at your nose (kind energy): bold colour fields on a sage stage. Flat shapes, no shading: a
+// wall field and a floor field, a heavy ball on a rope, a person drawn to real proportions (the ball the size of a
+// head), ramps as filled fields, and one stacked column for energy (height teal, motion amber, heat coral) whose
+// total height never changes. Every motion is looked up from Physics.enSwing and Physics.enTrack tables by time, so
+// seeking reproduces each frame.
+const EN={teal:'#0f766e',amber:'#e09b2d',coral:'#d1495b',ball:'#25343a',ballHi:'#3d5057',rope:'#5b4a3a',wall:'#e4eee8',floor:'#c3d7ca',ground:'#9fbfab',person:'#6f8a80',personDk:'#5d776d',ink:'#22343a',water:'#8fc1d4',wood:'#a9805a',woodDk:'#7d5b3c'};
+// A person in profile facing right, nose tip at (nx,ny), head height H (pixels); flat colour, adult proportions.
+function enPerson(ctx,nx,ny,H,a=1){
+ if(a<=0)return;ctx.save();ctx.globalAlpha*=a;ctx.fillStyle=EN.person;const cx=nx-.55*H;
+ ctx.beginPath();ctx.ellipse(cx,ny-.04*H,.44*H,.52*H,0,0,TAU);ctx.fill();
+ ctx.beginPath();ctx.moveTo(nx-.16*H,ny-.16*H);ctx.lineTo(nx,ny+.02*H);ctx.lineTo(nx-.14*H,ny+.1*H);ctx.closePath();ctx.fill();
+ ctx.beginPath();ctx.roundRect(cx-.2*H,ny+.32*H,.34*H,.45*H,.08*H);ctx.fill();
+ ctx.beginPath();ctx.roundRect(cx-.62*H,ny+.72*H,1.12*H,2.75*H,.32*H);ctx.fill();
+ ctx.beginPath();ctx.roundRect(cx-.52*H,ny+3.3*H,.4*H,3.75*H,.16*H);ctx.roundRect(cx-.06*H,ny+3.3*H,.4*H,3.75*H,.16*H);ctx.fill();
+ ctx.fillStyle=EN.personDk;ctx.beginPath();ctx.moveTo(cx-.2*H,ny+1.05*H);ctx.lineTo(cx+.17*H,ny+1.05*H);ctx.lineTo(cx+.09*H,ny+3.55*H);ctx.lineTo(cx-.12*H,ny+3.55*H);ctx.closePath();ctx.fill();
+ ctx.beginPath();ctx.arc(cx-.0*H,ny+1.05*H,.185*H,Math.PI,TAU);ctx.fill();ctx.beginPath();ctx.ellipse(cx-.01*H,ny+3.68*H,.13*H,.2*H,0,0,TAU);ctx.fill();
+ ctx.beginPath();ctx.roundRect(cx-.54*H,ny+6.88*H,.62*H,.2*H,.09*H);ctx.roundRect(cx-.08*H,ny+6.88*H,.62*H,.2*H,.09*H);ctx.fill();ctx.restore();
+}
+function enBall(ctx,x,y,r,a=1){if(a<=0)return;ctx.save();ctx.globalAlpha*=a;ctx.fillStyle=EN.ball;ctx.beginPath();ctx.arc(x,y,r,0,TAU);ctx.fill();ctx.fillStyle=EN.ballHi;ctx.beginPath();ctx.arc(x-r*.3,y-r*.32,r*.32,0,TAU);ctx.fill();ctx.restore();}
+function enRope(ctx,x0,y0,x1,y1,a=1,wd=2.5){if(a<=0)return;ctx.save();ctx.globalAlpha*=a;ctx.strokeStyle=EN.rope;ctx.lineWidth=wd;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(x0,y0);ctx.lineTo(x1,y1);ctx.stroke();ctx.restore();}
+function enDash(ctx,x0,x1,y,col=EN.teal,a=1){if(a<=0)return;ctx.save();ctx.globalAlpha*=a;ctx.strokeStyle=col;ctx.lineWidth=2;ctx.setLineDash([7,6]);ctx.beginPath();ctx.moveTo(x0,y);ctx.lineTo(x1,y);ctx.stroke();ctx.restore();}
+// The energy column: stacked parts (bottom first) inside a fixed outline whose height is the total.
+function enColumn(ctx,x,y,cw,ch,parts,a=1,extra=0){
+ if(a<=0)return;ctx.save();ctx.globalAlpha*=a;ctx.fillStyle='rgba(255,255,255,.55)';ctx.fillRect(x,y,cw,ch);
+ let yy=y+ch;for(const [v,col] of parts){const hh=ch*clamp(v);if(hh<=0)continue;ctx.fillStyle=col;ctx.fillRect(x,yy-hh,cw,hh);yy-=hh;}
+ if(extra>0){ctx.fillStyle=EN.coral;ctx.globalAlpha*=.75;ctx.fillRect(x,y-ch*extra,cw,ch*extra);ctx.globalAlpha/=.75;}
+ ctx.strokeStyle=EN.ink;ctx.lineWidth=2;ctx.strokeRect(x,y,cw,ch);ctx.restore();
+}
+// A seeded spread of points in [0,1)^2, the same every frame.
+function enDots(n,seed=7){const out=[];let s=seed;const r=()=>(s=(s*16807)%2147483647)/2147483647;for(let i=0;i<n;i++)out.push([r(),r(),r()*TAU]);return out;}
+const EN_AIR=enDots(30,11), EN_PATCH=enDots(1,3);
+function drawEnergy(ctx,w,h,spec,st){
+ const still=!!st.live&&!st.touched&&st.since!==undefined;
+ if(still||st.live){const c=st.chapters?.at(-1);st={...st,live:false,stage:(st.chapters?.length||9)-1,since:c?c.end-c.start:14};}
+ const small=w<520, tall=h>w*1.05, labels=st.labels, size=small?11:13;
+ const preview=st.since===undefined, last=(st.chapters?.length||9)-1, stage=preview?0:Math.min(st.stage,last), since=preview?3:Math.max(0,st.since);
+ const ch=st.chapters?.[stage], at=i=>ch?.lines?.[i]?ch.lines[i].start-ch.start:1+4.5*i, t=since, fi=(t0,d=.7)=>clamp((t-t0)/d), dur=ch?ch.end-ch.start:14;
+ const tag=(s,x,y,a=1,col='rgba(29,43,58,.94)')=>{if(!labels||!s||a<=.02)return;ctx.save();ctx.globalAlpha=Math.min(1,a*1.4);ctx.font=`700 ${size}px ${FONT}`;const hw=ctx.measureText(s).width/2+12;pill(ctx,s,clamp(x,hw,w-hw),clamp(y,size+10,h-size-6),{align:'center',size,weight:700,color:col});ctx.restore();};
+ const K=Physics.enK, pic=['nose','peg','ramps','bars','nopush','dies','jiggle','joule','close'][stage]||'close';
+ ctx.fillStyle=EN.wall;ctx.fillRect(0,0,w,h);
+ // The nose scene in metres: floor at 0, the ball's lowest centre 1.16 m up, the rope's pivot 4 m above that (off
+ // the top of the stage), the nose level with the ball's centre where it is let go.
+ const noseScene=(table,tt,opt={})=>{
+  const b=1.16, top=K.L*(1-Math.cos(K.th0)), x0=-K.L*Math.sin(K.th0), rb=.11, k=Math.min(w*.9/4.7,(tall?h*.5:h*.82)/2.25), fy=tall?h*.9:h*.93, mx=w/2-(-.2)*k;
+  const X=x=>mx+x*k, Y=y=>fy-y*k;ctx.fillStyle=EN.floor;ctx.fillRect(0,fy,w,h-fy);
+  const nx=X(x0-rb-.012), ny=Y(b+top);enPerson(ctx,nx,ny,.23*k,1);
+  const s=table?Physics.enAt(table,Math.max(0,tt)):{x:x0,y:top};const bx=X(s.x), by=Y(b+s.y);
+  // Where the ball turned back on its first return: a ring a hair short of the nose, kept once it has happened.
+  const back=table&&Physics.enTurns(table).find(q=>q.x<0&&q.t>1);
+  if(Y(b+K.L)>4){ctx.fillStyle=EN.ink;ctx.fillRect(X(0)-k*.5,Y(b+K.L)-7,k,7);}
+  if(opt.line)enDash(ctx,X(x0)-rb*k-40,X(-x0)+rb*k+20,Y(b+top),EN.teal,opt.line);
+  if(back&&tt>=back.t&&opt.ring!==false){ctx.save();ctx.strokeStyle=EN.amber;ctx.lineWidth=2.5;ctx.globalAlpha=.9;ctx.beginPath();ctx.arc(X(back.x),Y(b+back.y),rb*k,0,TAU);ctx.stroke();ctx.restore();}
+  enRope(ctx,X(0),Y(b+K.L),bx,by,1,Math.max(1.5,k*.012));enBall(ctx,bx,by,rb*k);
+  return {X,Y,b,top,x0,rb,k,fy,nx,ny,bx,by,back};};
+ // The energy column, in one place and size wherever it appears (right side; on tall stages the top right corner,
+ // clear of the rope), with a fixed legend: motion at the top, height in the middle, heat at the bottom.
+ const colBox=()=>{const cw=tall?26:Math.max(30,w*.035), chh=tall?h*.24:h*.42, x=tall?w-cw-14:w-cw-Math.max(60,w*.08), y=tall?h*.11:h*.14;return {x,y,cw,ch:chh};};
+ // Each part's name beside the middle of its own band (fractions from the bottom), kept at least 22 px apart inside
+ // the column's span; a short leader joins a name pushed off its band.
+ const lab2=(B,items,a=1)=>{if(!labels||a<=.02)return;ctx.save();ctx.font=`700 ${size}px ${FONT}`;
+  const L=items.map(([nm,f0,f1,col,al=1])=>({nm,col,al,band:B.y+B.ch*(1-(f0+f1)/2),wd:ctx.measureText(nm).width})).sort((p,q)=>p.band-q.band);
+  L.forEach((p,i)=>{p.y=Math.max(p.band,i?L[i-1].y+22:B.y+10);});for(let i=L.length-1;i>=0;i--)L[i].y=Math.min(L[i].y,i<L.length-1?L[i+1].y-22:B.y+B.ch-10);
+  const right=!tall&&L.every(p=>B.x+B.cw+22+p.wd+24<w);
+  L.forEach(p=>{const aa=a*p.al;if(aa<=.02)return;ctx.globalAlpha=Math.min(1,aa*1.4);const gx=right?B.x+B.cw+20:B.x-20;
+   ctx.strokeStyle=p.col;ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(right?B.x+B.cw+2:B.x-2,p.band);ctx.lineTo(right?gx-4:gx+4,p.y);ctx.stroke();
+   pill(ctx,p.nm,gx,p.y,{align:right?'left':'right',size,weight:700,color:p.col});});ctx.restore();};
+ if(preview){
+  // The poster: the ball at the far end of its swing, a dashed arc back toward the face that ends just short of the
+  // nose, where an amber ring marks where it will stop.
+  const tab=Physics.enSwing(K.th0,10,.02), back=Physics.enTurns(tab).find(q=>q.x<0&&q.t>1), S=noseScene(tab,tab.length?Physics.enTurns(tab)[0].t:2), P=a=>[S.X(K.L*Math.sin(a)),S.Y(S.b+K.L*(1-Math.cos(a)))], aB=Math.asin(back.x/K.L)+.06, aR=Math.asin(Physics.enTurns(tab)[0].x/K.L)-.05;
+  ctx.save();ctx.strokeStyle=EN.amber;ctx.lineWidth=Math.max(3,S.k*.03);ctx.setLineDash([10,8]);ctx.beginPath();for(let i=0;i<=40;i++){const p=P(aR+(aB-aR)*i/40);i?ctx.lineTo(...p):ctx.moveTo(...p);}ctx.stroke();ctx.setLineDash([]);ctx.lineWidth=3;ctx.beginPath();ctx.arc(S.X(back.x),S.Y(S.b+back.y),S.rb*S.k,0,TAU);ctx.stroke();ctx.restore();
+  return;}
+ if(pic==='nose'){
+  // Held at the nose, let go with no push: it swings away and back, stopping just short.
+  const rel=at(1)+.4, tab=Physics.enSwing(K.th0,40,.02), S=noseScene(t>rel?tab:null,t-rel,{line:fi(at(2))});
+  tag('let go, no push',S.X(-.2),S.Y(S.b+S.top+.75),fi(at(1))*(1-fi(at(2),.4)));tag('stops just short',S.nx+S.k*.25,S.ny-S.k*.36,S.back?fi(rel+S.back.t):0);}
+ else if(pic==='peg'){
+  // Galileo's pegged pendulum: a peg below the pivot catches the rope on the right; the ball still climbs back to
+  // its starting height, shown by a dashed line and the trail of its path.
+  const th0=.9, peg=K.peg, tab=Physics.enSwing(th0,40,0,peg), Lp=Math.min(tall?h*.5:h*.62,w*.6), k=Lp/K.L, px=w/2, py=tall?h*.18:h*.12, top=K.L*(1-Math.cos(th0));
+  const X=x=>px+x*k, Y=y=>py+(K.L-y)*k, rel=at(0)+.6, tt=Math.max(0,t-rel), s=Physics.enAt(tab,tt), pegY=py+peg*K.L*k;
+  ctx.fillStyle=EN.ink;ctx.fillRect(px-w*.2,py-8,w*.4,8);
+  ctx.save();ctx.strokeStyle=EN.amber;ctx.lineWidth=3;ctx.globalAlpha=.8;ctx.beginPath();for(let i=0;i<tab.length&&tab[i].t<=tt;i+=3){const q=tab[i];i?ctx.lineTo(X(q.x),Y(q.y)):ctx.moveTo(X(q.x),Y(q.y));}ctx.stroke();ctx.restore();
+  enDash(ctx,X(-K.L*Math.sin(th0))-30,X(K.L*.95)+10,Y(top),EN.teal,fi(at(1)+.6));
+  if(s.side==='peg'){enRope(ctx,px,py,px,pegY);enRope(ctx,px,pegY,X(s.x),Y(s.y));}else enRope(ctx,px,py,X(s.x),Y(s.y));
+  ctx.fillStyle=EN.coral;ctx.beginPath();ctx.arc(px,pegY,Math.max(5,k*.07),0,TAU);ctx.fill();enBall(ctx,X(s.x),Y(s.y),Math.max(9,k*.16));
+  tag('peg',px+Math.max(30,k*.4),pegY,fi(at(0)));tag('same height',X(K.L*.75),Y(top)-size-10,fi(at(1)+.8));}
+ else if(pic==='ramps'||pic==='bars'){
+  // Smooth ramps: the same left ramp, and on the right steep, gentle and curved in turn; the ball let go at the left
+  // rises each time to the dashed start height. Or (bars) a symmetric valley with the energy column beside.
+  const bars=pic==='bars', xs=bars?[-2.2,2.2]:[-2.35,3.25], ys=1.45, k=Math.min(w*(bars&&!tall?.62:.9)/(xs[1]-xs[0]),(tall?h*.38:h*.6)/ys), fy=tall?h*.66:h*.86, x0=bars&&!tall?w*.06:w/2-(xs[0]+xs[1])/2*k;
+  const X=x=>bars&&!tall?x0+(x-xs[0])*k:x0+x*k, Y=y=>fy-y*k, slow=.62, y0=Physics.enShape('bowl').f(-2);
+  // The track as a filled field, ending in an upright edge where it gets too high; the ball sits on the surface.
+  const rb=Math.max(8,.11*k), draw=(name,tt,a=1)=>{const S=Physics.enShape(name), tab=Physics.enTrack(name,-2,12);ctx.save();ctx.globalAlpha*=a;ctx.fillStyle=EN.ground;ctx.beginPath();ctx.moveTo(X(xs[0]),h);let lx=xs[0];for(let i=0;i<=160;i++){const x=xs[0]+(xs[1]-xs[0])*i/160;if(x>0&&S.f(x)>ys+.15)break;lx=x;ctx.lineTo(X(x),Y(S.f(x)));}ctx.lineTo(X(lx),h);ctx.closePath();ctx.fill();ctx.restore();
+   const s=Physics.enAt(tab,tt*slow), d=S.fp(s.x), n=Math.hypot(1,d);return {s,S,tab,bx:X(s.x)-rb*d/n,by:Y(s.y)-rb/n};};
+  enDash(ctx,X(xs[0])+4,X(xs[1])-4,Y(y0),EN.teal,bars?fi(.3):fi(at(1)));
+  if(!bars){
+   const names=['steep','gentle','curved'], t0=at(0)+.4, span=Math.max(3.6,(dur-t0-.6)/3), i=Math.min(2,Math.floor(Math.max(0,t-t0)/span)), tt=Math.max(0,t-t0-i*span);
+   const tab=Physics.enTrack(names[i],-2,12), peak=tab.findIndex((q,j)=>j>0&&q.x>0&&q.v2<tab[j-1].v2&&q.v2<=tab[j+1].v2), tp=(peak>0?tab[peak].t:2)/slow;
+   for(let j=0;j<i;j++)draw(names[j],0,.3);
+   const g=draw(names[i],Math.min(tt,tp),1);enBall(ctx,g.bx,g.by,rb);
+   tag(names[i]+' slope',X(names[i]==='gentle'?2.3:1.25),Y(1.25)-size*2.2,i===0?fi(t0):clamp(tt*2));tag('start height',X(-1.6),Y(y0)-size-12,fi(at(1)+.3));}
+  else{
+   const bt=Physics.enTrack('bowl',-2,12), turn=bt.findIndex((q,j)=>j>0&&q.x>0&&q.v2<bt[j-1].v2&&q.v2<=bt[j+1].v2), half=(turn>0?bt[turn].t:1.3)/slow, aim=at(2)+1.6;
+   let n=Math.max(1,Math.ceil((aim-.4)/half));if(n%2===0)n++;const start=aim-n*half;
+   const g=draw('bowl',Math.max(0,t-start)), s=g.s, E=K.g*y0, hE=K.g*s.y/E, mE=1-hE;enBall(ctx,g.bx,g.by,rb);
+   const B=colBox();enColumn(ctx,B.x,B.y,B.cw,B.ch,[[hE,EN.teal],[mE,EN.amber]],fi(at(0)+.3));
+   lab2(B,[['height energy',0,hE,EN.teal,fi(at(0)+.6)],['motion energy',hE,1,'#9a6410',fi(at(1))]]);
+   tag('total stays the same',B.x+B.cw/2,tall?B.y+B.ch+size+14:B.y+B.ch+size+16,fi(at(2)));}}
+ else if(pic==='nopush'){
+  // Back at the nose: the column beside it; each return ends where all the motion has turned back into height,
+  // at the dashed start height. Then a push: an extra coral piece on top, and a dashed path that would reach the nose.
+  const tab0=Physics.enSwing(K.th0,40,0), half=(Physics.enTurns(tab0)[0]?.t||2), aim=at(1)+1.6, rel=aim-Math.max(1,Math.floor((aim-.2)/half))*half, tab=tab0, S=noseScene(tab,t-rel,{line:fi(at(0)+.5),ring:false}), s=Physics.enAt(tab,Math.max(0,t-rel)), E=K.g*S.top, hE=K.g*s.y/E;
+  const B=colBox(), push=fi(at(2)+.5), gone=1-fi(at(2),.4), lost=s.heat/E;enColumn(ctx,B.x,B.y,B.cw,B.ch,[[lost,EN.coral],[hE,EN.teal],[Math.max(0,1-hE-lost),EN.amber]],1,.22*push);
+  lab2(B,[['height',lost,lost+hE,EN.teal],['motion',lost+hE,1,'#9a6410']],fi(at(0)+.3));
+  if(push>0){const a2=-(K.th0+.14), gx=S.X(K.L*Math.sin(a2)), gy=S.Y(S.b+K.L*(1-Math.cos(a2)));ctx.save();ctx.globalAlpha=push*.8;ctx.strokeStyle=EN.coral;ctx.lineWidth=2.5;ctx.setLineDash([5,4]);ctx.beginPath();ctx.arc(gx,gy,S.rb*S.k,0,TAU);ctx.stroke();ctx.restore();}
+  tag('start height',S.X(.2),S.Y(S.b+S.top)-size-10,fi(at(0)+.5)*gone);
+  if(labels&&push>.02){ctx.save();ctx.globalAlpha=Math.min(1,push*1.4);pill(ctx,'a push adds energy',tall?B.x-10:B.x-10,B.y-B.ch*.11,{align:'right',size,weight:700,color:'#a12d3d'});ctx.restore();}}
+ else if(pic==='dies'){
+  // A real swing, losing a little each pass: the turn heights step down (ticks), the air's dots jiggle more, and the
+  // column's heat piece (coral) grows while the total stays the same.
+  const tab=Physics.enSwing(K.th0,60,K.damp), Lp=Math.min(tall?h*.45:h*.62,w*.55), k=Lp/K.L, px=tall?w/2:w*.4, py=tall?h*.3:h*.12, top=K.L*(1-Math.cos(K.th0)), E=K.g*top;
+  const X=x=>px+x*k, Y=y=>py+(K.L-y)*k, tt=Math.max(0,t-.4), s=Physics.enAt(tab,tt), heat=s.heat/E;
+  ctx.fillStyle=EN.ink;ctx.fillRect(px-w*.15,py-8,w*.3,8);
+  EN_AIR.forEach(([u,v,ph],i)=>{const j=(1.2+heat*9)*Math.sin(t*(6+heat*14)+ph*3), jx=j*Math.cos(ph), jy=j*Math.sin(ph*1.7);ctx.fillStyle=`rgba(${Math.round(110+heat*120)},${Math.round(140-heat*60)},${Math.round(160-heat*90)},.75)`;ctx.beginPath();ctx.arc(px+(u-.5)*Lp*1.5+jx,py+Lp*.45+v*Lp*.65+jy,3.2,0,TAU);ctx.fill();});
+  {const T2=Physics.enTurns(tab).filter(q=>q.t<=tt);T2.forEach((q,i)=>{ctx.fillStyle=EN.amber;ctx.globalAlpha=.45+.55*(i+1)/T2.length;ctx.fillRect(X(q.x)-12,Y(q.y)-2,24,4);});ctx.globalAlpha=1;}
+  enRope(ctx,px,py,X(s.x),Y(s.y));enBall(ctx,X(s.x),Y(s.y),Math.max(9,k*.14));
+  const B=colBox(), hE=K.g*s.y/E;lab2(B,[['heat',0,heat,'#a12d3d',heat>.01?1:0],['height',heat,heat+hE,EN.teal],['motion',heat+hE,1,'#9a6410']]);
+  enColumn(ctx,B.x,B.y,B.cw,B.ch,[[heat,EN.coral],[hE,EN.teal],[Math.max(0,1-heat-hE),EN.amber]],1);enDash(ctx,B.x-14,B.x+B.cw+14,B.y-4,EN.ink,1);
+  tag('each swing lower',X(-K.L*Math.sin(K.th0))-10,Y(top)-size-14,fi(at(0)+.3));
+  tag('the air warms',X(0),Y(-.15)+Lp*.08,fi(at(2)+.6));}
+ else if(pic==='jiggle'){
+  // Two hands seen from the side, one resting on the other; a round close-up of the skin where they meet shows its
+  // tiny particles jiggling. When the hands rub, the particles jiggle faster and turn warmer. On the last line the
+  // hands give way to a swinging ball, and the close-up shows the air beside it, its particles jiggling fast.
+  const rub=fi(at(1),.5), late=fi(at(2),.8), slide=Math.sin(t*4.5)*rub*(1-late), warm=clamp(rub*clamp((t-at(1))/5));
+  const L=tall?w*.36:Math.min(w*.22,h*.42), T=L*.2, hx=tall?w*.5:w*.3, hy=tall?h*.24:h*.5, R=tall?Math.min(w*.36,h*.22):Math.min(h*.34,w*.2), ox=tall?w*.5:w*.7, oy=tall?h*.64:h*.48;
+  const sl=slide*L*.18;
+  if(late<1){ctx.save();ctx.globalAlpha=1-late;
+   // lower hand: forearm from lower left, palm up, fingers right; upper hand: forearm from upper right, fingers left
+   ctx.fillStyle=EN.personDk;ctx.save();ctx.translate(hx-L*.5,hy+T*.5);ctx.rotate(.5);ctx.beginPath();ctx.roundRect(-L*.9,-T*.65,L*.95,T*1.3,T*.5);ctx.fill();ctx.restore();
+   ctx.fillStyle=EN.person;ctx.beginPath();ctx.roundRect(hx-L*.55,hy,L*1.05,T,[T*.3,T*.5,T*.5,T*.3]);ctx.fill();ctx.beginPath();ctx.roundRect(hx-L*.5,hy-T*.25,L*.28,T*.5,T*.25);ctx.fill();
+   ctx.fillStyle=EN.personDk;ctx.save();ctx.translate(hx+L*.5+sl,hy-T*.5);ctx.rotate(.5);ctx.beginPath();ctx.roundRect(-L*.05,-T*.65,L*.7,T*1.3,T*.5);ctx.fill();ctx.restore();
+   ctx.fillStyle='#7f998f';ctx.beginPath();ctx.roundRect(hx-L*.5+sl,hy-T,L*1.05,T,[T*.5,T*.3,T*.3,T*.5]);ctx.fill();ctx.beginPath();ctx.roundRect(hx+L*.22+sl,hy-T*1.25,L*.28,T*.5,T*.25);ctx.fill();ctx.restore();}
+  if(late>0){const sx=tall?w*.5:w*.3, sy=tall?h*.06:h*.08, rl=tall?h*.3:h*.6, a=.5*Math.sin(t*1.6), bx=sx+rl*Math.sin(a), by=sy+rl*Math.cos(a);
+   ctx.save();ctx.globalAlpha=late;ctx.fillStyle=EN.ink;ctx.fillRect(sx-rl*.3,sy-7,rl*.6,7);ctx.restore();enRope(ctx,sx,sy,bx,by,late);enBall(ctx,bx,by,Math.max(9,rl*.06),late);}
+  // the close-up: a ring where they meet, joined to a large circle of particles
+  const fx=late>0?(tall?w*.5:w*.3)+(tall?h*.3:h*.6)*Math.sin(.5*Math.sin(t*1.6))+(tall?36:52):hx, fy2=late>0?(tall?h*.06:h*.08)+(tall?h*.3:h*.6)*.9:hy;
+  const rx=late>0?28:T*1.1;ctx.save();ctx.strokeStyle=EN.ink;ctx.lineWidth=2;ctx.globalAlpha=.75;ctx.beginPath();ctx.arc(fx,fy2,rx,0,TAU);ctx.stroke();
+  const d=Math.hypot(ox-fx,oy-fy2)||1, ux=(ox-fx)/d, uy=(oy-fy2)/d;ctx.beginPath();ctx.moveTo(fx+ux*rx,fy2+uy*rx);ctx.lineTo(ox-ux*R,oy-uy*R);ctx.stroke();
+  ctx.globalAlpha=1;ctx.fillStyle='rgba(255,255,255,.7)';ctx.beginPath();ctx.arc(ox,oy,R,0,TAU);ctx.fill();ctx.strokeStyle=EN.ink;ctx.lineWidth=2.5;ctx.beginPath();ctx.arc(ox,oy,R,0,TAU);ctx.stroke();ctx.restore();
+  const cell=R/3.4, colour=wt=>wt>.05?`rgb(${Math.round(90+wt*130)},${Math.round(120-wt*40)},${Math.round(130-wt*60)})`:'#5a7a8c';
+  for(let r=-3;r<=3;r++)for(let c=-4;c<=4;c++){
+   const air=late>.5, top=r<0, sh=top&&!air?sl*.6:0, x0=ox+c*cell+(r%2?cell*.5:0)+sh, y0=oy+r*cell*.92;
+   if(Math.hypot(x0-ox,y0-oy)>R-cell*.45)continue;
+   const wt=air?.95:warm*(1-Math.abs(r+.5)*.12), ph=c*1.3+r*2.1, j=cell*(air?.32:.07*(1+wt*3)), sp=air?14:5+wt*12;
+   if(air&&(r+c)%2)continue;
+   ctx.fillStyle=colour(wt);ctx.beginPath();ctx.arc(x0+j*Math.sin(t*sp+ph),y0+j*Math.cos(t*(sp*.86)+ph*1.3),cell*.3,0,TAU);ctx.fill();}
+  if(!late&&rub<=0){}
+  tag('tiny particles, always jiggling',ox,oy+R+size+12,fi(.4)*(1-fi(at(1),.4)));tag('rubbing hands',hx,hy+T+size+16,fi(at(1)+.2)*(1-late));
+  tag('warmer: faster jiggling',ox,oy+R+size+12,fi(at(1)+1.2)*(1-fi(at(2),.4)));tag('air by the swing',ox,oy+R+size+12,fi(at(2)+.6));}
+ else if(pic==='joule'){
+  // Joule's barrel: a weight hangs from a cord over a pulley to a drum on the paddles' axle; as it falls the
+  // paddles turn in the water and a thermometer climbs one step; wound back up, the same drop gives the same step.
+  const s0=Math.min(w,h), bw=Math.min(tall?w*.56:w*.3,s0*.62), bh=bw*.8, bx=tall?w*.42-bw/2:w*.42-bw/2, by=tall?h*.62:h*.58, top=by-bh/2, drop=Math.min(h*.36,bh*1.05);
+  const d1=at(0)+.6, D=3.4, d2=at(1)+1.2, wind=1.2;
+  const fall=t<d1?0:t<d1+D?(t-d1)/D:t<d2-wind?1:t<d2?1-(t-(d2-wind))/wind:t<d2+D?(t-d2)/D:1, drops=(t>=d1?clamp((t-d1)/D):0)+(t>=d2?clamp((t-d2)/D):0);
+  const turning=(t>d1&&t<d1+D)||(t>d2&&t<d2+D), ang=drops*TAU*2.2;
+  const pulX=bx+bw/2+bw*.5, pulY=top-bh*.55, axX=bx+bw/2, wx=pulX+bw*.16, wy=pulY+bh*.25+drop*fall;
+  ctx.fillStyle=EN.floor;ctx.fillRect(0,by+bh/2,w,h-by-bh/2);
+  ctx.fillStyle=EN.wood;ctx.fillRect(bx,top,bw,bh);ctx.fillStyle=EN.water;ctx.fillRect(bx+bw*.06,top+bh*.12,bw*.88,bh*.82);
+  // the paddles: flat vanes fixed to the upright shaft at three levels, seen side on as they turn
+  ctx.fillStyle=EN.ink;ctx.fillRect(axX-3,pulY,6,top+bh*.86-pulY);
+  for(let lv=0;lv<3;lv++){const yv=top+bh*(.36+.21*lv);for(let q=0;q<2;q++){const ph=ang+q*Math.PI/2+lv*.3, len=bw*.37*Math.cos(ph);ctx.fillStyle=Math.sin(ph)<0?'#5e4329':EN.woodDk;ctx.fillRect(Math.min(axX,axX+len),yv-bh*.035,Math.abs(len),bh*.07);ctx.fillRect(Math.min(axX,axX-len),yv-bh*.035,Math.abs(len),bh*.07);}}
+  ctx.fillStyle=EN.ink;ctx.beginPath();ctx.arc(axX,pulY,bh*.075,0,TAU);ctx.fill();
+  ctx.strokeStyle=EN.rope;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(axX+bw*.08,pulY);ctx.lineTo(pulX,pulY-bh*.06);ctx.lineTo(wx,pulY);ctx.lineTo(wx,wy);ctx.stroke();
+  ctx.fillStyle=EN.ink;ctx.beginPath();ctx.arc(pulX,pulY,bh*.06,0,TAU);ctx.fill();ctx.fillStyle=EN.ball;ctx.fillRect(wx-bw*.09,wy,bw*.18,bh*.22);
+  // thermometer
+  const tx=bx+bw*.13, tTop=top-bh*.45, tLen=bh*1.15, lvl=.25+.22*drops;ctx.fillStyle='rgba(255,255,255,.8)';ctx.fillRect(tx-6,tTop,12,tLen);ctx.fillStyle=EN.coral;ctx.fillRect(tx-3.5,tTop+tLen*(1-lvl),7,tLen*lvl);ctx.beginPath();ctx.arc(tx,tTop+tLen+6,9,0,TAU);ctx.fill();
+  for(let i=1;i<=2;i++){ctx.fillStyle=EN.ink;ctx.fillRect(tx+7,tTop+tLen*(1-.25-.22*i)-1,8,2);}
+  {const y1=pulY+bh*.25, y2=y1+drop+bh*.22, bxr=wx+bw*.16;ctx.save();ctx.strokeStyle=EN.teal;ctx.lineWidth=2;ctx.setLineDash([5,5]);ctx.beginPath();ctx.moveTo(bxr,y1);ctx.lineTo(bxr,y2);ctx.stroke();ctx.setLineDash([]);ctx.beginPath();ctx.moveTo(bxr-6,y1);ctx.lineTo(bxr+6,y1);ctx.moveTo(bxr-6,y2);ctx.lineTo(bxr+6,y2);ctx.stroke();ctx.restore();}
+  if(tall)tag('falling weight',wx,Math.min(h-size*2,wy+bh*.22+size+12),fi(at(0)+.2));else if(labels&&fi(at(0)+.2)>.02){ctx.save();ctx.globalAlpha=Math.min(1,fi(at(0)+.2)*1.4);pill(ctx,'falling weight',wx+bw*.13,wy+bh*.11,{align:'left',size,weight:700,color:'rgba(29,43,58,.94)'});ctx.restore();}
+  tag('paddles in water',tall?axX:axX+bw*.24,tall?by+bh/2+size+14:top+bh*.22,fi(at(0)+.9));
+  {const low=tall, lx=low?bx+bw/2:bx-size*8.2, ly=low?by+bh/2+size*2+40:tTop+size;tag('water warms',lx,ly,fi(d1+D*.6)*(1-fi(at(2),.4)));tag('same drop, same warming',lx,ly,fi(at(2)+.45));}}
+ else{
+  // The close: the nose scene again, the ball swinging gently with the full column (heat, height, motion) beside.
+  const tab=Physics.enSwing(K.th0,40,.02), S=noseScene(tab,t+2.2,{line:1}), s=Physics.enAt(tab,t+2.2), E=K.g*S.top, heat=s.heat/E, hE=K.g*s.y/E;
+  const B=colBox();enColumn(ctx,B.x,B.y,B.cw,B.ch,[[heat,EN.coral],[hE,EN.teal],[Math.max(0,1-heat-hE),EN.amber]],1);
+  tag('all still there',B.x+B.cw/2,tall?B.y+B.ch+size+14:B.y+B.ch+size+16,fi(at(0)+.5));lab2(B,[['heat',0,heat,'#a12d3d'],['height',heat,heat+hE,EN.teal],['motion',heat+hE,1,'#9a6410']],fi(at(0)+1.2));}
+}
 // The cat that turns on nothing (kind cat): soft shaded shapes on a light stage. The cat is drawn from the side, its
 // spine left to right, back half on the left and front half (with the head) on the right; each half rolls about
 // the spine by its own angle (0 upright, 180 upside down), its legs swinging round with it.
@@ -8252,6 +8442,12 @@ const ENGINES={
   effect:a=>clamp(a)*Physics.quarkStringGeV(1),
   disclosure:'Quarks are drawn as shaded balls inside a glassy sphere; they are not little balls, and a proton has no sharp edge. An antiquark is drawn blue. The scattering picture shows a few electrons bouncing back; the experiments at the Stanford Linear Accelerator Center from 1968 measured how often electrons scattered at large angles, far more often than a smooth proton would allow, and won the 1990 Nobel Prize. The gluon field between quarks is drawn as beads that bunch into a glowing string; the real field is a quantum field, and its narrow flux tube is seen in supercomputer calculations of the theory (lattice QCD). The string pulls the same at any length once the quarks are more than about a femtometre (roughly a proton\u2019s radius) apart, until it breaks; closer in, the pull is stronger. Its pull, about 0.9 billion electronvolts of energy per femtometre (roughly a proton\u2019s radius), comes from a string tension of about 0.18 GeV squared, inferred from the energy levels of particles made of heavy quarks and from lattice calculations, and equals about 150,000 newtons, the weight of some fifteen tonnes, acting only over the size of a proton. The magnets\u2019 arrows shrink with the square of the distance, as between two single poles; two small magnets far apart weaken even faster. When the string snaps, one new quark and antiquark come from its stored energy and each joins one end; real string breaking in a collision makes many particles, seen as jets. The quarks\u2019 own masses (up about 2.2 and down about 4.7 MeV) add to about 1% of the proton\u2019s 938 MeV; the rest is the energy of the moving quarks and the gluon field. That quarks always stay confined is supported by every experiment and by lattice calculations, but has no mathematical proof; the related Yang-Mills mass gap question is a Millennium Prize problem.',
   try:'',aria:'A warm stage with soft shaded spheres. A glassy proton holding three red balls, the quarks. Two protons fly together, flash and burst into a spray of small balls. Two quarks joined by a glowing gold string. Small blue electrons dart through a proton; a few bounce back where three hidden stones then show. Two magnets drift apart while the arrows between them shrink; below, two quarks drift apart on a string while their arrows stay the same length, and a fifteen-tonne weight hangs from the string. Gold beads flowing between two quarks bunch into a narrow glowing string. The string stretches as the quarks are pulled apart and an energy bar fills. The string snaps in a flash; a new red quark and blue antiquark appear at the break and two pairs drift apart. From a collision point two narrow sprays fly out, a quark racing ahead of each. A glowing proton beside a bar, a thin red sliver for the quarks and the rest gold. A proton held together by three glowing strings.'},
+ 'energy':{draw:drawEnergy,demo:false,a:['Unused','',''],b:['Unused','',''],
+  fa:a=>'',fb:b=>'',
+  // The modelled effect for the render checks: the height (metres) the ball climbs back to when let go at the start.
+  effect:a=>clamp(a)*Physics.enK.L*(1-Math.cos(Physics.enK.th0)),
+  disclosure:'The swing is a ball on a 4-metre rope let go from half a radian, stepped in time with a small drag in the opening, pushed and closing swings, so it stops just short, no drag in the pegged swing, and a stronger drag where it is shown dying down; the drag grows with speed and the energy it takes is counted as heat. Ramps are smooth tracks a ball slides along without friction. A ball that rolls without slipping rises to the same height. The person is drawn to adult proportions and the ball to bowling-ball size.',
+  try:'',aria:'Flat colour fields on a sage stage. A person stands in profile with a heavy ball on a rope held to their nose; let go, it swings away and back, stopping just short. A pendulum whose rope catches on a peg climbs to a dashed start height. A ball on a smooth ramp rises to the same dashed height on steep, gentle and curved slopes. A ball rolling in a valley beside a column split into height energy and motion energy, its total fixed. The swing dying down, the air dots jiggling more, the column gaining a heat part. A close-up of jiggling particles warming when rubbed. Joule\'s barrel: a falling weight turns paddles in water and a thermometer rises by the same step each drop.'},
  'cat':{draw:drawCat,demo:false,a:['Unused','',''],b:['Unused','',''],
   fa:a=>'',fb:b=>'',
   // The modelled effect for the render checks: how far the first twist turns the tucked front, in degrees.

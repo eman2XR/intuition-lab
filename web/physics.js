@@ -1081,6 +1081,84 @@
         'A shaken charge sends out one kink per shake, a wavelength apart: c times the period': (() => { const w = { kind: 'wiggle', d: .3, T: 1 }, L = this.fnLine(w, Math.PI / 2, 6, 10, c, 600); const xs = L.map(p => p[0]); let cross = 0; for (let i = 1; i < xs.length; i++) if ((xs[i - 1] < 0) !== (xs[i] < 0)) cross++; return cross >= 9 && cross <= 13; })(),
       }).map(([name, pass]) => ({ name, pass }));
     },
+    // The ball that stops at your nose (kind energy). A ball on a rope of length L (metres) swings under gravity g;
+    // its energy per kilogram is the height energy g*y (y above the lowest point) plus the motion energy v^2/2. A peg
+    // a share `peg` of the rope below the pivot catches the rope on the right, so there the ball swings round the peg
+    // on the shorter rope, keeping its energy as it changes circles. A damping rate k (per second) slows the ball by a
+    // force k*v per kilogram, whose work k*v^2 goes into heat. Swings are stepped with RK4 at 1/240 s from rest, so
+    // every lookup is deterministic; tables are cached by their settings.
+    enK: { g: 9.81, L: 4, th0: .5, peg: .55, damp: .06, dt: 1 / 240 },
+    enCache: {},
+    enSwing(th0, T, k = 0, peg = 0) {
+      const key = ['swing', th0, T, k, peg].join(':'); if (this.enCache[key]) return this.enCache[key];
+      const { g, L, dt } = this.enK, p = peg * L, out = [];
+      let a = -Math.abs(th0), w = 0, R = L, side = 'rope', heat = 0;
+      const acc = (a, w) => -(g / R) * Math.sin(a) - k * w;
+      const put = t => { const cy = side === 'peg' ? L - p : L, x = R * Math.sin(a), y = cy - R * Math.cos(a), v2 = R * R * w * w;
+        out.push({ t, x, y, v2, heat, side, a }); };
+      put(0);
+      for (let n = 1; n * dt <= T + 1e-9; n++) {
+        const a0 = a, w0 = w, h = dt;
+        const k1a = w0, k1w = acc(a0, w0), k2a = w0 + h / 2 * k1w, k2w = acc(a0 + h / 2 * k1a, w0 + h / 2 * k1w),
+          k3a = w0 + h / 2 * k2w, k3w = acc(a0 + h / 2 * k2a, w0 + h / 2 * k2w), k4a = w0 + h * k3w, k4w = acc(a0 + h * k3a, w0 + h * k3w);
+        a = a0 + h / 6 * (k1a + 2 * k2a + 2 * k3a + k4a); w = w0 + h / 6 * (k1w + 2 * k2w + 2 * k3w + k4w);
+        const v0 = R * w0, v1 = R * w; heat += k * h * (v0 * v0 + v1 * v1) / 2;
+        if (p > 0 && (side === 'rope' && a > 0 || side === 'peg' && a < 0)) {
+          // Crossing the bottom: the rope meets or leaves the peg. The distance past the bottom along the path is kept,
+          // and the speed is set so no energy is made or lost in the swap.
+          const y0 = R * (1 - Math.cos(a)), v0 = R * w, s = R * a;
+          R = side === 'rope' ? L - p : L; side = side === 'rope' ? 'peg' : 'rope';
+          a = s / R; const y1 = R * (1 - Math.cos(a)), v1 = Math.sign(v0) * Math.sqrt(Math.max(0, v0 * v0 + 2 * g * (y0 - y1)));
+          w = v1 / R;
+        }
+        put(n * dt);
+      }
+      return (this.enCache[key] = out);
+    },
+    enAt(table, t) { const i = Math.max(0, Math.min(table.length - 1, Math.round(t / this.enK.dt))); return table[i]; },
+    enEnergy(s) { return this.enK.g * s.y + s.v2 / 2; },
+    // The highest points a swing reaches, one per turn (where the ball momentarily stops).
+    enTurns(table) { const out = []; for (let i = 1; i < table.length - 1; i++) if (table[i].v2 <= table[i - 1].v2 && table[i].v2 < table[i + 1].v2 && table[i].y > 1e-6) out.push(table[i]); return out; },
+    // A bead sliding without friction on a smooth track y = f(x) (metres), let go at x0: x'' = -f'(g + f'' x'^2) / (1 + f'^2).
+    enTracks: { left: .3, steep: 1.1, gentle: .14, curved: [.04, .16] },
+    enShape(name) {
+      const T = this.enTracks, L = T.left;
+      if (name === 'curved') { const [q, a] = T.curved; return { f: x => x < 0 ? L * x * x : a * x * x + q * x ** 4, fp: x => x < 0 ? 2 * L * x : 2 * a * x + 4 * q * x ** 3, fpp: x => x < 0 ? 2 * L : 2 * a + 12 * q * x * x }; }
+      const R = T[name] ?? L; return { f: x => (x < 0 ? L : R) * x * x, fp: x => 2 * (x < 0 ? L : R) * x, fpp: x => 2 * (x < 0 ? L : R) };
+    },
+    enTrack(name, x0, T) {
+      const key = ['track', name, x0, T].join(':'); if (this.enCache[key]) return this.enCache[key];
+      const { g, dt } = this.enK, S = this.enShape(name), out = [];
+      const acc = (x, v) => -S.fp(x) * (g + S.fpp(x) * v * v) / (1 + S.fp(x) ** 2);
+      let x = x0, v = 0; out.push({ t: 0, x, y: S.f(x), v2: 0 });
+      for (let n = 1; n * dt <= T + 1e-9; n++) {
+        const h = dt, k1x = v, k1v = acc(x, v), k2x = v + h / 2 * k1v, k2v = acc(x + h / 2 * k1x, v + h / 2 * k1v),
+          k3x = v + h / 2 * k2v, k3v = acc(x + h / 2 * k2x, v + h / 2 * k2v), k4x = v + h * k3v, k4v = acc(x + h * k3x, v + h * k3v);
+        x += h / 6 * (k1x + 2 * k2x + 2 * k3x + k4x); v += h / 6 * (k1v + 2 * k2v + 2 * k3v + k4v);
+        out.push({ t: n * dt, x, y: S.f(x), v2: v * v * (1 + S.fp(x) ** 2) });
+      }
+      return (this.enCache[key] = out);
+    },
+    // Joule's barrel: a weight of m kg falling h metres warms M kg of water (4186 J per kg per degree) by m g h / (M c).
+    enJoule(m, h, M) { return m * this.enK.g * h / (M * 4186); },
+    enMotion(v) { return v * v / 2; },
+    enChecks() {
+      const K = this.enK, near = (a, b, e) => Math.abs(a - b) <= e;
+      const free = this.enSwing(K.th0, 12), top = K.L * (1 - Math.cos(K.th0)), E0 = K.g * top;
+      const turns = this.enTurns(free), pegged = this.enTurns(this.enSwing(K.th0, 12, 0, K.peg)), damped = this.enSwing(K.th0, 30, K.damp);
+      const runs = ['steep', 'gentle', 'curved'].map(n => { const tab = this.enTrack(n, -2, 6); return Math.max(...tab.filter(s => s.x > 0).map(s => s.y)); }), y0 = this.enShape('steep').f(-2);
+      const dTurns = this.enTurns(damped);
+      return Object.entries({
+        'Let go with no push, the swing climbs back to its starting height and no higher': turns.length > 3 && turns.every(s => near(s.y, top, 1e-6 * K.L)),
+        'Height energy plus motion energy stays the same all through a free swing': free.every(s => near(this.enEnergy(s), E0, 1e-6 * E0)),
+        'With a peg catching the rope, the ball still rises to its starting height': pegged.some(s => s.side === 'peg') && pegged.every(s => near(s.y, top, 1e-5 * K.L)),
+        'The peg makes the swing tighter: on that side the ball turns through a larger angle': pegged.some(s => s.side === 'peg' && s.a > K.th0 * 1.2),
+        'On steep, gentle and curved ramps alike, a ball let go at one height rises to that same height': runs.every(y => near(y, y0, 1e-3 * y0)),
+        'A swing that loses energy turns lower each time, and the energy lost equals the heat made': dTurns.length > 4 && dTurns.every((s, i) => i === 0 || s.y < dTurns[i - 1].y) && damped.every(s => near(this.enEnergy(s) + s.heat, E0, 1e-5 * E0)),
+        'Twice the drop warms Joule\'s water twice as much': near(this.enJoule(13, 2, 6), 2 * this.enJoule(13, 1, 6), 1e-15) && this.enJoule(13, 1, 6) > 0,
+        'Twice the speed holds four times the motion energy': near(this.enMotion(2) / this.enMotion(1), 4, 1e-12),
+      }).map(([name, pass]) => ({ name, pass }));
+    },
     // The cat that turns on nothing (kind cat): the cat as two halves on one spine, front and back, each with a moment
     // of inertia that is small with its legs tucked and large with them stretched (1 and 9 here). Twisting one half
     // against the other by R degrees keeps the total spin zero, If dF + Ib dB = 0, so the tucked half turns R Ib/(If+Ib)
@@ -1484,7 +1562,7 @@
     },
     checkSets() {
       return {'gravity-clocks':this.clockChecks,'spacetime':this.spacetimeChecks,'interference':this.waveChecks,
-        'two-slit-particles':this.waveChecks,'seasons':this.seasonChecks,'standing-waves':this.ropeChecks,'tunneling':this.tunnelChecks,'wave-packet':this.packetChecks,'quantum-well':this.wellChecks,'falling-time':this.fallChecks,'diffraction':this.gapChecks,'twin-trip':this.spacetimeChecks,'spacetime-paths':this.pathChecks,'light-clock':this.lightClockChecks,'river':this.riverChecks,'fall-views':this.viewsChecks,'tides':this.tidesChecks,'lift':this.liftChecks,'moon-tides':this.moonChecks,'attention':this.attentionChecks,'speed-limit':this.limitChecks,'birthdays':this.birthdayChecks,'sky-colour':this.skyChecks,'night-sky':this.nightChecks,'simultaneity':this.simulChecks,'eratosthenes':this.earthChecks,'monty-hall':this.montyChecks,'simpson':this.simpsonChecks,'doppler':this.dopplerChecks,'radio':this.radioChecks,'moon-phases':this.phaseChecks,'expansion':this.expansionChecks,'arrow-of-time':this.arrowChecks,'flame':this.flameChecks,'holography':this.holoChecks,'qft':this.qftChecks,'atoms':this.atomChecks,'nuclear':this.nucChecks,'mind':this.mindChecks,'quarks':this.quarkChecks,'confine':this.quarkChecks,'massgap':this.massGapChecks,'pci':this.pciChecks,'fieldnews':this.fieldNewsChecks,'iit':this.iitChecks,'mag':this.magChecks,'photon':this.phChecks,'duality':this.duChecks,'cat':this.ctChecks,'learn':this.learnChecks,'quantum-gravity':this.qgChecks,
+        'two-slit-particles':this.waveChecks,'seasons':this.seasonChecks,'standing-waves':this.ropeChecks,'tunneling':this.tunnelChecks,'wave-packet':this.packetChecks,'quantum-well':this.wellChecks,'falling-time':this.fallChecks,'diffraction':this.gapChecks,'twin-trip':this.spacetimeChecks,'spacetime-paths':this.pathChecks,'light-clock':this.lightClockChecks,'river':this.riverChecks,'fall-views':this.viewsChecks,'tides':this.tidesChecks,'lift':this.liftChecks,'moon-tides':this.moonChecks,'attention':this.attentionChecks,'speed-limit':this.limitChecks,'birthdays':this.birthdayChecks,'sky-colour':this.skyChecks,'night-sky':this.nightChecks,'simultaneity':this.simulChecks,'eratosthenes':this.earthChecks,'monty-hall':this.montyChecks,'simpson':this.simpsonChecks,'doppler':this.dopplerChecks,'radio':this.radioChecks,'moon-phases':this.phaseChecks,'expansion':this.expansionChecks,'arrow-of-time':this.arrowChecks,'flame':this.flameChecks,'holography':this.holoChecks,'qft':this.qftChecks,'atoms':this.atomChecks,'nuclear':this.nucChecks,'mind':this.mindChecks,'quarks':this.quarkChecks,'confine':this.quarkChecks,'massgap':this.massGapChecks,'pci':this.pciChecks,'fieldnews':this.fieldNewsChecks,'iit':this.iitChecks,'mag':this.magChecks,'photon':this.phChecks,'duality':this.duChecks,'cat':this.ctChecks,'energy':this.enChecks,'learn':this.learnChecks,'quantum-gravity':this.qgChecks,
         /* AGENT-ENGINES: checkSets. kind->checks entries for agent-built engines are spliced in above this line. */};
     },
     checksFor(kind) { return this.checkSets()[kind]?.call(this) || this.checks(); },

@@ -309,6 +309,17 @@
           "model": "cat"
         }
       ]
+    },
+    {
+      "title": "Energy",
+      "engine": "bold colour fields",
+      "items": [
+        {
+          "id": "16.1",
+          "question": "The ball that stops at your nose",
+          "model": "energy"
+        }
+      ]
     }
   ]
 }
