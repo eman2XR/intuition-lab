@@ -197,6 +197,11 @@
           "id": "8.1",
           "question": "Why does a flame point up?",
           "model": "flame"
+        },
+        {
+          "id": "8.2",
+          "question": "The spoon that only feels cold",
+          "model": "heat"
         }
       ]
     },

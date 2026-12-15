@@ -124,5 +124,14 @@
     "review_status": "passed",
     "poster": "drafts/20261214T193533-energy/poster.jpg",
     "curriculum": "16.1"
+  },
+  {
+    "id": "20261215T191427-heat",
+    "title": "The spoon that only feels cold",
+    "created": "2026-12-15T19:14:27.757999+00:00",
+    "kind": "heat",
+    "review_status": "needs_changes",
+    "poster": "drafts/20261215T191427-heat/poster.jpg",
+    "curriculum": "8.2"
   }
 ]

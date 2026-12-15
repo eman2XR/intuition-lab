@@ -1,0 +1,760 @@
+{
+  "id": "20261215T191427-heat",
+  "status": "draft",
+  "question": "The spoon that only feels cold",
+  "topic": "heat",
+  "created": "2026-12-15T19:14:27.757999+00:00",
+  "research": {
+    "question": "The spoon that only feels cold",
+    "claim": "Objects left in the same room reach the same temperature, the temperature reflecting the average kinetic energy of their particles. Heat is energy transferred from a hotter to a colder body; in conduction, faster particles share energy with slower neighbours, and in metals free electrons dominate the transport, so metals conduct heat far better than wood. When two bodies touch, the contact surface settles at the effusivity-weighted mean of their temperatures, effusivity being sqrt(k rho c). Skin thermoreceptors respond strongly to the flow of heat rather than to temperature alone, so a high-effusivity metal at room temperature feels cool and a low-effusivity material feels warm. Typical effusivities: skin about 1.0, pine about 0.4, stainless steel about 7.2 kW s^0.5 m^-2 K^-1. Heat flows spontaneously only from hot to cold (the second law of thermodynamics).",
+    "explanation": "A fingertip at 33 C touching pine at 20 C has a contact temperature near 30 C, so little heat flows; on steel it is near 22 C, so heat leaves the skin fast, which the skin reads as cold. In hot sun the order reverses and steel feels hotter.",
+    "assumptions": [
+      "Fingertip skin at 33 C, room at 20 C, sun-heated spoons at 50 C",
+      "Textbook conductivities and heat capacities for skin, pine and steel",
+      "A 1D slice insulated at both ends; perfect contact"
+    ],
+    "prediction": "A thermometer reads both spoons the same; the skin surface temperature on steel is far lower than on wood; in sun the steel feels hotter.",
+    "falsifier": "A metal and a wooden object left together reading different temperatures at equilibrium, or heat flowing on its own from cold to hot.",
+    "limitations": [
+      "Particles drawn as a few jiggling dots; real ones are far smaller and more numerous",
+      "Thermoreceptors respond to skin temperature and its rate of change; the guide simplifies this to sensing heat flow"
+    ],
+    "misconceptions": [
+      "That metal is colder than wood at the same room temperature",
+      "That cold flows into the hand"
+    ],
+    "questions": [],
+    "sources": [
+      {
+        "title": "Thermal effusivity (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Thermal_effusivity"
+      },
+      {
+        "title": "Thermal conductivity and resistivity (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Thermal_conductivity_and_resistivity"
+      },
+      {
+        "title": "Temperature (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Temperature"
+      },
+      {
+        "title": "Heat (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Heat"
+      },
+      {
+        "title": "Heat transfer (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Heat_transfer"
+      },
+      {
+        "title": "Thermal conduction (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Thermal_conduction"
+      },
+      {
+        "title": "Thermoreceptor (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Thermoreceptor"
+      },
+      {
+        "title": "Kinetic theory of gases (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Kinetic_theory_of_gases"
+      },
+      {
+        "title": "Second law of thermodynamics (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Second_law_of_thermodynamics"
+      }
+    ],
+    "sources_retrieved": true
+  },
+  "scene": {
+    "title": "The spoon that only feels cold",
+    "subtitle": "A steel spoon and a wooden spoon lie in the same room, yet the steel feels colder. Is it?",
+    "why": "A steel spoon and a wooden spoon lie in the same room, yet the steel feels colder. Is it?",
+    "opening": "The spoon that only feels cold",
+    "takeaway": "Steel and wood in one room share one temperature. Steel feels colder because it carries your heat away faster: what skin feels is heat flowing.",
+    "mass": 1,
+    "distance": 1,
+    "controls": "none",
+    "accent": "sand",
+    "kind": "heat",
+    "show_reference": false,
+    "show_labels": true,
+    "line_width": 2,
+    "duration": 140,
+    "theme": "sand",
+    "questions": [
+      {
+        "q": "Why does steel pass heat on so fast?",
+        "a": "Metals have electrons that are free to roam through them, and these carry the jiggle along quickly. In wood the jiggle has to pass from particle to neighbouring particle, which is much slower."
+      },
+      {
+        "q": "Why does a tiled floor feel colder than a rug?",
+        "a": "For the same reason: both are at room temperature, but tile takes heat from your feet much faster than the rug, whose trapped air passes heat on very slowly."
+      },
+      {
+        "q": "Can we sense temperature at all?",
+        "a": "Only roughly. Nerve endings in the skin respond to the skin's own temperature and above all to how fast it changes, which is why heat flowing in or out is what you notice."
+      },
+      {
+        "q": "Why does heat only flow from hot to cold?",
+        "a": "Because there are vastly more ways to share the jiggling evenly than to keep it bunched up. Random bumps almost always spread it out, a rule physicists call the second law of thermodynamics."
+      },
+      {
+        "q": "How much warmer is my fingertip than the room?",
+        "a": "Skin on a fingertip is often around 30 to 33 °C in a 20 °C room, though it varies with the person and the day; the pictures use 33 °C and 20 °C."
+      }
+    ],
+    "beats": [
+      {
+        "title": "Same table",
+        "body": "A steel spoon and a wooden spoon have sat on the same table all night. Pick up each in the morning, and the steel one feels clearly colder. Is the steel really colder, or is something else going on?"
+      },
+      {
+        "title": "The thermometer says",
+        "body": "Lay a thermometer on each, and both read the same: room temperature. Left together all night, both have settled to the warmth of the air around them. So the steel isn't colder; your hand is being fooled, and heat is the key."
+      },
+      {
+        "title": "Tiny jiggles",
+        "body": "Everything is made of tiny particles, far too small to see, always jiggling. Temperature is how hard they jiggle, on average: harder means warmer. Your fingertip is warmer than the room, so its particles jiggle harder."
+      },
+      {
+        "title": "Where they touch",
+        "body": "Where finger meets spoon, the finger's lively particles bump into calmer ones. Bump after bump, the lively ones calm a little and the calm ones liven up. That passing on is heat: hot to cold, and faster the bigger the difference."
+      },
+      {
+        "title": "What your skin feels",
+        "body": "Your skin can't feel the spoon's temperature; it feels heat leaving you. The faster heat drains from your fingertip, the colder a thing feels. So the real question is why heat drains faster into steel."
+      },
+      {
+        "title": "Fast and slow",
+        "body": "Steel passes your heat on fast, deep inside, so the spot you touch stays cool. Deeper in, your finger stays far warmer, so heat keeps pouring out. Wood passes heat on slowly, so it piles up at the touch and the flow dwindles."
+      },
+      {
+        "title": "Both made hot",
+        "body": "Here is a test: heat both spoons in hot water till both read the same. If steel were simply cold stuff, it should still feel the cooler one. Instead the steel feels hotter: now it pours heat into you just as fast."
+      },
+      {
+        "title": "At the fingertip",
+        "body": "We know by working out how cold your skin gets where it touches each spoon. The sums use measured values of how readily steel and wood soak up heat. On steel your skin cools almost to the room's; on wood, only a little."
+      },
+      {
+        "title": "Feeling the flow",
+        "body": "Steel feels colder because it takes your heat faster, not because it's colder. You feel heat moving, and it always moves from the warmer thing to the cooler. It never runs back on its own: the same one-way rule cools every cup of coffee."
+      }
+    ]
+  },
+  "checks": [
+    {
+      "name": "Touching steel, the skin surface drops nearly to room temperature; touching pine it stays near hand warmth",
+      "pass": true
+    },
+    {
+      "name": "The simulated touching surface settles at the contact temperature the effusivities give",
+      "pass": true
+    },
+    {
+      "name": "Heat runs only from hot to cold: no cell ever gets hotter than the finger or colder than the spoon",
+      "pass": true
+    },
+    {
+      "name": "No heat is made or lost: the row holds the same energy all through",
+      "pass": true
+    },
+    {
+      "name": "In the first second steel draws over three times as much heat from the finger as pine",
+      "pass": true
+    },
+    {
+      "name": "With both spoons heated alike the flow reverses, and steel pours heat into the finger faster than pine",
+      "pass": true
+    },
+    {
+      "name": "Subtitles read at most 14.0 characters per second (limit 15)",
+      "pass": true
+    },
+    {
+      "name": "Each chapter has at most 3 subtitle sentences (most: 3)",
+      "pass": true
+    },
+    {
+      "name": "Each subtitle stays up at least 4.1 s (minimum 2.5)",
+      "pass": true
+    },
+    {
+      "name": "Every subtitle is at most 80 characters (longest: 80)",
+      "pass": true
+    },
+    {
+      "name": "Zero-mass control removes the modeled effect",
+      "pass": true
+    },
+    {
+      "name": "Mass control updates the rendered model",
+      "pass": true
+    },
+    {
+      "name": "No-mass step shows zero and restores the chosen mass afterward",
+      "pass": true
+    },
+    {
+      "name": "Seeking reproduces identical canvas pixels",
+      "pass": true
+    },
+    {
+      "name": "At most 12 words of labels on the stage at once (most: 12)",
+      "pass": true
+    },
+    {
+      "name": "Every stage label is at most 5 words (longest: 4)",
+      "pass": true
+    },
+    {
+      "name": "Mobile page fits viewport",
+      "pass": true
+    },
+    {
+      "name": "The end card hint is plain text",
+      "pass": true
+    },
+    {
+      "name": "Labels stay inside the picture and clear of each other at every stage size (10 sizes, 7780 moments)",
+      "pass": true
+    },
+    {
+      "name": "Renderer has no JavaScript errors",
+      "pass": true
+    }
+  ],
+  "provider": "reviewed-agents",
+  "provenance": {
+    "sources_retrieved": true,
+    "retrieved_by": "coordinator",
+    "intro_note": "Made in a coding session for the daily round of 15 December 2026, for the learning tree's idea \"Heat\" (marked a gap). It was planned before any code under the owner's guide quality rules. The sources are Wikipedia pages retrieved in the session (thermal effusivity, thermal conductivity, temperature, heat, heat transfer, thermal conduction, thermoreceptors, kinetic theory and the second law of thermodynamics). The engine, its fingertip-and-spoon heat model and the guide were written by hand. They passed the render and layout checks, and in round 3 four of the five subagent reviews passed: accuracy, teach-back beginner (its answers graded against the key), blind viewer and visual (8 each). The narration review failed round 3 (7) on the wording of chapter 7, the objection. After round 3, chapter 7 was rewritten as the narration review proposed, and the accuracy review's fixes were applied (the disclosure now says the strips play a little slower than real time; \"deeper in, your finger stays far warmer\"; \"on wood, only a little\"; the chapter 9 label), with the visual review's fixed scale for the flow bars; these changes were not re-reviewed. It is kept in the owner's learning track as a draft that needs changes, and is not published."
+  },
+  "revisions": [
+    {
+      "number": 1,
+      "checks": [],
+      "accepted": false,
+      "frames": [
+        "drafts/20261215T191427-heat/revision-1-0.png",
+        "drafts/20261215T191427-heat/revision-1-1.png"
+      ],
+      "physics_review": {
+        "pass": false,
+        "score": 7,
+        "summary": "The physics is sound and the numbers check out: with skin e of about 1.15, pine 0.39 and steel 7.3 kW s^0.5 m^-2 K^-1, the effusivity-weighted contact temperatures come out at 21.8 °C on steel and 29.7 °C on pine. The explicit heat-equation row is correct: series half-cell conductances, a time step at 0.4 of the stability limit, insulated ends, exact energy bookkeeping and a correct interface interpolation. The pictures do not suggest that cold flows into the hand. One blocking claim: chapter 6 says that spoons left in hot sun are 'equally hot', which sunlight does not guarantee. A few smaller wordings overstate what the skin senses or how single bumps behave.",
+        "changes": [
+          "Chapter 6 (blocking): sunlight breaks the equal-temperature argument of chapter 2. Shiny steel reflects much of the sunlight, while wood absorbs more and holds the heat at its surface, so the two need not reach the same temperature. Replace the first two sentences with: 'To test whether steel is just cold stuff, leave both spoons in hot sun until a thermometer reads both alike. Now the steel feels hotter than the wood, though both are equally hot.' Alternatively, keep the second sentence and make the first 'leave both spoons in a hot car until a thermometer reads both alike'. This also matches the model, which sets both spoons to 50 °C.",
+          "Chapter 6 third sentence: the inflow is driven by 17 degrees (50 minus 33) and the earlier drain by 13 (33 minus 20), so 'as fast as' is not literal. Replace with: 'Hotter than your hand, it pours heat into you as readily as it drained it before.'",
+          "Chapter 3: at one temperature, steel's heavy iron atoms and wood's light atoms have the same average jiggling energy but not the same speed, so 'how fast' is slightly wrong, and it later makes 'until both jiggle alike' misleading. Replace 'Temperature is how fast they jiggle, on average: faster means warmer.' with 'Temperature is how hard they jiggle, on average: harder means warmer.' and 'so its particles jiggle faster' with 'so its particles jiggle harder'. If 'fast' stays, add to the disclosure: 'Strictly, temperature measures the average energy of the jiggling, not its speed.'",
+          "Chapter 4: a single bump can go either way; only the overall balance runs downhill. Replace 'Each bump slows the fast one a little and speeds the slow one up.' with 'Bump after bump, the fast ones slow a little and the slow ones speed up.'",
+          "Takeaway: it overstates the physiology, since thermoreceptors respond to skin temperature and above all to how fast it changes, as the guide's own Q&A says. Replace 'skin feels heat flowing, not temperature' with 'what skin feels is heat flowing, not the spoon's temperature'.",
+          "Chapter 5 first sentence: soften it the same way. 'Your skin can't sense the spoon's temperature; what it feels is heat leaving you.'",
+          "Chapter 7: say it is calculated before stating the results, so the calculation is not taken for a measurement. Replace with: 'We can also work out the skin's own temperature where it touches each spoon. It's calculated from how readily each material takes up heat, measured in labs. On wood it stays near hand warmth; on steel it drops almost to the room's.'",
+          "Picture, chapters 5 and 8: the 'heat drains fast' bar is drawn blue and the 'heat pours in' bar yellow, so the outflow bar shares the colour of cold. Draw both flow bars in one neutral or warm colour, so that blue never reads as something flowing.",
+          "Disclosure: after '...come from the materials' effusivity', add ', assuming perfect contact; real contact is a little imperfect, which keeps the skin slightly warmer.' Also add 'The two spoons are taken to be equally hot in the sun.'",
+          "Q 'How much warmer is my fingertip than the room?': fingertips in a 20 °C room often sit nearer 28 to 32 °C. Replace 'typically around 33 °C' with 'often around 30 to 33 °C'. The pictures can keep 33 °C."
+        ],
+        "blocking_issues": [
+          "Chapter 6 says the steel and wooden spoons are 'equally hot' after lying in hot sun, but sunlight does not bring different materials to one temperature: steel reflects more and wood absorbs more and holds the heat at its surface. State the condition, for example 'until a thermometer reads both alike'."
+        ]
+      },
+      "visual_review": {
+        "pass": false,
+        "score": 7,
+        "summary": "The dark glowing style is calm and consistent. Spoons, fingertips, thermometers and the particle close-ups read as themselves, the blue-amber-yellow code holds across the particle and strip pictures, and the poster hints at the subject at card size. One real defect blocks it: in the sun chapter the steel heat bar runs past its strip and off the left edge of the phone stage. Several smaller mismatches also need fixing: a lone off-centre circle under a comparison label, thermometers that are not on the spoons, and an ending with nothing moving.",
+        "changes": [
+          "Chapter 6 (sun), drawHeat flow/sun branch: the bar length bl = W*.45*clamp(...) is wider than the fingertip segment (xm - x, about a third of W), so the left-pointing steel bar starts at x=83 on desktop, outside the strip's left edge at 184, and at x=5 on phone. Scale the bar to the side it lies under (bl = clamp(|r|/scale)*(dir>0 ? x+W-xm : xm-x)*.9), or set one shared scale = max(|r|) over both cases so that steel's drain in chapter 5 and its pour in chapter 6 come out the same length, as the subtitle says ('as fast as it drained it before').",
+          "Chapters 5-6: give the flow bars arrowheads (an 8 px triangle at the far end, like the chapter 4 arrow) so the direction reads: pointing into the spoon in chapter 5 and into the fingertip in chapter 6. Draw the chapter 5 bars in amber or neutral white, not #7fa8ff: blue means cool in this guide's colour code, and the heat leaving the finger is warm.",
+          "Chapter 6: 'heat pours in' sits centred at w/2 between the strips, while its bar spans x=83-475. Move the label under the bar's midpoint (x = xm - bl/2), the way 'heat drains fast' sits by its bar. The wood bar has no label, which is fine, but keep the two consistent.",
+          "Chapter 3: 'faster means warmer' fades in (0:48) while only the room circle is on stage, and that circle sits off centre at x=372 with the right half of the stage empty for about 12 s. Centre the room circle (cx = w/2) while it is alone and slide it left as the fingertip circle appears. Show 'faster means warmer' only once both circles are visible.",
+          "Chapter 2: the subtitle says 'Lay a thermometer on each', but the thermometers sit 80 px below the spoons, and the '20 °C' tags are above the spoons, 180 px from the thermometers. Lay each thermometer along the spoon handle (y equal to the spoon y), or at least directly touching its underside, and put the '20 °C' tag right beside the thermometer bulb.",
+          "Chapter 1: at 'Pick up each', only the steel is touched (mid-1), and at the chapter's end only the wood is touched (frame-2, phone-1). Keep the steel finger and its 'feels colder' tag in place when the wood finger arrives, so the final frame of the puzzle shows both fingers side by side.",
+          "Chapter 7: the 22 °C vs 30 °C contrast lives only in the tags. Tint the fingertip pad by the model's contact temperature (htColour at 21.8 on steel and 29.7 on wood, fill the nail and pad region at alpha .6), so the picture shows it as well. The blue glow on the steel finger is very faint against the dark stage: raise it from about .55 to .8 alpha.",
+          "Chapter 8: the picture is identical to the end of chapter 7, apart from the label swap, and nothing moves. Add one moving thing: small warm dots streaming from the steel fingertip into the handle (fast) and a few drifting slowly into the wood, so 'you feel heat moving' is seen as well as read.",
+          "Phone layout: 'same temperature' (chapter 2), 'worked out, not felt' (chapter 7) and 'you feel the flow' (chapter 8) sit at h*.93, about 150 px below the lower drawing and close to the subtitle panel. Move them to the top (h*.08) to match the desktop placement and the 'in hot sun' tag.",
+          "Poster: it reads well at full size. At card size the steel finger's blue halo almost vanishes: raise the halo alpha and radius by about 30% so the cold/warm contrast reads at 360 px."
+        ],
+        "blocking_issues": [
+          "Chapter 6 (sun): the steel 'heat pours in' bar overflows its strip (starts at x=83, while the strip starts at x=184) and on phone runs off the left edge of the stage (x=5), so it is cut off. It also no longer matches the subtitle's 'as fast as it drained it before', because the chapter 5 drain bar starts at the contact line and points the other way with a different length."
+        ]
+      },
+      "learner_review": {
+        "pass": false,
+        "score": 7,
+        "summary": "A clear, well-paced story: the puzzle, the thermometer, jiggle as temperature and heat as passed-on jiggle are all easy to follow, and the sun test is a strong objection and piece of evidence. But the crux in chapter 5 skips a link. The narration never says that heat flows faster across a bigger temperature gap, or that steel carries the heat away from the touching spot so that spot stays cool. So 'the skin stays warm, and little flows' has to be taken on faith, and that is a step of the main chain.",
+        "faith": [
+          "\"Wood passes it on slowly, so the skin it touches stays warm, and little flows.\": why would warm skin mean little flow? The narration never says heat flows faster across a bigger gap and slows as the two sides even out. Without that, the link from 'passes slowly' to 'little flows' is asserted, not shown. This is the crux.",
+          "\"Steel passes the jiggle on fast, so heat keeps draining from your finger.\": why does fast passing make the draining go on? It is not said that steel carries the jiggle away deep inside, so the steel at your finger never warms up. Nor is it said why steel passes jiggle faster than wood at all; only the questions explain that, with roaming electrons.",
+          "\"Your skin can't sense the spoon's temperature; it senses heat leaving you.\": stated flatly with no reason when it first comes. Chapters 6 and 7 later back it up as evidence, so this is mild, but at that moment it is an assertion.",
+          "\"It's calculated from how readily each material takes up heat, measured in labs.\": 'takes up heat' is a new idea, different from the 'passes on jiggle' used everywhere else, and it is never explained. I also cannot see how 'takes up heat' gives the skin temperature.",
+          "\"Left together all night, both have settled to the warmth of the air around them.\": why things settle to the same warmth is only explained later, in chapters 4 and 8 ('until both jiggle alike'). It is fine in hindsight but taken on faith at chapter 2.",
+          "\"It never runs back on its own\": the narration gives no reason for the one-way rule beyond the bump picture. It is acceptable as the bigger picture, but the reason is only in the questions."
+        ],
+        "lost_at": "Chapter 5, the third sentence ('Wood passes it on slowly, so the skin it touches stays warm, and little flows'). The narration has said heat goes from hot to cold, but never that it goes faster across a bigger difference. A newcomer cannot see why skin that stays warm would stop the flow, or why steel would keep the flow going. They have to accept the conclusion rather than follow it, and this is the hardest step, given only one sentence each for steel and wood.",
+        "teachback": [
+          {
+            "q": "Is the metal spoon colder than the wooden one?",
+            "a": "No. A thermometer reads both at room temperature, because after a night together they have both settled to the warmth of the air."
+          },
+          {
+            "q": "What is temperature?",
+            "a": "How fast the tiny particles in a thing jiggle on average. Faster jiggling means warmer, so my fingertip's particles jiggle faster than the room's."
+          },
+          {
+            "q": "What is heat, and which way does it go?",
+            "a": "Heat is jiggle being passed on where two things touch. Fast particles bump slower ones, slowing down a little and speeding the slow ones up. So it always goes from hot to cold."
+          },
+          {
+            "q": "Why does the metal feel colder?",
+            "a": "My skin feels heat leaving it, not the spoon's temperature. Steel passes the jiggle on fast, so heat keeps draining out of my finger. Wood passes it slowly, so my skin stays warm and little heat leaves. (I can repeat this but could not say why warm skin means less flow.)"
+          },
+          {
+            "q": "Why does the same metal feel hotter than wood in the sun?",
+            "a": "In the sun both spoons are hotter than my hand, so heat now flows into me. Steel passes it on fast, so it pours heat in as fast as it drained it before, while wood gives it slowly. That shows I feel heat moving, not temperature."
+          }
+        ],
+        "changes": [
+          "Step 2: the frames fill part of the crux gap. In chapter 5 the bars show the steel side barely warming and the fingertip cooling at the contact, while the wood warms right by the finger, and the blue flow bar under steel is long and under wood short. In chapter 6 the flow bars reverse. But the link 'bigger gap, faster flow' is never stated or labelled, so it remains a gap in the narration. The questions fill the 'why is steel fast' gap (roaming electrons) and the 'can we sense temperature' gap, and the frames and questions cover 'why one way' only partly. All of these still count as narration gaps.",
+          "Step 3, editor questions. How do we know? Chapter 6 (sun test) and chapter 7 (skin temperature on each) answer this, but chapter 7 says the skin temperature is calculated, not measured. A skeptic will ask whether anyone has actually measured it; the narration could at least say the calculation matches what people feel. The obvious objection (steel is just cold stuff) is well handled by the sun test. Concrete example: good, a single scene of spoons, plus the coffee cup at the end. What it means: the close is good and stands alone.",
+          "Chapter 4, third line: replace 'That passing on of jiggle is called heat, and it always runs from hot to cold.' with 'That passing on of jiggle is heat; it runs hot to cold, faster for a bigger gap.' (80 characters). This plants the idea the crux needs.",
+          "Chapter 5, second line: replace 'Steel passes the jiggle on fast, so heat keeps draining from your finger.' with 'Steel hurries your heat deep inside, so the gap at your finger stays big.' (73 characters).",
+          "Chapter 5, third line: replace 'Wood passes it on slowly, so the skin it touches stays warm, and little flows.' with 'Wood passes it on slowly; it warms where you touch, so the gap and flow shrink.' (79 characters). Keep the first line as it is. Chapter 5 stays at three sentences.",
+          "Chapter 7, third line: replace 'It's calculated from how readily each material takes up heat, measured in labs.' with 'It's calculated from how well each material soaks up and passes on heat.' (72 characters), or add a short word on the lab measurements elsewhere. Either way, it should reuse words the guide has already taught rather than bring in 'takes up heat' as a new term.",
+          "Consider giving room to why steel is fast, in plain words (the questions mention roaming electrons), only if a chapter has a spare sentence. Otherwise it is fine to leave it to the questions as a known property of the material.",
+          "Teaser (subtitle) and why line are word-for-word identical ('A steel spoon and a wooden spoon lie in the same room, yet the steel feels colder. Is it?'). Vary one. For example, why line: 'Two spoons, one room, one temperature, yet steel feels colder: what is your hand really feeling?'",
+          "Title 'The spoon that only feels cold' is good. Takeaway is accurate and clear. If chapter 5 changes, consider ending it on 'skin feels heat flowing, not temperature' as it already does; no change needed.",
+          "Chapter 8 label 'heat stays' is vague: stays where? Suggest 'heat stays in finger' (4 words).",
+          "Questions are good and answer the natural follow-ups (why steel is fast, tile versus rug, sensing temperature, one-way flow, fingertip temperature). Keep them."
+        ],
+        "blocking_issues": [
+          "The crux in chapter 5 leaves its key link to faith. The narration never says that heat flows faster across a bigger temperature gap, or that steel carries heat away so the contact stays cool while wood warms up at the contact. So 'the skin stays warm, and little flows' is asserted, not reasoned. Fix it with the chapter 4 and chapter 5 rewrites above."
+        ]
+      },
+      "blind_review": {
+        "pass": true,
+        "score": 8,
+        "summary": "Without subtitles the pictures carry the main chain: two spoons at the same 20 degrees, warmth as particle jiggle, heat running from fingertip to spoon, steel draining heat fast while wood keeps it, the flow reversing in hot sun, and 'you feel the flow'. Blind reads matched chapters 2, 3, 4, 6 and 8 (yes) and partly matched 1, 5 and 7: the chapter 1 still shows only the finger on the wood, so the cold steel touch is missing; in chapter 5 the steel strip looks almost uniformly cold, so the warmth spreading far into the steel cannot be seen; and the 'worked out, not felt' label in chapter 7 is cryptic. The poster clearly suggests a guide about why steel feels colder than wood to the touch.",
+        "changes": [
+          "Chapter 1: keep a visible trace of the steel touch late in the chapter (a fading cold-blue glow at the spot where the finger pressed the steel, or a ghost fingertip), so the still shows the comparison and not just a finger on wood.",
+          "Chapter 5: make the faint warmth spreading along the steel strip visible (a long, gentle amber-to-blue tint reaching well past the contact line), so 'drains far into the spoon' can be seen next to the wood's short, bright warm zone.",
+          "Chapter 7: replace 'worked out, not felt' with plainer words, e.g. 'skin temperature at the touch' or 'calculated, not felt', and consider a small thermometer-style marker at each fingertip so the two numbers read as skin temperatures.",
+          "Chapter 6: label the wood bar too (e.g. 'a little heat'), and keep the steel's heat bar inside the strip's left edge; it currently runs past the end of the fingertip strip.",
+          "Chapter 3: the particle speed cannot be seen in a still; adding short motion trails, longer on the fingertip side, would carry 'faster means warmer' without relying on colour and the label."
+        ],
+        "blocking_issues": []
+      },
+      "narration_review": {
+        "pass": true,
+        "score": 8,
+        "summary": "Heard with eyes closed, the script is one clean chain: puzzle, same thermometer reading, temperature as jiggle, heat as jiggle passed from hot to cold, skin senses heat flow, the sun objection, how we know, and a one-way close. It states its main idea early (your hand is fooled, heat is the culprit) and restates it at the end, and every line fits the length rule. The crux in chapter 5 is clear but thin: it says steel 'passes the jiggle on fast' without saying where to (onward, deep into the spoon), so a listener may not see why the flow keeps going. Chapter 6's last line and chapter 7's last line also rely on pronouns that point back.",
+        "changes": [
+          "Ch5 line 2: replace 'Steel passes the jiggle on fast, so heat keeps draining from your finger.' with 'Steel passes your jiggle on fast, deep into the spoon, so heat keeps draining.' (78 chars), so the listener hears where the heat goes.",
+          "Ch5 line 3: replace 'Wood passes it on slowly, so the skin it touches stays warm, and little flows.' with 'Wood passes it on slowly, so its surface soon warms to match you; little flows.' (79 chars), which gives the reason the flow dies away on wood and mirrors the steel line.",
+          "Ch6 line 3: replace 'Hotter than your hand, it pours heat into you as fast as it drained it before.' with 'Now hotter than your hand, the steel pours its heat into you just as readily.' (77 chars). The current line opens on a dangling phrase, and its two 'it's are hard to follow by ear.",
+          "Ch7 line 3: replace 'It's calculated from how readily each material takes up heat, measured in labs.' with 'This is worked out from how readily each takes up heat, measured in labs.' (73 chars). 'It's' points back ambiguously, and 'worked out' echoes line 1.",
+          "Ch8 line 2: replace 'You feel heat moving, and it moves from hot to cold until both jiggle alike.' with 'You feel heat moving, and it moves from hot to cold until the two match.' (72 chars). 'Both' has no clear pair in this chapter (hand and spoon are not named in it), and 'jiggle alike' is a little clipped aloud.",
+          "Ch1 line 1 (optional): 'have lain' sounds stiff aloud. Use 'A steel spoon and a wooden spoon have sat on the same table all night.' (70 chars).",
+          "Ch2 line 3 (optional): 'culprit' suggests heat did something wrong. Use 'So the steel isn't colder; your hand is being fooled, and the clue is heat.' (75 chars).",
+          "Card texts read well on their own: the title, the teaser ending 'Is it?' and the takeaway ('skin feels heat flowing, not temperature') are clear and plain. No change needed."
+        ],
+        "blocking_issues": []
+      }
+    },
+    {
+      "number": 2,
+      "checks": [],
+      "accepted": false,
+      "frames": [
+        "drafts/20261215T191427-heat/revision-2-0.png",
+        "drafts/20261215T191427-heat/revision-2-1.png"
+      ],
+      "physics_review": {
+        "pass": true,
+        "score": 9,
+        "summary": "Round 1's blocking issue is fixed. Chapter 7 now heats both spoons until they read the same rather than leaving them in the sun, and the other round-1 changes are in: 'harder' jiggling, 'bump after bump', the softer takeaway, the 'calculated' framing and flow bars that are no longer blue. I re-ran the model. All six checks pass, the energy bookkeeping is exact, the simulated touching surface matches the effusivity contact temperatures (21.8 °C on steel, 29.7 °C on pine; 47.7 and 37.3 °C at 50 °C), and in the first second steel takes 3.4 times as much heat as pine, which agrees with theory. What remains is small: the disclosure and aria still talk about hot sun, and two wordings are slightly loose.",
+        "changes": [
+          "Disclosure: the chapter no longer mentions sun, but the disclosure still says '(50 °C in hot sun)', which brings back the assumption round 1 flagged. Replace 'at a 20 °C room (50 °C in hot sun), with textbook values' with 'at a 20 °C room, with textbook values', and keep the later sentence 'The two spoons are taken to be heated to the same 50 °C.'",
+          "Aria: replace 'in hot sun the flow reverses' with 'with both spoons heated alike, the flow reverses'. Also change the colour comment above htColour from '50 C, a spoon in hot sun' to '50 C, a heated spoon', and the htChecks name 'In hot sun the flow reverses...' to 'With both spoons heated alike the flow reverses...'.",
+          "Chapter 8, second sentence: contact temperature depends on effusivity, which combines how well a material conducts heat with how much heat it holds, so 'passes heat on' describes conduction only. Replace it with 'The sum uses measured values of how readily each material takes up heat.'",
+          "Q 'How much warmer is my fingertip than the room?': 'the pictures use those two values' could be read as 30 and 33. Replace with 'the pictures use 33 °C and 20 °C.'",
+          "Optional, disclosure: to keep apart what is simplified and what is literal in chapter 5, add 'Nerve endings in the skin respond to the skin's own temperature and how fast it changes; heat flowing out lowers it, which is what the guide calls feeling heat leave.'"
+        ],
+        "blocking_issues": []
+      },
+      "visual_review": {
+        "pass": true,
+        "score": 8,
+        "summary": "Every round 1 problem is fixed. The sun-chapter bars now stay inside their strips on desktop and phone and point the right way with arrowheads. The puzzle ends with both fingers in place, the room circle is centred while it is alone, the thermometers touch the spoons, the pads are tinted in chapter 8, and the close has warm dots streaming. Spoons, fingertips, particle close-ups and glowing strips read as themselves, the blue-amber-yellow code holds throughout, the dark glowing style is calm and consistent, and the poster still says cold steel and warm wood at card size. What remains is polish.",
+        "changes": [
+          "Chapter 4: the 'heat: hot to cold' tag sits at y=561 on desktop, about 19 px above the subtitle panel. Move the arrow and tag up about 20 px (arrow at y=510, tag at y=540), or shrink the circle radius by about 4%, so the tag has room.",
+          "Chapter 8: the 'skin: about 22 °C' and 'skin: about 30 °C' tags sit under the middle of each spoon (x=335 and 905), but the fingertips are at x=241 and 811. Put each tag under its fingertip (x = finger x) so it reads as the skin's temperature at the touch and not the spoon's.",
+          "Chapter 8: the steel pad tint comes out greyish violet and looks like a bruise. Use the blue end of the ramp at higher saturation (about #6f86d8 at alpha .7), and give the wood pad a clearer amber (#f0a050 at alpha .6), so cool and warm read at a glance, especially on phone.",
+          "Chapters 5 and 9: the heat dots are small (about 3 px radius) and fade out after a few steps, so on phone they are barely visible. Raise the radius to about 4.5 px (scale with the stage) and hold full alpha over the first two-thirds of the path.",
+          "Chapter 2: the thermometers lie just below the handles rather than on them, and the steel one runs up to the edge of the bowl. Raise each thermometer about 10 px so it overlaps the lower half of the handle, and end it 15 px before the bowl.",
+          "Chapter 9 repeats the chapter 5 picture with new labels. That is fine for a close, but a slow pull-back (scale 1.0 to 0.94 over the chapter) or the 'you feel the flow' tag fading in after the first line would make the ending feel like a conclusion rather than a replay."
+        ],
+        "blocking_issues": []
+      },
+      "learner_review": {
+        "pass": true,
+        "score": 8,
+        "summary": "Read alone, the narration holds one clear chain: same temperature, temperature as jiggle, heat as jiggle passed from lively to calm, skin feels heat leaving, steel keeps the touched spot cool so the flow stays big, the hot-spoon objection, then a worked-out skin temperature. I could answer all five teach-back questions from the subtitles alone. The gaps that remain are small: chapter 8 never links the skin's temperature back to the feeling, chapter 6 states rather than shows why slow passing warms the wood's spot, and chapter 7 repeats 'Now' and tests a point chapter 2 already settled.",
+        "faith": [
+          "\"Left together all night, both have settled to the warmth of the air around them.\": why things settle to the air's temperature isn't explained until heat is defined in chapter 4 and 'until the two match' in chapter 9. Everyday experience covers it, so it's minor.",
+          "\"Everything is made of tiny particles, far too small to see, always jiggling.\": stated without any how-we-know. Acceptable as a plain-words starting point, since atoms are a gap, but it has to be accepted.",
+          "\"Steel carries your heat away inside it, so the spot you touch stays cool.\": why steel does this and wood doesn't is a bare material fact here. Chapter 8 later says the values are measured, which is enough for the chain; the deeper why (free electrons) is only in the questions.",
+          "\"Wood passes heat on slowly: the spot warms up, so the difference shrinks.\": the step from 'passes on slowly' to 'the spot warms up' (heat arrives faster than it moves on, so it piles up at the surface) is left for the listener to supply. The picture shows it; the words alone barely do.",
+          "\"The sum uses measured values of how readily each material passes heat on.\": 'the sum' is an odd, unexplained word for a calculation, and nobody says why it's worked out instead of simply measured on the finger.",
+          "\"On wood it stays near hand warmth; on steel it drops almost to the room's.\": the result is clear, but nothing links it back to the feeling (a fingertip chilled almost to room temperature is what feels cold), so the evidence doesn't quite close the loop with chapter 5.",
+          "\"It never runs back on its own: the same one-way rule cools every cup of coffee.\": asserted with no reason. Fine for a closing bigger-picture line, and I partly know the second law, but it's taken on trust."
+        ],
+        "lost_at": "Chapter 6, 'Fast and slow'. It's the crux, and it packs two mechanisms into three sentences: steel spreading heat deep inside so the contact spot stays cool, and wood holding heat at the surface so the spot warms. 'Wood passes heat on slowly: the spot warms up' asks a newcomer to work out for themselves that slow passing means the heat piles up where you touch. The strips in the picture carry this well; the narration alone only just does.",
+        "teachback": [
+          {
+            "q": "1. Is the metal spoon colder than the wooden one?",
+            "a": "No. A thermometer on each reads the same room temperature, because after a night together both have settled to the air's warmth."
+          },
+          {
+            "q": "2. What is temperature?",
+            "a": "How hard an object's tiny particles jiggle, on average. Harder jiggling means warmer, so my fingertip's particles jiggle harder than the room's."
+          },
+          {
+            "q": "3. What is heat, and which way does it go?",
+            "a": "Heat is jiggle being passed on where two things touch: the lively particles calm a little and the calm ones liven up. It always goes from hot to cold, and faster when the difference is bigger."
+          },
+          {
+            "q": "4. Why does the metal feel colder?",
+            "a": "My skin doesn't sense the spoon's temperature. It senses heat leaving my finger, and a faster drain feels colder. Steel carries my heat away deep inside it, so the spot I touch stays cool, the difference stays big and heat keeps pouring out. Wood passes heat on slowly, so the spot warms up and the flow shrinks. Worked out from measured material values, my skin on steel drops almost to room temperature but stays near hand warmth on wood."
+          },
+          {
+            "q": "5. Why does the same metal feel hotter than wood in the sun?",
+            "a": "The narration uses 'heated till both read the same' rather than the sun, but the reason is the same: once both spoons are hotter than my hand, heat flows into me, and steel passes it on just as readily, so heat pours into my finger faster from steel than from wood and the steel feels hotter, though both are equally hot."
+          }
+        ],
+        "changes": [
+          "Ch 6, sentence 3, spell out why the wood's spot warms: 'Wood passes heat on slowly, so it piles up where you touch and the gap shrinks.' (79 chars)",
+          "Ch 7 (keep three sentences), drop the repeated 'Now' and the re-test of a point chapter 2 already settled, framing it as the objection instead: 'Heat both spoons till both read the same: is the steel still the cold one?' (74) / 'Yet the steel now feels hotter than the wood, though both are equally hot.' (74) / 'Hotter than your hand, the steel pours heat into you just as readily.' (69)",
+          "Ch 8, replace 'The sum' and close the loop to the feeling: 'We can also work out how cold your skin gets where it touches each spoon.' (73) / 'It uses measured values of how readily each material passes heat on.' (68) / 'On steel your skin cools almost to the room's; on wood, hardly at all.' (70)",
+          "Ch 4, sentence 3 (optional), make 'faster the bigger the difference' feel earned: 'That passing on is heat: hot to cold, faster when the jiggles differ more.' (74 chars). A bigger gap means harder bumps passing on more, which the picture could hint at.",
+          "Ch 2, sentence 3: 'the clue is heat' is vague at this point. Try 'So the steel isn't colder; your hand is being fooled, and heat is the key.' (74 chars) or keep it, since it's a fair teaser.",
+          "Teaser and why are word-for-word identical ('A steel spoon and a wooden spoon lie in the same room, yet the steel feels colder. Is it?'). Give the why line its own job, for example 'Your skin can't read temperature; it feels heat leaving, and steel takes it faster.'",
+          "Ch 8 on-picture label 'calculated, not felt' is confusing, because the chapter's point is that this is exactly what is felt. Change it to 'worked out from materials' (4 words) or 'skin where it touches' (4 words).",
+          "Ch 7 picture label 'both heated alike' would read better with the temperature, e.g. 'both at 50 °C', to match chapter 2's thermometers.",
+          "Title 'The spoon that only feels cold' is good and fits the puzzle. Takeaway is accurate and plain. Questions are good and fill real gaps (why metal conducts, tile vs rug, what skin senses, why one-way); the fingertip-temperature answer is fine.",
+          "Step 2 (frames and questions): the ch 6 strips (long arrow and cool contact on steel, short arrow and a warmed contact on wood, 'warms up, flow shrinks') fill the wood-spot gap visually; the ch 8 frame (skin about 22 °C vs 30 °C) makes the result concrete; the questions fill why metal conducts fast, what skin nerves sense and why heat flows one way. Those only fill gaps the narration leaves, so the ch 6 and ch 8 rewrites above still apply. The poster at card size reads as two spoons with fingers, one cool and one warm glow: good."
+        ],
+        "blocking_issues": []
+      },
+      "blind_review": {
+        "pass": true,
+        "score": 8,
+        "summary": "Looking only at the pictures, I read the story correctly: a steel and a wooden spoon at the same 20 C, temperature as particle jiggling, heat running from hot to cold across the contact, steel draining the fingertip faster, the reversal when both are hot, the skin contact temperatures, and the closing 'you feel the flow'. Chapters 1, 2, 4, 5, 6 and 9 came across fully. Chapters 3, 7 and 8 came across partly: a still cannot show 'harder' jiggling, it is never said that yellow means hotter than the finger, and the label 'calculated, not felt' is puzzling. The poster (fingertips on a steel spoon with a cold blue halo and on a wooden spoon with a warm amber halo) clearly says why metal feels colder than wood at the same temperature.",
+        "changes": [
+          "Chapter 3: make the jiggle unmistakable even in a frame, for example short motion trails or a larger spread around each fingertip particle's rest spot compared with the room's, or change the label to 'harder jiggle = warmer' so 'harder' is not read as stiffness.",
+          "Chapter 7: say that yellow means hotter than the skin, for example add a 'hot spoon' or '60 C' tag on the strips, and give the wood's short arrow a label such as 'trickles in' to pair with 'heat pours in'.",
+          "Chapter 8: change 'calculated, not felt' to something plain such as 'where skin meets spoon', and tint the steel pad a stronger blue and the wood pad a stronger amber so the two skin temperatures differ at a glance.",
+          "Chapter 6: show the warmth spreading deep into the steel more visibly (a faint warm band running further along the steel strip) so 'carries the warmth deep inside' is seen, not only read from the arrow label."
+        ],
+        "blocking_issues": []
+      },
+      "narration_review": {
+        "pass": true,
+        "score": 8,
+        "summary": "Read with eyes closed, the script is one clear chain: puzzle, same thermometer reading, temperature as jiggle, heat as jiggle passed on, skin feels heat leaving, steel keeps the flow going, the hot-spoon objection, how we know, and a one-way close. A listener could explain the steel spoon afterwards, and the crux gets two chapters. A few lines jar by ear: an ambiguous 'its' in chapter 4, 'the difference' and 'the spot' leaning back on earlier sentences in chapter 6, two 'Now's in a row in chapter 7, a bare 'We can also' and 'The sum' in chapter 8, and 'the two' in chapter 9.",
+        "changes": [
+          "Ch4 line 1: 'Where your finger meets a spoon, its lively particles bump into calmer ones.' -> 'Where finger meets spoon, the finger's lively particles bump into calmer ones.' ('its' could mean the spoon's)",
+          "Ch6, the crux, all three lines: -> 'Steel passes your heat on fast, deep inside, so the spot you touch stays cool.' / 'Your finger stays far warmer than that spot, so heat keeps pouring out of it.' / 'Wood passes heat on slowly: its surface soon warms, and the flow dwindles.' ('The difference stays big' only makes sense by reaching back to chapter 4; 'carries your heat away inside it' is vague by ear)",
+          "Ch7 line 3: 'Now hotter than your hand, the steel pours its heat into you just as readily.' -> 'This time heat flows into your hand, and steel delivers it just as fast.' (avoids a second 'Now' straight after line 2 and a dangling opener)",
+          "Ch8 lines 1-2: 'We can also work out the skin's own temperature where it touches each spoon.' / 'The sum uses measured values of how readily each material passes heat on.' -> 'To check, we can work out the skin's temperature where it meets each spoon.' / 'That uses measured figures for how readily steel and wood pass heat on.' (marks this as the evidence step; 'also' and 'The sum' sound clipped by ear)",
+          "Ch9 line 2: 'You feel heat moving, and it moves from hot to cold until the two match.' -> 'You feel heat moving, and it always moves from the warmer thing to the cooler.' ('the two' has nothing clear to point back to)",
+          "Optional, teaser and why line together (keep them identical): '...yet the steel feels colder. Is it?' -> '...yet the steel feels colder. Is it really?' ('Is it?' reads abruptly on a card). The title and takeaway read well and need no change."
+        ],
+        "blocking_issues": []
+      }
+    },
+    {
+      "number": 3,
+      "checks": [
+        {
+          "name": "Touching steel, the skin surface drops nearly to room temperature; touching pine it stays near hand warmth",
+          "pass": true
+        },
+        {
+          "name": "The simulated touching surface settles at the contact temperature the effusivities give",
+          "pass": true
+        },
+        {
+          "name": "Heat runs only from hot to cold: no cell ever gets hotter than the finger or colder than the spoon",
+          "pass": true
+        },
+        {
+          "name": "No heat is made or lost: the row holds the same energy all through",
+          "pass": true
+        },
+        {
+          "name": "In the first second steel draws over three times as much heat from the finger as pine",
+          "pass": true
+        },
+        {
+          "name": "With both spoons heated alike the flow reverses, and steel pours heat into the finger faster than pine",
+          "pass": true
+        },
+        {
+          "name": "Subtitles read at most 14.0 characters per second (limit 15)",
+          "pass": true
+        },
+        {
+          "name": "Each chapter has at most 3 subtitle sentences (most: 3)",
+          "pass": true
+        },
+        {
+          "name": "Each subtitle stays up at least 4.1 s (minimum 2.5)",
+          "pass": true
+        },
+        {
+          "name": "Every subtitle is at most 80 characters (longest: 80)",
+          "pass": true
+        },
+        {
+          "name": "Zero-mass control removes the modeled effect",
+          "pass": true
+        },
+        {
+          "name": "Mass control updates the rendered model",
+          "pass": true
+        },
+        {
+          "name": "No-mass step shows zero and restores the chosen mass afterward",
+          "pass": true
+        },
+        {
+          "name": "Seeking reproduces identical canvas pixels",
+          "pass": true
+        },
+        {
+          "name": "At most 12 words of labels on the stage at once (most: 12)",
+          "pass": true
+        },
+        {
+          "name": "Every stage label is at most 5 words (longest: 4)",
+          "pass": true
+        },
+        {
+          "name": "Mobile page fits viewport",
+          "pass": true
+        },
+        {
+          "name": "The end card hint is plain text",
+          "pass": true
+        },
+        {
+          "name": "Labels stay inside the picture and clear of each other at every stage size (10 sizes, 7780 moments)",
+          "pass": true
+        },
+        {
+          "name": "Renderer has no JavaScript errors",
+          "pass": true
+        }
+      ],
+      "accepted": true,
+      "frames": [
+        "drafts/20261215T191427-heat/revision-3-0.png",
+        "drafts/20261215T191427-heat/revision-3-1.png",
+        "drafts/20261215T191427-heat/revision-3-2.png",
+        "drafts/20261215T191427-heat/revision-3-3.png",
+        "drafts/20261215T191427-heat/revision-3-4.png",
+        "drafts/20261215T191427-heat/revision-3-5.png",
+        "drafts/20261215T191427-heat/revision-3-6.png",
+        "drafts/20261215T191427-heat/revision-3-7.png",
+        "drafts/20261215T191427-heat/revision-3-8.png",
+        "drafts/20261215T191427-heat/revision-3-9.png",
+        "drafts/20261215T191427-heat/revision-3-10.png",
+        "drafts/20261215T191427-heat/revision-3-11.png",
+        "drafts/20261215T191427-heat/revision-3-12.png",
+        "drafts/20261215T191427-heat/revision-3-13.png",
+        "drafts/20261215T191427-heat/revision-3-14.png",
+        "drafts/20261215T191427-heat/revision-3-15.png",
+        "drafts/20261215T191427-heat/revision-3-16.png",
+        "drafts/20261215T191427-heat/revision-3-17.png"
+      ],
+      "scene": {
+        "title": "The spoon that only feels cold",
+        "subtitle": "A steel spoon and a wooden spoon lie in the same room, yet the steel feels colder. Is it?",
+        "why": "A steel spoon and a wooden spoon lie in the same room, yet the steel feels colder. Is it?",
+        "opening": "The spoon that only feels cold",
+        "takeaway": "Steel and wood in one room share one temperature. Steel feels colder because it carries your heat away faster: what skin feels is heat flowing.",
+        "mass": 1,
+        "distance": 1,
+        "controls": "none",
+        "accent": "sand",
+        "kind": "heat",
+        "show_reference": false,
+        "show_labels": true,
+        "line_width": 2,
+        "duration": 140,
+        "questions": [
+          {
+            "q": "Why does steel pass heat on so fast?",
+            "a": "Metals have electrons that are free to roam through them, and these carry the jiggle along quickly. In wood the jiggle has to pass from particle to neighbouring particle, which is much slower."
+          },
+          {
+            "q": "Why does a tiled floor feel colder than a rug?",
+            "a": "For the same reason: both are at room temperature, but tile takes heat from your feet much faster than the rug, whose trapped air passes heat on very slowly."
+          },
+          {
+            "q": "Can we sense temperature at all?",
+            "a": "Only roughly. Nerve endings in the skin respond to the skin's own temperature and above all to how fast it changes, which is why heat flowing in or out is what you notice."
+          },
+          {
+            "q": "Why does heat only flow from hot to cold?",
+            "a": "Because there are vastly more ways to share the jiggling evenly than to keep it bunched up. Random bumps almost always spread it out, a rule physicists call the second law of thermodynamics."
+          },
+          {
+            "q": "How much warmer is my fingertip than the room?",
+            "a": "Skin on a fingertip is often around 30 to 33 °C in a 20 °C room, though it varies with the person and the day; the pictures use 33 °C and 20 °C."
+          }
+        ],
+        "beats": [
+          {
+            "title": "Same table",
+            "body": "A steel spoon and a wooden spoon have sat on the same table all night. Pick up each in the morning, and the steel one feels clearly colder. Is the steel really colder, or is something else going on?"
+          },
+          {
+            "title": "The thermometer says",
+            "body": "Lay a thermometer on each, and both read the same: room temperature. Left together all night, both have settled to the warmth of the air around them. So the steel isn't colder; your hand is being fooled, and heat is the key."
+          },
+          {
+            "title": "Tiny jiggles",
+            "body": "Everything is made of tiny particles, far too small to see, always jiggling. Temperature is how hard they jiggle, on average: harder means warmer. Your fingertip is warmer than the room, so its particles jiggle harder."
+          },
+          {
+            "title": "Where they touch",
+            "body": "Where finger meets spoon, the finger's lively particles bump into calmer ones. Bump after bump, the lively ones calm a little and the calm ones liven up. That passing on is heat: hot to cold, and faster the bigger the difference."
+          },
+          {
+            "title": "What your skin feels",
+            "body": "Your skin can't feel the spoon's temperature; it feels heat leaving you. The faster heat drains from your fingertip, the colder a thing feels. So the real question is why heat drains faster into steel."
+          },
+          {
+            "title": "Fast and slow",
+            "body": "Steel passes your heat on fast, deep inside, so the spot you touch stays cool. Deeper in, your finger stays far warmer, so heat keeps pouring out. Wood passes heat on slowly, so it piles up at the touch and the flow dwindles."
+          },
+          {
+            "title": "Both made hot",
+            "body": "Here is a test: heat both spoons in hot water till both read the same. If steel were simply cold stuff, it should still feel the cooler one. Instead the steel feels hotter: now it pours heat into you just as fast."
+          },
+          {
+            "title": "At the fingertip",
+            "body": "We know by working out how cold your skin gets where it touches each spoon. The sums use measured values of how readily steel and wood soak up heat. On steel your skin cools almost to the room's; on wood, only a little."
+          },
+          {
+            "title": "Feeling the flow",
+            "body": "Steel feels colder because it takes your heat faster, not because it's colder. You feel heat moving, and it always moves from the warmer thing to the cooler. It never runs back on its own: the same one-way rule cools every cup of coffee."
+          }
+        ]
+      },
+      "physics_review": {
+        "pass": true,
+        "score": 8,
+        "summary": "The physics is still sound. I re-ran htChecks: all six pass, the energy bookkeeping is exact, and the simulated touching surface settles at the effusivity contact temperatures (21.8 °C on steel, 29.7 °C on pine; 47.7 and 37.3 °C with both spoons at 50 °C). In the first second steel draws 3.4 times as much heat as pine, and the round-2 fixes (no sun in the disclosure or the check names, chapter 8 framed as calculated, the Q&A values) are in. What remains is not blocking: the disclosure gets the playback speed backwards, a new chapter 6 line jars with chapter 8, and a few wordings overstate how little wood takes.",
+        "changes": [
+          "Disclosure (fix before publishing, it is a factual slip): the strips are not 'shown faster than real time'. drawHeat advances the model 0.7 s per second of playback in chapters 6 and 7, and 0.45 s in the chapter 4 close-up, so real heat moves faster than the picture shows. Replace 'insulated at both ends and shown faster than real time' with 'insulated at both ends and shown a little slower than real time (real skin settles within a fraction of a second)'.",
+          "Chapter 6, second sentence: 'Your finger stays far warmer than that spot' clashes with chapter 8, which says that on steel your skin cools almost to the room's. The touching skin and the spot are at one temperature; only the finger deeper in stays warm. Replace it with 'Deeper in, your finger stays far warmer, so heat keeps pouring out.'",
+          "Chapter 8, third sentence: on wood the skin falls from 33 to about 30 °C, a quarter of the way to the room, which is not 'hardly at all'. Replace 'on wood, hardly at all.' with 'on wood, only a little.'",
+          "Chapter 9 label 'heat stays in finger': heat still leaves into wood, at about a third of the rate it goes into steel (4.2 against 14.1 kJ/m² in the first second). Replace it with 'heat drains slowly', which matches the chapter 5 label.",
+          "Aria: replace 'the room's jiggle slowly ... the fingertip's jiggle faster' with 'the room's jiggle gently ... the fingertip's jiggle harder', in line with the 'how hard, not how fast' wording the disclosure uses. Replace 'the steel drains the finger's warmth fast, the wood barely' with 'the steel drains the finger's warmth fast, the wood far more slowly'.",
+          "Optional, disclosure: to keep the chapter 5 simplification apart from the literal physiology, add 'Nerve endings in the skin respond to the skin's own temperature and how fast it changes; heat flowing out lowers it, which is what the guide calls feeling heat leave.'"
+        ],
+        "blocking_issues": []
+      },
+      "visual_review": {
+        "pass": true,
+        "score": 8,
+        "summary": "The round 2 polish has landed. The chapter 8 skin tags now sit under their fingertips, the pads read clearly cool-blue and amber, the heat dots show on phone, and 'you feel the flow' fades in late, so the close feels like a conclusion. Spoons, fingertips, thermometers, particle close-ups and strips all read as themselves; the blue-amber-yellow code holds; labels are short, legible and clear of each other on desktop and phone; nothing is cut off; and the poster still says cold steel, warm wood at card size. One mismatch remains on the hardest chapter, plus small polish: the wood bar does not visibly dwindle while the subtitle says it does.",
+        "changes": [
+          "Chapter 6 (flow), drawHeat flow branch: both bars are scaled to scale = max(|rS|,|rP|) at the current moment, so the wood bar keeps the same length (about 150 px desktop, 120 px phone, at 1:43 and at 1:56) while the subtitle says 'the flow dwindles' and the label says 'flow shrinks'. Use one fixed scale for the whole chapter, e.g. the steel rate at sim=.5, so the wood bar visibly shrinks over the chapter while the steel bar stays long. Also stretch the sim clock so the shrinking is still under way when 'Wood passes heat on slowly' is spoken.",
+          "Chapter 6: the whole steel strip right of the touching line turns a warm violet (about #5a5a9a) while the far end of the wood stays room blue (#4855a0), so the steel looks warmer overall under the label 'stays cool'. Keep the colour ramp's room end saturated blue for steel cells within 1 °C of room, or extend the shown steel length so its far end stays visibly room blue.",
+          "Chapter 2 (unchanged since round 2): the thermometers still lie just below the handles (tube top at y about 330, handle bottom at 320) rather than on them. Raise each one about 10 px so it overlaps the lower half of the handle, and end the steel thermometer 15 px before the bowl.",
+          "Chapter 4 (unchanged since round 2): the 'heat: hot to cold' tag sits at y about 561 on desktop, about 19 px above the subtitle panel. Shrink R by about 5% or lift the arrow and tag by 20 px.",
+          "Chapters 1, 5, 8, 9 (desktop): the spoons sit at y about 300 of a 580 px stage, with the labels at 398 and empty space below. Move the spoon row down about 30 px (to about h*.55) so the picture sits optically centred under the top tags.",
+          "Chapter 1: the 'feels colder' tag is centred at x=335 above an empty spot, while the steel finger is at x=241. Centre it over the finger (x = finger x), as chapter 8 does now.",
+          "Chapters 4, 6, 7: the mixed blue-amber particles and strip cells pass through a grey-mauve. If htColour blends in RGB, blend in a perceptual space (OKLCH) or route the ramp through a clear mid tone (#9a7fc0 to #d08a5a), so the in-between cells look warming rather than bruised."
+        ],
+        "blocking_issues": []
+      },
+      "learner_review": {
+        "pass": true,
+        "score": 8,
+        "summary": "From the narration alone I can explain the whole chain: both spoons are at room temperature, temperature is average jiggle, heat is jiggle passed from hot to cold, skin feels heat leaving, and steel keeps the touched spot cool so the flow keeps going while wood warms at the touch. The objection and the close land well. The remaining issues are small wording points: chapter 7 answers its own question with an awkward 'Yet', and chapter 8 switches from 'passes heat on' to 'soaks up heat' and says 'hardly at all' for a 3-degree drop.",
+        "faith": [
+          "'Everything is made of tiny particles, far too small to see, always jiggling.': a stated premise with no reason given (atoms are new to me). It is plain and fair to accept, and no reasoning step depends on more than 'tiny jiggling bits', so it does not block.",
+          "'Steel passes your heat on fast, deep inside... Wood passes heat on slowly': why steel is quicker is not given. I accept it as a measured fact about materials, backed up by chapter 8's 'measured values', and the first question (free electrons in metals) explains it. It does not block, but the narration never says it is simply a measured property.",
+          "'faster the bigger the difference' (ch4): asserted, not shown. The bumping picture makes it plausible (livelier bumps hand on more), so I take it as nearly earned rather than on faith. Chapter 6 needs it to explain why the flow into wood dwindles."
+        ],
+        "lost_at": "Chapter 6, the crux. Three ideas arrive in three lines: steel carries heat deep inside, so the contact spot stays cool, so the gap with the finger stays big, so the flow keeps going; and the reverse for wood. It holds together only if I remember chapter 4's 'faster the bigger the difference'. The strip picture (long arrow and a cool contact on steel, short arrow and a warmed contact on wood) carries me through, but a newcomer listening without the picture could fall behind here.",
+        "teachback": [
+          {
+            "q": "Is the metal spoon colder than the wooden one?",
+            "a": "No. Both sat all night in the same room and settled to the air's temperature; a thermometer reads the same on each. Only the feeling differs."
+          },
+          {
+            "q": "What is temperature?",
+            "a": "How hard an object's tiny particles jiggle on average. Harder jiggling means warmer. My fingertip's particles jiggle harder than the room's."
+          },
+          {
+            "q": "What is heat, and which way does it go?",
+            "a": "The passing on of jiggle where two things touch: lively particles bump calmer ones, so the lively calm down and the calm liven up. It always goes from the warmer thing to the cooler one, faster when the difference is bigger, and never runs back on its own."
+          },
+          {
+            "q": "Why does the metal feel colder?",
+            "a": "My skin doesn't sense the spoon's temperature; it senses heat leaving my finger, and a faster drain feels colder. Steel spreads my heat quickly deep inside, so the spot I touch stays cool, the gap stays big, and heat keeps pouring out. Wood passes heat on slowly, so the touched spot warms up, the gap shrinks and the flow dwindles."
+          },
+          {
+            "q": "Why does the same metal feel hotter than wood in the sun?",
+            "a": "When both are heated to the same temperature, hotter than my hand, heat flows into me instead. Steel delivers it just as readily as it took it before, so it pours heat into my finger faster than wood and feels hotter, even though both are equally hot."
+          }
+        ],
+        "changes": [
+          "Ch7, line 1 and line 2 (keep three sentences). The question expects 'no', so 'Yet' reads oddly. Replace with: 'Heat both spoons till both read the same: does steel still feel colder?' (71) / 'No: now the steel feels hotter than the wood, though both are equally hot.' (74). Keep line 3.",
+          "Ch8, line 2: 'soaks up heat' brings in a new phrase after chapter 6's 'passes heat on'. Try: 'It uses measured values of how fast each material draws heat from a touch.' (74)",
+          "Ch8, line 3: 33 to about 30 degrees is not 'hardly at all'. Try: 'On steel your skin cools almost to the room's; on wood, only a little.' (70)",
+          "Optional, ch5, line 1: link the crux to the evidence I already have from chapter 2. 'Both read the same yet feel different: your skin feels heat leaving you.' (72). This answers 'how do we know skin feels flow, not temperature?' in the narration itself.",
+          "Optional, ch4: if there is room in another line, earn 'faster the bigger the difference', e.g. 'Bigger jiggle gaps mean harder bumps, so more passes on with each one.' (70). That would make four sentences in ch4, though, so only use it by merging or trimming another line.",
+          "Step 2 (frames and questions): the ch6 strips fill the crux gap visually (the cool contact on steel against the warmed contact on wood, a long arrow against a short one). The ch7 strips with 'both at 50 °C' and arrows pointing into the fingertip make the reversal clear. The ch8 frame ('skin: about 22 °C' against 'about 30 °C') makes the result concrete. The questions fill why steel conducts fast (free electrons), what skin nerves sense, and why heat runs one way. The narration needs none of them to answer the five teach-back questions.",
+          "Step 3 (editor questions): How do we know? Chapter 2's thermometer settles the main claim that both spoons are the same temperature, and chapter 8 adds a calculation from measured material values. The obvious objection, 'maybe steel really is colder', is answered by chapter 7's reversal. A concrete example comes in the close (the coffee cup). The question-and-answer adds tile against rug, and one everyday narration example like that would help. What it means: you feel heat moving, one way, hot to cold. All four are answered for the main claim.",
+          "Title, teaser and why line: the title is good and fits the puzzle. The teaser and why line are identical, which the narration reviewer is keeping on purpose, and it reads fine. The takeaway is accurate and plain. The questions are good. In the fingertip-temperature answer, '30 to 33 °C' is fine."
+        ],
+        "blocking_issues": []
+      },
+      "blind_review": {
+        "pass": true,
+        "score": 8,
+        "summary": "Without subtitles the stills tell the story clearly: two spoons at the same 20 °C, particles jiggling (dim blue for the room, amber for the fingertip), heat flowing from hot to cold, steel pulling heat away fast while wood barely does, the reversal at 50 °C, the skin readings of 22 versus 30 °C, and 'you feel the flow'. Seven of nine chapters read as intended on their own. Chapter 3 only partly does, because a still cannot show how hard the particles jiggle and 'harder' can be misread as the material being harder; chapter 9 mostly does, with one small mismatch between its label and the dots. The poster (finger on steel with a cold blue halo, finger on wood with a warm amber halo) clearly suggests a guide about why metal feels colder than wood to the touch.",
+        "changes": [
+          "Chapter 3: change the label 'harder means warmer' to something like 'faster jiggle, warmer' so it cannot be read as the solid being harder. Also make the amber particles visibly more spread out or blurred with motion trails, so the difference survives in a still and is not carried by colour alone.",
+          "Chapter 9: the label 'heat stays in finger' sits next to heat dots drawn inside the wood. Either keep the dots on the finger pad or relabel it 'heat drains slowly' to match chapter 5.",
+          "Chapter 9 looks almost the same as chapter 5 (labels aside). Add something to mark it as the summary, for example the 22 °C and 30 °C skin tints from chapter 8 on the finger pads, so it brings together flow and skin temperature.",
+          "Chapter 6: 'stays cool, keeps flowing' is clear for the steel, but the cooled band on the fingertip side of the steel strip is subtle. A slightly stronger cool tint at the steel's touching edge would show where the cold you feel comes from.",
+          "Chapter 7: label the short wood arrow as well (for example 'slower'), so the comparison does not depend only on arrow length."
+        ],
+        "blocking_issues": []
+      },
+      "narration_review": {
+        "pass": false,
+        "score": 7,
+        "summary": "Read by ear, the script is one clear chain: puzzle, same temperature, jiggle as temperature, heat as passed-on jiggle, skin feels heat leaving, steel drains it fast while wood lets the touched spot warm, a check, and a one-way close that restates the main idea. Chapter 7, the objection, is garbled when heard: a question is followed by 'Yet', which contradicts nothing, and 'just as readily' only makes sense by pointing back to earlier chapters, so the listener misses that steel simply moves heat fast in either direction. Chapter 8 has a vague 'It' and a clipped 'the room's', and a few smaller lines could be smoother.",
+        "changes": [
+          "Ch7 'Both made hot', replace all three lines with: 'Here is a test: heat both spoons in hot water till both read the same.' / 'If steel were simply cold stuff, it should still feel the cooler one.' / 'Instead the steel feels hotter: now it pours heat into you just as fast.'",
+          "Ch8 'At the fingertip', line 1: replace 'We can also work out how cold your skin gets where it touches each spoon.' with 'We know by working out how cold your skin gets where it touches each spoon.' (signals this is the evidence)",
+          "Ch8 line 2: replace 'It uses measured values of how readily each material soaks up heat.' with 'The sums use measured values of how readily steel and wood soak up heat.' (the 'It' has nothing clear to point back to)",
+          "Ch8 line 3: replace 'On steel your skin cools almost to the room's; on wood, hardly at all.' with 'On steel, that skin cools almost to room temperature; on wood, hardly at all.'",
+          "Ch6 line 3: replace 'Wood passes heat on slowly, so it piles up at the touch and the flow dwindles.' with 'Wood passes heat on slowly, so the spot you touch warms and the flow dwindles.' (removes the ambiguous 'it' and the odd 'at the touch', and mirrors the steel line)",
+          "Ch1 line 2 (optional): replace 'Pick up each in the morning, and the steel one feels clearly colder.' with 'Pick each one up in the morning, and the steel feels clearly colder.'"
+        ],
+        "blocking_issues": [
+          "Chapter 7 (the objection) does not make sense by ear: 'Heat both spoons till both read the same: is the steel still the cold one? Yet the steel now feels hotter...' puts 'Yet' after a question it does not answer, and 'pours heat into you just as readily' only makes sense by pointing back to earlier chapters. Replace it with the three lines given in changes."
+        ]
+      }
+    }
+  ]
+}

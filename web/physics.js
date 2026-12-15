@@ -1081,6 +1081,53 @@
         'A shaken charge sends out one kink per shake, a wavelength apart: c times the period': (() => { const w = { kind: 'wiggle', d: .3, T: 1 }, L = this.fnLine(w, Math.PI / 2, 6, 10, c, 600); const xs = L.map(p => p[0]); let cross = 0; for (let i = 1; i < xs.length; i++) if ((xs[i - 1] < 0) !== (xs[i] < 0)) cross++; return cross >= 9 && cross <= 13; })(),
       }).map(([name, pass]) => ({ name, pass }));
     },
+    // The colder spoon (kind heat). Skin, pine and steel as materials with a thermal conductivity k (W/m/K) and a
+    // heat capacity per volume rc (J/m^3/K); their effusivity sqrt(k*rc) sets how fast each takes up heat. A fingertip
+    // (skin, 33 C) touching a spoon (room, 20 C) is a row of cells 0.25 mm wide, insulated at both ends, stepped by the
+    // explicit heat equation; tables are cached by their settings so every lookup is deterministic.
+    htK: { skin: 33, room: 20, sun: 50, mat: { skin: { k: .37, rc: 3.6e6 }, pine: { k: .15, rc: 1.0e6 }, steel: { k: 14, rc: 3.8e6 } }, dx: 2.5e-4, finger: 5e-3, spoon: 2e-2 },
+    htCache: {},
+    htEff(m) { const M = this.htK.mat[m]; return Math.sqrt(M.k * M.rc); },
+    // Two bodies brought into contact settle at once, at the touching surface, to the effusivity-weighted mean.
+    htContact(T1, m1, T2, m2) { const e1 = this.htEff(m1), e2 = this.htEff(m2); return (e1 * T1 + e2 * T2) / (e1 + e2); },
+    htRod(spoon, Ts, T) {
+      const key = [spoon, Ts, T].join(':'); if (this.htCache[key]) return this.htCache[key];
+      const K = this.htK, dx = K.dx, nf = Math.round(K.finger / dx), ns = Math.round(K.spoon / dx), n = nf + ns;
+      const k = [], rc = [];for (let i = 0; i < n; i++) { const M = K.mat[i < nf ? 'skin' : spoon]; k.push(M.k); rc.push(M.rc); }
+      // the conductance between neighbouring cells: the two half-cells in series
+      const g = []; for (let i = 0; i < n - 1; i++) g.push(1 / (dx / 2 / k[i] + dx / 2 / k[i + 1]));
+      let dt = Infinity; for (let i = 0; i < n; i++) dt = Math.min(dt, .4 * rc[i] * dx / ((i ? g[i - 1] : 0) + (i < n - 1 ? g[i] : 0) || 1));
+      const every = .05, steps = Math.ceil(every / dt), h = every / steps; let u = []; for (let i = 0; i < n; i++) u.push(i < nf ? K.skin : Ts);
+      const out = [{ t: 0, u: u.slice(), drawn: 0 }]; let drawn = 0;
+      for (let s = 1; s * every <= T + 1e-9; s++) {
+        for (let q = 0; q < steps; q++) {
+          const f = []; for (let i = 0; i < n - 1; i++) f.push(g[i] * (u[i] - u[i + 1]));
+          drawn += f[nf - 1] * h;
+          const v = u.slice(); for (let i = 0; i < n; i++) v[i] += h * ((i ? f[i - 1] : 0) - (i < n - 1 ? f[i] : 0)) / (rc[i] * dx);
+          u = v;
+        }
+        out.push({ t: s * every, u: u.slice(), drawn });
+      }
+      out.nf = nf; out.n = n; return (this.htCache[key] = out);
+    },
+    // The touching surface's temperature: the two touching cells weighted by their half-cell conductances.
+    htFace(s, nf, m) { const a = this.htK.mat.skin.k, b = this.htK.mat[m].k; return (a * s.u[nf - 1] + b * s.u[nf]) / (a + b); },
+    htAt(tab, t) { return tab[Math.max(0, Math.min(tab.length - 1, Math.round(t / .05)))]; },
+    // The energy (J per m^2 of contact) held in the row, counting each cell's heat capacity.
+    htHeld(tab, s, spoon) { const K = this.htK; return s.u.reduce((a, T, i) => a + T * (i < tab.nf ? K.mat.skin.rc : K.mat[spoon].rc) * K.dx, 0); },
+    htChecks() {
+      const K = this.htK, near = (a, b, e) => Math.abs(a - b) <= e;
+      const st = this.htRod('steel', K.room, 8), pi = this.htRod('pine', K.room, 8), sun = this.htRod('steel', K.sun, 3), sunP = this.htRod('pine', K.sun, 3);
+      const face = (s, m) => this.htFace(s, st.nf, m), cS = this.htContact(K.skin, 'skin', K.room, 'steel'), cP = this.htContact(K.skin, 'skin', K.room, 'pine');
+      return Object.entries({
+        'Touching steel, the skin surface drops nearly to room temperature; touching pine it stays near hand warmth': cS < 22.5 && cP > 28,
+        'The simulated touching surface settles at the contact temperature the effusivities give': near(face(this.htAt(st, 1), 'steel'), cS, .3) && near(face(this.htAt(pi, 1), 'pine'), cP, .3),
+        'Heat runs only from hot to cold: no cell ever gets hotter than the finger or colder than the spoon': [st, pi].every(tab => tab.every(s => s.u.every(T => T <= K.skin + 1e-9 && T >= K.room - 1e-9))),
+        'No heat is made or lost: the row holds the same energy all through': [['steel', st], ['pine', pi]].every(([m, tab]) => near(this.htHeld(tab, tab.at(-1), m), this.htHeld(tab, tab[0], m), 1e-6 * this.htHeld(tab, tab[0], m))),
+        'In the first second steel draws over three times as much heat from the finger as pine': this.htAt(st, 1).drawn > 3 * this.htAt(pi, 1).drawn && this.htAt(pi, 1).drawn > 0,
+        'With both spoons heated alike the flow reverses, and steel pours heat into the finger faster than pine': this.htAt(sun, 1).drawn < 0 && this.htAt(sunP, 1).drawn < 0 && -this.htAt(sun, 1).drawn > -3 * this.htAt(sunP, 1).drawn,
+      }).map(([name, pass]) => ({ name, pass }));
+    },
     // The ball that stops at your nose (kind energy). A ball on a rope of length L (metres) swings under gravity g;
     // its energy per kilogram is the height energy g*y (y above the lowest point) plus the motion energy v^2/2. A peg
     // a share `peg` of the rope below the pivot catches the rope on the right, so there the ball swings round the peg
@@ -1562,7 +1609,7 @@
     },
     checkSets() {
       return {'gravity-clocks':this.clockChecks,'spacetime':this.spacetimeChecks,'interference':this.waveChecks,
-        'two-slit-particles':this.waveChecks,'seasons':this.seasonChecks,'standing-waves':this.ropeChecks,'tunneling':this.tunnelChecks,'wave-packet':this.packetChecks,'quantum-well':this.wellChecks,'falling-time':this.fallChecks,'diffraction':this.gapChecks,'twin-trip':this.spacetimeChecks,'spacetime-paths':this.pathChecks,'light-clock':this.lightClockChecks,'river':this.riverChecks,'fall-views':this.viewsChecks,'tides':this.tidesChecks,'lift':this.liftChecks,'moon-tides':this.moonChecks,'attention':this.attentionChecks,'speed-limit':this.limitChecks,'birthdays':this.birthdayChecks,'sky-colour':this.skyChecks,'night-sky':this.nightChecks,'simultaneity':this.simulChecks,'eratosthenes':this.earthChecks,'monty-hall':this.montyChecks,'simpson':this.simpsonChecks,'doppler':this.dopplerChecks,'radio':this.radioChecks,'moon-phases':this.phaseChecks,'expansion':this.expansionChecks,'arrow-of-time':this.arrowChecks,'flame':this.flameChecks,'holography':this.holoChecks,'qft':this.qftChecks,'atoms':this.atomChecks,'nuclear':this.nucChecks,'mind':this.mindChecks,'quarks':this.quarkChecks,'confine':this.quarkChecks,'massgap':this.massGapChecks,'pci':this.pciChecks,'fieldnews':this.fieldNewsChecks,'iit':this.iitChecks,'mag':this.magChecks,'photon':this.phChecks,'duality':this.duChecks,'cat':this.ctChecks,'energy':this.enChecks,'learn':this.learnChecks,'quantum-gravity':this.qgChecks,
+        'two-slit-particles':this.waveChecks,'seasons':this.seasonChecks,'standing-waves':this.ropeChecks,'tunneling':this.tunnelChecks,'wave-packet':this.packetChecks,'quantum-well':this.wellChecks,'falling-time':this.fallChecks,'diffraction':this.gapChecks,'twin-trip':this.spacetimeChecks,'spacetime-paths':this.pathChecks,'light-clock':this.lightClockChecks,'river':this.riverChecks,'fall-views':this.viewsChecks,'tides':this.tidesChecks,'lift':this.liftChecks,'moon-tides':this.moonChecks,'attention':this.attentionChecks,'speed-limit':this.limitChecks,'birthdays':this.birthdayChecks,'sky-colour':this.skyChecks,'night-sky':this.nightChecks,'simultaneity':this.simulChecks,'eratosthenes':this.earthChecks,'monty-hall':this.montyChecks,'simpson':this.simpsonChecks,'doppler':this.dopplerChecks,'radio':this.radioChecks,'moon-phases':this.phaseChecks,'expansion':this.expansionChecks,'arrow-of-time':this.arrowChecks,'flame':this.flameChecks,'holography':this.holoChecks,'qft':this.qftChecks,'atoms':this.atomChecks,'nuclear':this.nucChecks,'mind':this.mindChecks,'quarks':this.quarkChecks,'confine':this.quarkChecks,'massgap':this.massGapChecks,'pci':this.pciChecks,'fieldnews':this.fieldNewsChecks,'iit':this.iitChecks,'mag':this.magChecks,'photon':this.phChecks,'duality':this.duChecks,'cat':this.ctChecks,'energy':this.enChecks,'heat':this.htChecks,'learn':this.learnChecks,'quantum-gravity':this.qgChecks,
         /* AGENT-ENGINES: checkSets. kind->checks entries for agent-built engines are spliced in above this line. */};
     },
     checksFor(kind) { return this.checkSets()[kind]?.call(this) || this.checks(); },

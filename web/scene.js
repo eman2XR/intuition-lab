@@ -7896,6 +7896,103 @@ function drawDuality(ctx,w,h,spec,st){
   rig();plane(1);both(1);const n=Math.floor(Math.min(1500,12*Math.pow(1.5,t)));duSideDots(ctx,sx,scy,sh,sw,n,false,1,1.3);duProfile(ctx,sx+sw+6,scy,sh,amp,false,fi(at(1),1)*.7);
   tag('travels as a wave',(wx+sx)/2,scy-sh/2-size-8,fi(.5));tag('lands as a lump',sx+sw/2,scy+sh/2+size+10,fi(at(1)+.4));}
 }
+// The colder spoon (kind heat): a dark stage where warmth glows. A steel spoon and a wooden spoon seen from above,
+// a fingertip pressing on each; close-ups of tiny particles whose jiggle and glow grow with temperature; strips of
+// skin and spoon coloured by Physics.htRod's temperatures as heat spreads from the finger. Temperature maps to colour
+// from a dim violet blue (20 C) through amber (33 C, the fingertip) to pale yellow (50 C, a heated spoon).
+const HT={bg0:'#151a26',bg1:'#0d1018',table:'#1d2331',steel0:'#8e9bad',steel1:'#dfe6ee',wood0:'#8a5a35',wood1:'#c79566',skin:'#e7b796',ink:'rgba(236,240,248,.9)'};
+function htColour(T,a=1){const u=clamp((T-20)/13), v=clamp((T-33)/17);
+ const r=Math.round(70+u*185+v*0), g=Math.round(86+u*68+v*90), b=Math.round(160-u*110+v*80);return `rgba(${r},${g},${b},${a})`;}
+function htSpoon(ctx,x,y,L,ang,steel,a=1){
+ if(a<=0)return;ctx.save();ctx.globalAlpha*=a;ctx.translate(x,y);ctx.rotate(ang);const W=L*.075, bw=L*.17, bh=L*.11;
+ const gr=ctx.createLinearGradient(0,-bh,0,bh);gr.addColorStop(0,steel?HT.steel1:HT.wood1);gr.addColorStop(1,steel?HT.steel0:HT.wood0);ctx.fillStyle=gr;
+ ctx.beginPath();ctx.roundRect(-L/2,-W/2,L*.72,W,W/2);ctx.fill();ctx.beginPath();ctx.ellipse(L/2-bw,0,bw,bh,0,0,TAU);ctx.fill();
+ if(steel){ctx.fillStyle='rgba(255,255,255,.35)';ctx.beginPath();ctx.ellipse(L/2-bw*1.15,-bh*.35,bw*.5,bh*.18,0,0,TAU);ctx.fill();ctx.fillRect(-L/2+W,-W*.25,L*.6,W*.18);}
+ else{ctx.strokeStyle='rgba(70,40,20,.45)';ctx.lineWidth=1;for(let i=-1;i<=1;i++){ctx.beginPath();ctx.moveTo(-L/2+W,i*W*.22);ctx.lineTo(L*.2,i*W*.22+W*.05);ctx.stroke();}}
+ ctx.restore();}
+// A fingertip coming down from above to press at (x,y); its glow tinted by the temperature of the skin it shows.
+function htFinger(ctx,x,y,s,T,a=1){if(a<=0)return;ctx.save();ctx.globalAlpha*=a;ctx.shadowColor=htColour(T,.9);ctx.shadowBlur=s*.6;ctx.fillStyle=HT.skin;ctx.beginPath();ctx.roundRect(x-s*.36,y-s*2.6,s*.72,s*2.6,[s*.1,s*.1,s*.36,s*.36]);ctx.fill();ctx.shadowBlur=0;ctx.strokeStyle='rgba(150,100,80,.45)';ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(x-s*.22,y-s*1.35);ctx.lineTo(x+s*.22,y-s*1.35);ctx.moveTo(x-s*.18,y-s*1.45);ctx.lineTo(x+s*.18,y-s*1.45);ctx.stroke();
+ ctx.fillStyle='rgba(255,236,224,.55)';ctx.beginPath();ctx.roundRect(x-s*.2,y-s*.62,s*.4,s*.44,s*.14);ctx.fill();ctx.restore();}
+// A slim thermometer, lying flat, reading T (its column runs 0 to 40 C).
+function htThermo(ctx,x,y,L,T,a=1){if(a<=0)return;ctx.save();ctx.globalAlpha*=a;ctx.fillStyle='rgba(230,236,245,.85)';ctx.beginPath();ctx.roundRect(x,y-5,L,10,5);ctx.fill();ctx.beginPath();ctx.arc(x,y,9,0,TAU);ctx.fill();
+ ctx.fillStyle='#d1495b';ctx.beginPath();ctx.arc(x,y,6,0,TAU);ctx.fill();ctx.fillRect(x,y-2.5,L*clamp(T/40),5);for(let c=10;c<=30;c+=10){ctx.fillStyle='rgba(20,26,38,.7)';ctx.fillRect(x+L*c/40,y-5,1.5,4);}ctx.restore();}
+// A round close-up of particles at temperature T (a number, or a rule giving T across the circle), each jiggling in place.
+function htParticles(ctx,cx,cy,R,Tof,t,a=1,n=46){if(a<=0)return;ctx.save();ctx.globalAlpha*=a;ctx.fillStyle='rgba(8,10,16,.75)';ctx.beginPath();ctx.arc(cx,cy,R,0,TAU);ctx.fill();ctx.strokeStyle='rgba(220,228,240,.5)';ctx.lineWidth=2;ctx.beginPath();ctx.arc(cx,cy,R,0,TAU);ctx.stroke();
+ const cell=R/3.6;for(let r=-3;r<=3;r++)for(let c=-4;c<=4;c++){const x0=cx+c*cell+(r%2?cell*.5:0), y0=cy+r*cell*.9;if(Math.hypot(x0-cx,y0-cy)>R-cell*.5)continue;
+  const T=typeof Tof==='function'?Tof((x0-cx+R)/(2*R)):Tof, sp=2+(T-15)*.45, amp=cell*(.05+clamp((T-15)/35)*.22), ph=c*1.7+r*2.9;
+  const px=x0+amp*Math.sin(t*sp+ph), py=y0+amp*Math.cos(t*sp*1.13+ph*1.4);ctx.fillStyle=htColour(T);ctx.shadowColor=htColour(T,.8);ctx.shadowBlur=cell*.3*clamp((T-18)/20);ctx.beginPath();ctx.arc(px,py,cell*.26,0,TAU);ctx.fill();}
+ ctx.restore();}
+// A strip: the last 5 mm of a fingertip (left) and the first part of a spoon (right), each cell coloured by its
+// temperature in the htRod state s; a tick marks where they touch.
+function htStrip(ctx,x,y,W,H,s,nf,show,a=1){if(a<=0)return;ctx.save();ctx.globalAlpha*=a;const cw=W/(nf+show);
+ for(let i=0;i<nf+show;i++){ctx.fillStyle=htColour(s.u[i]);ctx.fillRect(x+i*cw,y,cw+.6,H);}
+ ctx.strokeStyle='rgba(236,240,248,.85)';ctx.lineWidth=2;ctx.strokeRect(x,y,W,H);ctx.beginPath();ctx.moveTo(x+nf*cw,y-6);ctx.lineTo(x+nf*cw,y+H+6);ctx.stroke();ctx.restore();return x+nf*cw;}
+function drawHeat(ctx,w,h,spec,st){
+ const still=!!st.live&&!st.touched&&st.since!==undefined;
+ if(still||st.live){const c=st.chapters?.at(-1);st={...st,live:false,stage:(st.chapters?.length||9)-1,since:c?c.end-c.start:14};}
+ const small=w<520, tall=h>w*1.05, labels=st.labels, size=small?11:13;
+ const preview=st.since===undefined, last=(st.chapters?.length||9)-1, stage=preview?0:Math.min(st.stage,last), since=preview?3:Math.max(0,st.since);
+ const ch=st.chapters?.[stage], at=i=>ch?.lines?.[i]?ch.lines[i].start-ch.start:1+4.5*i, t=since, fi=(t0,d=.7)=>clamp((t-t0)/d), dur=ch?ch.end-ch.start:14;
+ const tag=(s,x,y,a=1)=>{if(!labels||!s||a<=.02)return;ctx.save();ctx.globalAlpha=Math.min(1,a*1.4);ctx.font=`700 ${size}px ${FONT}`;const hw=ctx.measureText(s).width/2+12;pill(ctx,s,clamp(x,hw,w-hw),clamp(y,size+10,h-size-6),{align:'center',size,weight:700,color:'rgba(29,43,58,.94)'});ctx.restore();};
+ const K=Physics.htK, pic=['touch','thermo','jiggle','share','feel','flow','sun','skin','close'][stage]||'close';
+ const bg=ctx.createLinearGradient(0,0,0,h);bg.addColorStop(0,HT.bg0);bg.addColorStop(1,HT.bg1);ctx.fillStyle=bg;ctx.fillRect(0,0,w,h);
+ const L=Math.min(tall?w*.8:w*.42,h*(tall?.5:.9)), sp=tall?[[w/2,h*.33],[w/2,h*.66]]:[[w*.27,h*.52],[w*.73,h*.52]], fs=Math.max(18,L*.11);
+ // The two spoons, steel then wood; a press point on each handle.
+ const spoons=(a=1)=>{htSpoon(ctx,sp[0][0],sp[0][1],L,0,true,a);htSpoon(ctx,sp[1][0],sp[1][1],L,0,false,a);return sp.map(([x,y])=>[x-L*.18,y]);};
+ const stream=(P,a=1)=>{if(a<=0)return;[[0,.9,L*.5,12],[1,.22,L*.07,5]].forEach(([i,rate,span,n])=>{for(let k=0;k<n;k++){const u=(t*rate+k/n)%1, x=P[i][0]+u*span, y=P[i][1]+Math.sin(k*2.3)*L*.012;ctx.save();ctx.globalAlpha=a*Math.min(1,3*(1-u))*.95;ctx.fillStyle='#ffb05c';ctx.shadowColor='#ffb05c';ctx.shadowBlur=6;ctx.beginPath();ctx.arc(x,y,Math.max(3.5,L*.013),0,TAU);ctx.fill();ctx.restore();}});};
+ const topY=tall?h*.07:h*.12;
+ if(preview){
+  // The poster: both spoons, a fingertip on each, the steel's touch glowing cold blue and the wood's warm amber.
+  const P=spoons();htFinger(ctx,P[0][0],P[0][1],fs,21.8);htFinger(ctx,P[1][0],P[1][1],fs,29.7);
+  for(const [i,T] of [[0,21.8],[1,29.7]]){const g=ctx.createRadialGradient(P[i][0],P[i][1],0,P[i][0],P[i][1],fs*2.1);g.addColorStop(0,htColour(T,.8));g.addColorStop(1,htColour(T,0));ctx.fillStyle=g;ctx.fillRect(P[i][0]-fs*2.5,P[i][1]-fs*2.5,fs*5,fs*5);}
+  return;}
+ if(pic==='touch'||pic==='thermo'||pic==='close'||pic==='feel'){
+  const P=spoons();
+  if(pic==='touch'){const d1=at(1)+.3, on=i=>i===0?fi(d1):fi(d1+3.6);[0,1].forEach(i=>{const a=on(i);htFinger(ctx,P[i][0],P[i][1]-fs*1.2*(1-a),fs,i?29.7:21.8,a);});
+   tag('steel',sp[0][0],sp[0][1]+L*.16+size,fi(.3));tag('wood',sp[1][0],sp[1][1]+L*.16+size,fi(.3));tag('feels colder',sp[0][0],sp[0][1]-fs*3.3,fi(d1+.6));}
+  else if(pic==='thermo'){[0,1].forEach(i=>htThermo(ctx,sp[i][0]-L*.36,sp[i][1]+L*.065,L*.5,K.room,fi(at(0)+.2)));
+   tag('20 °C',sp[0][0]-L*.36,sp[0][1]+L*.065+size+14,fi(at(0)+.8));tag('20 °C',sp[1][0]-L*.36,sp[1][1]+L*.065+size+14,fi(at(0)+.8));tag('same temperature',w/2,topY,fi(at(1)));}
+  else{[0,1].forEach(i=>{htFinger(ctx,P[i][0],P[i][1],fs,i?29.7:21.8);});stream(P,pic==='feel'?fi(at(0)+.4):1);
+   if(pic==='feel'){tag('heat leaving you',sp[0][0],sp[0][1]+L*.16+size,fi(at(0)+.6));tag('drains slowly',sp[1][0],sp[1][1]+L*.16+size,fi(at(1)));tag('faster drain feels colder',w/2,topY,fi(at(1)+.6));}
+   else{tag('heat drains fast',sp[0][0],sp[0][1]+L*.16+size,fi(at(0)+.5));tag('heat drains slowly',sp[1][0],sp[1][1]+L*.16+size,fi(at(0)+.5));tag('you feel the flow',w/2,topY,fi(at(1)));}}}
+ else if(pic==='jiggle'){
+  // Two close-ups: the room's particles jiggle slowly and glow dim; the fingertip's jiggle faster and glow warm.
+  const R=Math.min(tall?w*.28:w*.19,h*(tall?.17:.32)), c=tall?[[w/2,h*.27],[w/2,h*.71]]:[[w*.3,h*.5],[w*.7,h*.5]];
+  const mv=fi(at(2)-.6,.8), rx=c[0][0]*mv+(tall?c[0][0]:w/2)*(1-mv), ry=c[0][1]*mv+(tall?h*.45:c[0][1])*(1-mv);
+  htParticles(ctx,rx,ry,R,K.room,t,fi(.3));htParticles(ctx,c[1][0],c[1][1],R,K.skin,t,fi(at(2)));
+  tag('tiny particles, jiggling',w/2,tall?h*.07:h*.1,fi(.6)*(1-fi(at(2),.4)));tag('harder means warmer',w/2,tall?h*.07:h*.1,fi(at(2)+.5));
+  tag('room',rx,ry+R+size+10,fi(.6));tag('fingertip',c[1][0],c[1][1]+R+size+10,fi(at(2)+.3));}
+ else if(pic==='share'){
+  // One close-up across the touching line: the fingertip's particles (left) and the spoon's (right), each glowing at
+  // its own cell's temperature from the model as heat spreads across.
+  const tab=Physics.htRod('pine',K.room,8), sim=Math.max(0,(t-at(0)-.6)*.45), s=Physics.htAt(tab,sim), nf=tab.nf, win=10;
+  const Tof=u=>{const i=Math.round(nf-win+u*2*win);return s.u[Math.max(0,Math.min(tab.n-1,i))];};
+  const R=Math.min(tall?w*.4:w*.27,h*(tall?.26:.38)), cx=w/2, cy=tall?h*.46:h*.5;htParticles(ctx,cx,cy,R,Tof,t,1);
+  ctx.save();ctx.strokeStyle='rgba(236,240,248,.55)';ctx.setLineDash([5,5]);ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(cx,cy-R);ctx.lineTo(cx,cy+R);ctx.stroke();ctx.restore();
+  const ha=fi(at(2));if(ha>0){ctx.save();ctx.globalAlpha=ha;ctx.strokeStyle='#ffb05c';ctx.fillStyle='#ffb05c';ctx.lineWidth=4;const y=cy+R+22, x0=cx-R*.4, x1=cx+R*.4;ctx.beginPath();ctx.moveTo(x0,y);ctx.lineTo(x1,y);ctx.stroke();ctx.beginPath();ctx.moveTo(x1+10,y);ctx.lineTo(x1-4,y-8);ctx.lineTo(x1-4,y+8);ctx.closePath();ctx.fill();ctx.restore();}
+  tag('fingertip',cx-R*.55,cy-R-size-8,fi(.4));tag('spoon',cx+R*.55,cy-R-size-8,fi(.4));tag('heat: hot to cold',cx,cy+R+size+40,ha);}
+ else if(pic==='flow'||pic==='sun'){
+  // Two strips, fingertip then spoon, steel above and wood below, coloured by the model's temperatures; a bar under
+  // each shows how fast heat crosses the touching line (out of the finger, or in from a sun-hot spoon).
+  const Ts=pic==='sun'?K.sun:K.room, tS=Physics.htRod('steel',Ts,8), tP=Physics.htRod('pine',Ts,8), sim=Math.min(8,Math.max(0,(t-at(0)-.4)*.7)), nf=tS.nf, show=nf*2;
+  const W=Math.min(w*.8,tall?w*.88:h*1.5), H=Math.max(22,Math.min(h*.08,46)), x=w/2-W/2, ys=tall?[h*.24,h*.58]:h<330?[h*.15,h*.64]:[h*.24,h*.6];
+  const rate=tab=>{const a=Physics.htAt(tab,Math.max(.05,sim)), b=Physics.htAt(tab,Math.max(0,sim-.5));return (a.drawn-b.drawn)/Math.max(.05,Math.min(.5,sim));};
+  const rS=rate(tS), rP=rate(tP), scale=Math.max(Math.abs(Physics.htAt(tS,.5).drawn/.5),1e-9), bars=[];
+  [[tS,ys[0],rS,'steel'],[tP,ys[1],rP,'wood']].forEach(([tab,y,r,nm])=>{const s=Physics.htAt(tab,sim), xm=htStrip(ctx,x,y,W,H,s,nf,show,1);
+   const dir=Math.sign(r)||1, room=(dir>0?x+W-xm:xm-x)*.85, bl=Math.max(6,clamp(Math.abs(r)/scale)*room), x0=dir>0?xm:xm-bl, yb=y+H+16, a=.95*fi(at(0)+.4);
+   ctx.save();ctx.globalAlpha=a;ctx.fillStyle='#ffb05c';ctx.fillRect(x0,yb-4,bl,8);const tip=dir>0?x0+bl:x0;ctx.beginPath();ctx.moveTo(tip+dir*10,yb);ctx.lineTo(tip-dir*2,yb-9);ctx.lineTo(tip-dir*2,yb+9);ctx.closePath();ctx.fill();ctx.restore();
+   bars.push([x0+bl/2,yb]);tag(nm,x+W*.84,y-size-6,fi(.3));});
+  tag('fingertip',x+W*(nf/(nf+show))/2,ys[0]-size-6,fi(.3));
+  if(pic==='flow'){tag('stays cool, keeps flowing',bars[0][0],bars[0][1]+size+16,fi(at(0)+.6));tag('warms up, flow shrinks',bars[1][0],bars[1][1]+size+16,fi(at(2)));}
+  else{tag('both at 50 °C',w/2,topY,fi(.3));tag('heat pours in',bars[0][0],bars[0][1]+size+16,fi(at(2)));}}
+ else if(pic==='skin'){
+  // Where the skin touches: its own temperature on each, worked out from the materials, near the hand's on wood and
+  // near the room's on steel; the fingertips glow at those temperatures.
+  const P=spoons(), cS=Physics.htContact(K.skin,'skin',K.room,'steel'), cP=Physics.htContact(K.skin,'skin',K.room,'pine');
+  [0,1].forEach(i=>{const T=i?cP:cS;htFinger(ctx,P[i][0],P[i][1],fs,T);ctx.save();ctx.globalAlpha=i?.6:.7;ctx.fillStyle=i?'#f0a050':'#6f86d8';ctx.beginPath();ctx.roundRect(P[i][0]-fs*.3,P[i][1]-fs*.7,fs*.6,fs*.62,fs*.2);ctx.fill();ctx.restore();});
+  tag(`skin: about ${Math.round(cS)} °C`,P[0][0],sp[0][1]+L*.16+size,fi(at(1)));tag(`skin: about ${Math.round(cP)} °C`,P[1][0],sp[1][1]+L*.16+size,fi(at(1)+.5));
+  tag('skin where it touches',w/2,topY,fi(at(1)+.6));}
+}
 // The ball that stops at your nose (kind energy): bold colour fields on a sage stage. Flat shapes, no shading: a
 // wall field and a floor field, a heavy ball on a rope, a person drawn to real proportions (the ball the size of a
 // head), ramps as filled fields, and one stacked column for energy (height teal, motion amber, heat coral) whose
@@ -8442,6 +8539,12 @@ const ENGINES={
   effect:a=>clamp(a)*Physics.quarkStringGeV(1),
   disclosure:'Quarks are drawn as shaded balls inside a glassy sphere; they are not little balls, and a proton has no sharp edge. An antiquark is drawn blue. The scattering picture shows a few electrons bouncing back; the experiments at the Stanford Linear Accelerator Center from 1968 measured how often electrons scattered at large angles, far more often than a smooth proton would allow, and won the 1990 Nobel Prize. The gluon field between quarks is drawn as beads that bunch into a glowing string; the real field is a quantum field, and its narrow flux tube is seen in supercomputer calculations of the theory (lattice QCD). The string pulls the same at any length once the quarks are more than about a femtometre (roughly a proton\u2019s radius) apart, until it breaks; closer in, the pull is stronger. Its pull, about 0.9 billion electronvolts of energy per femtometre (roughly a proton\u2019s radius), comes from a string tension of about 0.18 GeV squared, inferred from the energy levels of particles made of heavy quarks and from lattice calculations, and equals about 150,000 newtons, the weight of some fifteen tonnes, acting only over the size of a proton. The magnets\u2019 arrows shrink with the square of the distance, as between two single poles; two small magnets far apart weaken even faster. When the string snaps, one new quark and antiquark come from its stored energy and each joins one end; real string breaking in a collision makes many particles, seen as jets. The quarks\u2019 own masses (up about 2.2 and down about 4.7 MeV) add to about 1% of the proton\u2019s 938 MeV; the rest is the energy of the moving quarks and the gluon field. That quarks always stay confined is supported by every experiment and by lattice calculations, but has no mathematical proof; the related Yang-Mills mass gap question is a Millennium Prize problem.',
   try:'',aria:'A warm stage with soft shaded spheres. A glassy proton holding three red balls, the quarks. Two protons fly together, flash and burst into a spray of small balls. Two quarks joined by a glowing gold string. Small blue electrons dart through a proton; a few bounce back where three hidden stones then show. Two magnets drift apart while the arrows between them shrink; below, two quarks drift apart on a string while their arrows stay the same length, and a fifteen-tonne weight hangs from the string. Gold beads flowing between two quarks bunch into a narrow glowing string. The string stretches as the quarks are pulled apart and an energy bar fills. The string snaps in a flash; a new red quark and blue antiquark appear at the break and two pairs drift apart. From a collision point two narrow sprays fly out, a quark racing ahead of each. A glowing proton beside a bar, a thin red sliver for the quarks and the rest gold. A proton held together by three glowing strings.'},
+ 'heat':{draw:drawHeat,demo:false,a:['Unused','',''],b:['Unused','',''],
+  fa:a=>'',fb:b=>'',
+  // The modelled effect for the render checks: how far below the fingertip's 33 C the skin falls when it touches steel.
+  effect:a=>clamp(a)*(Physics.htK.skin-Physics.htContact(Physics.htK.skin,'skin',Physics.htK.room,'steel')),
+  disclosure:'The fingertip is taken to be skin at 33 °C and the spoons to be pine and steel at a 20 °C room, with textbook values for how well each conducts heat and how much heat it holds. The strips are a 5 mm slice of fingertip pressed on a spoon, its heat spreading cell by cell, insulated at both ends and shown a little slower than real time (real skin settles within a fraction of a second); the skin temperatures where they touch come from the materials\' effusivity, assuming perfect contact (real contact is a little imperfect, which keeps the skin slightly warmer). The two spoons are taken to be heated to the same 50 °C. Strictly, temperature measures the average energy of the jiggling, not its speed. The jiggling particles picture temperature; real particles are far smaller and far more numerous.',
+  try:'',aria:'A dark stage where warmth glows. A steel spoon and a wooden spoon seen from above; a fingertip presses on each. Thermometers on both read 20 degrees. Close-ups of tiny particles: the room\'s jiggle gently and glow dim blue, the fingertip\'s jiggle harder and glow amber. A close-up across the touching line as warmth spreads from finger to spoon. Two glowing strips, fingertip and spoon, steel and wood: the steel drains the finger\'s warmth fast, the wood far more slowly; with both spoons heated alike, the flow reverses. The skin where it touches, about 22 degrees on steel and 30 on wood.'},
  'energy':{draw:drawEnergy,demo:false,a:['Unused','',''],b:['Unused','',''],
   fa:a=>'',fb:b=>'',
   // The modelled effect for the render checks: the height (metres) the ball climbs back to when let go at the start.
