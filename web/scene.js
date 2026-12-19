@@ -8336,7 +8336,76 @@ function mgEaseCt(u){u=clamp(u);return u*u*(3-2*u);}
 /* AGENT-ENGINES: scene. Draw functions and helpers for engines the daily run builds from a research brief are
    spliced in above this line (lab/build_engine.py); they are top-level declarations in this closure. */
 
+function drawHangar(c,w,h,s,z){
+ const j=z.live?5:z.stage||0,t=z.since||0,ch=z.chapters?.[j],at=i=>ch?.lines[i]?.start-ch.start||0;
+ const a='#7edaff',b='#ffc071',ink='#f3f6fa',m=w/2,sz=Math.min(17,Math.max(11,w/34)),D=Math.min(w/20,h/(j===0?9.6:z.live?9:j===6?11:7));
+ const txt=(str,x,y,col=ink,k=1)=>{c.fillStyle=col;c.textAlign='center';c.textBaseline='middle';c.font='600 '+sz*k+'px system-ui,sans-serif';c.fillText(str,x,y,w*.95)};
+ const path=(p,col,th=0)=>{c.beginPath();p.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));if(th){c.strokeStyle=col;c.lineWidth=th;c.stroke()}else{c.fillStyle=col;c.fill()}};
+ const line=(x,y,X,Y,col,k=1)=>path([[x,y],[X,Y]],col,k);
+ const box=(x,y,W,H,col)=>{c.fillStyle=col;c.fillRect(x,y,W,H)};
+ let bg=c.createLinearGradient(0,0,0,h);bg.addColorStop(0,'#121f35');bg.addColorStop(1,'#060c18');c.fillStyle=bg;c.fillRect(0,0,w,h);
+ for(let i=1;i<165;i++)box(w*((i*.61803)%1),h*((i*i*.71437)%1),i%4===0?1.8:1,1.4,i%4?'#70819b55':'#c5cfeaaa');
+ function ship(x,y,len){
+ c.save();c.translate(x,y);c.scale(len/10,D);
+ let grad=c.createLinearGradient(0,-.54,0,.54);['#fefbf1','#a4b5ce','#344863'].forEach((q,i)=>grad.addColorStop(i/2,q));
+ path([[-5,-.36],[-2,-.42],[-3.8,-1.04],[-2.45,-1.04],[.2,-.46],[2.8,-.41],[4.4,-.16],[5,0],[4.4,.16],[2.8,.41],[.2,.46],[-2.45,1.04],[-3.8,1.04],[-2,.42],[-5,.36]],grad);
+ box(-5,-.34,.16,.68,a);box(-4.37,-.36,.28,.72,'#e67846');box(-4,-.36,.1,.72,'#e67846');
+ path([[1.8,-.25],[2.7,-.27],[3.7,-.06],[3.7,.06],[2.7,.27],[1.8,.25]],'#132839');box(2,-.16,.54,.13,a);
+ for(let i=0;i<7;i++)box(-1.7+i*.4,-.09,.19,.18,'#183049');c.restore()}
+ function measure(x,y,l,str){line(x-l/2,y,x+l/2,y,'#b0c6da');for(let d of [-1,1])line(x+d*l/2,y-4,x+d*l/2,y+4,ink);txt(str,x,y+sz*1.1)}
+ function view(pilot,time,y,clocks=false,rest=false){
+ const u=z.live ? .8*(z.distance-1)/1.5:pilot ? .8 : 0;
+ const state=Physics.hangar(u,time);
+ const W=(state.gates[1].x-state.gates[0].x)*D,S=(rest?10:state.length)*D,X=m+(state.gates[0].x+state.gates[1].x)*D/2,P=m+(rest?0:state.centre*D),r=D*1.38;
+ for(let d of [-1,1]){box(X-W/2,y+d*r-3,W,6,'#465c78');for(let i=0;i<12;i++)box(X-W/2+i*W/12,y+d*r-2,W/24,4,'#889eb4')}
+ ship(P,rest?y+D*3.25:y,S);
+ for(let d of [-1,1]){
+ let x=X+d*W/2,T=state.gates[(d+1)/2].clock,shut=!rest&&state.gates[(d+1)/2].shut,col=d<0?a:b;
+ for(let k of [-1,1])box(x-4,y+k*r-5,8,10,col);
+ if(shut){c.save();c.shadowBlur=14;c.shadowColor=col;line(x,y-r,x,y+r,col,4);c.restore()}
+ if(clocks){let str=(T>0?'+':'')+T.toFixed(1)+' ns';txt(str,x,y-r-sz*1.15,col,.9)}
+ }
+ }
+ if(z.since===undefined&&!z.live){
+   c.save();c.translate(m,h/2);c.rotate(-.23);c.scale(1.64,1.64);c.translate(-m,-h/2);
+   view(false,0,h/2);c.restore();return;
+ }
+ const Y=h*.49,phase=(i,k)=>clamp((t-at(i))/Math.max(1,at(k)-at(i)));
+ if(j===0){let y=h*.34;view(false,0,y,false,true);txt('Hangar  ·  8 m',m,y-1.38*D-1.45*sz);measure(m,y+D*4.62,D*10,'Ship  ·  10 m');return}
+ if(j===6){txt('Gate clocks  ·  crew’s now',m,h*.05,ink,.86);txt('Gate clocks  ·  pilot’s now',m,h*.535,ink,.86);view(false,0,h*.33,true);view(true,0,h*.82,true);return}
+ let pilot=j>=3,tm=0;
+ if(j===1)tm=-13*(1-smooth(phase(0,1)));
+ if(j===2)tm=t<at(2)?-19+17.5*phase(0,2):t<at(4)?-1.5+3*phase(2,4):1.51+29*clamp((t-at(4))/(ch.end-ch.start-at(4)));
+ if(j===3)tm=-38+38*smooth(phase(0,2));
+ if(j===4)tm=t<at(1)?-34+14*phase(0,1):t<at(2)?-20+4.6*phase(1,2):-15+14*clamp((t-at(2))/(ch.end-ch.start-at(2)));
+ if(j===5)tm=t<at(1)?-1+16*phase(0,1):t<at(2)?15.4+4.8*phase(1,2):20.5+15*clamp((t-at(2))/(ch.end-ch.start-at(2)));
+ if(j===7||z.live){pilot=true;tm=z.live?(z.mass-.5)*60:-26+52*clamp(t/(ch.end-ch.start))}
+ if(z.live){
+   const u=.8*(z.distance-1)/1.5, state=Physics.hangar(u,tm);
+   txt(u<.001?'CREW':u>.799?'PILOT':'OBSERVER  ·  '+(100*u).toFixed(1)+'% of light speed',m,h*.08);
+   view(false,tm,h*.43);
+   state.gates.forEach(({clock,shut,mid,half},i)=>{
+     const col=i?b:a,x=w*(i?.74:.26),y=h*(.78+i*.105);
+     txt((i?'Exit':'Entry')+'  ·  '+(shut?'SHUT':'open'),x,h*.16,col,.94);
+     txt(clock.toFixed(1)+' ns',x,h*.16+sz*1.22,col,.92);
+     txt(i?'Exit':'Entry',w*.105,y,col,.87);
+     const pos=n=>w*(.21+.73*(n+30)/60);
+     box(pos(-30),y-1,w*.73,2,'#48617c');
+     box(pos(mid-half),y-5,pos(mid+half)-pos(mid-half),10,col);
+     line(pos(tm),y-10,pos(tm),y+10,ink,2);
+   });
+   return;
+ }
+ txt(pilot?'PILOT  ·  SHIP AT REST':'CREW  ·  HANGAR AT REST',m,h*.11,ink,.9);
+ view(pilot,tm,Y);
+ if(j===1||j===3){if(Math.abs(tm)<.001)measure(m,Y+D*1.85,D*(pilot?4.8:6),pilot?'Hangar  ·  4.8 m':'Ship  ·  6 m');if(j===3)txt('Ship  ·  10 m',m,Y-D*1.38-sz*1.4)}
+ else {for(let d of [-1,1]){let q=Physics.hangar(pilot ? .8 : 0,tm).gates[(d+1)/2].clock;txt((d<0?'Entry':'Exit')+'  ·  '+(Math.abs(q)<=1.5?'SHUT':'open'),w*(d<0?.26:.74),h*.83,d<0?a:b)}}
+}
+
 const ENGINES={
+ 'hangar':{draw:drawHangar,demo:false,a:['Time','Zero brings the two centres together'],b:['Your speed','Crew at left · pilot at right'],
+ fa:a=>((a-.5)*60).toFixed(1)+' ns',fb:b=>b===1?'Crew':b===2.5?'Pilot':((b-1)*80/1.5).toFixed(1)+'% of c',scale:'',effect:a=>60*a,
+ try:'Keep time at zero and slide from crew to pilot. Move time to put the white line in each coloured band.',aria:'A ship passes through two gates. The bands mark each closure in your frame.',disclosure:'Ideal gates switch independently on a preset schedule. The animation slows during closure. Positions are measured, with light travel time accounted for.'},
  /* AGENT-ENGINES: map. Map entries for agent-built engines are spliced in above this line. */
  'light-bending':{draw:drawLight,a:['Mass','how much mass sits nearby'],b:['Passing distance','how close the light passes','×'],
   fa:a=>a.toFixed(2),fb:b=>b.toFixed(2)+'×',

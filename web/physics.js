@@ -1607,8 +1607,36 @@
         'The reversal needs the groups mixed differently':this.simpsonGap(0)===0&&this.simpsonGap(1)>0,
       }).map(([name,pass])=>({name,pass}));
     },
+    // Observer moves at u times c relative to the hangar. Lengths in metres, time in ns.
+    hangar(u,t) {
+      const c=.299792458, f=Math.sqrt(1-u*u), beta=(.8-u)/(1-.8*u);
+      const gates=[-1,1].map(d=>{
+        const clock=t*f+d*4*u/c;
+        return {x:d*4*f-u*c*t,clock,shut:Math.abs(clock)<=1.5,
+          mid:-d*4*u/(c*f),half:1.5/f};
+      });
+      return {gates,centre:beta*c*t,length:10*Math.sqrt(1-beta*beta)};
+    },
+    hangarChecks() {
+      const crew=this.hangar(0,0), pilot=this.hangar(.8,0);
+      const near=(x,y)=>Math.abs(x-y)<1e-7;
+      const clear=Array.from({length:81},(_,i)=>i/100).every(u=>
+        this.hangar(u,0).gates.every(({mid,half},k)=>[-1,1].every(sign=>{
+          const s=this.hangar(u,mid+sign*half);
+          return (2*k-1)*(s.gates[k].x-s.centre)>s.length/2;
+        })));
+      return Object.entries({
+        'Crew measures a six-metre ship':near(crew.length,6),
+        'Both gates are shut at crew time zero':crew.gates.every(g=>g.shut&&g.clock===0),
+        'Pilot measures a 4.8 m hangar and a 10 m ship':near(pilot.gates[1].x*2,4.8)&&near(pilot.length,10),
+        'Exit shuts about 35.6 ns before entry for pilot':Math.abs(pilot.gates[0].mid-pilot.gates[1].mid-35.6)<.03,
+        'Neither gate is shut at pilot time zero':pilot.gates.every(g=>!g.shut),
+        'Each closure lasts 3 ns for crew and 5 ns for pilot':near(crew.gates[0].half,1.5)&&near(pilot.gates[0].half,2.5),
+        'Ship clears both gates throughout closure in 81 frames':clear
+      }).map(([name,pass])=>({name,pass}));
+    },
     checkSets() {
-      return {'gravity-clocks':this.clockChecks,'spacetime':this.spacetimeChecks,'interference':this.waveChecks,
+      return {'hangar':this.hangarChecks,'gravity-clocks':this.clockChecks,'spacetime':this.spacetimeChecks,'interference':this.waveChecks,
         'two-slit-particles':this.waveChecks,'seasons':this.seasonChecks,'standing-waves':this.ropeChecks,'tunneling':this.tunnelChecks,'wave-packet':this.packetChecks,'quantum-well':this.wellChecks,'falling-time':this.fallChecks,'diffraction':this.gapChecks,'twin-trip':this.spacetimeChecks,'spacetime-paths':this.pathChecks,'light-clock':this.lightClockChecks,'river':this.riverChecks,'fall-views':this.viewsChecks,'tides':this.tidesChecks,'lift':this.liftChecks,'moon-tides':this.moonChecks,'attention':this.attentionChecks,'speed-limit':this.limitChecks,'birthdays':this.birthdayChecks,'sky-colour':this.skyChecks,'night-sky':this.nightChecks,'simultaneity':this.simulChecks,'eratosthenes':this.earthChecks,'monty-hall':this.montyChecks,'simpson':this.simpsonChecks,'doppler':this.dopplerChecks,'radio':this.radioChecks,'moon-phases':this.phaseChecks,'expansion':this.expansionChecks,'arrow-of-time':this.arrowChecks,'flame':this.flameChecks,'holography':this.holoChecks,'qft':this.qftChecks,'atoms':this.atomChecks,'nuclear':this.nucChecks,'mind':this.mindChecks,'quarks':this.quarkChecks,'confine':this.quarkChecks,'massgap':this.massGapChecks,'pci':this.pciChecks,'fieldnews':this.fieldNewsChecks,'iit':this.iitChecks,'mag':this.magChecks,'photon':this.phChecks,'duality':this.duChecks,'cat':this.ctChecks,'energy':this.enChecks,'heat':this.htChecks,'learn':this.learnChecks,'quantum-gravity':this.qgChecks,
         /* AGENT-ENGINES: checkSets. kind->checks entries for agent-built engines are spliced in above this line. */};
     },

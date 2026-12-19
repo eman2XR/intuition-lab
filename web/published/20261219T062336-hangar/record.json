@@ -1,0 +1,262 @@
+{
+  "id": "20261219T062336-hangar",
+  "status": "reviewed",
+  "question": "Ten metres of ship. Eight metres of hangar. Can both doors shut?",
+  "topic": "hangar",
+  "created": "2026-12-19T06:23:36+00:00",
+  "research": {
+    "claim": "Both gates shut together in the hangar frame. In the ship frame the exit opens before the entrance shuts. Everyone agrees the ship gets through safely.",
+    "explanation": "Each gate closes when its local clock reads −1.5 ns and opens at +1.5 ns. At the centre crossing, the pilot assigns +10.67 ns to the exit and −10.67 ns to the entrance.",
+    "assumptions": [
+      "The ship coasts at 0.8 c. Both gates are ideal switches with negligible thickness, programmed in advance."
+    ],
+    "prediction": "In the pilot’s frame the gold gate shuts 35.6 ns before the blue one. Each stays shut for 5 ns.",
+    "falsifier": "A ship touching a closed gate in just one frame would disprove the model’s consistency.",
+    "limitations": [
+      "The display shows coordinates reconstructed from synchronized clocks, rather than a camera image."
+    ],
+    "sources": [
+      {
+        "title": "The Barn and the Pole · UC Riverside Physics FAQ",
+        "url": "https://math.ucr.edu/home/baez/physics/Relativity/SR/barn_pole.html",
+        "supports": "The gate order and the Lorentz transformation of time."
+      }
+    ],
+    "sources_retrieved": true
+  },
+  "scene": {
+    "kind": "hangar",
+    "title": "The ten-metre ship and the eight-metre hangar",
+    "opening": "Ten metres of ship. Eight metres of hangar. Can both doors shut?",
+    "why": "Both gates close together. The pilot says one was already open. Which clock would you trust?",
+    "theme": "sand",
+    "accent": "sand",
+    "controls": "both",
+    "mass": 0.5,
+    "distance": 1,
+    "show_labels": true,
+    "duration": 110,
+    "takeaway": "Both gates shut together in the hangar frame. In the ship frame the exit opens before the entrance shuts. Everyone agrees the ship gets through safely.",
+    "next": "Leave time at zero. Slide from crew to pilot. Then scrub time to catch each gate closing.",
+    "beats": [
+      {
+        "title": "The bet",
+        "body": "Your ship is ten metres long. My hangar is only eight. I bet I can shut both gates with your whole ship inside, without touching it. Would you take that bet?"
+      },
+      {
+        "title": "My trick",
+        "body": "Fly through at eighty percent of the speed of light. My crew records the nose and tail positions at the same instant on synchronized hangar clocks. The marks are six metres apart. We call this length contraction."
+      },
+      {
+        "title": "Both doors",
+        "body": "Blue marks the entrance. Gold marks the exit. Watch the bright lines switch on together. Both gates stay shut for three billionths of a second. Then they open and you fly through."
+      },
+      {
+        "title": "Your objection",
+        "body": "Now ride with the ship. Your ship still measures ten metres. The moving hangar measures just four point eight. If both gates shut together, how could you possibly get through?"
+      },
+      {
+        "title": "Watch the gold gate",
+        "body": "Watch the gold exit. It shuts ahead of your nose. It opens again before the nose reaches it. The blue entrance has stayed open the whole time."
+      },
+      {
+        "title": "Now the blue one",
+        "body": "Now watch your tail clear the blue entrance. Only then does the blue gate shut. By now the gold gate is wide open. You were never between two closed gates in your frame."
+      },
+      {
+        "title": "Whose now?",
+        "body": "Freeze the flight as the two centres meet. Each gate has a clock that reads zero halfway through its closure. My crew says both read zero right now. You say the gold clock is already past zero, and the blue clock hasn’t reached it yet. The clocks count billionths of a second, called nanoseconds."
+      },
+      {
+        "title": "The hidden rule",
+        "body": "So who won the bet? I did, if we use my crew’s clocks. You did, if we use yours. Measuring length means marking both ends at the same time. And we left one thing out of the bet. Whose idea of the same time are we using?"
+      }
+    ],
+    "questions": [
+      {
+        "q": "What if we put a scratch detector on the ship?",
+        "a": "It stays silent in every frame. A scratch would require a gate and the ship to meet at one place and time. Observers can disagree about the order of distant events, but they all agree on whether two objects touch."
+      },
+      {
+        "q": "Is this a trick of the light?",
+        "a": "No. These are reconstructed positions, after accounting for light travel time. Each team uses clocks synchronised in its own frame."
+      },
+      {
+        "q": "Could the crew keep the ship trapped?",
+        "a": "No. The moving ship only fits briefly. Keeping the exit shut would cause a collision, and bringing the ship to rest would require a different analysis."
+      },
+      {
+        "q": "How far apart are the closures for the pilot?",
+        "a": "About 35.6 nanoseconds. The gates are ideal zero-thickness barriers. Their switches are set in advance, so neither gate sends a signal to trigger the other."
+      },
+      {
+        "q": "What do the sliders change?",
+        "a": "Time zero is when the ship and hangar centres meet. Keep time there and change your speed from the crew’s to the pilot’s. You are choosing which distant events count as simultaneous with that meeting. The two coloured bands show when each gate is shut in your chosen frame."
+      }
+    ],
+    "subtitle": "Both gates close together. The pilot says one was already open. Which clock would you trust?",
+    "line_width": 2,
+    "show_reference": false
+  },
+  "provider": "coding-session",
+  "provenance": {
+    "sources_retrieved": true,
+    "intro_note": "Made in a coding session. The interactive replay varies the observer’s speed while holding the physical flight fixed."
+  },
+  "checks": [
+    {
+      "name": "Crew measures a six-metre ship",
+      "pass": true
+    },
+    {
+      "name": "Both gates are shut at crew time zero",
+      "pass": true
+    },
+    {
+      "name": "Pilot measures a 4.8 m hangar and a 10 m ship",
+      "pass": true
+    },
+    {
+      "name": "Exit shuts about 35.6 ns before entry for pilot",
+      "pass": true
+    },
+    {
+      "name": "Neither gate is shut at pilot time zero",
+      "pass": true
+    },
+    {
+      "name": "Each closure lasts 3 ns for crew and 5 ns for pilot",
+      "pass": true
+    },
+    {
+      "name": "Ship clears both gates throughout closure in 81 frames",
+      "pass": true
+    }
+  ],
+  "revisions": [
+    {
+      "number": 1,
+      "accepted": true,
+      "scene": {
+        "kind": "hangar",
+        "title": "The ten-metre ship and the eight-metre hangar",
+        "opening": "Ten metres of ship. Eight metres of hangar. Can both doors shut?",
+        "why": "Both gates close together. The pilot says one was already open. Which clock would you trust?",
+        "theme": "sand",
+        "accent": "sand",
+        "controls": "both",
+        "mass": 0.5,
+        "distance": 1,
+        "show_labels": true,
+        "duration": 110,
+        "takeaway": "Both gates shut together in the hangar frame. In the ship frame the exit opens before the entrance shuts. Everyone agrees the ship gets through safely.",
+        "next": "Leave time at zero. Slide from crew to pilot. Then scrub time to catch each gate closing.",
+        "beats": [
+          {
+            "title": "The bet",
+            "body": "Your ship is ten metres long. My hangar is only eight. I bet I can shut both gates with your whole ship inside, without touching it. Would you take that bet?"
+          },
+          {
+            "title": "My trick",
+            "body": "Fly through at eighty percent of the speed of light. My crew records the nose and tail positions at the same instant on synchronized hangar clocks. The marks are six metres apart. We call this length contraction."
+          },
+          {
+            "title": "Both doors",
+            "body": "Blue marks the entrance. Gold marks the exit. Watch the bright lines switch on together. Both gates stay shut for three billionths of a second. Then they open and you fly through."
+          },
+          {
+            "title": "Your objection",
+            "body": "Now ride with the ship. Your ship still measures ten metres. The moving hangar measures just four point eight. If both gates shut together, how could you possibly get through?"
+          },
+          {
+            "title": "Watch the gold gate",
+            "body": "Watch the gold exit. It shuts ahead of your nose. It opens again before the nose reaches it. The blue entrance has stayed open the whole time."
+          },
+          {
+            "title": "Now the blue one",
+            "body": "Now watch your tail clear the blue entrance. Only then does the blue gate shut. By now the gold gate is wide open. You were never between two closed gates in your frame."
+          },
+          {
+            "title": "Whose now?",
+            "body": "Freeze the flight as the two centres meet. Each gate has a clock that reads zero halfway through its closure. My crew says both read zero right now. You say the gold clock is already past zero, and the blue clock hasn’t reached it yet. The clocks count billionths of a second, called nanoseconds."
+          },
+          {
+            "title": "The hidden rule",
+            "body": "So who won the bet? I did, if we use my crew’s clocks. You did, if we use yours. Measuring length means marking both ends at the same time. And we left one thing out of the bet. Whose idea of the same time are we using?"
+          }
+        ],
+        "questions": [
+          {
+            "q": "What if we put a scratch detector on the ship?",
+            "a": "It stays silent in every frame. A scratch would require a gate and the ship to meet at one place and time. Observers can disagree about the order of distant events, but they all agree on whether two objects touch."
+          },
+          {
+            "q": "Is this a trick of the light?",
+            "a": "No. These are reconstructed positions, after accounting for light travel time. Each team uses clocks synchronised in its own frame."
+          },
+          {
+            "q": "Could the crew keep the ship trapped?",
+            "a": "No. The moving ship only fits briefly. Keeping the exit shut would cause a collision, and bringing the ship to rest would require a different analysis."
+          },
+          {
+            "q": "How far apart are the closures for the pilot?",
+            "a": "About 35.6 nanoseconds. The gates are ideal zero-thickness barriers. Their switches are set in advance, so neither gate sends a signal to trigger the other."
+          },
+          {
+            "q": "What do the sliders change?",
+            "a": "Time zero is when the ship and hangar centres meet. Keep time there and change your speed from the crew’s to the pilot’s. You are choosing which distant events count as simultaneous with that meeting. The two coloured bands show when each gate is shut in your chosen frame."
+          }
+        ],
+        "subtitle": "Both gates close together. The pilot says one was already open. Which clock would you trust?",
+        "line_width": 2,
+        "show_reference": false
+      },
+      "checks": [
+        {
+          "name": "Crew measures a six-metre ship",
+          "pass": true
+        },
+        {
+          "name": "Both gates are shut at crew time zero",
+          "pass": true
+        },
+        {
+          "name": "Pilot measures a 4.8 m hangar and a 10 m ship",
+          "pass": true
+        },
+        {
+          "name": "Exit shuts about 35.6 ns before entry for pilot",
+          "pass": true
+        },
+        {
+          "name": "Neither gate is shut at pilot time zero",
+          "pass": true
+        },
+        {
+          "name": "Each closure lasts 3 ns for crew and 5 ns for pilot",
+          "pass": true
+        },
+        {
+          "name": "Ship clears both gates throughout closure in 81 frames",
+          "pass": true
+        }
+      ],
+      "frames": [],
+      "physics_review": {
+        "summary": "Gate times and clearances checked in both frames and at intermediate speeds."
+      },
+      "visual_review": {
+        "summary": "Entry and exit keep their colours across both views and timelines."
+      },
+      "learner_review": {
+        "summary": "The bet gives a concrete reason to ask who defines simultaneity."
+      },
+      "blind_review": {
+        "summary": "The illuminated barriers and clock readings distinguish the two outcomes without narration."
+      },
+      "narration_review": {
+        "summary": "The script follows one flight from two perspectives and resolves the opening bet."
+      }
+    }
+  ]
+}
