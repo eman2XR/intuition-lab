@@ -178,21 +178,20 @@ function askKey(sheet,note,done){
 }
 
 const AC=window.AudioContext||window.webkitAudioContext;
-// Talk answers and narration are levelled to one loudness, since Gemini's conversational voice comes out louder than
-// its narration: each stream keeps a running measure of its spoken level (silence ignored), and a gain brings it to
-// the same target.
-const SPEECH_LEVEL=.1;
-function leveller(ctx){
- const g=ctx.createGain();g.connect(ctx.destination);let energy=0,count=0;
+// Apply the answer trim to both the starting gain and every automatic correction.
+// This keeps replies about 6 dB lower even before enough speech arrives to measure.
+const SPEECH_LEVEL=.1, ANSWER_GAIN=.5;
+function leveller(ctx,trim=1){
+ const g=ctx.createGain();g.gain.value=trim;g.connect(ctx.destination);let energy=0,count=0;
  return {node:g,feed(ch){
   let sum=0,n=0;for(let i=0;i<ch.length;i++){const v=ch[i];if(v>.01||v<-.01){sum+=v*v;n++;}}
   if(n<200)return;energy+=sum;count+=n;if(count>24000*20){energy/=2;count/=2;}
-  const k=Math.min(3,Math.max(.2,SPEECH_LEVEL/Math.sqrt(energy/count)));g.gain.setTargetAtTime(k,ctx.currentTime,.05);}};
+  const k=Math.min(3,Math.max(.2,SPEECH_LEVEL/Math.sqrt(energy/count)));g.gain.setTargetAtTime(trim*k,ctx.currentTime,.05);}};
 }
 async function connect(key,instruction,on){
  let model;try{model=get(KEYS.model)||await findModel(key);put(KEYS.model,model);}catch(err){on.failed(err.message);return null;}
  const ctx=on.ctx||new AC();ctx.resume();
- let playAt=0, mic=null, muted=false, captureCtx=null;const playing=new Set(), out=leveller(ctx);
+ let playAt=0, mic=null, muted=false, captureCtx=null;const playing=new Set(), out=leveller(ctx,ANSWER_GAIN);
  const ws=new WebSocket(`${SOCKET}?key=${encodeURIComponent(key)}`);
  const send=m=>{if(ws.readyState===1)ws.send(JSON.stringify(m));};
  const live={model,ready:false,
