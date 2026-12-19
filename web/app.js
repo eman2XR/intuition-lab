@@ -19,8 +19,18 @@ const records=new Map(), loading=new Map(), thumbs=new Set();
 document.body.dataset.view=VIEW;
 
 function norm(s){return (s||'').toLowerCase().replace(/\W+/g,'');}
-// Guides are listed by the later of when each was published and when the owner last featured it, so featuring guides
-// one after another sets their order and a new guide still arrives on top.
+// Existing home cards retain home:true. New records stay in the track until the owner features them.
+let trackPublished=[];
+function splitPublished(list){
+ const home=[], track=[];
+ for(const guide of list)(guide.home===true||guide.featured?home:track).push(guide);
+ return {home,track};
+}
+function publishedGuides(){return entries.concat(trackPublished);}
+function trackGuides(){
+ const published=new Set(publishedGuides().map(e=>e.id));
+ return trackPublished.filter(e=>!e.archived).concat(drafts.filter(d=>!published.has(d.id)));
+}
 const rankOf=e=>Math.max(new Date(e.created||0).getTime()||0,new Date(e.featured||0).getTime()||0);
 function newestFirst(a,b){return rankOf(b)-rankOf(a);}
 const featuredLead=e=>!!e?.featured&&new Date(e.featured).getTime()>new Date(e.created).getTime();
@@ -63,7 +73,7 @@ function themed(media,entry,record){const th=IntuitionDraw.theme(record?.scene||
  media.style.setProperty('--card-top',th.top);media.style.setProperty('--card-bottom',th.bottom);return media;}
 // Before playback the stage shows the same baked poster as the guide's card.
 function stagePoster(data){const img=$('stage-poster');if(!img)return;delete img.dataset.ready;img.classList.add('gone');
- const entry=entries.find(e=>e.id===data.id), src=data.provider==='draft'||data.provider==='fixture'?'':(entry?.poster||(data.id?`published/${data.id}/poster.jpg`:''));
+ const entry=publishedGuides().find(e=>e.id===data.id), src=data.provider==='draft'||data.provider==='fixture'?'':(entry?.poster||(data.id?`published/${data.id}/poster.jpg`:''));
  if(!src){img.removeAttribute('src');return;}
  img.onload=()=>{img.dataset.ready='1';if(!IntuitionScene.getState?.().started)img.classList.remove('gone');};img.onerror=()=>{delete img.dataset.ready;img.classList.add('gone');};img.src=src;}
 function show(data){
@@ -80,7 +90,7 @@ function show(data){
  $('run-banner').dataset.status=fixture?'example':data.status||'';
  if(data.provenance?.sources_retrieved===false){put('run-banner','Reviewed · sources not retrieved');$('run-banner').dataset.status='unverified';}
  if(draft){put('run-banner','Not reviewed by the lab');$('run-banner').dataset.status='draft';}
- const archived=entries.some(e=>e.id===data.id&&e.archived);
+ const archived=publishedGuides().some(e=>e.id===data.id&&e.archived);
  put('draft-note',draft&&scene?IntuitionDraw.disclosure(scene):archived?'Archived — kept here and open by its link, but not shown on the home page.':'');
  renderBehind(data);renderCards();updateTalk();renderPath();
 }
@@ -169,14 +179,14 @@ let cardsKey='';
 function renderCards(){
  const lead=VIEW==='home'?[...entries].filter(e=>!e.archived).sort(newestFirst)[0]:null;
  // Rebuilt only when what the cards show has changed, so the minute's status refresh keeps keyboard focus.
- const key=JSON.stringify([current?.id,entries.map(e=>e.id+(e.archived?'~':'')+(e.featured||'')),drafts.map(d=>d.id),[...watched],records.has(lead?.id),!!example,
+ const key=JSON.stringify([current?.id,publishedGuides().map(e=>e.id+(e.home?"!":"")+(e.archived?'~':'')+(e.featured||'')),drafts.map(d=>d.id),[...watched],records.has(lead?.id),!!example,
   VIEW==='home'&&[!!curriculum,[...picks.keys()],attempts.map(a=>[a.question,a.status,a.topic]),document.body.dataset.paused]]);
  if(key===cardsKey)return;cardsKey=key;
  thumbs.forEach(c=>visible.unobserve(c));thumbs.clear();
  if(VIEW==='track'){
-  // The owner's learning track, a page of its own: the drafts, newest first.
-  $('track-wrap').hidden=false;put('track-count',drafts.length?`${drafts.length} guide${drafts.length>1?'s':''}`:'Nothing here yet');
-  $('track').replaceChildren(...[...drafts].sort(newestFirst).map(cardFor));
+  const track=trackGuides();
+  $('track-wrap').hidden=false;put('track-count',track.length?`${track.length} guide${track.length>1?'s':''}`:'Nothing here yet');
+  $('track').replaceChildren(...track.sort(newestFirst).map(cardFor));
  }else if(VIEW==='home'){
   // The newest published investigation leads; every other one follows in a single grid.
   const leadCard=lead?card(lead,records.get(lead.id)):example?card({id:'example',title:example.scene.title.replace(/\n/g,' ')},example):null;
@@ -186,9 +196,9 @@ function renderCards(){
   $('gallery').replaceChildren(...gallery(lead));
  }else{
   // Related first: investigations from the same chapter of the curriculum, else from the same topic, then the rest.
-  const here=entries.find(e=>e.id===current?.id)||current, chapterOf=e=>String(e?.curriculum||'').split('.')[0];
+  const here=publishedGuides().find(e=>e.id===current?.id)||current, chapterOf=e=>String(e?.curriculum||'').split('.')[0];
   const near=e=>here?(chapterOf(here)&&chapterOf(e)===chapterOf(here)?2:0)+(topicOf(e)===topicOf(here)?1:0):0;
-  const others=[...entries,...(ownerDevice?drafts:[])].filter(e=>e.id!==current?.id&&!e.archived).sort((a,b)=>near(b)-near(a)).slice(0,4);
+  const others=[...entries,...(ownerDevice?trackGuides():[])].filter(e=>e.id!==current?.id&&!e.archived).sort((a,b)=>near(b)-near(a)).slice(0,4);
   $('more-list').replaceChildren(...others.map(cardFor));
   $('more').hidden=!others.length;
  }
@@ -237,14 +247,17 @@ async function openGuide(id,tries=0){
  if(waiting)setTimeout(()=>openGuide(id,tries+1),20000);
 }
 async function loadEntries(){
- try{const response=await fetch('published/index.json',{cache:'no-store'});if(response.ok)entries=await response.json();}catch{}
+ try{const response=await fetch('published/index.json',{cache:'no-store'});if(response.ok){
+  const groups=splitPublished(await response.json());
+  entries=groups.home;trackPublished=groups.track;
+ }}catch{}
 }
 async function loadPublished(){
  await Promise.all([loadEntries(),fetch('drafts/index.json',{cache:'no-store'}).then(r=>r.ok?r.json():[]).then(list=>{drafts=list.map(d=>({...d,draft:true}));}).catch(()=>{})]);
  if(requestedDraft){const record=await getRecord('draft:'+requestedDraft).catch(()=>null);if(record){show(record);openAt(requestedAt);}else unavailable('This draft is no longer available.','',true);}
  else if(requestedGuide)await openGuide(requestedGuide);
  // The featured card shows its record's subtitle, so it loads first; the other previews load as they scroll in.
- else if(entries.length)await getRecord([...entries].sort(newestFirst)[0].id).catch(()=>null);
+ else if(entries.some(e=>!e.archived))await getRecord(entries.filter(e=>!e.archived).sort(newestFirst)[0].id).catch(()=>null);
  else await getExample().catch(()=>null);
  renderCards();renderPath();
 }
@@ -592,19 +605,21 @@ function updateTalk(){
  $('feedback').href=issueURL('lab:feedback',`Feedback: ${title}`.slice(0,120),`guide: ${guide}\n\nWhat worked:\n\nWhat was confusing:\n\n`);
  // Owner-only curation: Archive hides this guide from the home page (Restore lists it again). It opens a GitHub issue
  // that a workflow applies within a few minutes; issues from anyone else are ignored.
- const link=$('archive'), real=current?.id&&current.provider!=='fixture'&&current.provider!=='draft'&&entries.some(e=>e.id===current.id), archived=entries.some(e=>e.id===current?.id&&e.archived);
+ const link=$('archive'), real=current?.id&&current.provider!=='fixture'&&current.provider!=='draft'&&publishedGuides().some(e=>e.id===current.id), archived=publishedGuides().some(e=>e.id===current?.id&&e.archived);
  link.hidden=$('archive-sep').hidden=!real;
  // On a guide from the learning track, Feature asks for it to be published to the main page.
  const feature=$('feature'), inTrack=ownerDevice&&!!requestedDraft&&drafts.some(d=>d.id===current?.id);feature.hidden=$('feature-sep').hidden=!(real&&!archived)&&!inTrack;
  if(real&&!archived)feature.href=issueURL('lab:feature',`Feature: ${title}`.slice(0,120),`guide: ${guide}\n\nMove this guide to the top of the home page.`);
  else if(inTrack)feature.href=issueURL('lab:feature',`Feature: ${title}`.slice(0,120),`guide: ${guide}\n\nPublish this guide from my learning track to the main page.`);
  if(real){
+  const trackOnly=trackPublished.some(e=>e.id===current.id);
+  if(trackOnly&&!archived)link.hidden=$('archive-sep').hidden=true;
   link.textContent=archived?'Restore':'Archive';
   link.href=issueURL(archived?'lab:unarchive':'lab:archive',`${archived?'Restore':'Archive'}: ${title}`.slice(0,120),
    `guide: ${guide}\n\n${archived?'Show this guide on the home page again.':'Hide this guide from the home page. It stays here and open by its link.'}`);
  }
 }
-function doneItem(item){return entries.find(e=>e.curriculum===item.id||norm(e.question)===norm(item.question));}
+function doneItem(item){return publishedGuides().find(e=>e.curriculum===item.id||norm(e.question)===norm(item.question));}
 // Requests only make sense while the daily run is on; while paused, unexplored items just say so.
 function requestFor(item){
  if(document.body.dataset.paused!=='no')return el('span',{className:'state wait',textContent:'Not yet'});
@@ -621,7 +636,7 @@ function draftFor(item,used){const d=drafts.find(x=>!used.has(x.id)&&x.kind===it
 // a picture. Shared by the Next panel.
 function openItems(){
  if(!curriculum)return {ready:[],later:[]};
- const used=new Set(), pictured=i=>entries.some(e=>e.topic===i.model), open=curriculum.chapters.flatMap(c=>c.items).filter(i=>!doneItem(i)&&!pictured(i)&&!draftFor(i,used));
+ const used=new Set(), pictured=i=>publishedGuides().some(e=>e.topic===i.model), open=curriculum.chapters.flatMap(c=>c.items).filter(i=>!doneItem(i)&&!pictured(i)&&!draftFor(i,used));
  return {ready:retryOrder(open.filter(i=>i.ready&&!triedItem(i))),later:open.filter(i=>!i.ready)};
 }
 // Every other reviewed investigation in one grid, newest first. Drafts live apart, in the owner's learning track.

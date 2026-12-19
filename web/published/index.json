@@ -16,7 +16,8 @@
     "title": "A million dollars for one proof",
     "theme": "cinema",
     "poster": "published/20261204T192218-massgap/poster.jpg",
-    "curriculum": "11.5"
+    "curriculum": "11.5",
+    "home": true
   },
   {
     "id": "20261129T062025-qft",
@@ -27,7 +28,8 @@
     "title": "What is a particle, really?",
     "theme": "sand",
     "poster": "published/20261129T062025-qft/poster.jpg",
-    "updated": "2026-11-29T19:04:24Z"
+    "updated": "2026-11-29T19:04:24Z",
+    "home": true
   },
   {
     "id": "20261127T192316-holography",
@@ -39,7 +41,8 @@
     "theme": "cinema",
     "poster": "published/20261127T192316-holography/poster.jpg",
     "updated": "2026-11-28T21:53:00Z",
-    "featured": "2026-11-30T03:18:36Z"
+    "featured": "2026-11-30T03:18:36Z",
+    "home": true
   },
   {
     "id": "20261127T013120-flame",
@@ -49,7 +52,8 @@
     "curriculum": "8.1",
     "title": "Why does a flame point up?",
     "theme": "sage",
-    "poster": "published/20261127T013120-flame/poster.jpg"
+    "poster": "published/20261127T013120-flame/poster.jpg",
+    "home": true
   },
   {
     "id": "20261125T192306-arrow-of-time",
@@ -59,7 +63,8 @@
     "curriculum": "7.3",
     "title": "Why does time only run forward?",
     "theme": "mist",
-    "poster": "published/20261125T192306-arrow-of-time/poster.jpg"
+    "poster": "published/20261125T192306-arrow-of-time/poster.jpg",
+    "home": true
   },
   {
     "id": "20261124T084818-expansion",
@@ -70,7 +75,8 @@
     "title": "How do we know the universe is expanding?",
     "theme": "cinema",
     "poster": "published/20261124T084818-expansion/poster.jpg",
-    "updated": "2026-11-29T01:55:12Z"
+    "updated": "2026-11-29T01:55:12Z",
+    "home": true
   },
   {
     "id": "20261123T185957-moon-phases",
@@ -81,7 +87,8 @@
     "title": "Why does the Moon change shape?",
     "theme": "lilac",
     "poster": "published/20261123T185957-moon-phases/poster.jpg",
-    "archived": true
+    "archived": true,
+    "home": true
   },
   {
     "id": "20261122T223447-radio",
@@ -93,7 +100,8 @@
     "theme": "sand",
     "poster": "published/20261122T223447-radio/poster.jpg",
     "updated": "2026-11-23T17:45:51Z",
-    "archived": true
+    "archived": true,
+    "home": true
   },
   {
     "id": "20261122T084338-doppler",
@@ -103,7 +111,8 @@
     "curriculum": "3.5",
     "title": "Why does a passing siren drop in pitch?",
     "theme": "sky",
-    "poster": "published/20261122T084338-doppler/poster.jpg"
+    "poster": "published/20261122T084338-doppler/poster.jpg",
+    "home": true
   },
   {
     "id": "20261120T235402-seasons",
@@ -114,7 +123,8 @@
     "title": "Why is summer warmer than winter?",
     "theme": "sage",
     "updated": "2026-11-21T21:43:57Z",
-    "poster": "published/20261120T235402-seasons/poster.jpg"
+    "poster": "published/20261120T235402-seasons/poster.jpg",
+    "home": true
   },
   {
     "id": "20261119T213007-simpson",
@@ -125,7 +135,8 @@
     "title": "Simpson's paradox: how can a treatment win every test but lose overall?",
     "theme": "sage",
     "archived": true,
-    "poster": "published/20261119T213007-simpson/poster.jpg"
+    "poster": "published/20261119T213007-simpson/poster.jpg",
+    "home": true
   },
   {
     "id": "20261118T190258-monty-hall",
@@ -136,7 +147,8 @@
     "title": "The Monty Hall problem: should you switch doors?",
     "theme": "mist",
     "poster": "published/20261118T190258-monty-hall/poster.jpg",
-    "featured": "2026-12-13T05:59:50Z"
+    "featured": "2026-12-13T05:59:50Z",
+    "home": true
   },
   {
     "id": "20261117T200743-eratosthenes",
@@ -147,7 +159,8 @@
     "title": "How did Eratosthenes measure the Earth with a stick?",
     "theme": "lilac",
     "updated": "2026-11-20T01:53:04Z",
-    "poster": "published/20261117T200743-eratosthenes/poster.jpg"
+    "poster": "published/20261117T200743-eratosthenes/poster.jpg",
+    "home": true
   },
   {
     "id": "20261116T192404-two-slit-particles",
@@ -158,7 +171,8 @@
     "title": "Wave–particle duality: the double-slit experiment",
     "theme": "rose",
     "updated": "2026-11-20T04:11:41Z",
-    "poster": "published/20261116T192404-two-slit-particles/poster.jpg"
+    "poster": "published/20261116T192404-two-slit-particles/poster.jpg",
+    "home": true
   },
   {
     "id": "20261115T201917-light-clock",
@@ -168,7 +182,8 @@
     "curriculum": "2.1",
     "title": "Why does a moving clock tick slowly?",
     "theme": "night",
-    "poster": "published/20261115T201917-light-clock/poster.jpg"
+    "poster": "published/20261115T201917-light-clock/poster.jpg",
+    "home": true
   },
   {
     "id": "20261114T182923-simultaneity",
@@ -179,7 +194,8 @@
     "title": "Does “at the same time” depend on how you move?",
     "updated": "2026-11-15T04:24:43Z",
     "theme": "sky",
-    "poster": "published/20261114T182923-simultaneity/poster.jpg"
+    "poster": "published/20261114T182923-simultaneity/poster.jpg",
+    "home": true
   },
   {
     "id": "20261102T170016-a02e7bd6",
@@ -191,7 +207,8 @@
     "updated": "2026-11-09T03:17:36Z",
     "archived": true,
     "theme": "night",
-    "poster": "published/20261102T170016-a02e7bd6/poster.jpg"
+    "poster": "published/20261102T170016-a02e7bd6/poster.jpg",
+    "home": true
   },
   {
     "id": "20261101T172324-12e71822",
@@ -202,7 +219,8 @@
     "title": "Why is the night sky dark?",
     "updated": "2026-11-01T19:19:30Z",
     "theme": "night",
-    "poster": "published/20261101T172324-12e71822/poster.jpg"
+    "poster": "published/20261101T172324-12e71822/poster.jpg",
+    "home": true
   },
   {
     "id": "20261101T170219-falling-lift",
@@ -212,7 +230,8 @@
     "title": "How much do you weigh in a falling lift?",
     "updated": "2026-11-01T17:02:19Z",
     "theme": "rose",
-    "poster": "published/20261101T170219-falling-lift/poster.jpg"
+    "poster": "published/20261101T170219-falling-lift/poster.jpg",
+    "home": true
   },
   {
     "id": "20261101T170218-who-is-falling",
@@ -222,7 +241,8 @@
     "title": "Who is really falling?",
     "updated": "2026-11-01T17:02:18Z",
     "theme": "sage",
-    "poster": "published/20261101T170218-who-is-falling/poster.jpg"
+    "poster": "published/20261101T170218-who-is-falling/poster.jpg",
+    "home": true
   },
   {
     "id": "20261101T170217-twin-paths",
@@ -232,7 +252,8 @@
     "title": "Why the travelling twin comes home younger",
     "updated": "2026-11-01T17:02:17Z",
     "theme": "mist",
-    "poster": "published/20261101T170217-twin-paths/poster.jpg"
+    "poster": "published/20261101T170217-twin-paths/poster.jpg",
+    "home": true
   },
   {
     "id": "20261101T170216-curvature",
@@ -242,7 +263,8 @@
     "title": "What curved spacetime really means",
     "updated": "2026-11-01T17:02:16Z",
     "theme": "lilac",
-    "poster": "published/20261101T170216-curvature/poster.jpg"
+    "poster": "published/20261101T170216-curvature/poster.jpg",
+    "home": true
   },
   {
     "id": "20261101T170215-moon-two-tides",
@@ -252,7 +274,8 @@
     "title": "Why the Moon raises two tides, not one",
     "updated": "2026-11-01T17:02:15Z",
     "theme": "sky",
-    "poster": "published/20261101T170215-moon-two-tides/poster.jpg"
+    "poster": "published/20261101T170215-moon-two-tides/poster.jpg",
+    "home": true
   },
   {
     "id": "20261101T170214-river-black-hole",
@@ -262,7 +285,8 @@
     "title": "Why light can’t escape a black hole",
     "updated": "2026-11-01T17:02:14Z",
     "theme": "sand",
-    "poster": "published/20261101T170214-river-black-hole/poster.jpg"
+    "poster": "published/20261101T170214-river-black-hole/poster.jpg",
+    "home": true
   },
   {
     "id": "20261101T071813-sky-colour",
@@ -272,7 +296,8 @@
     "title": "Why is the sky blue, but the sunset red?",
     "updated": "2026-11-02T01:58:05Z",
     "theme": "mist",
-    "poster": "published/20261101T071813-sky-colour/poster.jpg"
+    "poster": "published/20261101T071813-sky-colour/poster.jpg",
+    "home": true
   },
   {
     "id": "20261101T071812-shared-birthdays",
@@ -282,7 +307,8 @@
     "title": "Why do 23 people give even odds of a shared birthday?",
     "updated": "2026-11-01T07:18:12Z",
     "theme": "rose",
-    "poster": "published/20261101T071812-shared-birthdays/poster.jpg"
+    "poster": "published/20261101T071812-shared-birthdays/poster.jpg",
+    "home": true
   },
   {
     "id": "20261029T175059-82fa6e44",
@@ -294,7 +320,8 @@
     "updated": "2026-11-01T18:08:37Z",
     "featured": "2026-11-15T04:49:22Z",
     "theme": "lilac",
-    "poster": "published/20261029T175059-82fa6e44/poster.jpg"
+    "poster": "published/20261029T175059-82fa6e44/poster.jpg",
+    "home": true
   },
   {
     "id": "20261027T163256-3e5bd32e",
@@ -305,7 +332,8 @@
     "title": "Why waves fan out after a narrow gap",
     "updated": "2026-11-01T18:08:37Z",
     "theme": "sage",
-    "poster": "published/20261027T163256-3e5bd32e/poster.jpg"
+    "poster": "published/20261027T163256-3e5bd32e/poster.jpg",
+    "home": true
   },
   {
     "id": "20261027T163007-b6176074",
@@ -316,7 +344,8 @@
     "title": "Why a particle can’t have an exact place and an exact speed",
     "updated": "2026-11-02T01:58:05Z",
     "theme": "lilac",
-    "poster": "published/20261027T163007-b6176074/poster.jpg"
+    "poster": "published/20261027T163007-b6176074/poster.jpg",
+    "home": true
   },
   {
     "id": "20261027T162558-9d749f98",
@@ -327,7 +356,8 @@
     "title": "Why a trapped particle can only have certain energies",
     "updated": "2026-11-01T18:08:37Z",
     "theme": "sand",
-    "poster": "published/20261027T162558-9d749f98/poster.jpg"
+    "poster": "published/20261027T162558-9d749f98/poster.jpg",
+    "home": true
   },
   {
     "id": "20261027T160931-173edbbc",
@@ -338,7 +368,8 @@
     "title": "Why a guitar string plays only certain notes",
     "updated": "2026-11-01T18:08:37Z",
     "theme": "sky",
-    "poster": "published/20261027T160931-173edbbc/poster.jpg"
+    "poster": "published/20261027T160931-173edbbc/poster.jpg",
+    "home": true
   },
   {
     "id": "20261027T160200-e017fbe8",
@@ -349,7 +380,8 @@
     "title": "When two waves meet: ripples that add, cancel and draw stripes",
     "updated": "2026-11-01T18:08:37Z",
     "theme": "mist",
-    "poster": "published/20261027T160200-e017fbe8/poster.jpg"
+    "poster": "published/20261027T160200-e017fbe8/poster.jpg",
+    "home": true
   },
   {
     "id": "20261027T154449-550db489",
@@ -361,7 +393,8 @@
     "updated": "2026-11-01T18:08:37Z",
     "featured": "2026-11-15T20:25:48Z",
     "theme": "sand",
-    "poster": "published/20261027T154449-550db489/poster.jpg"
+    "poster": "published/20261027T154449-550db489/poster.jpg",
+    "home": true
   },
   {
     "id": "20261027T041411-61589ffe",
@@ -371,6 +404,7 @@
     "title": "Why clocks at different heights tick at different rates",
     "updated": "2026-11-02T01:58:05Z",
     "theme": "sage",
-    "poster": "published/20261027T041411-61589ffe/poster.jpg"
+    "poster": "published/20261027T041411-61589ffe/poster.jpg",
+    "home": true
   }
 ]
