@@ -8371,7 +8371,7 @@ function drawHangar(c,w,h,s,z){
    view(false,0,h/2);c.restore();return;
  }
  const Y=h*.49,phase=(i,k)=>clamp((t-at(i))/Math.max(1,at(k)-at(i)));
- if(j===0){let y=h*.34;view(false,0,y,false,true);txt('Hangar  ·  8 m',m,y-1.38*D-1.45*sz);measure(m,y+D*4.62,D*10,'Ship  ·  10 m');return}
+ if(j===0){let y=h*.34;view(false,0,y,false,true);txt('Garage  ·  8 m',m,y-1.38*D-1.45*sz);measure(m,y+D*4.62,D*10,'Ship  ·  10 m');return}
  if(j===6){txt('Gate clocks  ·  crew’s now',m,h*.05,ink,.86);txt('Gate clocks  ·  pilot’s now',m,h*.535,ink,.86);view(false,0,h*.33,true);view(true,0,h*.82,true);return}
  let pilot=j>=3,tm=0;
  if(j===1)tm=-13*(1-smooth(phase(0,1)));
@@ -8396,9 +8396,9 @@ function drawHangar(c,w,h,s,z){
    });
    return;
  }
- txt(pilot?'PILOT  ·  SHIP AT REST':'CREW  ·  HANGAR AT REST',m,h*.11,ink,.9);
+ txt(pilot?'PILOT  ·  SHIP AT REST':'CREW  ·  GARAGE AT REST',m,h*.11,ink,.9);
  view(pilot,tm,Y);
- if(j===1||j===3){if(Math.abs(tm)<.001)measure(m,Y+D*1.85,D*(pilot?4.8:6),pilot?'Hangar  ·  4.8 m':'Ship  ·  6 m');if(j===3)txt('Ship  ·  10 m',m,Y-D*1.38-sz*1.4)}
+ if(j===1||j===3){if(Math.abs(tm)<.001)measure(m,Y+D*1.85,D*(pilot?4.8:6),pilot?'Garage  ·  4.8 m':'Ship  ·  6 m');if(j===3)txt('Ship  ·  10 m',m,Y-D*1.38-sz*1.4)}
  else {for(let d of [-1,1]){let q=Physics.hangar(pilot ? .8 : 0,tm).gates[(d+1)/2].clock;txt((d<0?'Entry':'Exit')+'  ·  '+(Math.abs(q)<=1.5?'SHUT':'open'),w*(d<0?.26:.74),h*.83,d<0?a:b)}}
 }
 

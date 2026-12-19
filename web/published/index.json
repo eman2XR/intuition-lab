@@ -1,10 +1,10 @@
 [
   {
     "id": "20261219T062336-hangar",
-    "question": "Ten metres of ship. Eight metres of hangar. Can both doors shut?",
+    "question": "Can a spaceship fit inside a garage shorter than itself?",
     "topic": "hangar",
     "created": "2026-12-19T06:23:36+00:00",
-    "title": "The ten-metre ship and the eight-metre hangar",
+    "title": "Can a spaceship fit inside a garage shorter than itself?",
     "theme": "sand",
     "poster": "published/20261219T062336-hangar/poster.jpg"
   },
