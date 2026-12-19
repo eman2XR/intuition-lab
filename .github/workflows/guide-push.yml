@@ -1,0 +1,54 @@
+name: Guide notifications
+on:
+  workflow_run:
+    workflows: ["Publish website"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      test:
+        description: Send a test notification instead of checking for new guides
+        type: boolean
+        default: false
+  issues:
+    types: [opened, labeled]
+
+permissions: {}
+concurrency:
+  group: guide-push
+  cancel-in-progress: false
+jobs:
+  notify:
+    if: >-
+      github.repository == 'eman2XR/intuition-lab' && github.ref == 'refs/heads/main' &&
+      (github.event_name == 'workflow_dispatch' ||
+       (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success' &&
+        github.event.workflow_run.head_repository.full_name == github.repository) ||
+       (github.event_name == 'issues' && github.event.issue.user.login == github.repository_owner &&
+        contains(github.event.issue.labels.*.name, 'lab:push')))
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      contents: write
+      issues: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+          sparse-checkout: |
+            scripts
+            web/push.json
+            web/published/index.json
+            tests/test_cloud_push.py
+          sparse-checkout-cone-mode: false
+      - name: Check notification logic offline
+        run: |
+          node scripts/push.mjs selftest
+          python3 -m unittest discover -s tests -p test_cloud_push.py
+      - name: Process subscriptions and published guides
+        env:
+          LAB_PUSH: ${{ secrets.LAB_PUSH }}
+          GH_TOKEN: ${{ github.token }}
+          TEST_PUSH: ${{ inputs.test }}
+        run: python3 scripts/cloud_push.py

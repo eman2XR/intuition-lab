@@ -70,6 +70,9 @@ def notify(title, body, url, state_dir=STATE, endpoint=None):
     and returns False."""
     try:
         folder = Path(state_dir)
+        if '?guide=' in url and (folder / 'cloud-push.enabled').exists():
+            print('Guide push handled by GitHub Actions.', flush=True)
+            return True
         if not (folder / 'vapid.json').exists() or not (folder / 'push-subscriptions.json').exists():
             print('Push skipped: no key pair or subscriptions in the state folder.', flush=True)
             return False
@@ -117,6 +120,8 @@ def unseal(sealed, state_dir=STATE):
 def inbox(site, runner=subprocess.run, state_dir=STATE):
     """Open the owner's sign-up issues: add each device, send it a welcome notification, then comment and close the
     issue. Returns one line per issue."""
+    if (Path(state_dir) / 'cloud-push.enabled').exists():
+        return ['Device signup handled by GitHub Actions.']
     listed = runner(['gh', 'issue', 'list', '-R', REPO, '--author', OWNER, '--state', 'open', '--search', 'intuition-push in:body',
                      '--limit', '50', '--json', 'number,body'], text=True, capture_output=True, timeout=60)
     if listed.returncode:
