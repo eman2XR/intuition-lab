@@ -1607,6 +1607,27 @@
         'The reversal needs the groups mixed differently':this.simpsonGap(0)===0&&this.simpsonGap(1)>0,
       }).map(([name,pass])=>({name,pass}));
     },
+    // Positive velocity is up. k includes a nominal slip correction.
+    oilDrift(n,f) {
+      const r=5e-7, e=1.602176634e-19, k=6*Math.PI*1.81e-5*r/1.16;
+      const weight=(4/3)*Math.PI*r**3*(900-1.2)*9.81, field=f*weight/(2*e);
+      const lift=n*e*field, velocity=(lift-weight)/k, mark=weight/(2*k);
+      return {weight,field,lift,velocity,mark,k,rate:velocity/mark};
+    },
+    oilChecks() {
+      const v=(n,f=1)=>this.oilDrift(n,f), near=(a,b)=>Math.abs(a-b)<1e-8;
+      const runs=Array.from({length:505},(_,i)=>v(i%5,Math.floor(i/5)/100));
+      return Object.entries({
+        'No field gives two marks down for every charge':[0,1,2,3,4].every(n=>near(v(n,0).rate,-2)),
+        'Two charges at full voltage balance four at half':near(v(2).rate,0)&&near(v(4,.5).rate,0),
+        'One electron cannot lift this drop at full field':near(v(1).rate,-1),
+        'Two successive gains give one then two marks up':near(v(3).rate,1)&&near(v(4).rate,2),
+        'A three-quarter field gives an intermediate speed':near(v(2,.75).rate,-.5),
+        'Drag and effective weight balance lift at all 505 settings':runs.every(s=>near((s.weight+s.k*s.velocity)/s.weight,s.lift/s.weight)),
+        'Mean speeds agree with the calibrated ruler':runs.every((s,i)=>near(s.rate,(i%5)*Math.floor(i/5)/100-2)),
+        'Length and electric field have the expected SI scales':near(v(2).mark*1e6,15.6967226519337)&&Math.abs(v(2).field-14407.56)<.01
+      }).map(([name,pass])=>({name,pass}));
+    },
     // Observer moves at u times c relative to the hangar. Lengths in metres, time in ns.
     hangar(u,t) {
       const c=.299792458, f=Math.sqrt(1-u*u), beta=(.8-u)/(1-.8*u);
@@ -1636,7 +1657,7 @@
       }).map(([name,pass])=>({name,pass}));
     },
     checkSets() {
-      return {'hangar':this.hangarChecks,'gravity-clocks':this.clockChecks,'spacetime':this.spacetimeChecks,'interference':this.waveChecks,
+      return {'oildrop':this.oilChecks,'hangar':this.hangarChecks,'gravity-clocks':this.clockChecks,'spacetime':this.spacetimeChecks,'interference':this.waveChecks,
         'two-slit-particles':this.waveChecks,'seasons':this.seasonChecks,'standing-waves':this.ropeChecks,'tunneling':this.tunnelChecks,'wave-packet':this.packetChecks,'quantum-well':this.wellChecks,'falling-time':this.fallChecks,'diffraction':this.gapChecks,'twin-trip':this.spacetimeChecks,'spacetime-paths':this.pathChecks,'light-clock':this.lightClockChecks,'river':this.riverChecks,'fall-views':this.viewsChecks,'tides':this.tidesChecks,'lift':this.liftChecks,'moon-tides':this.moonChecks,'attention':this.attentionChecks,'speed-limit':this.limitChecks,'birthdays':this.birthdayChecks,'sky-colour':this.skyChecks,'night-sky':this.nightChecks,'simultaneity':this.simulChecks,'eratosthenes':this.earthChecks,'monty-hall':this.montyChecks,'simpson':this.simpsonChecks,'doppler':this.dopplerChecks,'radio':this.radioChecks,'moon-phases':this.phaseChecks,'expansion':this.expansionChecks,'arrow-of-time':this.arrowChecks,'flame':this.flameChecks,'holography':this.holoChecks,'qft':this.qftChecks,'atoms':this.atomChecks,'nuclear':this.nucChecks,'mind':this.mindChecks,'quarks':this.quarkChecks,'confine':this.quarkChecks,'massgap':this.massGapChecks,'pci':this.pciChecks,'fieldnews':this.fieldNewsChecks,'iit':this.iitChecks,'mag':this.magChecks,'photon':this.phChecks,'duality':this.duChecks,'cat':this.ctChecks,'energy':this.enChecks,'heat':this.htChecks,'learn':this.learnChecks,'quantum-gravity':this.qgChecks,
         /* AGENT-ENGINES: checkSets. kind->checks entries for agent-built engines are spliced in above this line. */};
     },

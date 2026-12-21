@@ -1,0 +1,247 @@
+{
+  "id": "20261220T073154-oildrop",
+  "status": "draft",
+  "question": "A drop of oil that can count",
+  "topic": "oildrop",
+  "created": "2026-12-20T07:31:54Z",
+  "provider": "coding-session",
+  "research": {
+    "claim": "At a fixed nonzero field, equal changes in the charge of one small oil drop give equal changes in its signed terminal drift velocity.",
+    "explanation": "Upward positive. For downward field magnitude E and charge −ne, the terminal balance gives v = (neE − W)/k, with buoyancy-corrected weight W and linear drag coefficient k. Choose the reference field E₀ = W/(2e) and a ruler interval W × 1 s/(2k). Thus v in marks/s is nE/E₀ − 2. In a measurement one instead infers e from k Δv/E using independent calibrations.",
+    "prediction": "At full voltage the inferred speeds for 1, 2, 3 and 4 excess electrons are −1, 0, +1 and +2 marks per second. Four at half voltage hover.",
+    "falsifier": "A repeatable intermediate mean speed at the same calibrated field, radius and air conditions, beyond measurement uncertainty, would challenge this whole-step model.",
+    "assumptions": [
+      "Illustrative spherical oil drop, radius 0.50 μm, oil and air densities 900 and 1.2 kg/m³, gravity 9.81 m/s². Plate spacing is fixed. Full field is about 14.41 kV/m.",
+      "Creeping flow in still air. Stokes drag with an assumed slip factor of 1.16 and viscosity 1.81 × 10⁻⁵ Pa s. One ruler interval is about 15.7 μm."
+    ],
+    "limitations": [
+      "Simulated mean drift. Replays restart at a common line and omit the very brief acceleration. The drop and plate geometry are enlarged separately. The scattered points illustrate noise, with no measured or fitted uncertainty.",
+      "The three examples illustrate a known charge unit. Establishing its size requires many calibrated measurements. Speed alone cannot distinguish capture of an electron from transfer by an ion."
+    ],
+    "sources_retrieved": true,
+    "sources": [
+      {
+        "title": "University of Oxford · Millikan oil drop experiment",
+        "url": "https://web.chem.ox.ac.uk/teaching/Physics%20for%20CHemists/Electricity/Millikan.html",
+        "supports": "Terminal speeds, X-rays and repeating measurements on the same drop."
+      },
+      {
+        "title": "UCSB Physics · Oil drop manual",
+        "url": "https://web.physics.ucsb.edu/~phys128/experiments/electron/Millikan-Oil-Drop-Manual-AP-8210A.pdf",
+        "supports": "Force balance and the correction to viscous drag for a very small drop."
+      },
+      {
+        "title": "Fermilab · Quarks and leptons",
+        "url": "https://lss.fnal.gov/archive/thesis/2000/fermilab-thesis-2009-59.pdf#page=23",
+        "supports": "Why quark charges are a separate case."
+      },
+      {
+        "title": "NIST · Elementary charge",
+        "url": "https://physics.nist.gov/cuu/Constants/Value/e.html",
+        "supports": "Exact SI value of the elementary charge."
+      }
+    ]
+  },
+  "scene": {
+    "kind": "oildrop",
+    "title": "A drop of oil that can count",
+    "subtitle": "A speck of oil starts to climb. The voltage hasn’t changed. What has?",
+    "why": "A speck of oil starts to climb. The voltage hasn’t changed. What has?",
+    "opening": "A speck of oil hangs in midair between two metal plates.",
+    "theme": "mist",
+    "accent": "gold",
+    "controls": "both",
+    "mass": 1,
+    "distance": 2.5,
+    "show_labels": true,
+    "show_reference": false,
+    "line_width": 2,
+    "duration": 155,
+    "takeaway": "The same drop can hover with two extra electrons at full voltage or four at half voltage. A step in speed reveals a step in charge only while the field stays fixed.",
+    "next": "Try four extra electrons. Find the voltage that holds the drop still. Can you do it with only one?",
+    "beats": [
+      {
+        "title": "The jump",
+        "body": "A speck of oil hangs in midair between two metal plates. Without anyone touching the controls, it starts to climb. What changed?"
+      },
+      {
+        "title": "Switch off the power",
+        "body": "First, switch off the voltage across the plates. Gravity pulls the drop down, and air pushes back as it falls. It soon falls steadily, passing two marks on our scale every second."
+      },
+      {
+        "title": "A delicate balance",
+        "body": "Switch the voltage back on. The drop carries negative charge, so the positive top plate attracts it. The bottom plate repels it, and together they balance gravity."
+      },
+      {
+        "title": "A change in the air",
+        "body": "Now a burst of X-rays frees electrons from molecules in the air. The drop can pick up extra negative charge. With the same voltage, more charge means a stronger upward pull."
+      },
+      {
+        "title": "Reading the speed",
+        "body": "The faster the drop rises, the harder the air pushes back. At a steady speed, that drag balances the extra pull. Twice the extra pull means twice the speed for this tiny drop."
+      },
+      {
+        "title": "One second each",
+        "body": "Here are three slow replays of the same drop at the same voltage. First it hovers, then it climbs one mark, then two. Each replay shows one second of motion."
+      },
+      {
+        "title": "The missing speeds",
+        "body": "Could it climb somewhere between one and two marks in a second? In real experiments the drop jiggles, so the readings scatter. Average many readings and a staircase of steady speeds appears."
+      },
+      {
+        "title": "The size of a step",
+        "body": "How do we know what one step is worth? Robert Millikan timed many drops and accounted for their different sizes. He found that charge changed in multiples of one electron’s charge."
+      },
+      {
+        "title": "Counting the invisible",
+        "body": "With no extra charge, our drop falls two marks a second even with power on. At full voltage each extra electron adds one mark per second upwards. Two steps cancel that fall, so our drop hovered with two extra electrons."
+      },
+      {
+        "title": "Back to the jump",
+        "body": "Our drop went from hovering to climbing one mark a second. That tells us it gained one extra electron’s worth of charge. You just counted something far too small to see."
+      },
+      {
+        "title": "A second way to hover",
+        "body": "With four extra electrons the drop climbs two marks a second. What if we cut the voltage in half? It hovers again, with twice the original charge and half the voltage."
+      },
+      {
+        "title": "The staircase and the dial",
+        "body": "Turn the dial to ninety percent and it climbs one point six marks a second. Only when we hold the voltage fixed do those steps reveal the charge. What makes every electron carry exactly the same charge?"
+      }
+    ],
+    "questions": [
+      {
+        "q": "Are those real measurements?",
+        "a": "These are simulated one-second views, slowed down and replayed from a common starting line. The small scattered dots illustrate noise. Millikan timed real drops moving between marks and changed their charge by ionising the air."
+      },
+      {
+        "q": "How do we know the spacings mean one electron?",
+        "a": "Three speeds alone could miss smaller steps. Many changes on many drops, calibrated for size and field, reveal a common charge unit. Independent measurements identify it with the magnitude of the electron’s charge."
+      },
+      {
+        "q": "How big is a step?",
+        "a": "In this model one mark is about 15.7 micrometres. At full voltage, adding one excess electron changes the steady upward speed by one mark per second. The magnitude of its charge is exactly 1.602176634 × 10⁻¹⁹ coulombs in SI units."
+      },
+      {
+        "q": "Could a different drop fit between the marks?",
+        "a": "Yes. A larger drop weighs more and feels more drag at a given speed. You must compare the same drop at fixed voltage or correct for those differences."
+      },
+      {
+        "q": "Can the drop catch an ion?",
+        "a": "Yes. A charged molecule can transfer the same amount of charge. The speed reveals the net change in charge but cannot identify the carrier."
+      },
+      {
+        "q": "Is there a charge smaller than that?",
+        "a": "Quarks carry fractions of that unit, but they are confined inside composite particles in ordinary matter. This experiment concerns the net charge an oil drop exchanges with air."
+      },
+      {
+        "q": "What does the maths look like?",
+        "a": "Count excess electrons with n and write the fraction of full voltage as f. At steady speed the upward electric force balances effective weight plus signed air resistance. The resulting speed in marks per second is n × f − 2. A negative result means falling."
+      }
+    ]
+  },
+  "provenance": {
+    "sources_retrieved": true,
+    "intro_note": "Made in a coding session for owner review. Simulated oil-drop experiment. Live voice playback has not been verified.",
+    "reviews": {
+      "minimum": 8,
+      "round_1": {
+        "accuracy": {
+          "score": 9,
+          "finding": "The model and signs hold. Distinguish signed velocity from speed and offer a setting reachable in whole percentages."
+        },
+        "visual": {
+          "score": 8.5,
+          "finding": "The amber drop, ghost positions and common ruler make the comparison clear. Enlarge phone labels and use four charge markers on the poster."
+        },
+        "beginner": {
+          "score": 8,
+          "finding": "The viewer could explain the hover and halfway-speed tests. Three trials alone cannot establish an elementary charge. Explain how many measurements and the zero-charge fall connect."
+        },
+        "blind": {
+          "score": 7,
+          "finding": "The direction of drift was clear. Separate trials, charge attachment and field changes were ambiguous."
+        },
+        "narration": {
+          "score": 8.5,
+          "finding": "A coherent spoken story. Establish the ruler early and say explicitly how the marks correspond to charge."
+        }
+      },
+      "round_2": {
+        "changes": "Added separate clocks, charge symbols on the drops, a voltage gauge, a calibrated 90 percent test, a chapter on Millikan’s measurements and the neutral-drop comparison.",
+        "blind": {
+          "score": 8.5,
+          "finding": "The viewer recovered the steps, the two-electron hover and the weaker field balancing four. The unlabelled dial still needed inference."
+        },
+        "narration": {
+          "score": 9,
+          "finding": "The new chapter connects the observed steps to electron counting. No blocking issues."
+        }
+      },
+      "scope": "Independent AI reviews. The blind reviewer saw caption-free rendered frames only. Narration review covered text only. The other three reviews passed in the first round and were not repeated. WebKit capture and sandbox checks passed on 21 December 2026. Live voice remains unverified."
+    }
+  },
+  "checks": [
+    {
+      "name": "No field gives two marks down for every charge",
+      "pass": true
+    },
+    {
+      "name": "Two charges at full voltage balance four at half",
+      "pass": true
+    },
+    {
+      "name": "One electron cannot lift this drop at full field",
+      "pass": true
+    },
+    {
+      "name": "Two successive gains give one then two marks up",
+      "pass": true
+    },
+    {
+      "name": "A three-quarter field gives an intermediate speed",
+      "pass": true
+    },
+    {
+      "name": "Drag and effective weight balance lift at all 505 settings",
+      "pass": true
+    },
+    {
+      "name": "Mean speeds agree with the calibrated ruler",
+      "pass": true
+    },
+    {
+      "name": "Length and electric field have the expected SI scales",
+      "pass": true
+    },
+    {
+      "name": "12 chapters and 36 timed subtitle lines meet the reading limits",
+      "pass": true
+    },
+    {
+      "name": "Ten stage sizes passed the lab layout check across 8,800 sampled frames",
+      "pass": true
+    },
+    {
+      "name": "Fourteen stage sizes passed a separate text-position check across 12,320 frames",
+      "pass": true
+    },
+    {
+      "name": "The player harness reproduced the same pixels after seeking away and back",
+      "pass": true
+    },
+    {
+      "name": "The player harness verified both sliders, five experiments and replay",
+      "pass": true
+    },
+    {
+      "name": "WebKit rendered all 12 chapters and passed all 22 player and layout checks",
+      "pass": true
+    },
+    {
+      "name": "The sandbox detected no external requests, blocked operations or script errors",
+      "pass": true
+    }
+  ],
+  "revisions": []
+}

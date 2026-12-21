@@ -133,5 +133,13 @@
     "review_status": "needs_changes",
     "poster": "drafts/20261215T191427-heat/poster.jpg",
     "curriculum": "8.2"
+  },
+  {
+    "id": "20261220T073154-oildrop",
+    "title": "A drop of oil that can count",
+    "created": "2026-12-20T07:31:54Z",
+    "kind": "oildrop",
+    "review_status": "needs_changes",
+    "poster": "drafts/20261220T073154-oildrop/poster.jpg"
   }
 ]

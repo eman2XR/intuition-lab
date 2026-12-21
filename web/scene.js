@@ -8402,7 +8402,246 @@ function drawHangar(c,w,h,s,z){
  else {for(let d of [-1,1]){let q=Physics.hangar(pilot ? .8 : 0,tm).gates[(d+1)/2].clock;txt((d<0?'Entry':'Exit')+'  ·  '+(Math.abs(q)<=1.5?'SHUT':'open'),w*(d<0?.26:.74),h*.83,d<0?a:b)}}
 }
 
+// One-second exposures of a Millikan drop. Every frame follows from scene time.
+function drawOil(c,w,h,s,z){
+ const poster=z.since===undefined, live=z.live, j=live?11:z.stage===7?6.5:z.stage>7?z.stage-1:z.stage||0, t=z.since||0;
+ const ch=z.chapters?.[z.stage], dur=ch?ch.end-ch.start:12;
+ const at=i=>ch?.lines[i]?ch.lines[i].start-ch.start:dur;
+ const phase=(a,b)=>clamp((t-a)/Math.max(.1,b-a)), u=z.t||0;
+ const m=w/2,y=h*.5,d=h*.125,S=Math.min(w,h),R=Math.min(.061*h,.066*w);
+ const sky='#84eeff', coral='#ff9b7b', gold='#ffcb66', ink='#fff3d9';
+ const size=Math.max(12,Math.min(18,w*.038,h*.041)), L=w*.064, W=w-2*L;
+ function line(x1,y1,x2,y2,col,k=1){
+  c.strokeStyle=col;c.lineWidth=k;c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.stroke();
+ }
+ function disk(x,y,r,col){
+  c.fillStyle=col;c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fill();
+ }
+ function ramp(g,cols){cols.forEach((v,i)=>g.addColorStop(i/(cols.length-1),v));return g}
+ function glow(x,y,r,col){
+  disk(x,y,r,ramp(c.createRadialGradient(x,y,0,x,y,r),[col,col.slice(0,7)+'00']));
+ }
+ function label(s,x,y,col=ink,k=1){
+  if(z.labels)text(c,s,x,y,{align:'center',size:size*k,weight:600,color:col});
+ }
+ function sign(x,y,r,plus,col){
+  line(x-r,y,x+r,y,col,r*.31);if(plus)line(x,y-r,x,y+r,col,r*.31);
+ }
+ function token(x,y,r){
+  glow(x,y,2.1*r,'#49cdff86');disk(x,y,r,sky);disk(x,y,r*.87,'#07466a');sign(x,y,r*.47,false,'#efffff');
+ }
+ function drop(x,y,r){
+  c.save();c.translate(x,y);c.scale(r,r);
+  glow(0,0,1.8,'#ffb22f73');
+  disk(0,0,1,ramp(c.createRadialGradient(-.26,-.38,.01,0,0,1),['#fffacc','#ffcf59','#ff8b15','#b5470a','#692709','#ffc94b']));
+  c.save();c.beginPath();c.arc(0,0,.99,0,Math.PI*2);c.clip();
+  glow(.24,.65,.8,'#ffab00f7');glow(.38,.64,.5,'#fff08df6');
+  c.rotate(-.42);c.fillStyle='#fffceaab';c.beginPath();c.ellipse(-.07,-.66,.47,.13,0,0,2*Math.PI);c.fill();
+  c.restore();
+  for(const [a,b,k,col] of [[3.18,4.94,.043,'#ffffed'],[.41,1.78,.054,'#ffed94'],[4.99,5.93,.021,'#ffcc65'],[.72,1.28,.06,'#fffacc']]){
+   c.beginPath();c.arc(0,0,k===.06?.80:.978,a,b);c.lineWidth=k;c.strokeStyle=col;c.stroke();
+  }
+  disk(-.42,-.45,.115,'#ffffff');disk(-.60,-.27,.042,'#ffffff');
+  c.restore();
+ }
+ function plate(upper,f){
+  const b=upper?h*.09:h*.91, a=Math.min(.076*h,.082*w), col=upper?sky:coral;
+  const g=ramp(c.createLinearGradient(0,b-a/2,0,b+a/2),['#f2dbc0','#97725c','#5f3f31','#362a27','#a9846c']);
+  c.fillStyle=g;c.beginPath();c.roundRect(L,b-a/2,W,a,Math.min(a*.23,8));c.fill();
+  const e=b+(upper?1:-1)*a*.45;
+  line(L+4,e,w-L-4,e,f?col:"#a99a8b",1.5);
+  const n=2*Math.floor(W/(a*3))+1;
+  c.save();c.globalAlpha=f;
+  for(let i=0;i<n;i++){
+   const x=L+(i+.5)*W/n;glow(x,e,a*.95,col+'60');sign(x,b,a*.21,upper,upper?'#c2ffff':'#ffe4cc');
+  }
+  c.restore();
+ }
+ function arrow(x,b,end,col,thick=3){
+  const q=Math.sign(end-b),k=Math.min(S*.024,Math.abs(end-b)*.44);
+  if(k<1)return;
+  line(x,b,x,end-q*k*.7,col,thick);
+  c.fillStyle=col;c.beginPath();c.moveTo(x,end);c.lineTo(x-k*.6,end-q*k);c.lineTo(x+k*.6,end-q*k);c.closePath();c.fill();
+ }
+ function clock(x,b,r,p){
+  disk(x,b,r+2,'#051722');c.lineWidth=1.5;c.strokeStyle='#7299aa';c.beginPath();c.arc(x,b,r,0,2*Math.PI);c.stroke();
+  const a=p*2*Math.PI-Math.PI/2;
+  c.beginPath();c.arc(x,b,r,-Math.PI/2,a);c.strokeStyle=gold;c.lineWidth=3;c.stroke();
+  line(x,b,x+r*.74*Math.cos(a),b+r*.74*Math.sin(a),ink,1.6);disk(x,b,1.8,ink);
+ }
+ function track(x,rate,progress,r,ghost=false,showArrow=true){
+  const end=y-d*rate*progress;
+  if(Math.abs(rate)>.005){
+   c.save();c.globalAlpha=.35;drop(x,y,r*.72);c.restore();
+   const g=ramp(c.createLinearGradient(0,y,0,end+(end===y?.01:0)),['#ffb14213','#ffc45690']);
+   line(x,y,x,end,g,r*.55);
+   for(let q=.2;q<progress-.06;q+=.2)disk(x,y-d*rate*q,2.3,gold);
+   if(showArrow&&progress>.1)arrow(x+r*1.55,y,end,gold,2.3);
+  }
+  if(ghost){c.save();c.globalAlpha=.38}
+  drop(x,end,r);
+  if(ghost)c.restore();
+  return end;
+ }
+ function count(x,b,n){
+  const a=Math.min(size*.76,w*.026);
+  for(let i=0;i<n;i++)token(x+(i-(n-1)/2)*a*2.45,b,a);
+ }
+ // Full field is a fixed calibration. The unpowered drop falls by two marks.
+ let n=2,f=1,p=0,rate=0;
+ if(j===0){n=t<at(1)+.5?2:3;p=phase(at(1)+.5,dur-.9)}
+ if(j===1){f=0;p=phase(.65,dur-1)}
+ if(j===3){n=t<at(1)+1?2:3;p=phase(at(1)+1,dur-.5)}
+ if(j===4){n=t<at(2)?3:4;p=n===3?phase(.3,.3+dur-at(2)-.5):phase(at(2),dur-.5)}
+ if(j===8){n=t<at(0)+1.0?2:3;p=phase(at(0)+1.9,at(1)+.5)}
+ if(j===9){n=4;f=t<at(2)?1:.5;p=phase(.35,at(1)-.4)}
+ if(j===10){f=t<at(1)?.5+.4*smooth(phase(0,at(1)*.6)):1;n=t<at(1)?4:Math.min(4,1+Math.floor(phase(at(1),at(2))*3.99));p=1}
+ if(live){n=Math.round((z.distance-1)*4/1.5);f=Math.round(z.mass*100)/100;p=Math.min(1,(t%4)/3)}
+ rate=Physics.oilDrift(n,f).rate;
+ c.save();c.lineCap='round';
+ c.fillStyle=ramp(c.createLinearGradient(0,0,0,h),['#04111e','#10344a','#042034','#05121f']);c.fillRect(0,0,w,h);
+ const light=c.createRadialGradient(m,y,0,m,y,w*.64);
+ light.addColorStop(0,'#246d8279');light.addColorStop(1,'#02081774');c.fillStyle=light;c.fillRect(0,0,w,h);
+ // Grazing light from a microscope lamp and dust well out of focus.
+ c.save();c.translate(m,y);c.rotate(-.18);
+ c.fillStyle=ramp(c.createLinearGradient(0,-h*.3,0,h*.3),['#74c2ed00','#79d6ff0b','#a4e6ff1f','#7fdfff0b','#74c2ed00']);
+ c.fillRect(-w,-h*.3,w*2,h*.6);c.restore();
+ for(let i=1;i<95;i++){
+  const x=w*((i*.618034)%1),b=h*((i*i*.017334+.4)%1)+Math.sin(i*6.3+u*.35)*3;
+  disk(x,b,(1+i%5)*S*.00085,i%3?'#ddfaff25':'#e6faff4f');
+ }
+ plate(true,f);plate(false,f);
+ if(poster){
+  for(let i=-7;i<=7;i++){const a=y+i*h*.041;line(L,a,L+w*(i%3?.024:.049),a,'#8cd8ee99',2);line(w-L,a,w-L-w*(i%3?.024:.049),a,'#8cd8ee99',2)}
+  glow(m,y,h*.52,'#ee97084f');drop(m,y,h*.251);
+  for(let i=0;i<4;i++){const a=-.7+i*.54;token(m+h*.25*Math.cos(a),y+h*.25*Math.sin(a),h*.049)}
+  for(let i=0;i<3;i++){const x=m-h*(.59-.104*i),b=y+h*(.16-.115*i);drop(x,b,h*.035);if(i<2){line(x+h*.045,b,x+h*.098,b,sky,2);line(x+h*.098,b,x+h*.098,b-h*.065,sky,2)}}
+  c.restore();return;
+ }
+ const triple=j===5||j===6||j===6.5, x0=w*.17,x1=w*.83;
+ for(let i=-2;i<=2;i++){
+  const b=y-d*i;c.setLineDash(i?[3,6]:[9,5]);line(x0,b,x1,b,i?'#c3efff45':'#d3f8ff9f',i?1:1.5);c.setLineDash([]);
+  line(x0-5,b,x0+5,b,'#bddbe7',2);line(x1-5,b,x1+5,b,'#bddbe7',2);
+  if(j!==0)label((i>0?'+':'')+i,w*.106,b,i===0?ink:'#b5d9e9',.9);
+ }
+ if(j===0){
+  const r=R*1.65;
+  for(let i=0;i<2;i++){
+   const x=m+(i?1:-1)*Math.min(w*.31,h*.39);
+   for(let k=-12;k<=12;k++)line(x,y+k*d/5,x+(i?-1:1)*(k%5?5:14),y+k*d/5,'#bdeaff70',1.4)
+  }
+  track(m,rate,p,r);glow(m,y-d*rate*p,r*(1.8+Math.sin(2*u)*.18),'#ffc34f35');
+ }else if(triple){
+  const A=[w*.274,m,w*.726], progress=j===5?phase(.65,at(2)-.5):1;
+  for(const k of [.387,.613])line(w*k,h*.215,w*k,h*.85,'#91d3e743',1.2);
+  if(j!==5&&t>at(2)){
+   for(let a=0;a<2;a++){
+    const x=A[a]+w*.113;
+    arrow(x,y-a*d,y-(a+1)*d,sky,2.5);
+   }
+  }
+  A.forEach((x,i)=>{
+   const v=Physics.oilDrift(i+2,1).rate;
+   if(j===6&&t>=at(1)){
+    const k=1-smooth(phase(at(2),dur-1));
+    for(let b=1;b<=26;b++){
+     const offset=Math.sin(b*18.1+i)*.22+Math.cos(b*12.8+i)*.1;
+     disk(x+w*.075*Math.cos(b*3.83),y-d*(v+offset*k),2.2,'#a4e8ff9e');
+    }
+   }
+   track(x,v,progress,R*.68,false,j===5);
+   if(j===5||j===6)clock(x,h*.732,S*.034,progress);
+   if(j===6.5){
+    const r=Math.min(.024*w,.026*h);
+    const b=y-d*v;
+    if(t>at(2))for(let a=0;a<i+2;a++){
+     const angle=Math.PI*(.16+.68*(a/(i+1)));
+     token(x+R*.81*Math.cos(angle),b+R*.81*Math.sin(angle),r*.83)
+    }
+    if(t<at(2))clock(x,h*.732,S*.034,1);else label(String(i+2),x,h*.732,sky);
+   }
+   if(j!==6.5)label(['0','+1','+2'][i],x,h*.821,gold);
+  });
+  if(j===6&&t<at(1)){
+   const a=y-1.6*d;line(m,a,A[2],a,sky,1.5);label('?',w*.613,a-size,sky,1.3)
+  }
+  label(j===5?'1 second':j===6.5?(t<at(2)?'1 second':'Extra electrons'):t<at(1)?'Between?':t<at(2)?'Samples':'Average drift',m,h*.175);
+ }else if(j===7){
+  const reveal=phase(at(2),dur-1.6);
+  for(let i=0;i<3;i++){
+   const x=w*(.25+.25*i), v=Physics.oilDrift(i,1).rate;
+   if(i===0||reveal>=(i-1)*.47+.06){
+    const q=i===0?phase(.45,at(2)-.65):smooth((reveal-(i-1)*.47)/.38);
+    track(x,v,q,R*.60);if(i>0){
+     for(let a=0;a<i;a++)token(x+(a-(i-1)/2)*R*.98,y-d*v*q+R*.55,R*.33)
+    }
+    label(String(i),x,h*.825,sky);
+    if(i>0)arrow(x-w*.11,y-d*(v-1)+R*.08,y-d*v,sky,2.6)
+   }
+  }
+  label('Extra electrons',m,h*.176,sky);
+ }else{
+  const b=y-rate*d*p;
+  if(j===3&&t<at(1)+1){
+   const q=phase(at(0),at(1)+1);
+   const g=ramp(c.createLinearGradient(0,0,m,0),['#c2aaff6a','#aebbff08']);c.fillStyle=g;
+   c.beginPath();c.moveTo(0,y*.51);c.lineTo(m,y*.78);c.lineTo(m,y*1.24);c.lineTo(0,y*.66);c.fill();
+   const a=smooth((q-.41)/.59);
+   token(m-w*.23*(1-a),y-h*.105*(1-a)+h*.08*Math.sin(a*Math.PI),size*.92);
+   if(q>.41){const x=m-w*.23,a=y-h*.105;disk(x,a,size,coral);sign(x,a,size*.45,true,'#662733')}
+  }
+  if(j===2||j===4){
+   // Top tip follows the electric lift. Weight and air resistance stack down.
+   const ax=m-w*.19, bx=m+w*.19, k=h*.041, y0=j===2?y:Math.max(b,h*.414);
+   line(ax,y0,m-R*.9,b,'#a2e1fba8',1.3);line(m+R*.9,b,bx,y0,'#ffd0a0a8',1.3);
+   arrow(ax,y0,y0-k*n,sky,4);
+   arrow(bx,y0,y0+2*k,coral,4);
+   if(n>2)arrow(bx,y0+2*k+2,y0+k*n+2,gold,4);
+   label('Electric pull',ax,y0-k*n-size*1.05,sky,.94);label('Weight',bx+.015*w,y0-size*1.2,coral);
+   if(n>2)label('Drag',bx,y0+k*n+size*1.35,gold);
+  }
+  if(j===1||j===4||j===8||live)clock(w*.898,y,Math.min(S*.039,w*.043),p);
+  if(j===8||j===9||j===10||live){
+   const r=Math.min(S*.048,w*.05),a=Math.PI*(1.16+.68*f),qy=h*.695;
+   disk(w*.893,qy,r+3,'#041e2d');
+   c.beginPath();c.arc(w*.893,qy,r,Math.PI*1.16,Math.PI*1.84);
+   c.strokeStyle='#638ba2';c.lineWidth=3;c.stroke();
+   c.beginPath();c.arc(w*.893,qy,r,Math.PI*1.16,a);c.strokeStyle=sky;c.stroke();
+   line(w*.893,qy,w*.893+r*.9*Math.cos(a),qy+r*.9*Math.sin(a),ink,2);
+   disk(w*.893,qy,2,ink);
+   label(Math.round(f*100)+'%',w*.893,qy+size,sky,.9);
+  }
+  if(j===10||live){
+   const g=rate>0?'↑':rate<0?'↓':'';
+   label(Math.abs(rate)<.00001?'Hovering':g+' '+Math.abs(rate).toFixed(2)+' marks/s',m,h*.165,gold);
+   const x=m-w*.265, b=h*.818;
+   line(x,b,x+w*.285,b,'#456174',4);line(x,b,x+w*.285*f,b,sky,4);disk(x+w*.285*f,b,5,'#efffff');
+   count(m+w*.21,b,n);
+   if(!n)label('0',m+w*.21,b,sky);
+   if(live){c.beginPath();c.arc(m,y-rate*d,R*1.02,0,Math.PI*2);c.strokeStyle='#fff3b9aa';c.setLineDash([3,4]);c.stroke();c.setLineDash([])}
+  }else if(j===1)label('Power off',m,h*.176);
+  else if(j===2||j===3)label('Full voltage',m,h*.176);
+  else if(j===8||j===9){
+   if(j===9&&f<1){arrow(m-w*.152,y,y-.082*h,sky,3.2);arrow(m+w*.152,y,y+.082*h,coral,3.2)}label(f===1?'Full voltage':'Half voltage',m,h*.174,sky);
+  }
+  track(m,rate,p,R*.88,false,j!==4);
+  if(j>=8){
+   const r=Math.min(R*.34,size*.7);
+   for(let i=0;i<n;i++){
+    const a=Math.PI*(.1+.8*i/Math.max(1,n-1)),q=j===8&&i===2?1-phase(at(0)+1,at(0)+1.9):0;
+    token(m+R*.97*Math.cos(a)-w*.22*q,b+R*.97*Math.sin(a)-h*.12*q,r)
+   }
+  }
+  if(j===2||j===3)sign(m,b,R*.34,false,'#562308');
+ }
+ c.restore();
+}
+
 const ENGINES={
+ 'oildrop':{draw:drawOil,demo:false,a:['Voltage','Fraction of full voltage'],b:['Extra electrons','Count from zero to four'],
+ fa:a=>Math.round(a*100)+'%',fb:b=>String(Math.round((b-1)*4/1.5)),scale:'',effect:(a,b)=>Physics.oilDrift(Math.round((b-1)*4/1.5),a).lift,
+ try:'With four extra electrons, find the voltage that stops the drop.',aria:'A magnified oil drop between charged plates. Its one-second drift is measured against a ruler.',
+ disclosure:'Simulated one-second measurements, replayed slowly. Each starts at the same line. The ruler measures average drift. Charge symbols count excess electrons and do not show their positions.'},
  'hangar':{draw:drawHangar,demo:false,a:['Time','Zero brings the two centres together'],b:['Your speed','Crew at left · pilot at right'],
  fa:a=>((a-.5)*60).toFixed(1)+' ns',fb:b=>b===1?'Crew':b===2.5?'Pilot':((b-1)*80/1.5).toFixed(1)+'% of c',scale:'',effect:a=>60*a,
  try:'Keep time at zero and slide from crew to pilot. Move time to put the white line in each coloured band.',aria:'A ship passes through two gates. The bands mark each closure in your frame.',disclosure:'Ideal gates switch independently on a preset schedule. The animation slows during closure. Positions are measured, with light travel time accounted for.'},
