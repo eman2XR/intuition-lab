@@ -8637,7 +8637,159 @@ function drawOil(c,w,h,s,z){
  c.restore();
 }
 
+// Light bands show contributions. Only the end lamps count photons.
+function drawAlarm(c,w,h,s,z){
+ const gold='#ffca65', ice='#62e7ee', red='#ff765d', white='#edf6ff', dim='#88a4bd';
+ const still=z.since===undefined, compare=z.stage===12, n=z.stage>=12?z.stage-2:z.stage>1?z.stage-1:z.stage, single=z.stage===2||compare, trial=z.trial, t=z.since||0;
+ const ch=z.chapters?.[z.stage], f=clamp(t/(ch?ch.end-ch.start:15));
+ const X=w/2,Y=h/2,R=Math.min(w,h), font=clamp(R*.041,12,21);
+ function glow(x,y,r,col,a){
+  const g=c.createRadialGradient(x,y,0,x,y,r);
+  for(const [p,k] of [[0,1],[.16,.52],[.45,.16],[1,0]])g.addColorStop(p,rgba(col,k*a));
+  c.fillStyle=g;c.fillRect(x-r,y-r,r*2,r*2);
+ }
+ function bar(x,y,u,v,col,b=2){
+  c.strokeStyle=col;c.lineWidth=b;c.beginPath();c.moveTo(x,y);c.lineTo(u,v);c.stroke();
+ }
+ function dot(x,y,r,col){
+  c.fillStyle=col;c.beginPath();c.arc(x,y,r,0,TAU);c.fill();
+ }
+ function tag(str,x,y,col=white,k=1){
+  if(z.labels&&!still)text(c,str,x,y,{size:font*k,align:'center',color:col,weight:650});
+ }
+ function bell(x,y,r,col){
+  c.save();c.translate(x,y);c.scale(r,r);c.strokeStyle=col;c.lineWidth=.13;
+  c.beginPath();c.moveTo(-.78,.46);c.bezierCurveTo(-.38,.11,-.84,-.77,0,-.77);
+  c.bezierCurveTo(.84,-.77,.38,.11,.78,.46);c.closePath();c.stroke();
+  dot(0,.75,.14,col);dot(0,-.86,.12,col);c.restore();
+ }
+ function pane(x,y,r,col){
+  const g=c.createLinearGradient(x-r,y-r,x+r,y+r);
+  g.addColorStop(0,rgba(col,.58));g.addColorStop(.42,'#172b41');g.addColorStop(1,'#08101f');
+  c.beginPath();c.roundRect(x-r,y-r,2*r,2*r,.23*r);c.fillStyle=g;c.fill();
+  c.lineWidth=Math.max(1,r*.046);c.strokeStyle=col;c.stroke();
+ }
+ c.lineJoin=c.lineCap='round';c.fillStyle='#081321';c.fillRect(0,0,w,h);
+ glow(X,Y,.68*w,'#306391',.36);
+ if(still){
+  const r=.31*R;
+  for(const d of [-1,1])for(let i=0;i<48;i++){
+   const col=d<0?gold:ice;
+   c.beginPath();c.moveTo(-2,Y);c.bezierCurveTo(X*.6,Y,X*.68,Y+d*r*1.57,X,Y+d*(r*1.18+i*.003*r));
+   c.bezierCurveTo(X*1.32,Y+d*r*1.57,X*1.4,Y,w+2,Y);
+   c.strokeStyle=rgba(col,.07);c.lineWidth=1+i*.08;c.stroke();
+  }
+  glow(X,Y,2*r,gold,.38);pane(X,Y,r,gold);bell(X,Y,.68*r,gold);
+  for(const d of [-1,1]){glow(X+d*1.7*r,Y,.84*r,ice,.68);dot(X+d*1.7*r,Y,.052*r,white);}
+  return;
+ }
+ const live=z.live, arrows=!trial&&(live||n>=7&&n<=11), odds=!trial&&(live||n>=12);
+ const hidden=trial?!trial.cal:n===0||n===3||n===4;
+ const blocked=trial?trial.result==='ring'&&trial.progress>=1:live?z.mass>=.5:n===5||n>=11;
+ const angle=trial?trial.angle:n===2?(1-smooth(f*3))*Math.PI/2:0;
+ const prob=Physics.alarmOdds(blocked,angle);
+ const H=trial?h-115:arrows&&odds?h*.55:arrows||odds?h*.62:h;
+ const y=H*.54, a=w*.20,b=w*.68,mid=(a+b)/2,dy=H*.265,r=Math.min(w*.066,H*.137);
+ const u=trial?trial.progress:(t/3.3)%1;
+ const outcome=trial?trial.result:single?(Math.floor(t/3.3)%2?'A':'B'):n===4||n===5||n===11?'B':n===2&&f<.19?'B':n===12?['ring','A','ring','B'][Math.floor(t/3.3)%4]:n>=13||live||n>=7&&n<=9?null:'A';
+ const show=trial?u>=1:u>.63||n===4||n===5||n===11;
+ const ring=show&&outcome==='ring';
+ // The glass forks, a closed case and two separate output lenses.
+ for(const d of [-1,1]){
+  const col=d<0?gold:ice, v=y+d*dy, end=y+d*dy*.76;
+  const arm=(q)=>[a+(b-a)*q,y+d*dy*Math.sin(Math.PI*q)].map(v=>Math.round(v*8)/8);
+  const stop=d<0?(single?0:blocked?.5:1):1;
+  function band(from,to,color,width){
+   if(to<=from)return;
+   c.beginPath();c.moveTo(...arm(from));
+   for(let j=1;j<=64;j++)c.lineTo(...arm(from+(to-from)*j/64));
+   c.strokeStyle=color;c.lineWidth=width;c.stroke();
+  }
+  band(stop,1,'#34485b',Math.max(1,r*.076));
+  band(0,stop,rgba(col,.11),r*.34);
+  band(0,stop,rgba(col,.76),Math.max(1.4,r*.088));
+  const front=u*2-.13, limit=hidden&&d<0?.5:stop;
+  for(let j=1;j<=8;j++){
+   const span=j*.018;
+   band(Math.max(0,front-span),Math.min(front+span,limit),rgba(white,.2),r*.14);
+  }
+  const x=w*.87, name=d<0?'A':'B', lit=show&&outcome===name&&n!==0&&(n!==3||trial)&&!(trial&&trial.result===null);
+  bar(b,y,x,end,'#546a83',r*.09);
+  if(lit){bar(b,y,x,end,white,r*.1);glow(x,end,r*2.5,col,.91);}
+  dot(x,end,.72*r,dim);dot(x,end,.67*r,'#0a1827');dot(x,end,r*.53,lit?col:'#21384c');
+  if(lit)dot(x,end,r*.32,white);
+  tag(name,w*.955,end,lit?col:white);
+ }
+ bar(.065*w,y,a,y,'#647e97',r*.09);
+ glow(.065*w,y,r*1.7,gold,.7);dot(.065*w,y,r*.28,gold);dot(.065*w,y,r*.16,white);
+ if(u<.13)glow(.065*w+.135*w*u/.13,y,r*.55,white,1);
+ for(const x of [a,b]){
+  dot(x,y,.56*r,'#28465d');bar(x-r*.39,y+r*.39,x+r*.39,y-r*.39,white,r*.14);
+ }
+ if(n>=2&&!single){
+  const xx=a+(b-a)*(.17+.1*angle/Math.PI), yy=y-dy*Math.sin(Math.PI*(xx-a)/(b-a));
+  bar(xx-r*.22,yy-r*.54,xx+r*.22,yy+r*.54,'#93c9ff',r*.25);
+ }
+ const by=y-dy;
+ if(hidden||blocked){
+  if(ring)glow(mid,by,r*2.1,red,1);
+  pane(mid,by,r,ring?red:gold);
+  if(hidden&&!ring)tag('?',mid,by,gold,1.38);
+  else bell(mid,by,r*.67,ring?red:gold);
+ }else if(single){bar(mid,by-r*.55,mid,by+r*.55,dim,r*.18);tag('One input',mid,by-r*1.12);}
+ else tag('Empty',mid,by-r*1.12,gold);
+ if(trial)return;
+ if(n===2)tag('B   '+Math.round(prob.B*100)+'%',X,h*.92);
+ if(n===4||n===5)tag(n===4?'B  ·  silent':'Alarm  ·  silent',X,h*.92,ice);
+ if(n===6)tag('Random routes?',X,h*.93);
+ if(arrows){
+  const A=n===10&&!live, start=w*.34, unit=w*.20, yy=odds?h*.655:h*.78;
+  const p=live?1:smooth(f*4), back=live?1:smooth((f-.28)*4)*(n===7?1-smooth((f-.65)*5):1);
+  function step(x,y,end,col){
+   const l=end-x, k=Math.min(Math.abs(l)*.45,font*.7);
+   if(k<1)return;
+   bar(x,y,end,y,col,font*.22);
+   for(const d of [-1,1])bar(end,y,end-Math.sign(l)*k,y+d*k*.63,col,font*.22);
+  }
+  if(compare){
+   for(const d of [-1,1]){
+    const row=yy+d*h*.07;
+    tag(d<0?'A':'B',w*.22,row);
+    step(w*.36,row,w*.36+unit*p,ice);
+    tag('½',w*.67,row,ice);
+   }
+   return;
+  }
+  const gap=font*.54;
+  bar(start,yy-gap*2,start,yy+gap*2,dim,1.5);
+  step(start,yy-gap,start+unit*p,ice);
+  if(!blocked){
+   bar(start+unit,yy-gap,start+unit,yy+gap,rgba(dim,back),1);
+   step(start+unit,yy+gap,start+unit*(1+(A?1:-1)*back),gold);
+  }
+  const end=start+unit*(p+(blocked?0:(A?1:-1)*back));
+  glow(end,yy,1.1*font,white,.4);dot(end,yy,font*.21,white);
+  tag(n===7?'Steps':A?'A':'B',w*.17,yy);
+  if(!odds&&f>.6)tag(n===7?(f>.8?'One step':'Back at start'):n===8?'Distance  0':A?'½ + ½ = 1':blocked?'½ × ½ = ¼':'½ − ½ = 0',X,h*.922);
+ }
+ if(odds){
+  let x=w*.08;
+  for(const [name,col] of [['ring',red],['A',gold],['B',ice]]){
+   const width=w*.84*prob[name];
+   if(width>0){
+    c.fillStyle=col;c.fillRect(x,h*.82,width-2,h*.043);
+    tag((name==='ring'?'Alarm':name)+' '+Math.round(prob[name]*100)+'%',x+width/2,h*.927,col,.94);
+    x+=width;
+   }
+  }
+ }
+}
 const ENGINES={
+ 'amplitudes':{draw:drawAlarm,demo:false,a:['Upper route','Left empty · right blocked'],b:['',''],
+ fa:a=>a>=.5?'Blocked':'Empty',fb:()=>'',scale:'',effect:a=>Physics.alarmOdds(a>=.5).B,
+ try:'Change the box and compare the chances.',aria:'Two routes meet at a second fork with lamps A and B. A sealed box sits on the upper route.',
+ disclosure:'Ideal single photons and two equal splitters. Moving bands show possible contributions. Only a flash or a ring is a detection. The glass controls their relative timing.'},
+
  'oildrop':{draw:drawOil,demo:false,a:['Voltage','Fraction of full voltage'],b:['Extra electrons','Count from zero to four'],
  fa:a=>Math.round(a*100)+'%',fb:b=>String(Math.round((b-1)*4/1.5)),scale:'',effect:(a,b)=>Physics.oilDrift(Math.round((b-1)*4/1.5),a).lift,
  try:'With four extra electrons, find the voltage that stops the drop.',aria:'A magnified oil drop between charged plates. Its one-second drift is measured against a ruler.',
@@ -9020,7 +9172,7 @@ const THEMES={
  // A dark page as well as a dark stage, like a cinema: for film guides (never offered by the daily rotation).
  cinema:{page:'#000000',top:'#000000',bottom:'#000000',accent:'#f59e0b',end:'rgba(18,22,30,.94)',dark:true,pageDark:true},
 };
-const DARK_READY=new Set(['light-clock','night-sky','speed-limit','holography-gl','expansion-film','quantum-gravity']);
+const DARK_READY=new Set(['amplitudes','light-clock','night-sky','speed-limit','holography-gl','expansion-film','quantum-gravity']);
 function themeOf(spec){const t=THEMES[spec?.theme];return t&&(!t.dark||DARK_READY.has(spec.kind))?t:THEMES.paper;}
 // A film guide (spec.film: a pre-rendered video, its captions and poster) plays its video in the stage, kept on the
 // guide's own clock so the subtitles stay in step, with its captions laid out as text over the picture.
@@ -9070,7 +9222,7 @@ function timelineOf(spec){
   // A flowing narration is written as connected prose, with | marking where a long sentence breaks between subtitles;
   // the subtitles drop their final full stop, and the narrator is given the words as written (say).
   const parts=F?beat.body.split('|').flatMap(sentences):sentences(beat.body);
-  const lines=parts.map(text=>{const said=spec.spoken?.[n++]??(spec.narration?.live?text.length/READING.voice:0), shown=F?Math.max(F.minimum,text.length/F.cps):Math.max(READING.minimum,text.length/READING.cps,said?said+.3:0),line=F?{text:text.replace(/\.$/,''),say:text,start:t,end:t+shown}:{text,start:t,end:t+shown};t+=shown+(F?F.pause:READING.pause);return line;});
+  const lines=parts.map(text=>{const said=spec.spoken?.[n++]??(spec.narration?.live?text.length/READING.voice:0), shown=F?Math.max(F.minimum,spec.narration.minLine||0,text.length/F.cps):Math.max(READING.minimum,text.length/READING.cps,said?said+.3:0),line=F?{text:text.replace(/\.$/,''),say:text,start:t,end:t+shown}:{text,start:t,end:t+shown};t+=shown+(F?F.pause:READING.pause);return line;});
   t+=F?F.tail:READING.tail;return {start,end:t,lines};
  });
  // A scene may ask for a longer duration than reading needs; stretch evenly, never compress.
@@ -9263,7 +9415,7 @@ function paint(){
  const live=started&&mode==='live';
  LABELS=[];
  // Engines time each chapter from the chapters passed here; previews pass none and fall back to their own frame.
- draw(ctx,w,h,spec,{t:time,since,stage,mass:shown,distance,labels:spec.show_labels,live,touched,playing:mode==='playing',chapters:timeline.chapters});
+ draw(ctx,w,h,spec,{trial,t:time,since,stage,mass:shown,distance,labels:spec.show_labels,live,touched,playing:mode==='playing',chapters:timeline.chapters});
  lastLabels=LABELS;LABELS=null;
  voice();voiceover();
  const value=target();
@@ -9351,7 +9503,7 @@ function configure(){
  $('measure-label').closest('.stage-note').hidden=!e.measure;$('measure-label').textContent=typeof e.measure?.[0]==='function'?e.measure[0]():e.measure?.[0]||'';$('scale-label').textContent=e.scale;
  canvas.setAttribute('aria-label',e.aria);
 }
-function load(scene){
+function load(scene){clearTrial();
  exploreOpen=null;SOUND.queue.length=0;
  if(scene&&!scene.narration&&SOUND.on&&window.IntuitionTalk?.hasKey?.())scene={...scene,narration:{live:true,flow:true,voice:'Algenib',auto:true}};
  // Before playback the stage shows the opening frame of chapter 1.
@@ -9360,7 +9512,7 @@ function load(scene){
  configure();setStage(0);shown=target();paint();
 }
 function restore(){mass=spec.mass;distance=spec.distance;demoed=false;}
-function play(){
+function play(){clearTrial();
  if(!spec)return;
  if(!started||ended||time>=timeline.total){time=0;restore();setStage(0);shown=0;}
  audioStart();started=true;ended=false;mode='playing';exploreOpen=null;last=0;touched=false;emit('play');paint();
@@ -9371,13 +9523,13 @@ function toggle(){mode==='playing'?pause():play();}
 let demoed=false;
 // Whether the viewer has moved a control since playback last started; engines may hold a finished picture until then.
 let touched=false;
-function seek(t,beat=chapterAt(t)){
+function seek(t,beat=chapterAt(t)){clearTrial();
  mode='paused';started=true;ended=false;time=t;
  const last=timeline.chapters.length-1, c=timeline.chapters[last];
  if(beat===last&&engineOf(spec).demo!==false)demo(clamp((t-c.start)/(c.end-c.start)));else if(demoed)restore();
  setStage(beat);shown=target();paint();
 }
-function chapter(n){
+function chapter(n){clearTrial();
  if(!spec)return;n=clamp(n,0,spec.beats.length-1);
  const wasPlaying=mode==='playing';
  restore();started=true;ended=false;time=timeline.chapters[n].start+.001;setStage(n);shown=target();
@@ -9395,6 +9547,65 @@ function demo(p){
  distance=spec.distance+(end-spec.distance)*smooth((p-.5)/.42);
  syncControls();
 }
+// The experiment waits at a chapter boundary. Seeking and replaying discard a sealed box.
+let trial=null;
+function clearTrial(){
+ if(trial){trial.panel.remove();trial=null;}
+}
+function openTrial(){
+ const panel=document.createElement('div');
+ panel.className='alarm-trial';canvas.parentElement.append(panel);
+ const g=trial={panel,cal:true,angle:Math.PI/2,progress:0,result:null,shots:0};
+ function controls(message,actions){
+  panel.replaceChildren();
+  const line=document.createElement('div');line.setAttribute('role','status');line.textContent=message;panel.append(line);
+  for(const [title,run] of actions){
+   const btn=document.createElement('button');btn.type='button';btn.textContent=title;btn.onclick=run;panel.append(btn);
+  }
+  paint();
+ }
+ function predict(){
+  g.cal=false;g.result=null;
+  controls('If blocked, what happens at B?', [['Stays dark',()=>seal(false)],['Can flash',()=>seal(true)]]);
+ }
+ function calibrate(){
+  const b=Math.round(100*Physics.alarmOdds(false,g.angle).B);
+  controls('Empty box · B chance '+b+'%',b?[['Slide glass',()=>{g.angle=Math.max(0,g.angle-Math.PI/4);calibrate();}]]:[['Lock and test',()=>fire(predict)]]);
+ }
+ function seal(guess){
+  g.guess=guess;g.blocked=Math.random()<.5;g.shots=0;g.result=null;g.progress=0;
+  ready('Sealed box · Your bet: B '+(guess?'can flash':'stays dark'));
+ }
+ function explain(){clearTrial();chapter(5);play();}
+ function ready(msg){
+  controls(msg,[['Fire one',()=>fire(judge)],['New box',()=>seal(g.guess)],['See replay',explain]]);
+ }
+ function fire(done){
+  g.result=Physics.alarmShot(!g.cal&&g.blocked,g.angle,Math.random());g.progress=0;
+  controls('One photon…',[]);
+  const start=performance.now();
+  function frame(now){
+   if(trial!==g)return;
+   g.progress=clamp((now-start)/950);paint();
+   if(g.progress<1)requestAnimationFrame(frame);
+   else if(g.cal)controls('A flashed · B stayed dark',[['Predict',done]]);
+   else done();
+  }
+  requestAnimationFrame(frame);
+ }
+ function judge(){
+  g.shots++;
+  if(g.result==='ring'){controls('Alarm rang · This box is spent',[['New box',()=>seal(g.guess)],['See replay',explain]]);return;}
+  const proof=g.result==='B';
+  function choose(yes){
+   const ans=yes===proof?'Right. ':'Look again. ';
+   if(!proof)ready(ans+'A fits either box.');
+   else controls(ans+'Only an alarm allows B.',[['New box',()=>seal(g.guess)],['See replay',explain]]);
+  }
+  controls('Shot '+g.shots+' · '+g.result+' flashed. Proof of an alarm?', [['Yes',()=>choose(true)],['No proof',()=>choose(false)]]);
+ }
+ calibrate();
+}
 function tick(stamp){
  const dt=last?Math.min((stamp-last)/1000,.1):0;last=stamp;
  // Nothing moves until the viewer presses play or touches a control.
@@ -9404,6 +9615,9 @@ function tick(stamp){
   if(spec.film&&mode==='playing'&&FILM.video&&!FILM.video.paused&&FILM.video.readyState>=2&&!FILM.video.seeking)time=Math.min(timeline.total,FILM.video.currentTime);
   if(mode==='playing'){
    const next=chapterAt(time), last=timeline.chapters.length-1, c=timeline.chapters[last];
+   if(spec.kind==='amplitudes'&&stage===4&&next===5){
+    mode='paused';openTrial();requestAnimationFrame(tick);return;
+   }
    if(next!==stage)setStage(next);
    if(stage===last&&engineOf(spec).demo!==false)demo(clamp((time-c.start)/(c.end-c.start)));
    if(time>=timeline.total){time=timeline.total;mode='live';ended=true;emit('ended');}
@@ -9414,7 +9628,7 @@ function tick(stamp){
  requestAnimationFrame(tick);
 }
 // Taking control jumps to the last chapter; its scene clock starts there so trips and arrivals play out.
-function explore(){if(!started){started=true;ended=true;}mode='live';const last=timeline.chapters.length-1;if(time<timeline.chapters[last].start)time=timeline.chapters[last].start;setStage(last);}
+function explore(){clearTrial();if(!started){started=true;ended=true;}mode='live';const last=timeline.chapters.length-1;if(time<timeline.chapters[last].start)time=timeline.chapters[last].start;setStage(last);}
 function input(id,value){
  // Touching a control before playing means exploring; during playback it hands control to the viewer.
  if(id==='mass')mass=value;else distance=value;
@@ -9436,7 +9650,7 @@ $('sound').onclick=()=>{SOUND.on=!SOUND.on;try{localStorage.setItem('intuition-s
 function soundButton(){const b=$('sound');b.hidden=!sounds(engineOf(spec))&&!spec?.film?.narrated&&!(spec?.narration?.live&&window.IntuitionTalk?.hasKey());b.setAttribute('aria-pressed',String(SOUND.on));b.setAttribute('aria-label',SOUND.on?'Mute the sound':'Turn the sound on');}
 $('explore').onclick=()=>{exploreOpen=!document.querySelector('.workspace').classList.contains('exploring');pause();paint();};
 // Scrubbing: click or drag anywhere on the bar; playback continues if it was playing.
-function scrubTo(clientX){
+function scrubTo(clientX){clearTrial();
  const box=$('scrub').getBoundingClientRect(), t=clamp((clientX-box.left-12)/(box.width-24))*timeline.total, n=chapterAt(t);
  started=true;ended=false;restore();time=t;setStage(n);shown=target();if(mode!=='playing')mode='paused';last=0;paint();
 }

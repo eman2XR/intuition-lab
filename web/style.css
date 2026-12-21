@@ -545,3 +545,8 @@ body[data-draft=yes] .behind{display:none}
 .voice-keys input{min-height:44px;font:inherit;font-size:16px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:#fff}
 .voice-keys small{font-weight:400;color:var(--faint)}
 .voice-keys .pill{align-self:flex-start;min-height:44px;cursor:pointer}
+
+.alarm-trial{position:absolute;inset:auto 0 0;text-align:center;color:#edf6ff;font:600 clamp(13px,2vw,17px)/1.4 system-ui;padding:5px 0 13px;background:#081321}
+.alarm-trial button{background:#233b54;color:white;min-height:44px;min-width:58px;border-radius:23px;padding:0 clamp(8px,2vw,20px);margin:8px 2px 0;font-size:clamp(12px,1.7vw,16px);cursor:pointer}
+.alarm-trial button:first-of-type{background:#ffca65;color:#081321}
+.alarm-trial button:focus-visible{outline:2px solid #62e7ee}

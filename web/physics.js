@@ -1608,6 +1608,29 @@
       }).map(([name,pass])=>({name,pass}));
     },
     // Positive velocity is up. k includes a nominal slip correction.
+    // Balanced forks, angle in radians. The two outgoing signs differ.
+    alarmOdds(blocked,angle=0) {
+      const x=blocked?0:Math.cos(angle)/2, y=blocked?0:Math.sin(angle)/2;
+      return {A:(.5+x)**2+y*y,B:(.5-x)**2+y*y,ring:blocked?.5:0};
+    },
+    alarmShot(blocked,angle,u) {
+      const p=this.alarmOdds(blocked,angle);
+      return u<p.ring?'ring':u<p.ring+p.B?'B':'A';
+    },
+    alarmChecks() {
+      const p=(b,a)=>this.alarmOdds(b,a), near=(a,b)=>Math.abs(a-b)<1e-12;
+      const sweep=Array.from({length:201},(_,i)=>Math.PI*i/200);
+      const sample=Array.from({length:400},(_,i)=>this.alarmShot(true,0,(i+.5)/400));
+      return Object.entries({
+        'Tuned empty box is dark at B':p(false).B===0&&p(false).A===1,
+        'Turning the phase by pi exchanges ports':near(p(false,Math.PI).B,1)&&near(p(false,Math.PI).A,0),
+        'Quarter turn balances lamps':near(p(false,Math.PI/2).A,.5),
+        'Absorption removes phase dependence':sweep.every(a=>{const v=p(true,a);return v.B===.25&&v.A===.25&&v.ring===.5;}),
+        'Every photon accounted for':[true,false].every(b=>sweep.every(a=>{const v=p(b,a);return near(v.A+v.B+v.ring,1);})),
+        'Stratified sample counts agree with odds':['ring','A','B'].every(k=>sample.filter(x=>x===k).length===400*p(true)[k]),
+        'Empty shots never ring or click B':[0,.25,.5,.75,.999999].every(u=>this.alarmShot(false,0,u)==='A')
+      }).map(([name,pass])=>({name,pass}));
+    },
     oilDrift(n,f) {
       const r=5e-7, e=1.602176634e-19, k=6*Math.PI*1.81e-5*r/1.16;
       const weight=(4/3)*Math.PI*r**3*(900-1.2)*9.81, field=f*weight/(2*e);
@@ -1657,7 +1680,7 @@
       }).map(([name,pass])=>({name,pass}));
     },
     checkSets() {
-      return {'oildrop':this.oilChecks,'hangar':this.hangarChecks,'gravity-clocks':this.clockChecks,'spacetime':this.spacetimeChecks,'interference':this.waveChecks,
+      return {'amplitudes':this.alarmChecks,'oildrop':this.oilChecks,'hangar':this.hangarChecks,'gravity-clocks':this.clockChecks,'spacetime':this.spacetimeChecks,'interference':this.waveChecks,
         'two-slit-particles':this.waveChecks,'seasons':this.seasonChecks,'standing-waves':this.ropeChecks,'tunneling':this.tunnelChecks,'wave-packet':this.packetChecks,'quantum-well':this.wellChecks,'falling-time':this.fallChecks,'diffraction':this.gapChecks,'twin-trip':this.spacetimeChecks,'spacetime-paths':this.pathChecks,'light-clock':this.lightClockChecks,'river':this.riverChecks,'fall-views':this.viewsChecks,'tides':this.tidesChecks,'lift':this.liftChecks,'moon-tides':this.moonChecks,'attention':this.attentionChecks,'speed-limit':this.limitChecks,'birthdays':this.birthdayChecks,'sky-colour':this.skyChecks,'night-sky':this.nightChecks,'simultaneity':this.simulChecks,'eratosthenes':this.earthChecks,'monty-hall':this.montyChecks,'simpson':this.simpsonChecks,'doppler':this.dopplerChecks,'radio':this.radioChecks,'moon-phases':this.phaseChecks,'expansion':this.expansionChecks,'arrow-of-time':this.arrowChecks,'flame':this.flameChecks,'holography':this.holoChecks,'qft':this.qftChecks,'atoms':this.atomChecks,'nuclear':this.nucChecks,'mind':this.mindChecks,'quarks':this.quarkChecks,'confine':this.quarkChecks,'massgap':this.massGapChecks,'pci':this.pciChecks,'fieldnews':this.fieldNewsChecks,'iit':this.iitChecks,'mag':this.magChecks,'photon':this.phChecks,'duality':this.duChecks,'cat':this.ctChecks,'energy':this.enChecks,'heat':this.htChecks,'learn':this.learnChecks,'quantum-gravity':this.qgChecks,
         /* AGENT-ENGINES: checkSets. kind->checks entries for agent-built engines are spliced in above this line. */};
     },
