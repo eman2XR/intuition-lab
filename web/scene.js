@@ -8643,7 +8643,7 @@ function drawAlarm(c,w,h,s,z){
  const still=z.since===undefined, compare=z.stage===12, n=z.stage>=12?z.stage-2:z.stage>1?z.stage-1:z.stage, single=z.stage===2||compare, trial=z.trial, t=z.since||0;
  const ch=z.chapters?.[z.stage], f=clamp(t/(ch?ch.end-ch.start:15));
  const X=w/2,Y=h/2,R=Math.min(w,h), font=clamp(R*.041,12,21);
- function glow(x,y,r,col,a){
+ function alarmGlow(x,y,r,col,a){
   const g=c.createRadialGradient(x,y,0,x,y,r);
   for(const [p,k] of [[0,1],[.16,.52],[.45,.16],[1,0]])g.addColorStop(p,rgba(col,k*a));
   c.fillStyle=g;c.fillRect(x-r,y-r,r*2,r*2);
@@ -8670,7 +8670,7 @@ function drawAlarm(c,w,h,s,z){
   c.lineWidth=Math.max(1,r*.046);c.strokeStyle=col;c.stroke();
  }
  c.lineJoin=c.lineCap='round';c.fillStyle='#081321';c.fillRect(0,0,w,h);
- glow(X,Y,.68*w,'#306391',.36);
+ alarmGlow(X,Y,.68*w,'#306391',.36);
  if(still){
   const r=.31*R;
   for(const d of [-1,1])for(let i=0;i<48;i++){
@@ -8679,8 +8679,8 @@ function drawAlarm(c,w,h,s,z){
    c.bezierCurveTo(X*1.32,Y+d*r*1.57,X*1.4,Y,w+2,Y);
    c.strokeStyle=rgba(col,.07);c.lineWidth=1+i*.08;c.stroke();
   }
-  glow(X,Y,2*r,gold,.38);pane(X,Y,r,gold);bell(X,Y,.68*r,gold);
-  for(const d of [-1,1]){glow(X+d*1.7*r,Y,.84*r,ice,.68);dot(X+d*1.7*r,Y,.052*r,white);}
+  alarmGlow(X,Y,2*r,gold,.38);pane(X,Y,r,gold);bell(X,Y,.68*r,gold);
+  for(const d of [-1,1]){alarmGlow(X+d*1.7*r,Y,.84*r,ice,.68);dot(X+d*1.7*r,Y,.052*r,white);}
   return;
  }
  const live=z.live, arrows=!trial&&(live||n>=7&&n<=11), odds=!trial&&(live||n>=12);
@@ -8715,14 +8715,14 @@ function drawAlarm(c,w,h,s,z){
   }
   const x=w*.87, name=d<0?'A':'B', lit=show&&outcome===name&&n!==0&&(n!==3||trial)&&!(trial&&trial.result===null);
   bar(b,y,x,end,'#546a83',r*.09);
-  if(lit){bar(b,y,x,end,white,r*.1);glow(x,end,r*2.5,col,.91);}
+  if(lit){bar(b,y,x,end,white,r*.1);alarmGlow(x,end,r*2.5,col,.91);}
   dot(x,end,.72*r,dim);dot(x,end,.67*r,'#0a1827');dot(x,end,r*.53,lit?col:'#21384c');
   if(lit)dot(x,end,r*.32,white);
   tag(name,w*.955,end,lit?col:white);
  }
  bar(.065*w,y,a,y,'#647e97',r*.09);
- glow(.065*w,y,r*1.7,gold,.7);dot(.065*w,y,r*.28,gold);dot(.065*w,y,r*.16,white);
- if(u<.13)glow(.065*w+.135*w*u/.13,y,r*.55,white,1);
+ alarmGlow(.065*w,y,r*1.7,gold,.7);dot(.065*w,y,r*.28,gold);dot(.065*w,y,r*.16,white);
+ if(u<.13)alarmGlow(.065*w+.135*w*u/.13,y,r*.55,white,1);
  for(const x of [a,b]){
   dot(x,y,.56*r,'#28465d');bar(x-r*.39,y+r*.39,x+r*.39,y-r*.39,white,r*.14);
  }
@@ -8732,7 +8732,7 @@ function drawAlarm(c,w,h,s,z){
  }
  const by=y-dy;
  if(hidden||blocked){
-  if(ring)glow(mid,by,r*2.1,red,1);
+  if(ring)alarmGlow(mid,by,r*2.1,red,1);
   pane(mid,by,r,ring?red:gold);
   if(hidden&&!ring)tag('?',mid,by,gold,1.38);
   else bell(mid,by,r*.67,ring?red:gold);
@@ -8768,7 +8768,7 @@ function drawAlarm(c,w,h,s,z){
    step(start+unit,yy+gap,start+unit*(1+(A?1:-1)*back),gold);
   }
   const end=start+unit*(p+(blocked?0:(A?1:-1)*back));
-  glow(end,yy,1.1*font,white,.4);dot(end,yy,font*.21,white);
+  alarmGlow(end,yy,1.1*font,white,.4);dot(end,yy,font*.21,white);
   tag(n===7?'Steps':A?'A':'B',w*.17,yy);
   if(!odds&&f>.6)tag(n===7?(f>.8?'One step':'Back at start'):n===8?'Distance  0':A?'½ + ½ = 1':blocked?'½ × ½ = ¼':'½ − ½ = 0',X,h*.922);
  }
