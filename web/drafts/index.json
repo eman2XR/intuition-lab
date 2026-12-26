@@ -141,13 +141,5 @@
     "kind": "oildrop",
     "review_status": "needs_changes",
     "poster": "drafts/20261220T073154-oildrop/poster.jpg"
-  },
-  {
-    "id": "20261221T203931-amplitudes",
-    "title": "The silent box",
-    "created": "2026-12-21T20:39:31Z",
-    "kind": "amplitudes",
-    "review_status": "passed",
-    "poster": "drafts/20261221T203931-amplitudes/poster.jpg"
   }
 ]
