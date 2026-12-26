@@ -1609,6 +1609,20 @@
     },
     // Positive velocity is up. k includes a nominal slip correction.
     // Balanced forks, angle in radians. The two outgoing signs differ.
+    recoil(s) {
+      const v=(2.1-s)/21;
+      return {v,u:v+s,arrival:v<0?-2/v:Infinity};
+    },
+    recoilChecks(){
+      const f=s=>this.recoil(s);
+      return Object.entries({
+       'Stop at threshold':f(2.1).v===0&&f(2.1).arrival===Infinity,
+       'Wrong way triples drift':Math.abs(f(-4.2).v-.3)<1e-10,
+       'Strong throw returns in twenty seconds':f(4.2).arrival===20,
+       'Intermediate throw returns in forty':Math.abs(f(3.15).arrival-40)<1e-10,
+       'Conserve momentum over signed releases':Array.from({length:201},(_,i)=>f((i-100)*.042)).every(p=>Math.abs(100*p.v+5*p.u-10.5)<1e-10)
+      }).map(([name,pass])=>({name,pass}));
+    },
     alarmOdds(blocked,angle=0) {
       const x=blocked?0:Math.cos(angle)/2, y=blocked?0:Math.sin(angle)/2;
       return {A:(.5+x)**2+y*y,B:(.5-x)**2+y*y,ring:blocked?.5:0};
@@ -1680,7 +1694,7 @@
       }).map(([name,pass])=>({name,pass}));
     },
     checkSets() {
-      return {'amplitudes':this.alarmChecks,'oildrop':this.oilChecks,'hangar':this.hangarChecks,'gravity-clocks':this.clockChecks,'spacetime':this.spacetimeChecks,'interference':this.waveChecks,
+      return {'recoil':this.recoilChecks,'amplitudes':this.alarmChecks,'oildrop':this.oilChecks,'hangar':this.hangarChecks,'gravity-clocks':this.clockChecks,'spacetime':this.spacetimeChecks,'interference':this.waveChecks,
         'two-slit-particles':this.waveChecks,'seasons':this.seasonChecks,'standing-waves':this.ropeChecks,'tunneling':this.tunnelChecks,'wave-packet':this.packetChecks,'quantum-well':this.wellChecks,'falling-time':this.fallChecks,'diffraction':this.gapChecks,'twin-trip':this.spacetimeChecks,'spacetime-paths':this.pathChecks,'light-clock':this.lightClockChecks,'river':this.riverChecks,'fall-views':this.viewsChecks,'tides':this.tidesChecks,'lift':this.liftChecks,'moon-tides':this.moonChecks,'attention':this.attentionChecks,'speed-limit':this.limitChecks,'birthdays':this.birthdayChecks,'sky-colour':this.skyChecks,'night-sky':this.nightChecks,'simultaneity':this.simulChecks,'eratosthenes':this.earthChecks,'monty-hall':this.montyChecks,'simpson':this.simpsonChecks,'doppler':this.dopplerChecks,'radio':this.radioChecks,'moon-phases':this.phaseChecks,'expansion':this.expansionChecks,'arrow-of-time':this.arrowChecks,'flame':this.flameChecks,'holography':this.holoChecks,'qft':this.qftChecks,'atoms':this.atomChecks,'nuclear':this.nucChecks,'mind':this.mindChecks,'quarks':this.quarkChecks,'confine':this.quarkChecks,'massgap':this.massGapChecks,'pci':this.pciChecks,'fieldnews':this.fieldNewsChecks,'iit':this.iitChecks,'mag':this.magChecks,'photon':this.phChecks,'duality':this.duChecks,'cat':this.ctChecks,'energy':this.enChecks,'heat':this.htChecks,'learn':this.learnChecks,'quantum-gravity':this.qgChecks,
         /* AGENT-ENGINES: checkSets. kind->checks entries for agent-built engines are spliced in above this line. */};
     },

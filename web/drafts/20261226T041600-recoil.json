@@ -1,0 +1,241 @@
+{
+  "id": "20261226T041600-recoil",
+  "status": "draft",
+  "question": "Can you throw yourself back to the ship?",
+  "topic": "recoil",
+  "created": "2026-12-26T04:16:00Z",
+  "provider": "coding-session",
+  "research": {
+    "claim": "A throw can reverse an outward drift only if recoil exceeds the drift.",
+    "explanation": "In the ship frame, 100v + 5u = 105 × 0.1 and u − v = s. Therefore v = 0.1 − s/21. A leftward throw has negative s. Gap starts at release. Catching the rail ends the isolated phase.",
+    "prediction": "For s of −4.2, 2.1 and 4.2 m/s the astronaut moves at +0.3, 0 and −0.1 m/s respectively.",
+    "falsifier": "A sustained change in the centre of mass velocity before external contact would contradict the isolated model.",
+    "assumptions": [
+      "Straight throws through the centre of mass in deep space. Ship coasts. Negligible gravity gradients and drag. No contact or rebound from the case."
+    ],
+    "limitations": [
+      "Schematic sizes and compressed time. No spin or orbital dynamics. The left throw passes clear of the rail in depth."
+    ],
+    "sources_retrieved": true,
+    "sources": [
+      {
+        "title": "OpenStax Physics 8.2",
+        "url": "https://openstax.org/books/physics/pages/8-2-conservation-of-momentum",
+        "supports": "Conservation for isolated systems."
+      },
+      {
+        "title": "NASA Glenn Rocket Principles",
+        "url": "https://www.grc.nasa.gov/WWW/K-12/rocket/TRCRocket/rocket_principles.html",
+        "supports": "Rocket propulsion in vacuum."
+      }
+    ]
+  },
+  "scene": {
+    "kind": "recoil",
+    "title": "Can you throw yourself back to the ship?",
+    "subtitle": "Two metres from the rail. No jetpack. One tool case.",
+    "why": "Two metres from the rail. No jetpack. One tool case.",
+    "opening": "You’re drifting away from your ship with just a tool case. The yellow rail is out of reach. Which way could you throw the case to get back?",
+    "theme": "night",
+    "accent": "gold",
+    "controls": "first",
+    "mass": 1,
+    "distance": 1,
+    "show_labels": true,
+    "show_reference": false,
+    "line_width": 2,
+    "duration": 190,
+    "narration": {
+      "live": true,
+      "flow": true,
+      "minLine": 2.6,
+      "voice": "Algenib"
+    },
+    "takeaway": "A push can stop your drift and still leave you stranded. Getting home takes a little more.",
+    "next": "Try a separation speed of 3.15 m/s. How long until you reach the rail?",
+    "beats": [
+      {
+        "title": "Out of reach",
+        "body": "You’re drifting away from your ship with just a tool case. The yellow rail is out of reach. Which way could you throw the case to get back?"
+      },
+      {
+        "title": "Your throw",
+        "body": "Home is on the left. You drift right by ten centimetres each second. At the two metre mark, try a throw and see where you end up."
+      },
+      {
+        "title": "Towards the ship",
+        "body": "Watch the orange case fly left. You push it left and it pushes you right. Now you’re drifting away three times as fast."
+      },
+      {
+        "title": "Away from the ship",
+        "body": "Rewind and throw the case away from the ship. As you push right, the case pushes your palms left. That brief shove turns you around."
+      },
+      {
+        "title": "After you let go",
+        "body": "Once you let go, what keeps pushing you towards the ship? Nothing has to. You coast at the speed you had when your fingers let go."
+      },
+      {
+        "title": "A weaker throw",
+        "body": "Start again and throw to the right. This time, make the case and your suit move apart half as fast. Will you get home in twice the time?"
+      },
+      {
+        "title": "Stranded",
+        "body": "Watch the gap stay at two metres. The push cancelled your drift of ten centimetres a second. You’ve stopped out of reach, with nothing left to throw."
+      },
+      {
+        "title": "Why that speed?",
+        "body": "Let’s slow that throw down. You and your suit have a mass of a hundred kilos. The case is just five kilos, one twentieth of your mass."
+      },
+      {
+        "title": "Keep the books",
+        "body": "You push equally hard on each other for the same time. The lighter case gets twenty times the change in velocity. It gains two metres a second while you lose a tenth."
+      },
+      {
+        "title": "Momentum",
+        "body": "Mass times velocity is called momentum. For the case, five times two gives a gain of ten. For you, a hundred times a tenth gives a matching loss of ten."
+      },
+      {
+        "title": "One more push",
+        "body": "Now give yourself twice the push. Half cancels your drift and half sends you home at ten centimetres a second. Two metres take twenty seconds, then you grab the rail."
+      },
+      {
+        "title": "A rocket in your hands",
+        "body": "A rocket does this over and over. It throws exhaust backwards and gets a push forwards. Even in a vacuum, it has its own exhaust to push against."
+      },
+      {
+        "title": "Find the limit",
+        "body": "Try the slider to throw the case away from the ship. It sets how fast you and the case move apart. Can you make it back in forty seconds?"
+      }
+    ],
+    "questions": [
+      {
+        "q": "Why can’t I swim back?",
+        "a": "In a vacuum there’s no air to push away. Moving your limbs can turn you or extend your reach, but leaves the motion of your centre of mass unchanged."
+      },
+      {
+        "q": "Why 2.1 metres per second?",
+        "a": "To stop, you lose 0.1 m/s and the case gains 2 m/s. That makes 2.1 m/s between you."
+      },
+      {
+        "q": "How do I get forty seconds?",
+        "a": "You need to travel left at 0.05 m/s. A 0.15 m/s change for you means a 3 m/s change for the case. Set the slider to 3.15 m/s."
+      },
+      {
+        "q": "Where does the energy come from?",
+        "a": "Your muscles use stored chemical energy. Your combined kinetic energy increases while your combined momentum stays the same."
+      },
+      {
+        "q": "Would this work in orbit?",
+        "a": "Recoil works in orbit. Over longer distances orbital motion, rotation and possible collisions complicate the return. This is a deep space thought experiment."
+      }
+    ]
+  },
+  "provenance": {
+    "intro_note": "Made in a coding session. Gemini Live Algenib playback has not been heard.",
+    "lab_day": "2026-12-25",
+    "tree_idea": "momentum",
+    "reviews": {
+      "accuracy": 9.5,
+      "narration": 9,
+      "visual": 8.5,
+      "teach_back": 9,
+      "blind": 9.0,
+      "notes": "Five independent reviewers. Narration scored from text alone. Blind canvas review 8 then 8.5, followed by a final check after clarifying gains and losses. The case inset overlaps the porthole on left throws."
+    }
+  },
+  "checks": [
+    {
+      "name": "Stop at threshold",
+      "pass": true
+    },
+    {
+      "name": "Wrong way triples drift",
+      "pass": true
+    },
+    {
+      "name": "Strong throw returns in twenty seconds",
+      "pass": true
+    },
+    {
+      "name": "Intermediate throw returns in forty",
+      "pass": true
+    },
+    {
+      "name": "Conserve momentum over signed releases",
+      "pass": true
+    },
+    {
+      "name": "Subtitles read at most 11.6 characters per second (limit 15)",
+      "pass": true
+    },
+    {
+      "name": "Each chapter has at most 3 subtitle sentences (most: 3)",
+      "pass": true
+    },
+    {
+      "name": "Each subtitle stays up at least 3.4 s (minimum 2.5)",
+      "pass": true
+    },
+    {
+      "name": "Every subtitle is at most 80 characters (longest: 75)",
+      "pass": true
+    },
+    {
+      "name": "Zero-mass control removes the modeled effect",
+      "pass": true
+    },
+    {
+      "name": "Mass control updates the rendered model",
+      "pass": true
+    },
+    {
+      "name": "No-mass step shows zero and restores the chosen mass afterward",
+      "pass": true
+    },
+    {
+      "name": "Seeking reproduces identical canvas pixels",
+      "pass": true
+    },
+    {
+      "name": "At most 12 words of labels on the stage at once (most: 0)",
+      "pass": true
+    },
+    {
+      "name": "Every stage label is at most 5 words (longest: 0)",
+      "pass": true
+    },
+    {
+      "name": "Mobile page fits viewport",
+      "pass": true
+    },
+    {
+      "name": "The end card hint is plain text",
+      "pass": true
+    },
+    {
+      "name": "Labels stay inside the picture and clear of each other at every stage size (10 sizes, 8290 moments)",
+      "pass": true
+    },
+    {
+      "name": "Renderer has no JavaScript errors",
+      "pass": true
+    },
+    {
+      "name": "473 shared physics checks",
+      "pass": true
+    },
+    {
+      "name": "Sandbox probe and local WebKit playback",
+      "pass": true
+    },
+    {
+      "name": "Additional bounds check at 14 sizes",
+      "pass": true
+    },
+    {
+      "name": "All three throw choices and return to narration in the mobile player",
+      "pass": true
+    }
+  ],
+  "revisions": []
+}

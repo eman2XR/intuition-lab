@@ -141,5 +141,13 @@
     "kind": "oildrop",
     "review_status": "needs_changes",
     "poster": "drafts/20261220T073154-oildrop/poster.jpg"
+  },
+  {
+    "id": "20261226T041600-recoil",
+    "title": "Can you throw yourself back to the ship?",
+    "created": "2026-12-26T04:16:00Z",
+    "kind": "recoil",
+    "review_status": "passed",
+    "poster": "drafts/20261226T041600-recoil/poster.jpg"
   }
 ]
